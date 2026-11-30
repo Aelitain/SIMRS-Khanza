@@ -2090,17 +2090,16 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
-        try{  
+        try{
             Valid.tabelKosong(tabMode);
             file=new File("./cache/stokopname.iyem");
             file.createNewFile();
             fileWriter = new FileWriter(file);
             StringBuilder iyembuilder = new StringBuilder();
-            System.out.println("di tampil 1");
             pstampil=koneksi.prepareStatement(
                 "select databarang.kode_brng,databarang.nama_brng,jenis.nama,databarang.kode_sat,databarang."+hppfarmasi+" as dasar,"+
                 "if(databarang.expire='0000-00-00','',databarang.expire) as expire from databarang inner join jenis "+
-                "on databarang.kdjns=jenis.kdjns where databarang.status='1' "+order
+                "on databarang.kdjns=jenis.kdjns where databarang.status='1' "+ order
             );
             try {
                 rstampil=pstampil.executeQuery();
@@ -2142,7 +2141,6 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         } else {
             order="order by databarang.nama_brng asc";
         }
-        System.out.println("di sini");
         try{  
             jml=0;
             for(i=0;i<tbDokter.getRowCount();i++){
