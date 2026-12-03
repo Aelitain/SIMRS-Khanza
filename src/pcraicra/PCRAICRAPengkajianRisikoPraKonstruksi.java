@@ -2901,7 +2901,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_BtnAktivitasActionPerformed
 
     private void BtnAktivitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAktivitasKeyPressed
-        //Valid.pindah(evt,Monitoring,BtnSimpan);
+        Valid.pindah(evt,KontraktorPelaksana,DeskripsiLokasiProyek);
     }//GEN-LAST:event_BtnAktivitasKeyPressed
 
     private void DibutuhkanICRAKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DibutuhkanICRAKeyPressed
@@ -2913,7 +2913,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_DeskripsiLokasiProyekKeyPressed
 
     private void PenyebabRisikoLainnyaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PenyebabRisikoLainnyaKeyPressed
-        Valid.pindah2(evt,TCariRisikoUtilitas,TCariPersyaratanDipenuhi);
+        Valid.pindah2(evt,TCariRisikoUtilitas,BtnRisiko);
     }//GEN-LAST:event_PenyebabRisikoLainnyaKeyPressed
 
     private void TanggalMulaiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TanggalMulaiKeyPressed
@@ -3261,9 +3261,9 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             runBackground(() ->tampilKelompokRisiko2());
         }else if((evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN)||(evt.getKeyCode()==KeyEvent.VK_TAB)){
-            //Rencana.requestFocus();
+            TCariRisikoInfeksi.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            //KetDokter.requestFocus();
+            DeskripsiLokasiProyek.requestFocus();
         }
     }//GEN-LAST:event_BtnCariKelompokRisikoKeyPressed
 
@@ -3553,7 +3553,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_BtnRisikoActionPerformed
 
     private void BtnRisikoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnRisikoKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah(evt,PenyebabRisikoLainnya,DibutuhkanICRA);
     }//GEN-LAST:event_BtnRisikoKeyPressed
 
     private void TCariTindakanPengendalianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariTindakanPengendalianKeyPressed
@@ -3618,7 +3618,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_RekomendasiSelamaPengerjaanKeyPressed
 
     private void MonotoringHalKhususKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MonotoringHalKhususKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah2(evt,RekomendasiSetelahPengerjaan,TCariPersyaratanDipenuhi);
     }//GEN-LAST:event_MonotoringHalKhususKeyPressed
 
     private void BtnTambahPersyaratanDipenuhiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahPersyaratanDipenuhiActionPerformed
@@ -3671,7 +3671,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_TCariPersyaratanDipenuhiKeyPressed
 
     private void CatatanProyekKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CatatanProyekKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah2(evt,TCariPersyaratanDipenuhi,NomorPengkajian);
     }//GEN-LAST:event_CatatanProyekKeyPressed
 
     private void KodePJProyekKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KodePJProyekKeyPressed
@@ -4109,7 +4109,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         LCount.setText(""+tabMode.getRowCount());
     }
 
-    public void emptTeks() {
+    private void emptTeks() {
         NoProyek.setText("");
         NamaProyek.setText("");
         LokasiProyek.setText("");
@@ -4680,11 +4680,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcrakelompokrisikoarea");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariKelompokRisikoArea.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariKelompokRisikoArea.getText().toLowerCase())){
+                if(TCariKelompokRisikoArea.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeKelompokRisikoArea.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
-                        });                    
+                        });
+                    }
+                }else{
+                    String cari=TCariKelompokRisikoArea.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeKelompokRisikoArea.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -4777,11 +4786,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcraidentifikasirisikokebakaran");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariRisikoKebakaran.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariRisikoKebakaran.getText().toLowerCase())){
+                if(TCariRisikoKebakaran.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeIdentifikasiRisikoKebakaran.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
-                        });                    
+                        });
+                    }
+                }else{
+                    String cari=TCariRisikoKebakaran.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeIdentifikasiRisikoKebakaran.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -4874,11 +4892,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcraidentifikasirisikoinfeksi");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariRisikoInfeksi.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariRisikoInfeksi.getText().toLowerCase())){
+                if(TCariRisikoInfeksi.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeIdentifikasiRisikoInfeksi.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
-                        });                    
+                        });
+                    }
+                }else{
+                    String cari=TCariRisikoInfeksi.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeIdentifikasiRisikoInfeksi.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -4971,11 +4998,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcraidentifikasirisikokeselamatan");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariRisikoKeselamatan.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariRisikoKeselamatan.getText().toLowerCase())){
+                if(TCariRisikoKeselamatan.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeIdentifikasiRisikoKeselamatan.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
-                        });                    
+                        });
+                    }
+                }else{
+                    String cari=TCariRisikoKeselamatan.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeIdentifikasiRisikoKeselamatan.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -5068,11 +5104,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcraidentifikasirisikoutilitas");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariRisikoUtilitas.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariRisikoUtilitas.getText().toLowerCase())){
+                if(TCariRisikoUtilitas.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeIdentifikasiRisikoUtilitas.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
-                        });                    
+                        });
+                    }
+                }else{
+                    String cari=TCariRisikoUtilitas.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeIdentifikasiRisikoUtilitas.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -5165,11 +5210,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcratindakanpengendalian");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariTindakanPengendalian.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariTindakanPengendalian.getText().toLowerCase())){
+                if(TCariTindakanPengendalian.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeTindakanPengendalian.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
-                        });                    
+                        });
+                    }
+                }else{
+                    String cari=TCariTindakanPengendalian.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeTindakanPengendalian.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -5262,11 +5316,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcrapersyaratandipenuhi");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariPersyaratanDipenuhi.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariPersyaratanDipenuhi.getText().toLowerCase())){
+                if(TCariPersyaratanDipenuhi.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModePersyaratanDipenuhi.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
-                        });                    
+                        });
+                    }
+                }else{
+                    String cari=TCariPersyaratanDipenuhi.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModePersyaratanDipenuhi.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
