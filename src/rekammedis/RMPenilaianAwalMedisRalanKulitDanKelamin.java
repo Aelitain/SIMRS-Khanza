@@ -1509,12 +1509,23 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
                 BufferedWriter bw;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='32' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><bNo.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
@@ -1597,26 +1608,25 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
                         f = new File("DataPenilaianAwalMedisRalan.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='3700px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='32' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><bNo.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
@@ -1699,26 +1709,25 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
                         f = new File("DataPenilaianAwalMedisRalan.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='3700px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='32' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><bNo.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
@@ -1801,25 +1810,16 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
                         f = new File("DataPenilaianAwalMedisRalan.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='3700px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL MEDIS RAWAT JALAN<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"<bNo.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"NIP\";\"Nama Dokter\";\"Tanggal\";\"Anamnesis\";\"Hubungan\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu\";\"Riwayat Penggunakan Obat\";\"Riwayat Penyakit Keluarga\";\"Kesadaran\";\"Status Nutrisi\";\"TD(mmHg)\";\"Nadi(x/menit)\";\"Suhu\";\"RR(x/menit)\";\"BB(Kg)\";\"Nyeri\";\"GCS\";\"Keterangan Dermatovenereologis\";\"Pemeriksaan\";\"Diagnosis Kerja\";\"Diagnosis Banding\";\"Permasalahan\";\"Terapi\";\"Tindakan\";\"Edukasi\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"NIP\";\"Nama Dokter\";\"Tanggal\";\"Anamnesis\";\"Hubungan\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu\";\"Riwayat Penggunakan Obat\";\"Riwayat Penyakit Keluarga\";\"Kesadaran\";\"Status Nutrisi\";\"TD(mmHg)\";\"Nadi(x/menit)\";\"Suhu\";\"RR(x/menit)\";\"BB(Kg)\";\"Nyeri\";\"GCS\";\"Keterangan Dermatovenereologis\";\"Pemeriksaan\";\"Diagnosis Kerja\";\"Diagnosis Banding\";\"Permasalahan\";\"Terapi\";\"Tindakan\";\"Edukasi\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
@@ -1831,7 +1831,7 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
                         bw.write(htmlContent.toString());
                         bw.close();
                         htmlContent=null;
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                 }
 

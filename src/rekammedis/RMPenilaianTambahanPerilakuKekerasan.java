@@ -1701,10 +1701,21 @@ public final class RMPenilaianTambahanPerilakuKekerasan extends javax.swing.JDia
                 BufferedWriter bw;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='49' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN TAMBAHAN PERILAKU KEKERASAN<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.R.M.</b></td>"+
@@ -1823,24 +1834,23 @@ public final class RMPenilaianTambahanPerilakuKekerasan extends javax.swing.JDia
                         f = new File("DataPenilaianTambahanPerilakuKekerasan.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='4500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN TAMBAHAN PERILAKU KEKERASAN<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='49' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN TAMBAHAN PERILAKU KEKERASAN<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.R.M.</b></td>"+
@@ -1959,24 +1969,23 @@ public final class RMPenilaianTambahanPerilakuKekerasan extends javax.swing.JDia
                         f = new File("DataPenilaianTambahanPerilakuKekerasan.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='4500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN TAMBAHAN PERILAKU KEKERASAN<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='49' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN TAMBAHAN PERILAKU KEKERASAN<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>No.R.M.</b></td>"+
@@ -2095,20 +2104,11 @@ public final class RMPenilaianTambahanPerilakuKekerasan extends javax.swing.JDia
                         f = new File("DataPenilaianTambahanPerilakuKekerasan.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='4500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN TAMBAHAN PERILAKU KEKERASAN<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
@@ -2125,7 +2125,7 @@ public final class RMPenilaianTambahanPerilakuKekerasan extends javax.swing.JDia
                         bw.write(htmlContent.toString());
                         bw.close();
                         htmlContent=null;
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                 }
             }catch(Exception e){

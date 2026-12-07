@@ -66,7 +66,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
         initComponents();
         
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Tanggal","Informasi","Keluhan Utama","Riwayat Peyakit Sekarang","Riwayat Penyakit Dahulu & Penyerta", 
+            "No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Tanggal","Informasi","Keluhan Utama","Riwayat Penyakit Sekarang","Riwayat Penyakit Dahulu & Penyerta",
             "TD(mmHg)","HR(x/menit)","RR(x/menit)","Suhu(°C)","Nyeri Tekan","Nyeri Gerak","Nyeri Diam","Palpasi","Luas Gerak Sendi","Kekuatan Otot","Statis","Dinamis","Kognitif",
             "Auskultasi","Alat Bantu","Ket Alat Bantu","Prothesa","Keteranga Prothesa","Deformitas","Keterangan Deformitas","Resiko Jatuh","Keterangan Resiko Jatuh","ADL","Fungsional Lain",
             "Keterangan Fisik","Pemeriksaan Musculoskeletal","Pemeriksaan Neuromuscular","Pemeriksaan Cardiopulmonal","Pemeriksaan Integument","Pengukuran Musculoskeletal", 
@@ -1638,7 +1638,8 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
         }else if(NmPetugas.getText().trim().equals("")){
             Valid.textKosong(BtnDokter,"Petugas");
         }else{
-           if(Sequel.menyimpantf("penilaian_fisioterapi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",43,new String[]{
+           if(Sequel.menyimpantf("penilaian_fisioterapi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','',"+
+                    "'','',''","No.Rawat",43,new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),KeluhanUtama.getText(),
                     RiwayatPenyakitSekarang.getText(),RiwayatPenyakitDahulu.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),NyeriTekan.getText(),NyeriGerak.getText(),NyeriDiam.getText(),
                     Palpasi.getText(),LuasGerakSendi.getText(),KekuatanOtot.getText(),Statis.getText(),Dinamis.getText(),Kognitif.getText(),Auskultasi.getText(),AlatBantu.getSelectedItem().toString(),
@@ -1785,10 +1786,21 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                 BufferedWriter bw;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='48' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL FISIOTERAPI<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65px'><b>No.RM</b></td>"+
@@ -1798,7 +1810,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Tanggal</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='85px'><b>Informasi</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='270px'><b>Keluhan Utama</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Peyakit Sekarang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Sekarang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Dahulu & Penyerta</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='50px'><b>TD</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='30px'><b>HR</b></td>"+
@@ -1906,24 +1918,23 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                         f = new File("DataPenilaianAwalMedisRanap.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='5500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL FISIOTERAPI<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='48' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL FISIOTERAPI<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65px'><b>No.RM</b></td>"+
@@ -1933,7 +1944,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Tanggal</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='85px'><b>Informasi</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='270px'><b>Keluhan Utama</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Peyakit Sekarang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Sekarang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Dahulu & Penyerta</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='50px'><b>TD</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='30px'><b>HR</b></td>"+
@@ -2041,24 +2052,23 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                         f = new File("DataPenilaianAwalMedisRanap.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='5500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL FISIOTERAPI<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='48' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL FISIOTERAPI<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65px'><b>No.RM</b></td>"+
@@ -2068,7 +2078,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Tanggal</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='85px'><b>Informasi</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='270px'><b>Keluhan Utama</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Peyakit Sekarang</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Sekarang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='184px'><b>Riwayat Penyakit Dahulu & Penyerta</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='50px'><b>TD</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAF8' align='center' width='30px'><b>HR</b></td>"+
@@ -2176,25 +2186,16 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                         f = new File("DataPenilaianAwalMedisRanap.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='5500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN AWAL FISIOTERAPI<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Tanggal\";\"Informasi\";\"Keluhan Utama\";\"Riwayat Peyakit Sekarang\";\"Riwayat Penyakit Dahulu & Penyerta\";\"TD\";\"HR\";\"RR\";\"Suhu\";\"Nyeri Tekan\";\"Nyeri Gerak\";\"Nyeri Diam\";\"Palpasi\";\"Luas Gerak Sendi\";\"Kekuatan Otot\";\"Statis\";\"Dinamis\";\"Kognitif\";\"Auskultasi\";\"Alat Bantu\";\"Ket Alat Bantu\";\"Prothesa\";\"Keteranga Prothesa\";\"Deformitas\";\"Keterangan Deformitas\";\"Resiko Jatuh\";\"Keterangan Resiko Jatuh\";\"ADL\";\"Fungsional Lain\";\"Keterangan Fisik\";\"Pemeriksaan Musculoskeletal\";\"Pemeriksaan Neuromuscular\";\"Pemeriksaan Cardiopulmonal\";\"Pemeriksaan Integument\";\"Pengukuran Musculoskeletal\";\"Pengukuran Neuromuscular\";\"Pengukuran Cardiopulmonal\";\"Pengukuran Integument\";\"Pemeriksaan Penunjang\";\"Diagnosis Fisio\";\"Rencana Intervensi Fisioterapi\";\"NIP\";\"Nama Petugas\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Tanggal\";\"Informasi\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu & Penyerta\";\"TD\";\"HR\";\"RR\";\"Suhu\";\"Nyeri Tekan\";\"Nyeri Gerak\";\"Nyeri Diam\";\"Palpasi\";\"Luas Gerak Sendi\";\"Kekuatan Otot\";\"Statis\";\"Dinamis\";\"Kognitif\";\"Auskultasi\";\"Alat Bantu\";\"Ket Alat Bantu\";\"Prothesa\";\"Keteranga Prothesa\";\"Deformitas\";\"Keterangan Deformitas\";\"Resiko Jatuh\";\"Keterangan Resiko Jatuh\";\"ADL\";\"Fungsional Lain\";\"Keterangan Fisik\";\"Pemeriksaan Musculoskeletal\";\"Pemeriksaan Neuromuscular\";\"Pemeriksaan Cardiopulmonal\";\"Pemeriksaan Integument\";\"Pengukuran Musculoskeletal\";\"Pengukuran Neuromuscular\";\"Pengukuran Cardiopulmonal\";\"Pengukuran Integument\";\"Pemeriksaan Penunjang\";\"Diagnosis Fisio\";\"Rencana Intervensi Fisioterapi\";\"NIP\";\"Nama Petugas\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
@@ -2206,7 +2207,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                         bw.write(htmlContent.toString());
                         bw.close();
                         htmlContent=null;
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                         break;
                 }
 

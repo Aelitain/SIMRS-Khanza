@@ -2,6 +2,7 @@
 
 package keuangan;
 
+import java.util.Objects;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -681,7 +682,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         switch (TabRawat.getSelectedIndex()) {
-            case 0:                
+            case 0:
                 if(tabModeOperasi.getRowCount()==0){
                     JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     TCari.requestFocus();
@@ -707,10 +708,21 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                         StringBuilder htmlContent;
 
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
+                        }
                         switch (pilihan) {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='60' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -774,69 +786,69 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeOperasi.getRowCount(); i++) {
+                                for(i=0;i<tabModeOperasi.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,0).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,1).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,2).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,3).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,4).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,5).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,6).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,7).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,8).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,9).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,10).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,11).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,12).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,13).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,14).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,15).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,16).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,17).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,18).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,19).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,20).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,21).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,22).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,23).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,24).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,25).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,26).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,27).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,28).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,29).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,30).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,31).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,32).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,33).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,34).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,35).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,36).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,37).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,38).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,39).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,40).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,41).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,42).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,43).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,44).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,45).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,46).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,47).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,48).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,49).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,50).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,51).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,52).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,53).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,54).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,55).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,56).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,57).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,58).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,59).toString()+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,0),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,1),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,2),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,3),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,4),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,5),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,6),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,7),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,8),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,9),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,10),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,11),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,12),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,13),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,14),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,15),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,16),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,17),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,18),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,19),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,20),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,21),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,22),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,23),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,24),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,25),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,26),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,27),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,28),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,29),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,30),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,31),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,32),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,33),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,34),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,35),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,36),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,37),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,38),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,39),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,40),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,41),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,42),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,43),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,44),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,45),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,46),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,47),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,48),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,49),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,50),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,51),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,52),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,53),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,54),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,55),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,56),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,57),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,58),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,59),"")))+"</td>"+
                                         "</tr>");
                                 }
                                 LoadHTML.setText(
@@ -848,28 +860,27 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.html");
+                                f = new File("DetailTindakanVKOK.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='6600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='60' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -933,69 +944,69 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeOperasi.getRowCount(); i++) {
+                                for(i=0;i<tabModeOperasi.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,0).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,1).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,2).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,3).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,4).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,5).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,6).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,7).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,8).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,9).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,10).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,11).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,12).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,13).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,14).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,15).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,16).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,17).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,18).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,19).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,20).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,21).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,22).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,23).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,24).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,25).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,26).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,27).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,28).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,29).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,30).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,31).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,32).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,33).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,34).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,35).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,36).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,37).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,38).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,39).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,40).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,41).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,42).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,43).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,44).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,45).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,46).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,47).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,48).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,49).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,50).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,51).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,52).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,53).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,54).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,55).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,56).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,57).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,58).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,59).toString()+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,0),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,1),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,2),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,3),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,4),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,5),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,6),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,7),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,8),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,9),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,10),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,11),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,12),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,13),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,14),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,15),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,16),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,17),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,18),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,19),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,20),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,21),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,22),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,23),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,24),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,25),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,26),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,27),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,28),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,29),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,30),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,31),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,32),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,33),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,34),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,35),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,36),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,37),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,38),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,39),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,40),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,41),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,42),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,43),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,44),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,45),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,46),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,47),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,48),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,49),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,50),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,51),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,52),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,53),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,54),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,55),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,56),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,57),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,58),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,59),"")))+"</td>"+
                                         "</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1007,28 +1018,27 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.wps");
+                                f = new File("DetailTindakanVKOK.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='6600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='60' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1092,69 +1102,69 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeOperasi.getRowCount(); i++) {
+                                for(i=0;i<tabModeOperasi.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,0).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,1).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,2).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,3).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,4).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,5).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,6).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,7).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,8).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,9).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,10).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,11).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,12).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,13).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,14).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,15).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,16).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,17).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,18).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,19).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,20).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,21).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,22).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,23).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,24).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,25).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,26).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,27).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,28).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,29).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,30).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,31).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,32).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,33).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,34).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,35).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,36).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,37).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,38).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,39).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,40).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,41).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,42).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,43).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,44).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,45).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,46).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,47).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,48).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,49).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,50).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,51).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,52).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,53).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,54).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,55).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,56).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,57).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,58).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi.getValueAt(i,59).toString()+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,0),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,1),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,2),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,3),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,4),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,5),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,6),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,7),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,8),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,9),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,10),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,11),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,12),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,13),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,14),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,15),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,16),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,17),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,18),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,19),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,20),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,21),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,22),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,23),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,24),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,25),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,26),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,27),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,28),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,29),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,30),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,31),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,32),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,33),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,34),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,35),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,36),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,37),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,38),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,39),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,40),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,41),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,42),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,43),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,44),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,45),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,46),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,47),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,48),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,49),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,50),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,51),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi.getValueAt(i,52),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,53),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,54),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,55),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,56),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,57),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,58),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,59),"")))+"</td>"+
                                         "</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1166,23 +1176,14 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.xls");
+                                f = new File("DetailTindakanVKOK.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='6600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1190,17 +1191,17 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"No.\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Tanggal\";\"Jam\";\"Cara Bayar\";\"Ruangan\";\"Operator 1\";\"JM Operator 1\";\"Operator 2\";\"JM Operator 2\";\"Operator 3\";\"JM Operator 3\";\"Asisten Operator 1\";\"JM AO 1\";\"Asisten Operator 2\";\"JM AO 2\";\"Asisten Operator 3\";\"JM AO 3\";\"Instrumen\";\"JM Instrumen\";\"Dokter Anak\";\"JM dr Anak\";\"Perawat Resusitas\";\"JM P.R.\";\"Dokter Anestesi\";\"JM dr Anastesi\";\"Asisten Anestesi 1\";\"JM A.A. 1\";\"Asisten Anestesi 2\";\"JM A.A. 2\";\"Bidan 1\";\"JM Bidan 1\";\"Bidan 2\";\"JM Bidan 2\";\"Bidan 3\";\"JM Bidan 3\";\"Perawat Luar\";\"JM P.L.\";\"Onloop 1\";\"JM Onloop 1\";\"Onloop 2\";\"JM Onloop 2\";\"Onloop 3\";\"JM Onloop 3\";\"Onloop 4\";\"JM Onloop 4\";\"Onloop 5\";\"JM Onloop 5\";\"Dokter P.J. Anak\";\"JM dr P.J. Anak\";\"Dokter Umum\";\"JM dr Umum\";\"Sewa Alat\";\"Sewa OK/VK\";\"Akomodasi\";\"N.M.S.\";\"Sarpras\";\"Total\"\n"
                                 );
-                                for (int i = 0; i < tabModeOperasi.getRowCount(); i++) {
+                                for(i=0;i<tabModeOperasi.getRowCount();i++){
                                     htmlContent.append(
-                                        "\""+tbOperasi.getValueAt(i,0).toString()+"\";\""+tbOperasi.getValueAt(i,1).toString()+"\";\""+tbOperasi.getValueAt(i,2).toString()+"\";\""+tbOperasi.getValueAt(i,3).toString()+"\";\""+tbOperasi.getValueAt(i,4).toString()+"\";\""+tbOperasi.getValueAt(i,5).toString()+"\";\""+tbOperasi.getValueAt(i,6).toString()+"\";\""+tbOperasi.getValueAt(i,7).toString()+"\";\""+tbOperasi.getValueAt(i,8).toString()+"\";\""+tbOperasi.getValueAt(i,9).toString()+"\";\""+tbOperasi.getValueAt(i,10).toString()+"\";\""+tbOperasi.getValueAt(i,11).toString()+"\";\""+tbOperasi.getValueAt(i,12).toString()+"\";\""+tbOperasi.getValueAt(i,13).toString()+"\";\""+tbOperasi.getValueAt(i,14).toString()+"\";\""+tbOperasi.getValueAt(i,15).toString()+"\";\""+tbOperasi.getValueAt(i,16).toString()+"\";\""+tbOperasi.getValueAt(i,17).toString()+"\";\""+tbOperasi.getValueAt(i,18).toString()+"\";\""+tbOperasi.getValueAt(i,19).toString()+"\";\""+tbOperasi.getValueAt(i,20).toString()+"\";\""+tbOperasi.getValueAt(i,21).toString()+"\";\""+tbOperasi.getValueAt(i,22).toString()+"\";\""+tbOperasi.getValueAt(i,23).toString()+"\";\""+tbOperasi.getValueAt(i,24).toString()+"\";\""+tbOperasi.getValueAt(i,25).toString()+"\";\""+tbOperasi.getValueAt(i,26).toString()+"\";\""+tbOperasi.getValueAt(i,27).toString()+"\";\""+tbOperasi.getValueAt(i,28).toString()+"\";\""+tbOperasi.getValueAt(i,29).toString()+"\";\""+tbOperasi.getValueAt(i,30).toString()+"\";\""+tbOperasi.getValueAt(i,31).toString()+"\";\""+tbOperasi.getValueAt(i,32).toString()+"\";\""+tbOperasi.getValueAt(i,33).toString()+"\";\""+tbOperasi.getValueAt(i,34).toString()+"\";\""+tbOperasi.getValueAt(i,35).toString()+"\";\""+tbOperasi.getValueAt(i,36).toString()+"\";\""+tbOperasi.getValueAt(i,37).toString()+"\";\""+tbOperasi.getValueAt(i,38).toString()+"\";\""+tbOperasi.getValueAt(i,39).toString()+"\";\""+tbOperasi.getValueAt(i,40).toString()+"\";\""+tbOperasi.getValueAt(i,41).toString()+"\";\""+tbOperasi.getValueAt(i,42).toString()+"\";\""+tbOperasi.getValueAt(i,43).toString()+"\";\""+tbOperasi.getValueAt(i,44).toString()+"\";\""+tbOperasi.getValueAt(i,45).toString()+"\";\""+tbOperasi.getValueAt(i,46).toString()+"\";\""+tbOperasi.getValueAt(i,47).toString()+"\";\""+tbOperasi.getValueAt(i,48).toString()+"\";\""+tbOperasi.getValueAt(i,49).toString()+"\";\""+tbOperasi.getValueAt(i,50).toString()+"\";\""+tbOperasi.getValueAt(i,51).toString()+"\";\""+tbOperasi.getValueAt(i,52).toString()+"\";\""+tbOperasi.getValueAt(i,53).toString()+"\";\""+tbOperasi.getValueAt(i,54).toString()+"\";\""+tbOperasi.getValueAt(i,55).toString()+"\";\""+tbOperasi.getValueAt(i,56).toString()+"\";\""+tbOperasi.getValueAt(i,57).toString()+"\";\""+tbOperasi.getValueAt(i,58).toString()+"\";\""+tbOperasi.getValueAt(i,59).toString()+"\"\n"
+                                        "\""+Objects.toString(tbOperasi.getValueAt(i,0),"")+"\";\""+Objects.toString(tbOperasi.getValueAt(i,1),"")+"\";\""+Objects.toString(tbOperasi.getValueAt(i,2),"")+"\";\""+Objects.toString(tbOperasi.getValueAt(i,3),"")+"\";\""+Objects.toString(tbOperasi.getValueAt(i,4),"")+"\";\""+Objects.toString(tbOperasi.getValueAt(i,5),"")+"\";\""+Objects.toString(tbOperasi.getValueAt(i,6),"")+"\";\""+Objects.toString(tbOperasi.getValueAt(i,7),"")+"\";\""+Objects.toString(tbOperasi.getValueAt(i,8),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,9),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,10),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,11),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,12),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,13),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,14),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,15),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,16),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,17),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,18),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,19),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,20),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,21),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,22),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,23),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,24),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,25),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,26),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,27),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,28),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,29),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,30),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,31),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,32),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,33),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,34),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,35),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,36),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,37),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,38),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,39),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,40),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,41),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,42),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,43),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,44),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,45),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,46),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,47),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,48),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,49),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,50),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,51),"")))+"\";\""+Objects.toString(tbOperasi.getValueAt(i,52),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,53),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,54),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,55),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,56),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,57),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,58),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi.getValueAt(i,59),"")))+"\"\n"
                                     );
                                 }
-                                f = new File("DetailTindakanOperasi.csv");
+                                f = new File("DetailTindakanVKOK.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
@@ -1249,10 +1250,21 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                         StringBuilder htmlContent;
 
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
+                        }
                         switch (pilihan) {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='60' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1316,69 +1328,69 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeOperasi2.getRowCount(); i++) {
+                                for(i=0;i<tabModeOperasi2.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,0).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,1).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,2).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,3).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,4).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,5).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,6).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,7).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,8).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,9).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,10).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,11).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,12).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,13).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,14).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,15).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,16).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,17).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,18).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,19).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,20).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,21).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,22).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,23).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,24).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,25).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,26).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,27).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,28).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,29).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,30).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,31).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,32).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,33).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,34).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,35).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,36).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,37).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,38).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,39).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,40).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,41).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,42).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,43).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,44).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,45).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,46).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,47).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,48).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,49).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,50).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,51).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,52).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,53).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,54).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,55).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,56).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,57).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,58).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,59).toString()+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,0),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,1),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,2),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,3),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,4),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,5),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,6),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,7),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,8),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,9),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,10),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,11),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,12),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,13),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,14),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,15),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,16),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,17),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,18),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,19),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,20),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,21),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,22),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,23),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,24),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,25),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,26),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,27),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,28),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,29),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,30),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,31),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,32),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,33),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,34),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,35),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,36),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,37),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,38),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,39),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,40),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,41),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,42),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,43),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,44),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,45),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,46),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,47),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,48),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,49),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,50),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,51),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,52),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,53),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,54),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,55),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,56),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,57),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,58),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,59),"")))+"</td>"+
                                         "</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1390,28 +1402,27 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.html");
+                                f = new File("DetailTindakanVKOK.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='6600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='60' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1475,69 +1486,69 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeOperasi2.getRowCount(); i++) {
+                                for(i=0;i<tabModeOperasi2.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,0).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,1).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,2).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,3).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,4).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,5).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,6).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,7).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,8).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,9).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,10).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,11).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,12).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,13).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,14).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,15).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,16).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,17).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,18).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,19).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,20).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,21).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,22).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,23).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,24).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,25).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,26).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,27).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,28).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,29).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,30).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,31).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,32).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,33).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,34).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,35).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,36).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,37).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,38).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,39).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,40).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,41).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,42).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,43).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,44).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,45).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,46).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,47).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,48).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,49).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,50).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,51).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,52).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,53).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,54).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,55).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,56).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,57).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,58).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,59).toString()+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,0),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,1),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,2),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,3),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,4),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,5),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,6),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,7),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,8),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,9),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,10),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,11),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,12),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,13),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,14),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,15),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,16),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,17),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,18),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,19),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,20),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,21),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,22),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,23),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,24),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,25),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,26),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,27),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,28),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,29),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,30),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,31),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,32),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,33),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,34),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,35),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,36),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,37),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,38),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,39),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,40),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,41),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,42),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,43),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,44),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,45),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,46),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,47),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,48),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,49),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,50),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,51),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,52),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,53),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,54),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,55),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,56),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,57),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,58),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,59),"")))+"</td>"+
                                         "</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1549,28 +1560,27 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.wps");
+                                f = new File("DetailTindakanVKOK.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='6600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='60' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
@@ -1634,69 +1644,69 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeOperasi2.getRowCount(); i++) {
+                                for(i=0;i<tabModeOperasi2.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,0).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,1).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,2).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,3).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,4).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,5).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,6).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,7).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,8).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,9).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,10).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,11).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,12).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,13).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,14).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,15).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,16).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,17).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,18).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,19).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,20).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,21).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,22).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,23).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,24).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,25).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,26).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,27).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,28).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,29).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,30).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,31).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,32).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,33).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,34).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,35).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,36).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,37).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,38).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,39).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,40).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,41).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,42).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,43).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,44).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,45).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,46).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,47).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,48).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,49).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,50).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,51).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,52).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,53).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,54).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,55).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,56).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,57).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,58).toString()+"</td>"+
-                                            "<td valign='top'>"+tbOperasi1.getValueAt(i,59).toString()+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,0),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,1),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,2),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,3),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,4),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,5),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,6),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,7),"")+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,8),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,9),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,10),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,11),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,12),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,13),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,14),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,15),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,16),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,17),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,18),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,19),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,20),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,21),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,22),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,23),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,24),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,25),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,26),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,27),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,28),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,29),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,30),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,31),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,32),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,33),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,34),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,35),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,36),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,37),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,38),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,39),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,40),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,41),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,42),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,43),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,44),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,45),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,46),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,47),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,48),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,49),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,50),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,51),"")))+"</td>"+
+                                            "<td valign='top'>"+Objects.toString(tbOperasi1.getValueAt(i,52),"")+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,53),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,54),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,55),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,56),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,57),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,58),"")))+"</td>"+
+                                            "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,59),"")))+"</td>"+
                                         "</tr>");
                                 }
                                 LoadHTML.setText(
@@ -1708,23 +1718,14 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.xls");
+                                f = new File("DetailTindakanVKOK.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='6600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1732,17 +1733,17 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"No.\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Tanggal\";\"Jam\";\"Cara Bayar\";\"Ruangan\";\"Operator 1\";\"JM Operator 1\";\"Operator 2\";\"JM Operator 2\";\"Operator 3\";\"JM Operator 3\";\"Asisten Operator 1\";\"JM AO 1\";\"Asisten Operator 2\";\"JM AO 2\";\"Asisten Operator 3\";\"JM AO 3\";\"Instrumen\";\"JM Instrumen\";\"Dokter Anak\";\"JM dr Anak\";\"Perawat Resusitas\";\"JM P.R.\";\"Dokter Anestesi\";\"JM dr Anastesi\";\"Asisten Anestesi 1\";\"JM A.A. 1\";\"Asisten Anestesi 2\";\"JM A.A. 2\";\"Bidan 1\";\"JM Bidan 1\";\"Bidan 2\";\"JM Bidan 2\";\"Bidan 3\";\"JM Bidan 3\";\"Perawat Luar\";\"JM P.L.\";\"Onloop 1\";\"JM Onloop 1\";\"Onloop 2\";\"JM Onloop 2\";\"Onloop 3\";\"JM Onloop 3\";\"Onloop 4\";\"JM Onloop 4\";\"Onloop 5\";\"JM Onloop 5\";\"Dokter P.J. Anak\";\"JM dr P.J. Anak\";\"Dokter Umum\";\"JM dr Umum\";\"Sewa Alat\";\"Sewa OK/VK\";\"Akomodasi\";\"N.M.S.\";\"Sarpras\";\"Total\"\n"
                                 );
-                                for (int i = 0; i < tabModeOperasi2.getRowCount(); i++) {
+                                for(i=0;i<tabModeOperasi2.getRowCount();i++){
                                     htmlContent.append(
-                                        "\""+tbOperasi1.getValueAt(i,0).toString()+"\";\""+tbOperasi1.getValueAt(i,1).toString()+"\";\""+tbOperasi1.getValueAt(i,2).toString()+"\";\""+tbOperasi1.getValueAt(i,3).toString()+"\";\""+tbOperasi1.getValueAt(i,4).toString()+"\";\""+tbOperasi1.getValueAt(i,5).toString()+"\";\""+tbOperasi1.getValueAt(i,6).toString()+"\";\""+tbOperasi1.getValueAt(i,7).toString()+"\";\""+tbOperasi1.getValueAt(i,8).toString()+"\";\""+tbOperasi1.getValueAt(i,9).toString()+"\";\""+tbOperasi1.getValueAt(i,10).toString()+"\";\""+tbOperasi1.getValueAt(i,11).toString()+"\";\""+tbOperasi1.getValueAt(i,12).toString()+"\";\""+tbOperasi1.getValueAt(i,13).toString()+"\";\""+tbOperasi1.getValueAt(i,14).toString()+"\";\""+tbOperasi1.getValueAt(i,15).toString()+"\";\""+tbOperasi1.getValueAt(i,16).toString()+"\";\""+tbOperasi1.getValueAt(i,17).toString()+"\";\""+tbOperasi1.getValueAt(i,18).toString()+"\";\""+tbOperasi1.getValueAt(i,19).toString()+"\";\""+tbOperasi1.getValueAt(i,20).toString()+"\";\""+tbOperasi1.getValueAt(i,21).toString()+"\";\""+tbOperasi1.getValueAt(i,22).toString()+"\";\""+tbOperasi1.getValueAt(i,23).toString()+"\";\""+tbOperasi1.getValueAt(i,24).toString()+"\";\""+tbOperasi1.getValueAt(i,25).toString()+"\";\""+tbOperasi1.getValueAt(i,26).toString()+"\";\""+tbOperasi1.getValueAt(i,27).toString()+"\";\""+tbOperasi1.getValueAt(i,28).toString()+"\";\""+tbOperasi1.getValueAt(i,29).toString()+"\";\""+tbOperasi1.getValueAt(i,30).toString()+"\";\""+tbOperasi1.getValueAt(i,31).toString()+"\";\""+tbOperasi1.getValueAt(i,32).toString()+"\";\""+tbOperasi1.getValueAt(i,33).toString()+"\";\""+tbOperasi1.getValueAt(i,34).toString()+"\";\""+tbOperasi1.getValueAt(i,35).toString()+"\";\""+tbOperasi1.getValueAt(i,36).toString()+"\";\""+tbOperasi1.getValueAt(i,37).toString()+"\";\""+tbOperasi1.getValueAt(i,38).toString()+"\";\""+tbOperasi1.getValueAt(i,39).toString()+"\";\""+tbOperasi1.getValueAt(i,40).toString()+"\";\""+tbOperasi1.getValueAt(i,41).toString()+"\";\""+tbOperasi1.getValueAt(i,42).toString()+"\";\""+tbOperasi1.getValueAt(i,43).toString()+"\";\""+tbOperasi1.getValueAt(i,44).toString()+"\";\""+tbOperasi1.getValueAt(i,45).toString()+"\";\""+tbOperasi1.getValueAt(i,46).toString()+"\";\""+tbOperasi1.getValueAt(i,47).toString()+"\";\""+tbOperasi1.getValueAt(i,48).toString()+"\";\""+tbOperasi1.getValueAt(i,49).toString()+"\";\""+tbOperasi1.getValueAt(i,50).toString()+"\";\""+tbOperasi1.getValueAt(i,51).toString()+"\";\""+tbOperasi1.getValueAt(i,52).toString()+"\";\""+tbOperasi1.getValueAt(i,53).toString()+"\";\""+tbOperasi1.getValueAt(i,54).toString()+"\";\""+tbOperasi1.getValueAt(i,55).toString()+"\";\""+tbOperasi1.getValueAt(i,56).toString()+"\";\""+tbOperasi1.getValueAt(i,57).toString()+"\";\""+tbOperasi1.getValueAt(i,58).toString()+"\";\""+tbOperasi1.getValueAt(i,59).toString()+"\"\n"
+                                        "\""+Objects.toString(tbOperasi1.getValueAt(i,0),"")+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,1),"")+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,2),"")+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,3),"")+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,4),"")+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,5),"")+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,6),"")+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,7),"")+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,8),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,9),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,10),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,11),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,12),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,13),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,14),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,15),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,16),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,17),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,18),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,19),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,20),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,21),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,22),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,23),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,24),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,25),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,26),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,27),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,28),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,29),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,30),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,31),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,32),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,33),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,34),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,35),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,36),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,37),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,38),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,39),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,40),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,41),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,42),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,43),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,44),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,45),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,46),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,47),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,48),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,49),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,50),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,51),"")))+"\";\""+Objects.toString(tbOperasi1.getValueAt(i,52),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,53),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,54),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,55),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,56),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,57),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,58),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbOperasi1.getValueAt(i,59),"")))+"\"\n"
                                     );
                                 }
-                                f = new File("DetailTindakanOperasi.csv");
+                                f = new File("DetailTindakanVKOK.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":

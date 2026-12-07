@@ -498,6 +498,9 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                 BufferedWriter bw;
 
                 pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
@@ -561,7 +564,7 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PEMBAYARAN RAWAT RANAP PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>REKAP PEMBAYARAN RAWAT INAP PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -638,7 +641,7 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>REKAP PEMBAYARAN RAWAT INAP PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -651,7 +654,7 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                             htmlContent=null;
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
@@ -715,7 +718,7 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>REKAP PEMBAYARAN RAWAT INAP PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -728,7 +731,7 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                             htmlContent=null;
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
@@ -747,7 +750,7 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
                             htmlContent=null;
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
                             Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");

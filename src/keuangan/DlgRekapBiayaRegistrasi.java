@@ -437,7 +437,10 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
             );
             bg.close();
 
-            pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (XLS)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                         File f = new File("RekapBiayaPendaftaran.html");
@@ -473,9 +476,9 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bh.close();
-                        Desktop.getDesktop().browse(h.toURI());
+                        Valid.panggilUrl2(h.toString());
                     break;
-                case "Laporan 3 (XLS)":
+                case "Laporan 3 (Excel)":
                         File z = new File("RekapBiayaPendaftaran.xls");
                         BufferedWriter bz = new BufferedWriter(new FileWriter(z));
                         bz.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"fileakunbayar.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -491,14 +494,14 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bz.close();
-                        Desktop.getDesktop().browse(z.toURI());
+                        Valid.panggilUrl2(z.toString());
                     break;
                 case "Laporan 4 (CSV)":
                     File zcsv = new File("RekapBiayaPendaftaran.csv");
                     BufferedWriter bzcsv = new BufferedWriter(new FileWriter(zcsv));
-                    bzcsv.write(LoadHTML.getText().replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").trim());
+                    bzcsv.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
                     bzcsv.close();
-                    Desktop.getDesktop().browse(zcsv.toURI());
+                    Valid.panggilUrl2(zcsv.toString());
                     break;
             }
         } catch (Exception e) {

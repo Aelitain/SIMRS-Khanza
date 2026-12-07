@@ -37,7 +37,7 @@ import javax.swing.table.TableColumn;
  *
  * @author dosen
  */
-public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
+public final class PCRAICRAItemMonitoringInfeksi extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
@@ -50,11 +50,11 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
     /** Creates new form DlgJabatan
      * @param parent
      * @param modal */
-    public PCRAICRAItemMonitoring(java.awt.Frame parent, boolean modal) {
+    public PCRAICRAItemMonitoringInfeksi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         this.setLocation(10,10);
-        
+
         tabMode=new DefaultTableModel(null,new Object[]{"Kode","Item Monitoring"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -68,7 +68,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
             if(i==0){
                 column.setPreferredWidth(70);
             }else if(i==1){
-                column.setPreferredWidth(460);
+                column.setPreferredWidth(450);
             }
         }
         tbJabatan.setDefaultRenderer(Object.class, new WarnaTable());
@@ -119,7 +119,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Item Monitoring ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Item Monitoring ICRA ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
@@ -361,11 +361,11 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(KodeItem.getText().trim().equals("")){
-            Valid.textKosong(KodeItem,"kode");
+            Valid.textKosong(KodeItem,"Kode");
         }else if(NamaItem.getText().trim().equals("")){
-            Valid.textKosong(NamaItem,"item monitoring");
+            Valid.textKosong(NamaItem,"Item Monitoring");
         }else{
-            if(Sequel.menyimpantf("pcra_icra_item_monitoring","'"+KodeItem.getText()+"','"+NamaItem.getText()+"'","Kode")==true){
+            if(Sequel.menyimpantf("pcra_icra_item_monitoring_infeksi","?,?","Kode",2,new String[]{KodeItem.getText(),NamaItem.getText()})==true){
                 tabMode.addRow(new Object[]{
                     KodeItem.getText(),NamaItem.getText()
                 });
@@ -395,14 +395,14 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tbJabatan.getSelectedRow()!= -1){
-            if(Sequel.meghapustf("pcra_icra_item_monitoring","kode_item",tbJabatan.getValueAt(tbJabatan.getSelectedRow(),0).toString())==true){
+            if(Sequel.meghapustf("pcra_icra_item_monitoring_infeksi","kode_item",tbJabatan.getValueAt(tbJabatan.getSelectedRow(),0).toString())==true){
                 tabMode.removeRow(tbJabatan.getSelectedRow());
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
             }
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus...!!!!");
-        } 
+        }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -415,12 +415,12 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(KodeItem.getText().trim().equals("")){
-            Valid.textKosong(KodeItem,"kode");
+            Valid.textKosong(KodeItem,"Kode");
         }else if(NamaItem.getText().trim().equals("")){
-            Valid.textKosong(NamaItem,"item monitoring");
+            Valid.textKosong(NamaItem,"Item Monitoring");
         }else{
             if(tbJabatan.getSelectedRow()>-1){
-                if(Sequel.mengedittf("pcra_icra_item_monitoring","kode_item=?","kode_item=?,nama_item=?",3,new String[]{
+                if(Sequel.mengedittf("pcra_icra_item_monitoring_infeksi","kode_item=?","kode_item=?,nama_item=?",3,new String[]{
                         KodeItem.getText(),NamaItem.getText(),tbJabatan.getValueAt(tbJabatan.getSelectedRow(), 0).toString()
                     })==true){
                     tabMode.setValueAt(KodeItem.getText(),tbJabatan.getSelectedRow(),0);
@@ -429,7 +429,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
                 }
             }else{
                 JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau diganti...!!!!");
-            } 
+            }
         }
 }//GEN-LAST:event_BtnEditActionPerformed
 
@@ -537,7 +537,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
     */
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> {
-            PCRAICRAItemMonitoring dialog = new PCRAICRAItemMonitoring(new javax.swing.JFrame(), true);
+            PCRAICRAItemMonitoringInfeksi dialog = new PCRAICRAItemMonitoringInfeksi(new javax.swing.JFrame(), true);
             dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                 @Override
                 public void windowClosing(java.awt.event.WindowEvent e) {
@@ -577,9 +577,9 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
-                "select pcra_icra_item_monitoring.kode_item,pcra_icra_item_monitoring.nama_item from pcra_icra_item_monitoring "+
-                (TCari.getText().trim().equals("")?"":"where pcra_icra_item_monitoring.kode_item like ? or pcra_icra_item_monitoring.nama_item like ? ")+
-                "order by pcra_icra_item_monitoring.kode_item"
+                "select pcra_icra_item_monitoring_infeksi.kode_item,pcra_icra_item_monitoring_infeksi.nama_item from pcra_icra_item_monitoring_infeksi "+
+                (TCari.getText().trim().equals("")?"":"where pcra_icra_item_monitoring_infeksi.kode_item like ? or pcra_icra_item_monitoring_infeksi.nama_item like ? ")+
+                "order by pcra_icra_item_monitoring_infeksi.kode_item"
             );
             try {
                 if(!TCari.getText().trim().equals("")){
@@ -596,11 +596,11 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
                 if(rs!=null){
                     rs.close();
                 }
-                
+
                 if(ps!=null){
                     ps.close();
                 }
-            } 
+            }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -619,9 +619,9 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
         NamaItem.setText("");
         TCari.setText("");
         KodeItem.requestFocus();
-        Valid.autoNomer(" pcra_icra_item_monitoring ","IM",3,KodeItem);
+        Valid.autoNomer(" pcra_icra_item_monitoring_infeksi ","IM",3,KodeItem);
     }
-    
+
     public JTextField getTextField(){
         return KodeItem;
     }
@@ -629,7 +629,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
     public JButton getButton(){
         return BtnKeluar;
     }
-    
+
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -655,7 +655,7 @@ public final class PCRAICRAItemMonitoring extends javax.swing.JDialog {
             ceksukses = false;
         }
     }
-    
+
     @Override
     public void dispose() {
         executor.shutdownNow();

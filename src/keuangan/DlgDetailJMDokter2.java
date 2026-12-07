@@ -441,6 +441,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             BufferedWriter bw;
 
             pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Laporan Jasa Medis",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (HTML)","Laporan 3 (WPS)","Laporan 4 (WPS)","Laporan 5 (Excel)","Laporan 6 (Excel)","Laporan 7 (CSV)","Laporan 8 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
@@ -783,7 +786,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 4 (WPS)":
                         htmlContent = new StringBuilder();
@@ -897,7 +900,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 5 (Excel)":
                         htmlContent = new StringBuilder();
@@ -1011,7 +1014,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 6 (Excel)":
                         htmlContent = new StringBuilder();
@@ -1125,7 +1128,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 7 (CSV)":
                         htmlContent = new StringBuilder();
@@ -1175,7 +1178,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 8 (CSV)":
                         htmlContent = new StringBuilder();
@@ -1225,7 +1228,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
             }
         } catch (Exception e) {

@@ -551,10 +551,21 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                         StringBuilder htmlContent;
 
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
+                        }
                         switch (pilihan) {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='15' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PENDAPATAN RALAN<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
@@ -573,7 +584,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRalan.getRowCount(); i++) {
+                                for(i=0;i<tabModeRalan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRalan.getValueAt(i,0).toString()+"</td>"+
@@ -605,25 +616,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPendapatanRalan.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1650px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PENDAPATAN RALAN<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='15' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PENDAPATAN RALAN<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
@@ -642,7 +652,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRalan.getRowCount(); i++) {
+                                for(i=0;i<tabModeRalan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRalan.getValueAt(i,0).toString()+"</td>"+
@@ -674,25 +684,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPendapatanRalan.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1650px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PENDAPATAN RALAN<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='15' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PENDAPATAN RALAN<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
@@ -711,7 +720,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRalan.getRowCount(); i++) {
+                                for(i=0;i<tabModeRalan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRalan.getValueAt(i,0).toString()+"</td>"+
@@ -743,20 +752,11 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPendapatanRalan.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1650px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PENDAPATAN RALAN<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -764,7 +764,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"No.Nota\";\"Nama Pasien\";\"Jenis Bayar\";\"Perujuk\";\"Registrasi\";\"Obat+Emb+Tsl\";\"Paket Tindakan\";\"Operasi\";\"Laborat\";\"Radiologi\";\"Tambahan\";\"Potongan\";\"Total\";\"Dokter\"\n"
                                 );
-                                for (int i = 0; i < tabModeRalan.getRowCount(); i++) {
+                                for(i=0;i<tabModeRalan.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbRalan.getValueAt(i,0).toString()+"\";\""+tbRalan.getValueAt(i,1).toString()+"\";\""+tbRalan.getValueAt(i,2).toString()+"\";\""+tbRalan.getValueAt(i,3).toString()+"\";\""+tbRalan.getValueAt(i,4).toString()+"\";\""+tbRalan.getValueAt(i,5).toString()+"\";\""+tbRalan.getValueAt(i,6).toString()+"\";\""+tbRalan.getValueAt(i,7).toString()+"\";\""+tbRalan.getValueAt(i,8).toString()+"\";\""+tbRalan.getValueAt(i,9).toString()+"\";\""+tbRalan.getValueAt(i,10).toString()+"\";\""+tbRalan.getValueAt(i,11).toString()+"\";\""+tbRalan.getValueAt(i,12).toString()+"\";\""+tbRalan.getValueAt(i,13).toString()+"\";\""+tbRalan.getValueAt(i,14).toString()+"\"\n"
                                     );
@@ -774,12 +774,12 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModeRalan.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -798,7 +798,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModeRalan.getValueAt(r,12).toString().replaceAll("'","`")+"','"+
                                             tabModeRalan.getValueAt(r,13).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -841,10 +841,21 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                         StringBuilder htmlContent;
 
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
+                        }
                         switch (pilihan) {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='18' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PENDAPATAN RANAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
@@ -866,7 +877,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRanap.getRowCount(); i++) {
+                                for(i=0;i<tabModeRanap.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRanap.getValueAt(i,0).toString()+"</td>"+
@@ -901,25 +912,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPendapatanRanap.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1980px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PENDAPATAN RANAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='18' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PENDAPATAN RANAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
@@ -941,7 +951,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRanap.getRowCount(); i++) {
+                                for(i=0;i<tabModeRanap.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRanap.getValueAt(i,0).toString()+"</td>"+
@@ -976,25 +986,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPendapatanRanap.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1980px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PENDAPATAN RANAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='18' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PENDAPATAN RANAP<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
@@ -1016,7 +1025,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeRanap.getRowCount(); i++) {
+                                for(i=0;i<tabModeRanap.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbRanap.getValueAt(i,0).toString()+"</td>"+
@@ -1051,20 +1060,11 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPendapatanRanap.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='1980px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PENDAPATAN RANAP<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1072,7 +1072,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"No.Nota\";\"Nama Pasien\";\"Jenis Bayar\";\"Perujuk\";\"Registrasi\";\"Tindakan\";\"Obt+Emb+Tsl\";\"Retur Obat\";\"Resep Pulang\";\"Laborat\";\"Radiologi\";\"Potongan\";\"Tambahan\";\"Kamar+Service\";\"Operasi\";\"Harian\";\"Total\"\n"
                                 );
-                                for (int i = 0; i < tabModeRanap.getRowCount(); i++) {
+                                for(i=0;i<tabModeRanap.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbRanap.getValueAt(i,0).toString()+"\";\""+tbRanap.getValueAt(i,1).toString()+"\";\""+tbRanap.getValueAt(i,2).toString()+"\";\""+tbRanap.getValueAt(i,3).toString()+"\";\""+tbRanap.getValueAt(i,4).toString()+"\";\""+tbRanap.getValueAt(i,5).toString()+"\";\""+tbRanap.getValueAt(i,6).toString()+"\";\""+tbRanap.getValueAt(i,7).toString()+"\";\""+tbRanap.getValueAt(i,8).toString()+"\";\""+tbRanap.getValueAt(i,9).toString()+"\";\""+tbRanap.getValueAt(i,10).toString()+"\";\""+tbRanap.getValueAt(i,11).toString()+"\";\""+tbRanap.getValueAt(i,12).toString()+"\";\""+tbRanap.getValueAt(i,13).toString()+"\";\""+tbRanap.getValueAt(i,14).toString()+"\";\""+tbRanap.getValueAt(i,15).toString()+"\";\""+tbRanap.getValueAt(i,16).toString()+"\";\""+tbRanap.getValueAt(i,17).toString()+"\"\n"
                                     );
@@ -1082,12 +1082,12 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModeRanap.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -1110,7 +1110,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModeRanap.getValueAt(r,16).toString().replaceAll("'","`")+"','"+
                                             tabModeRanap.getValueAt(r,17).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -1153,10 +1153,21 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                         StringBuilder htmlContent;
 
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
+                        }
                         switch (pilihan) {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='4' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PEMASUKAN LAIN<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
@@ -1164,7 +1175,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePemasukan.getRowCount(); i++) {
+                                for(i=0;i<tabModePemasukan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPemasukan.getValueAt(i,0).toString()+"</td>"+
@@ -1185,25 +1196,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPemasukanLain.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PEMASUKAN LAIN<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='4' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PEMASUKAN LAIN<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
@@ -1211,7 +1221,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePemasukan.getRowCount(); i++) {
+                                for(i=0;i<tabModePemasukan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPemasukan.getValueAt(i,0).toString()+"</td>"+
@@ -1232,25 +1242,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPemasukanLain.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PEMASUKAN LAIN<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='4' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PEMASUKAN LAIN<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
@@ -1258,7 +1267,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePemasukan.getRowCount(); i++) {
+                                for(i=0;i<tabModePemasukan.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPemasukan.getValueAt(i,0).toString()+"</td>"+
@@ -1279,20 +1288,11 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPemasukanLain.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PEMASUKAN LAIN<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1300,7 +1300,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"Kategori\";\"Pemasukan\";\"Keterangan\"\n"
                                 );
-                                for (int i = 0; i < tabModePemasukan.getRowCount(); i++) {
+                                for(i=0;i<tabModePemasukan.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbPemasukan.getValueAt(i,0).toString()+"\";\""+tbPemasukan.getValueAt(i,1).toString()+"\";\""+tbPemasukan.getValueAt(i,2).toString()+"\";\""+tbPemasukan.getValueAt(i,3).toString()+"\"\n"
                                     );
@@ -1310,12 +1310,12 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModePemasukan.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -1324,7 +1324,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModePemasukan.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
                                             tabModePemasukan.getValueAt(r,3).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -1367,10 +1367,21 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                         StringBuilder htmlContent;
 
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
+                        }
                         switch (pilihan) {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='6' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP DEPOSIT<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Deposit</b></td>"+
@@ -1380,7 +1391,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Besar Deposit</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeDeposit.getRowCount(); i++) {
+                                for(i=0;i<tabModeDeposit.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbDeposit.getValueAt(i,0).toString()+"</td>"+
@@ -1403,25 +1414,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapDeposit.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP DEPOSIT<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='6' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP DEPOSIT<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Deposit</b></td>"+
@@ -1431,7 +1441,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Besar Deposit</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeDeposit.getRowCount(); i++) {
+                                for(i=0;i<tabModeDeposit.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbDeposit.getValueAt(i,0).toString()+"</td>"+
@@ -1454,25 +1464,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapDeposit.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP DEPOSIT<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='6' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP DEPOSIT<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Deposit</b></td>"+
@@ -1482,7 +1491,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Besar Deposit</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModeDeposit.getRowCount(); i++) {
+                                for(i=0;i<tabModeDeposit.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbDeposit.getValueAt(i,0).toString()+"</td>"+
@@ -1505,20 +1514,11 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapDeposit.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP DEPOSIT<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1526,7 +1526,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"No.Deposit\";\"No.Rawat\";\"No.RM\";\"Pasien\";\"Besar Deposit\"\n"
                                 );
-                                for (int i = 0; i < tabModeDeposit.getRowCount(); i++) {
+                                for(i=0;i<tabModeDeposit.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbDeposit.getValueAt(i,0).toString()+"\";\""+tbDeposit.getValueAt(i,1).toString()+"\";\""+tbDeposit.getValueAt(i,2).toString()+"\";\""+tbDeposit.getValueAt(i,3).toString()+"\";\""+tbDeposit.getValueAt(i,4).toString()+"\";\""+tbDeposit.getValueAt(i,5).toString()+"\"\n"
                                     );
@@ -1536,12 +1536,12 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModeDeposit.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -1552,7 +1552,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModeDeposit.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
                                             tabModeDeposit.getValueAt(r,5).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -1595,10 +1595,21 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                         StringBuilder htmlContent;
 
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
+                        }
                         switch (pilihan) {
                             case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='4' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PENGELUARAN HARIAN<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
@@ -1606,7 +1617,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePengeluaran.getRowCount(); i++) {
+                                for(i=0;i<tabModePengeluaran.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPengeluaran.getValueAt(i,0).toString()+"</td>"+
@@ -1627,25 +1638,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPengeluaranHarian.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PENGELUARAN HARIAN<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
                             case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='4' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PENGELUARAN HARIAN<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
@@ -1653,7 +1663,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePengeluaran.getRowCount(); i++) {
+                                for(i=0;i<tabModePengeluaran.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPengeluaran.getValueAt(i,0).toString()+"</td>"+
@@ -1674,25 +1684,24 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPengeluaranHarian.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PENGELUARAN HARIAN<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' colspan='4' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>REKAP PENGELUARAN HARIAN<br><br></font>"+
+                                        "</td>"+
+                                    "</tr>"+
                                     "<tr class='isi'>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
@@ -1700,7 +1709,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                                     "</tr>"
                                 );
-                                for (int i = 0; i < tabModePengeluaran.getRowCount(); i++) {
+                                for(i=0;i<tabModePengeluaran.getRowCount();i++){
                                     htmlContent.append(
                                         "<tr class='isi'>"+
                                             "<td valign='top'>"+tbPengeluaran.getValueAt(i,0).toString()+"</td>"+
@@ -1721,20 +1730,11 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 f = new File("RekapPengeluaranHarian.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td valign='top' align='center'>"+
-                                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PENGELUARAN HARIAN<br><br></font>"+
-                                                    "</td>"+
-                                               "</tr>"+
-                                            "</table>")
+                                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                 );
                                 bw.close();
-                                Desktop.getDesktop().browse(f.toURI());
+                                LoadHTML.setText("");
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 4 (CSV)":
@@ -1742,7 +1742,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 htmlContent.append(
                                     "\"Tanggal\";\"Kategori\";\"Pengeluaran\";\"Keterangan\"\n"
                                 );
-                                for (int i = 0; i < tabModePengeluaran.getRowCount(); i++) {
+                                for(i=0;i<tabModePengeluaran.getRowCount();i++){
                                     htmlContent.append(
                                         "\""+tbPengeluaran.getValueAt(i,0).toString()+"\";\""+tbPengeluaran.getValueAt(i,1).toString()+"\";\""+tbPengeluaran.getValueAt(i,2).toString()+"\";\""+tbPengeluaran.getValueAt(i,3).toString()+"\"\n"
                                     );
@@ -1752,12 +1752,12 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                 bw.write(htmlContent.toString());
                                 bw.close();
                                 htmlContent=null;
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                                 break;
 
                             case "Laporan 5 (Jasper)":
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    
+
                                 Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                                 for(int r=0;r<tabModePengeluaran.getRowCount();r++){
                                     Sequel.menyimpan("temporary","'"+r+"','"+
@@ -1766,7 +1766,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                                             tabModePengeluaran.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
                                             tabModePengeluaran.getValueAt(r,3).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
                                 }
-                    
+
                                 Map<String, Object> param = new HashMap<>();
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());
@@ -1784,7 +1784,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                         System.out.println("Notifikasi : "+e);
                     }
                 }   break;
-            default:            
+            default:
                 break;
         }
     }//GEN-LAST:event_BtnPrintActionPerformed

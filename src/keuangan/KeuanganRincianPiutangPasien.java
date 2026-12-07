@@ -391,12 +391,15 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                 BufferedWriter bw;
 
                 pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>TNo.Rawat/Tagihan</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Rawat/Tagihan</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Piutang</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Pasien</td>"+
@@ -455,7 +458,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                 );
                             }
 
-                            f = new File("PiutangRalan.html");
+                            f = new File("RincianPiutangPasien.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
@@ -466,7 +469,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PEMBAYARAN RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>RINCIAN PIUTANG PASIEN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -485,7 +488,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>TNo.Rawat/Tagihan</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Rawat/Tagihan</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Piutang</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Pasien</td>"+
@@ -544,7 +547,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                 );
                             }
 
-                            f = new File("PiutangRalan.wps");
+                            f = new File("RincianPiutangPasien.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
@@ -555,7 +558,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>RINCIAN PIUTANG PASIEN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -568,13 +571,13 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                             htmlContent=null;
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>TNo.Rawat/Tagihan</td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.Rawat/Tagihan</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Piutang</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>No.RM</td>"+
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Pasien</td>"+
@@ -633,7 +636,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                 );
                             }
 
-                            f = new File("PiutangRalan.xls");
+                            f = new File("RincianPiutangPasien.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
@@ -644,7 +647,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>RINCIAN PIUTANG PASIEN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -657,7 +660,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                             htmlContent=null;
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
@@ -670,18 +673,18 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                 );
                             }
 
-                            f = new File("PiutangRalan.csv");
+                            f = new File("RincianPiutangPasien.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
                             htmlContent=null;
 
                             bw.close();
-                            Desktop.getDesktop().browse(f.toURI());
+                            Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
                             Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                             int row=tabMode.getRowCount();
-                            for(int i=0;i<row;i++){
+                            for(i=0;i<row;i++){
                                     Sequel.menyimpan("temporary","'"+i+"','"+
                                                 tabMode.getValueAt(i,0).toString()+"','"+
                                                 tabMode.getValueAt(i,1).toString()+"','"+
