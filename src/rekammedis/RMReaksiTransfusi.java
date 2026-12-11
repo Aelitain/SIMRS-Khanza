@@ -1089,58 +1089,55 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' colspan='18' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA REAKSI TRANSFUSI DARAH<br><br></font>"+
-                                    "</td>"+
-                                "</tr>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl/Jam Kejadian</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis / Ket.Klinis</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Indikasi Transfusi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Darah</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Lainnya</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Volume (cc)</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No. Kantong</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Reaksi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanganan</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                    append("<td valign='top' colspan='18' align='center'>").
+                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                        append("<font size='2' face='Tahoma'>DATA REAKSI TRANSFUSI DARAH<br><br></font>").
+                                    append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl/Jam Kejadian</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis / Ket.Klinis</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Indikasi Transfusi</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Darah</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Lainnya</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Volume (cc)</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No. Kantong</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Reaksi</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanganan</b></td>").
+                                append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
+                                    append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -1162,58 +1159,55 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
                         break;
                     case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' colspan='18' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA REAKSI TRANSFUSI DARAH<br><br></font>"+
-                                    "</td>"+
-                                "</tr>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl/Jam Kejadian</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis / Ket.Klinis</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Indikasi Transfusi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Darah</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Lainnya</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Volume (cc)</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No. Kantong</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Reaksi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanganan</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                    append("<td valign='top' colspan='18' align='center'>").
+                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                        append("<font size='2' face='Tahoma'>DATA REAKSI TRANSFUSI DARAH<br><br></font>").
+                                    append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl/Jam Kejadian</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis / Ket.Klinis</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Indikasi Transfusi</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Darah</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Lainnya</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Volume (cc)</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No. Kantong</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Reaksi</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanganan</b></td>").
+                                append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
+                                    append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -1235,58 +1229,55 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
                         break;
                     case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' colspan='18' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA REAKSI TRANSFUSI DARAH<br><br></font>"+
-                                    "</td>"+
-                                "</tr>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl/Jam Kejadian</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis / Ket.Klinis</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Indikasi Transfusi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Darah</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Lainnya</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Volume (cc)</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No. Kantong</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Reaksi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanganan</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                    append("<td valign='top' colspan='18' align='center'>").
+                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                        append("<font size='2' face='Tahoma'>DATA REAKSI TRANSFUSI DARAH<br><br></font>").
+                                    append("</td>").
+                                append("</tr>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl/Jam Kejadian</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis / Ket.Klinis</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Indikasi Transfusi</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Darah</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Lainnya</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Volume (cc)</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No. Kantong</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Reaksi</b></td>").
+                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanganan</b></td>").
+                                append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
-                                       "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                       append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
+                                    append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -1312,9 +1303,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
                                 "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Umur\";\"Kode Dokter\";\"Dokter Penanggung Jawab\";\"NIP\";\"Nama Pelapor\";\"Tgl/Jam Kejadian\";\"Diagnosis / Ket.Klinis\";\"Indikasi Transfusi\";\"Komponen Darah\";\"Komponen Lainnya\";\"Volume (cc)\";\"No. Kantong\";\"Jenis Reaksi\";\"Penanganan\"\n"
                             );
                             for (i = 0; i < tabMode.getRowCount(); i++) {
-                                htmlContent.append(
-                                    "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\"\n");
                             }
                             f = new File("DataReaksiTransfusi.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -1682,17 +1671,21 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         try{
             if(TCari.getText().trim().equals("")){
                 ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,reg_periksa.umurdaftar,reg_periksa.sttsumur,laporan_reaksi_transfusi.nip,petugas.nama as nm_pelapor,laporan_reaksi_transfusi.kd_dokter,dokter.nm_dokter,"+
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,reg_periksa.umurdaftar,reg_periksa.sttsumur,laporan_reaksi_transfusi.nip,petugas.nama as nm_pelapor,laporan_reaksi_transfusi.kd_dokter,"+
+                    "dokter.nm_dokter,"+
                     "laporan_reaksi_transfusi.tanggal,laporan_reaksi_transfusi.diagnosis_klinis,laporan_reaksi_transfusi.indikasi_transfusi,laporan_reaksi_transfusi.komponen_darah,laporan_reaksi_transfusi.komponen_lainnya,laporan_reaksi_transfusi.volume_cc,"+
-                    "laporan_reaksi_transfusi.nokantong,laporan_reaksi_transfusi.jenis_reaksi,laporan_reaksi_transfusi.penanganan from laporan_reaksi_transfusi inner join reg_periksa on laporan_reaksi_transfusi.no_rawat=reg_periksa.no_rawat "+
+                    "laporan_reaksi_transfusi.nokantong,laporan_reaksi_transfusi.jenis_reaksi,laporan_reaksi_transfusi.penanganan from laporan_reaksi_transfusi inner join reg_periksa "+
+                    "on laporan_reaksi_transfusi.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on laporan_reaksi_transfusi.nip=petugas.nip inner join dokter on laporan_reaksi_transfusi.kd_dokter=dokter.kd_dokter "+
                     "where laporan_reaksi_transfusi.tanggal between ? and ? order by laporan_reaksi_transfusi.tanggal"
                 );
             }else{
                 ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,reg_periksa.umurdaftar,reg_periksa.sttsumur,laporan_reaksi_transfusi.nip,petugas.nama as nm_pelapor,laporan_reaksi_transfusi.kd_dokter,dokter.nm_dokter,"+
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,reg_periksa.umurdaftar,reg_periksa.sttsumur,laporan_reaksi_transfusi.nip,petugas.nama as nm_pelapor,laporan_reaksi_transfusi.kd_dokter,"+
+                    "dokter.nm_dokter,"+
                     "laporan_reaksi_transfusi.tanggal,laporan_reaksi_transfusi.diagnosis_klinis,laporan_reaksi_transfusi.indikasi_transfusi,laporan_reaksi_transfusi.komponen_darah,laporan_reaksi_transfusi.komponen_lainnya,laporan_reaksi_transfusi.volume_cc,"+
-                    "laporan_reaksi_transfusi.nokantong,laporan_reaksi_transfusi.jenis_reaksi,laporan_reaksi_transfusi.penanganan from laporan_reaksi_transfusi inner join reg_periksa on laporan_reaksi_transfusi.no_rawat=reg_periksa.no_rawat "+
+                    "laporan_reaksi_transfusi.nokantong,laporan_reaksi_transfusi.jenis_reaksi,laporan_reaksi_transfusi.penanganan from laporan_reaksi_transfusi inner join reg_periksa "+
+                    "on laporan_reaksi_transfusi.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on laporan_reaksi_transfusi.nip=petugas.nip inner join dokter on laporan_reaksi_transfusi.kd_dokter=dokter.kd_dokter "+
                     "where laporan_reaksi_transfusi.tanggal between ? and ? and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or petugas.nama like ? or laporan_reaksi_transfusi.kd_dokter like ? or "+
                     "dokter.nm_dokter like ? or laporan_reaksi_transfusi.diagnosis_klinis like ? or laporan_reaksi_transfusi.jenis_reaksi like ?) order by laporan_reaksi_transfusi.tanggal"
@@ -2011,6 +2004,12 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
             timerJam.stop();
         }
         executor.shutdownNow();
+        if(dokter!=null){
+            dokter.dispose();
+        }
+        if(petugas!=null){
+            petugas.dispose();
+        }
         super.dispose();
     }
     
