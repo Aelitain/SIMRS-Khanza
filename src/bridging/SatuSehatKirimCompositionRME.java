@@ -9588,8 +9588,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
+        link=koneksiDB.URLFHIRSATUSEHAT();
+
         try {
-            link=koneksiDB.URLFHIRSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
