@@ -151,6 +151,9 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
         }
         tbRincian.setDefaultRenderer(Object.class, new WarnaTable());
 
+        ChkAccor.setSelected(false);
+        isMenu();
+
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
         LoadHTML.setEditorKit(kit);
@@ -181,9 +184,10 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
 
         LoadHTML = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
-        internalFrame2 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbKontraktor = new widget.Table();
+        PanelAccor = new widget.PanelBiasa();
+        ChkAccor = new widget.CekBox();
         Scroll2 = new widget.ScrollPane();
         tbRincian = new widget.Table();
         panelGlass5 = new widget.panelisi();
@@ -216,12 +220,9 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
-        internalFrame2.setBorder(null);
-        internalFrame2.setName("internalFrame2"); // NOI18N
-        internalFrame2.setLayout(new java.awt.BorderLayout(1, 1));
-
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
+        Scroll.setPreferredSize(new java.awt.Dimension(44, 44));
 
         tbKontraktor.setName("tbKontraktor"); // NOI18N
         tbKontraktor.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -236,18 +237,40 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
         });
         Scroll.setViewportView(tbKontraktor);
 
-        internalFrame2.add(Scroll, java.awt.BorderLayout.CENTER);
+        internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
 
-        Scroll2.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), " Rincian Proyek : ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        PanelAccor.setBackground(new java.awt.Color(255, 255, 255));
+        PanelAccor.setName("PanelAccor"); // NOI18N
+        PanelAccor.setPreferredSize(new java.awt.Dimension(600, 43));
+        PanelAccor.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ChkAccor.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccor.setSelected(true);
+        ChkAccor.setFocusable(false);
+        ChkAccor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ChkAccor.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        ChkAccor.setName("ChkAccor"); // NOI18N
+        ChkAccor.setPreferredSize(new java.awt.Dimension(15, 20));
+        ChkAccor.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccor.setRolloverSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccor.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkAccorActionPerformed(evt);
+            }
+        });
+        PanelAccor.add(ChkAccor, java.awt.BorderLayout.WEST);
+
+        Scroll2.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)), "Rincian Proyek :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         Scroll2.setName("Scroll2"); // NOI18N
-        Scroll2.setPreferredSize(new java.awt.Dimension(480, 230));
 
         tbRincian.setName("tbRincian"); // NOI18N
         Scroll2.setViewportView(tbRincian);
 
-        internalFrame2.add(Scroll2, java.awt.BorderLayout.SOUTH);
+        PanelAccor.add(Scroll2, java.awt.BorderLayout.CENTER);
 
-        internalFrame1.add(internalFrame2, java.awt.BorderLayout.CENTER);
+        internalFrame1.add(PanelAccor, java.awt.BorderLayout.EAST);
 
         panelGlass5.setName("panelGlass5"); // NOI18N
         panelGlass5.setPreferredSize(new java.awt.Dimension(44, 44));
@@ -406,48 +429,48 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='15' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>REKAP KINERJA KONTRAKTOR PCRA/ICRA<br>PERIODE PENGKAJIAN ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='210px'><b>Kontraktor</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Proyek</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.PCRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Sesuai PCRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Tidak Aman</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.ICRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Patuh ICRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Penghentian</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Item Tdk Sesuai</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Berulang</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Belum Dicek Ulang</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Eval.Layak</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Layak Catatan</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Belum Layak</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Terlambat</b></td>").
-                                append("</tr>");
+                                            append("<td valign='top' colspan='15' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>REKAP KINERJA KONTRAKTOR PCRA/ICRA<br>PERIODE PENGKAJIAN ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='210px'><b>Kontraktor</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Proyek</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.PCRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Sesuai PCRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Tidak Aman</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.ICRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Patuh ICRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Penghentian</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Item Tdk Sesuai</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Berulang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Belum Dicek Ulang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Eval.Layak</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Layak Catatan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Belum Layak</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Terlambat</b></td>").
+                                        append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(Objects.toString(tbKontraktor.getValueAt(i,0),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,1),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,2),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,3),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,4),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,5),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,6),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,7),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,8),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,9),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,10),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,11),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,12),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,13),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,14),"")).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(Objects.toString(tbKontraktor.getValueAt(i,0),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,1),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,2),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,3),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,4),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,5),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,6),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,7),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,8),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,9),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,10),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,11),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,12),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,13),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,14),"")).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -467,48 +490,48 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='15' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>REKAP KINERJA KONTRAKTOR PCRA/ICRA<br>PERIODE PENGKAJIAN ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='210px'><b>Kontraktor</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Proyek</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.PCRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Sesuai PCRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Tidak Aman</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.ICRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Patuh ICRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Penghentian</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Item Tdk Sesuai</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Berulang</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Belum Dicek Ulang</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Eval.Layak</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Layak Catatan</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Belum Layak</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Terlambat</b></td>").
-                                append("</tr>");
+                                            append("<td valign='top' colspan='15' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>REKAP KINERJA KONTRAKTOR PCRA/ICRA<br>PERIODE PENGKAJIAN ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='210px'><b>Kontraktor</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Proyek</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.PCRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Sesuai PCRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Tidak Aman</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.ICRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Patuh ICRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Penghentian</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Item Tdk Sesuai</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Berulang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Belum Dicek Ulang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Eval.Layak</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Layak Catatan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Belum Layak</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Terlambat</b></td>").
+                                        append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(Objects.toString(tbKontraktor.getValueAt(i,0),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,1),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,2),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,3),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,4),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,5),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,6),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,7),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,8),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,9),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,10),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,11),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,12),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,13),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,14),"")).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(Objects.toString(tbKontraktor.getValueAt(i,0),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,1),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,2),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,3),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,4),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,5),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,6),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,7),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,8),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,9),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,10),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,11),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,12),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,13),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,14),"")).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -528,48 +551,48 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi2'>").
-                                    append("<td valign='top' colspan='15' align='center'>").
-                                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                        append("<font size='2' face='Tahoma'>REKAP KINERJA KONTRAKTOR PCRA/ICRA<br>PERIODE PENGKAJIAN ").append(Tgl1.getSelectedItem()).append(" S.D. ").append(Tgl2.getSelectedItem()).append("<br><br></font>").
-                                    append("</td>").
-                                append("</tr>").
-                                append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='210px'><b>Kontraktor</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Proyek</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.PCRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Sesuai PCRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Tidak Aman</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.ICRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Patuh ICRA</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Penghentian</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Item Tdk Sesuai</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Berulang</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Belum Dicek Ulang</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Eval.Layak</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Layak Catatan</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Belum Layak</b></td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Terlambat</b></td>").
-                                append("</tr>");
+                                            append("<td valign='top' colspan='15' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>REKAP KINERJA KONTRAKTOR PCRA/ICRA<br>PERIODE PENGKAJIAN ").append(Valid.SetTgl3(tanggalawal)).append(" S.D. ").append(Valid.SetTgl3(tanggalakhir)).append("<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='210px'><b>Kontraktor</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>Proyek</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.PCRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Sesuai PCRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Tidak Aman</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Mon.ICRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>% Patuh ICRA</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Penghentian</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Item Tdk Sesuai</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Berulang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Belum Dicek Ulang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Eval.Layak</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Layak Catatan</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>Belum Layak</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Terlambat</b></td>").
+                                        append("</tr>");
                             for (i = 0; i < tabMode.getRowCount(); i++) {
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(Objects.toString(tbKontraktor.getValueAt(i,0),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,1),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,2),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,3),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,4),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,5),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,6),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,7),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,8),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,9),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,10),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,11),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,12),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,13),"")).append("</td>").
-                                        append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,14),"")).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(Objects.toString(tbKontraktor.getValueAt(i,0),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,1),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,2),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,3),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,4),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,5),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,6),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,7),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,8),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,9),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,10),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,11),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,12),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,13),"")).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Objects.toString(tbKontraktor.getValueAt(i,14),"")).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -665,10 +688,24 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnAllKeyPressed
 
+    private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
+        if(tbKontraktor.getSelectedRow()!= -1){
+            isMenu();
+            tampilRincian();
+        }else{
+            ChkAccor.setSelected(false);
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data kontraktor yang mau ditampilkan rincian proyeknya...!!!!");
+        }
+    }//GEN-LAST:event_ChkAccorActionPerformed
+
     private void tbKontraktorMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbKontraktorMouseClicked
         if(tabMode.getRowCount()!=0){
-            if(tbKontraktor.getSelectedRow()!= -1){
-                tampilRincian();
+            try {
+                isMenu();
+                if(tbKontraktor.getSelectedRow()!= -1){
+                    tampilRincian();
+                }
+            } catch (java.lang.NullPointerException e) {
             }
         }
     }//GEN-LAST:event_tbKontraktorMouseClicked
@@ -729,15 +766,16 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
+    private widget.CekBox ChkAccor;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
+    private widget.PanelBiasa PanelAccor;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll2;
     private widget.TextBox TCari;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
     private widget.InternalFrame internalFrame1;
-    private widget.InternalFrame internalFrame2;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label label11;
@@ -1104,7 +1142,7 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
 
     private void tampilRincian(){
         Valid.tabelKosong(tabMode2);
-        if(ceksukses==false){
+        if((ceksukses==false)&&(Scroll2.isVisible()==true)){
             kontraktorpilih=tbKontraktor.getValueAt(tbKontraktor.getSelectedRow(),0).toString();
             if(!kontraktorpilih.equals("Total :")){
                 tanggalsekarang=LocalDate.now();
@@ -1334,6 +1372,21 @@ public final class PCRAICRARekapKinerjaKontraktor extends javax.swing.JDialog {
                     System.out.println("Notifikasi : "+e);
                 }
             }
+        }
+    }
+
+    private void isMenu(){
+        if(ChkAccor.isSelected()==true){
+            ChkAccor.setVisible(false);
+            PanelAccor.setPreferredSize(new Dimension(this.getWidth()-260,HEIGHT));
+            Scroll2.setVisible(true);
+            ChkAccor.setVisible(true);
+        }else if(ChkAccor.isSelected()==false){
+            ChkAccor.setVisible(false);
+            PanelAccor.setPreferredSize(new Dimension(15,HEIGHT));
+            Scroll2.setVisible(false);
+            Valid.tabelKosong(tabMode2);
+            ChkAccor.setVisible(true);
         }
     }
 
