@@ -478,9 +478,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
 
         LoadHTML = new widget.editorpane();
         TanggalRegistrasi = new widget.TextBox();
-        jPopupMenu1 = new widget.PopupMenu();
-        MnCetakESign = new widget.MenuItem();
-        MnCetakSertisign = new widget.MenuItem();
         WindowURLSertisign = new javax.swing.JDialog();
         internalFrame9 = new widget.InternalFrame();
         jLabel43 = new widget.Label();
@@ -498,7 +495,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         BtnClosePhrase = new widget.Button();
         BtnSimpanTandaTangan = new widget.Button();
         jLabel46 = new widget.Label();
-        Phrase = new widget.TextBox();
+        Phrase = new widget.PasswordBox();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -737,34 +734,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         TanggalRegistrasi.setHighlighter(null);
         TanggalRegistrasi.setName("TanggalRegistrasi"); // NOI18N
 
-        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
-
-        MnCetakESign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakESign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakESign.setText("Laporan Pengkajian Awal Keperawatan IGD PDF E-Sign");
-        MnCetakESign.setName("MnCetakESign"); // NOI18N
-        MnCetakESign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakESignActionPerformed(evt);
-            }
-        });
-        jPopupMenu1.add(MnCetakESign);
-
-        MnCetakSertisign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakSertisign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakSertisign.setText("Laporan Pengkajian Awal Keperawatan IGD PDF Sertisign");
-        MnCetakSertisign.setName("MnCetakSertisign"); // NOI18N
-        MnCetakSertisign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakSertisignActionPerformed(evt);
-            }
-        });
-        jPopupMenu1.add(MnCetakSertisign);
-
         WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         WindowURLSertisign.setModal(true);
         WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
@@ -901,8 +870,9 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         panelisi5.add(jLabel46);
         jLabel46.setBounds(0, 10, 130, 23);
 
-        Phrase.setHighlighter(null);
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
         Phrase.setName("Phrase"); // NOI18N
+        Phrase.setOpaque(true);
         panelisi5.add(Phrase);
         Phrase.setBounds(134, 10, 160, 23);
 
@@ -2568,7 +2538,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
-        tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -4209,111 +4178,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     }//GEN-LAST:event_ChkAccorActionPerformed
 
     private void BtnPrint1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint1ActionPerformed
-       if(tbObat.getSelectedRow()>-1){
-            Map<String, Object> param = new HashMap<>();    
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());          
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar")); 
-            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),79).toString());
-            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),80).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),79).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString())); 
-            try {
-                masalahkeperawatanigd="";
-                ps2=koneksi.prepareStatement(
-                    "select master_masalah_keperawatan_igd.kode_masalah,master_masalah_keperawatan_igd.nama_masalah from master_masalah_keperawatan_igd "+
-                    "inner join penilaian_awal_keperawatan_igd_masalah on penilaian_awal_keperawatan_igd_masalah.kode_masalah=master_masalah_keperawatan_igd.kode_masalah "+
-                    "where penilaian_awal_keperawatan_igd_masalah.no_rawat=? order by penilaian_awal_keperawatan_igd_masalah.kode_masalah");
-                try {
-                    ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
-                    rs2=ps2.executeQuery();
-                    while(rs2.next()){
-                        masalahkeperawatanigd=rs2.getString("nama_masalah")+", "+masalahkeperawatanigd;
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs2!=null){
-                        rs2.close();
-                    }
-                    if(ps2!=null){
-                        ps2.close();
-                    }
-                }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
+        if(tbObat.getSelectedRow()>-1){
+            String pilihan =(String)JOptionPane.showInputDialog(null,"Silahkan pilih cetakan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan","Laporan PDF E-Sign","Laporan PDF Sertisign"},"Laporan");
+            if(pilihan==null){
+                pilihan="";
             }
-            param.put("masalah",masalahkeperawatanigd);  
-            try {
-                masalahkeperawatanigd="";
-                ps2=koneksi.prepareStatement(
-                    "select master_rencana_keperawatan_igd.kode_rencana,master_rencana_keperawatan_igd.rencana_keperawatan from master_rencana_keperawatan_igd "+
-                    "inner join penilaian_awal_keperawatan_ralan_rencana_igd on penilaian_awal_keperawatan_ralan_rencana_igd.kode_rencana=master_rencana_keperawatan_igd.kode_rencana "+
-                    "where penilaian_awal_keperawatan_ralan_rencana_igd.no_rawat=? order by penilaian_awal_keperawatan_ralan_rencana_igd.kode_rencana");
-                try {
-                    ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
-                    rs2=ps2.executeQuery();
-                    while(rs2.next()){
-                        masalahkeperawatanigd=rs2.getString("rencana_keperawatan")+", "+masalahkeperawatanigd;
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notif : "+e);
-                } finally{
-                    if(rs2!=null){
-                        rs2.close();
-                    }
-                    if(ps2!=null){
-                        ps2.close();
-                    }
-                }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            }
-            param.put("rencana",masalahkeperawatanigd); 
-            Valid.MyReportqry("rptCetakPenilaianAwalKeperawatanIGD.jasper","report","::[ Laporan Pengkajian Awal Keperawatan IGD ]::",
-                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,bahasa_pasien.nama_bahasa,cacat_fisik.nama_cacat,penilaian_awal_keperawatan_igd.tanggal,penilaian_awal_keperawatan_igd.informasi,"+
-                        "penilaian_awal_keperawatan_igd.keluhan_utama,penilaian_awal_keperawatan_igd.rpd,penilaian_awal_keperawatan_igd.rpo,penilaian_awal_keperawatan_igd.status_kehamilan,penilaian_awal_keperawatan_igd.gravida,penilaian_awal_keperawatan_igd.para,"+
-                        "penilaian_awal_keperawatan_igd.abortus,penilaian_awal_keperawatan_igd.hpht,penilaian_awal_keperawatan_igd.tekanan,penilaian_awal_keperawatan_igd.pupil,penilaian_awal_keperawatan_igd.neurosensorik,penilaian_awal_keperawatan_igd.integumen,penilaian_awal_keperawatan_igd.turgor,"+ 
-                        "penilaian_awal_keperawatan_igd.edema,penilaian_awal_keperawatan_igd.mukosa,penilaian_awal_keperawatan_igd.perdarahan,penilaian_awal_keperawatan_igd.jumlah_perdarahan,penilaian_awal_keperawatan_igd.warna_perdarahan,penilaian_awal_keperawatan_igd.intoksikasi,"+
-                        "penilaian_awal_keperawatan_igd.bab,penilaian_awal_keperawatan_igd.xbab,penilaian_awal_keperawatan_igd.kbab,penilaian_awal_keperawatan_igd.wbab,penilaian_awal_keperawatan_igd.bak,penilaian_awal_keperawatan_igd.xbak,penilaian_awal_keperawatan_igd.wbak,"+
-                        "penilaian_awal_keperawatan_igd.lbak,penilaian_awal_keperawatan_igd.psikologis,penilaian_awal_keperawatan_igd.jiwa,penilaian_awal_keperawatan_igd.perilaku,penilaian_awal_keperawatan_igd.dilaporkan,penilaian_awal_keperawatan_igd.sebutkan,penilaian_awal_keperawatan_igd.hubungan,pasien.stts_nikah,"+ 
-                        "penilaian_awal_keperawatan_igd.tinggal_dengan,penilaian_awal_keperawatan_igd.ket_tinggal,pasien.pekerjaan,penjab.png_jawab,penilaian_awal_keperawatan_igd.budaya,penilaian_awal_keperawatan_igd.ket_budaya,pasien.pnd,penilaian_awal_keperawatan_igd.pendidikan_pj,penilaian_awal_keperawatan_igd.ket_pendidikan_pj,"+  
-                        "penilaian_awal_keperawatan_igd.edukasi,penilaian_awal_keperawatan_igd.ket_edukasi,penilaian_awal_keperawatan_igd.kemampuan,penilaian_awal_keperawatan_igd.aktifitas,penilaian_awal_keperawatan_igd.alat_bantu,penilaian_awal_keperawatan_igd.ket_bantu,"+
-                        "penilaian_awal_keperawatan_igd.nyeri,penilaian_awal_keperawatan_igd.provokes,penilaian_awal_keperawatan_igd.ket_provokes,penilaian_awal_keperawatan_igd.quality,penilaian_awal_keperawatan_igd.ket_quality,penilaian_awal_keperawatan_igd.lokasi,penilaian_awal_keperawatan_igd.menyebar,"+
-                        "penilaian_awal_keperawatan_igd.skala_nyeri,penilaian_awal_keperawatan_igd.durasi,penilaian_awal_keperawatan_igd.nyeri_hilang,penilaian_awal_keperawatan_igd.ket_nyeri,penilaian_awal_keperawatan_igd.pada_dokter,penilaian_awal_keperawatan_igd.ket_dokter,"+
-                        "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,"+
-                        "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.nip,petugas.nama "+
-                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                        "inner join penilaian_awal_keperawatan_igd on reg_periksa.no_rawat=penilaian_awal_keperawatan_igd.no_rawat "+
-                        "inner join petugas on penilaian_awal_keperawatan_igd.nip=petugas.nip "+
-                        "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                        "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
-                        "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
-        }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
-        }  
-    }//GEN-LAST:event_BtnPrint1ActionPerformed
-
-    private void MnCetakESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakESignActionPerformed
-       if(tbObat.getSelectedRow()>-1){
-            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),79).toString())){
-                WindowPhrase.setAlwaysOnTop(true);
-                WindowPhrase.setLocationRelativeTo(internalFrame1);
-                WindowPhrase.setVisible(true);
-            }else{
-                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
-            }
-        }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
-        }
-    }//GEN-LAST:event_MnCetakESignActionPerformed
-
-    private void MnCetakSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSertisignActionPerformed
-       if(tbObat.getSelectedRow()>-1){
-            if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),79).toString())){
+            if(pilihan.equals("Laporan")){
                 Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
@@ -4324,7 +4194,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),79).toString());
-                param.put("finger","#1A");
+                param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),80).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),79).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()));
                 try {
                     masalahkeperawatanigd="";
                     ps2=koneksi.prepareStatement(
@@ -4377,7 +4247,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                     System.out.println("Notif : "+e);
                 }
                 param.put("rencana",masalahkeperawatanigd);
-                Valid.MyReportqryPDF2("rptCetakPenilaianAwalKeperawatanIGDTTE.jasper","report","::[ Laporan Pengkajian Awal Keperawatan IGD ]::",
+                Valid.MyReportqry("rptCetakPenilaianAwalKeperawatanIGD.jasper","report","::[ Laporan Pengkajian Awal Keperawatan IGD ]::",
                             "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,bahasa_pasien.nama_bahasa,cacat_fisik.nama_cacat,penilaian_awal_keperawatan_igd.tanggal,penilaian_awal_keperawatan_igd.informasi,"+
                             "penilaian_awal_keperawatan_igd.keluhan_utama,penilaian_awal_keperawatan_igd.rpd,penilaian_awal_keperawatan_igd.rpo,penilaian_awal_keperawatan_igd.status_kehamilan,penilaian_awal_keperawatan_igd.gravida,penilaian_awal_keperawatan_igd.para,"+
                             "penilaian_awal_keperawatan_igd.abortus,penilaian_awal_keperawatan_igd.hpht,penilaian_awal_keperawatan_igd.tekanan,penilaian_awal_keperawatan_igd.pupil,penilaian_awal_keperawatan_igd.neurosensorik,penilaian_awal_keperawatan_igd.integumen,penilaian_awal_keperawatan_igd.turgor,"+
@@ -4396,49 +4266,145 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                             "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                             "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
                             "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
-                File f = new File("./report/rptCetakPenilaianAwalKeperawatanIGDTTE.pdf");
-                try {
-                    CloseableHttpClient httpClient = HttpClients.createDefault();
-                    HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
-                    post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
-                    post.addHeader("Accept","application/json");
-                    MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
-                        .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
-                        .addTextBody("signer",Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?", akses.getkode()))
-                        .addTextBody("keyword","#1A")
-                        .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),80).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()))
-                        .addTextBody("w", "40")
-                        .addTextBody("h", "40");
-                    HttpEntity entity = entityBuilder.build();
-                    post.setEntity(entity);
-                    System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
-                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
-                        if (response.getCode() == 200) {
-                            json=EntityUtils.toString(response.getEntity());
-                            System.out.println("Respon Kirim File : " + json);
-                            root = mapper.readTree(json);
-                            System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
-                            System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
-                            URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
-                            WindowURLSertisign.setAlwaysOnTop(true);
-                            WindowURLSertisign.setLocationRelativeTo(internalFrame1);
-                            WindowURLSertisign.setVisible(true);
-                        } else {
-                            System.out.println("Notifikasi : " + EntityUtils.toString(response.getEntity()));
-                        }
-                    } catch (Exception a) {
-                        System.out.println("Notifikasi : " + a);
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : " + e);
+            }else if(pilihan.equals("Laporan PDF E-Sign")){
+                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),79).toString())){
+                    WindowPhrase.setAlwaysOnTop(true);
+                    WindowPhrase.setLocationRelativeTo(internalFrame1);
+                    WindowPhrase.setVisible(true);
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
                 }
-            }else{
-                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
+            }else if(pilihan.equals("Laporan PDF Sertisign")){
+                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),79).toString())){
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
+                    param.put("finger","#1A");
+                    try {
+                        masalahkeperawatanigd="";
+                        ps2=koneksi.prepareStatement(
+                            "select master_masalah_keperawatan_igd.kode_masalah,master_masalah_keperawatan_igd.nama_masalah from master_masalah_keperawatan_igd "+
+                            "inner join penilaian_awal_keperawatan_igd_masalah on penilaian_awal_keperawatan_igd_masalah.kode_masalah=master_masalah_keperawatan_igd.kode_masalah "+
+                            "where penilaian_awal_keperawatan_igd_masalah.no_rawat=? order by penilaian_awal_keperawatan_igd_masalah.kode_masalah");
+                        try {
+                            ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+                            rs2=ps2.executeQuery();
+                            while(rs2.next()){
+                                masalahkeperawatanigd=rs2.getString("nama_masalah")+", "+masalahkeperawatanigd;
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif : "+e);
+                        } finally{
+                            if(rs2!=null){
+                                rs2.close();
+                            }
+                            if(ps2!=null){
+                                ps2.close();
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    }
+                    param.put("masalah",masalahkeperawatanigd);
+                    try {
+                        masalahkeperawatanigd="";
+                        ps2=koneksi.prepareStatement(
+                            "select master_rencana_keperawatan_igd.kode_rencana,master_rencana_keperawatan_igd.rencana_keperawatan from master_rencana_keperawatan_igd "+
+                            "inner join penilaian_awal_keperawatan_ralan_rencana_igd on penilaian_awal_keperawatan_ralan_rencana_igd.kode_rencana=master_rencana_keperawatan_igd.kode_rencana "+
+                            "where penilaian_awal_keperawatan_ralan_rencana_igd.no_rawat=? order by penilaian_awal_keperawatan_ralan_rencana_igd.kode_rencana");
+                        try {
+                            ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+                            rs2=ps2.executeQuery();
+                            while(rs2.next()){
+                                masalahkeperawatanigd=rs2.getString("rencana_keperawatan")+", "+masalahkeperawatanigd;
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif : "+e);
+                        } finally{
+                            if(rs2!=null){
+                                rs2.close();
+                            }
+                            if(ps2!=null){
+                                ps2.close();
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    }
+                    param.put("rencana",masalahkeperawatanigd);
+                    if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalKeperawatanIGDTTE.jasper","report","::[ Laporan Pengkajian Awal Keperawatan IGD ]::",
+                                "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,bahasa_pasien.nama_bahasa,cacat_fisik.nama_cacat,penilaian_awal_keperawatan_igd.tanggal,penilaian_awal_keperawatan_igd.informasi,"+
+                                "penilaian_awal_keperawatan_igd.keluhan_utama,penilaian_awal_keperawatan_igd.rpd,penilaian_awal_keperawatan_igd.rpo,penilaian_awal_keperawatan_igd.status_kehamilan,penilaian_awal_keperawatan_igd.gravida,penilaian_awal_keperawatan_igd.para,"+
+                                "penilaian_awal_keperawatan_igd.abortus,penilaian_awal_keperawatan_igd.hpht,penilaian_awal_keperawatan_igd.tekanan,penilaian_awal_keperawatan_igd.pupil,penilaian_awal_keperawatan_igd.neurosensorik,penilaian_awal_keperawatan_igd.integumen,penilaian_awal_keperawatan_igd.turgor,"+
+                                "penilaian_awal_keperawatan_igd.edema,penilaian_awal_keperawatan_igd.mukosa,penilaian_awal_keperawatan_igd.perdarahan,penilaian_awal_keperawatan_igd.jumlah_perdarahan,penilaian_awal_keperawatan_igd.warna_perdarahan,penilaian_awal_keperawatan_igd.intoksikasi,"+
+                                "penilaian_awal_keperawatan_igd.bab,penilaian_awal_keperawatan_igd.xbab,penilaian_awal_keperawatan_igd.kbab,penilaian_awal_keperawatan_igd.wbab,penilaian_awal_keperawatan_igd.bak,penilaian_awal_keperawatan_igd.xbak,penilaian_awal_keperawatan_igd.wbak,"+
+                                "penilaian_awal_keperawatan_igd.lbak,penilaian_awal_keperawatan_igd.psikologis,penilaian_awal_keperawatan_igd.jiwa,penilaian_awal_keperawatan_igd.perilaku,penilaian_awal_keperawatan_igd.dilaporkan,penilaian_awal_keperawatan_igd.sebutkan,penilaian_awal_keperawatan_igd.hubungan,pasien.stts_nikah,"+
+                                "penilaian_awal_keperawatan_igd.tinggal_dengan,penilaian_awal_keperawatan_igd.ket_tinggal,pasien.pekerjaan,penjab.png_jawab,penilaian_awal_keperawatan_igd.budaya,penilaian_awal_keperawatan_igd.ket_budaya,pasien.pnd,penilaian_awal_keperawatan_igd.pendidikan_pj,penilaian_awal_keperawatan_igd.ket_pendidikan_pj,"+
+                                "penilaian_awal_keperawatan_igd.edukasi,penilaian_awal_keperawatan_igd.ket_edukasi,penilaian_awal_keperawatan_igd.kemampuan,penilaian_awal_keperawatan_igd.aktifitas,penilaian_awal_keperawatan_igd.alat_bantu,penilaian_awal_keperawatan_igd.ket_bantu,"+
+                                "penilaian_awal_keperawatan_igd.nyeri,penilaian_awal_keperawatan_igd.provokes,penilaian_awal_keperawatan_igd.ket_provokes,penilaian_awal_keperawatan_igd.quality,penilaian_awal_keperawatan_igd.ket_quality,penilaian_awal_keperawatan_igd.lokasi,penilaian_awal_keperawatan_igd.menyebar,"+
+                                "penilaian_awal_keperawatan_igd.skala_nyeri,penilaian_awal_keperawatan_igd.durasi,penilaian_awal_keperawatan_igd.nyeri_hilang,penilaian_awal_keperawatan_igd.ket_nyeri,penilaian_awal_keperawatan_igd.pada_dokter,penilaian_awal_keperawatan_igd.ket_dokter,"+
+                                "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,"+
+                                "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.nip,petugas.nama "+
+                                "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                                "inner join penilaian_awal_keperawatan_igd on reg_periksa.no_rawat=penilaian_awal_keperawatan_igd.no_rawat "+
+                                "inner join petugas on penilaian_awal_keperawatan_igd.nip=petugas.nip "+
+                                "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
+                                "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                                "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                        File f = new File("./report/rptCetakPenilaianAwalKeperawatanIGDTTE.pdf");
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                            post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                            post.addHeader("Accept","application/json");
+                            MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                .addTextBody("signer",Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?", akses.getkode()))
+                                .addTextBody("keyword","#1A")
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),80).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()))
+                                .addTextBody("w", "40")
+                                .addTextBody("h", "40");
+                            HttpEntity entity = entityBuilder.build();
+                            post.setEntity(entity);
+                            System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                if (response.getCode() == 200) {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Respon Kirim File : " + json);
+                                    root = mapper.readTree(json);
+                                    System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                    System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    WindowURLSertisign.setAlwaysOnTop(true);
+                                    WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                    WindowURLSertisign.setVisible(true);
+                                } else {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Notifikasi : " + json);
+                                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                }
+                            } catch (Exception a) {
+                                System.out.println("Notifikasi : " + a);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                        }
+                    }
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
+                }
             }
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
-    }//GEN-LAST:event_MnCetakSertisignActionPerformed
+    }//GEN-LAST:event_BtnPrint1ActionPerformed
 
     private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
         URLSertisign.setText("");
@@ -4457,11 +4423,9 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
         try {
             URL url = new URL(URLSertisign.getText());
-            ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
-            FileOutputStream fileOutputStream = new FileOutputStream("RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
-            fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
-            fileOutputStream.close();
-            readableByteChannel.close();
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
             System.out.println("Download Selesai : " + "RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
         } catch (IOException e) {
             JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
@@ -4472,11 +4436,9 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
         try {
             URL url = new URL(URLSertisign.getText());
-            ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
-            FileOutputStream fileOutputStream = new FileOutputStream("RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
-            fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
-            fileOutputStream.close();
-            readableByteChannel.close();
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
             System.out.println("Download Selesai : " + "RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
             Desktop.getDesktop().browse(new File("RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
         } catch (IOException e) {
@@ -4494,7 +4456,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         if(Phrase.getText().equals("")){
             Valid.textKosong(Phrase,"Phrase");
         }else{
-           if(tbObat.getSelectedRow()>-1){
+            if(tbObat.getSelectedRow()>-1){
                 Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
@@ -4504,7 +4466,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),79).toString());
                 param.put("finger","#");
                 try {
                     masalahkeperawatanigd="";
@@ -4558,7 +4519,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                     System.out.println("Notif : "+e);
                 }
                 param.put("rencana",masalahkeperawatanigd);
-                Valid.MyReportqryPDF2("rptCetakPenilaianAwalKeperawatanIGDTTE.jasper","report","::[ Laporan Pengkajian Awal Keperawatan IGD ]::",
+                if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalKeperawatanIGDTTE.jasper","report","::[ Laporan Pengkajian Awal Keperawatan IGD ]::",
                             "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,bahasa_pasien.nama_bahasa,cacat_fisik.nama_cacat,penilaian_awal_keperawatan_igd.tanggal,penilaian_awal_keperawatan_igd.informasi,"+
                             "penilaian_awal_keperawatan_igd.keluhan_utama,penilaian_awal_keperawatan_igd.rpd,penilaian_awal_keperawatan_igd.rpo,penilaian_awal_keperawatan_igd.status_kehamilan,penilaian_awal_keperawatan_igd.gravida,penilaian_awal_keperawatan_igd.para,"+
                             "penilaian_awal_keperawatan_igd.abortus,penilaian_awal_keperawatan_igd.hpht,penilaian_awal_keperawatan_igd.tekanan,penilaian_awal_keperawatan_igd.pupil,penilaian_awal_keperawatan_igd.neurosensorik,penilaian_awal_keperawatan_igd.integumen,penilaian_awal_keperawatan_igd.turgor,"+
@@ -4576,66 +4537,68 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                             "inner join petugas on penilaian_awal_keperawatan_igd.nip=petugas.nip "+
                             "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                             "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
-                            "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
-                File f = new File("./report/rptCetakPenilaianAwalKeperawatanIGDTTE.pdf");
-                try {
-                    CloseableHttpClient httpClient = HttpClients.createDefault();
-                    HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
-                    post.setHeader("Content-Type", "application/json");
-                    post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
-                    post.addHeader("password", koneksiDB.PASSAPIESIGN());
-                    post.addHeader("url", koneksiDB.URLAPIESIGN());
+                            "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                    File f = new File("./report/rptCetakPenilaianAwalKeperawatanIGDTTE.pdf");
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                        post.setHeader("Content-Type", "application/json");
+                        post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                        post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                        post.addHeader("url", koneksiDB.URLAPIESIGN());
 
-                    byte[] fileContent = Files.readAllBytes(f.toPath());
+                        byte[] fileContent = Files.readAllBytes(f.toPath());
 
-                    json="{" +
-                             "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
-                             "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
-                             "\"passphrase\":\""+Phrase.getText()+"\"," +
-                             "\"tampilan\":\"visible\"," +
-                             "\"image\":\"false\"," +
-                             "\"linkQR\":\"Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),80).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),79).toString()+" Tanggal "+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString())+"\"," +
-                             "\"width\":\"55\"," +
-                             "\"height\":\"55\"," +
-                             "\"tag_koordinat\":\"#\"" +
-                          "}";
+                        json="{" +
+                                 "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                 "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                 "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                 "\"tampilan\":\"visible\"," +
+                                 "\"image\":\"false\"," +
+                                 "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),80).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),79).toString()+" Tanggal "+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()))+"," +
+                                 "\"width\":\"55\"," +
+                                 "\"height\":\"55\"," +
+                                 "\"tag_koordinat\":\"#\"" +
+                              "}";
 
-                    System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
-                    System.out.println("JSON Dikirim :"+json);
-                    post.setEntity(new StringEntity(json));
-                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
-                        System.out.println("Response Status : " + response.getCode());
-                        json=EntityUtils.toString(response.getEntity());
-                        root = mapper.readTree(json);
-                        if (response.getCode() == 200) {
-                            try (FileOutputStream fos = new FileOutputStream(new File("RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
-                                byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
-                                fos.write(fileBytes);
+                        System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                        post.setEntity(new StringEntity(json));
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            System.out.println("Response Status : " + response.getCode());
+                            json=EntityUtils.toString(response.getEntity());
+                            root = mapper.readTree(json);
+                            if (response.getCode() == 200) {
+                                try (FileOutputStream fos = new FileOutputStream(new File("RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                    byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                    fos.write(fileBytes);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                    Desktop.getDesktop().browse(new File("RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                } catch (Exception e) {
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                    System.out.println("Notif : " +e);
+                                }
+                            } else {
                                 WindowPhrase.dispose();
-                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
-                                Desktop.getDesktop().browse(new File("RMPenilaianAwalKeperawatanIGD"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
-                            } catch (Exception e) {
-                                WindowPhrase.dispose();
-                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
-                                System.out.println("Notif : " +e);
+                                JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
                             }
-                        } else {
+                        } catch (IOException a) {
+                            System.out.println("Notifikasi : " + a);
                             WindowPhrase.dispose();
-                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                            JOptionPane.showMessageDialog(null,""+a);
                         }
-                    } catch (IOException a) {
-                        System.out.println("Notifikasi : " + a);
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
                         WindowPhrase.dispose();
-                        JOptionPane.showMessageDialog(null,""+a);
+                        JOptionPane.showMessageDialog(null,""+e);
                     }
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : " + e);
-                    WindowPhrase.dispose();
-                    JOptionPane.showMessageDialog(null,""+e);
                 }
             }else{
                 JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
             }
+            Phrase.setText("");
+            json="";
+            root=null;
         }
     }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
 
@@ -5029,8 +4992,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.TextBox Lokasi;
     private widget.ComboBox MSA;
     private widget.ComboBox Menyebar;
-    private widget.MenuItem MnCetakESign;
-    private widget.MenuItem MnCetakSertisign;
     private widget.ComboBox Mukosa;
     private widget.ComboBox Neurosensorik;
     private widget.TextBox NmPetugas;
@@ -5046,7 +5007,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.TextBox PendidikanPasien;
     private widget.ComboBox Perdarahan;
     private widget.ComboBox Perilaku;
-    private widget.TextBox Phrase;
+    private widget.PasswordBox Phrase;
     private widget.ComboBox Provokes;
     private widget.ComboBox Psikologis;
     private widget.ComboBox Pupil;
@@ -5180,7 +5141,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.Label jLabel95;
     private widget.Label jLabel97;
     private widget.Label jLabel98;
-    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator10;
     private javax.swing.JSeparator jSeparator11;

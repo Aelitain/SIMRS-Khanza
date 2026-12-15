@@ -700,42 +700,18 @@ public final class validasi {
     }
     
     @SuppressWarnings("empty-statement")
-    public void MyReportPDF2(String reportName,String reportDirName,String judul,Map parameters){
-        Properties systemProp = System.getProperties();
-
-        // Ambil current dir
-        String currentDir = systemProp.getProperty("user.dir");
-
-        File dir = new File(currentDir);
-
-        File fileRpt;
-        String fullPath = "";
-        if (dir.isDirectory()) {
-            String[] isiDir = dir.list();
-            for (String iDir : isiDir) {
-                fileRpt = new File(currentDir + File.separatorChar + iDir + File.separatorChar + reportDirName + File.separatorChar + reportName);
-                if (fileRpt.isFile()) { // Cek apakah file RptMaster.jasper ada
-                    fullPath = fileRpt.toString();
-                    System.out.println("Found Report File at : " + fullPath);
-                } // end if
-            } // end for i
-        } // end if
-
+    public boolean MyReportPDF2(String reportName,String reportDirName,String judul,Map parameters){
+        boolean berhasil=false;
         try {
-            try (Statement stm = connect.createStatement()) {
-                try {
-                    File f = new File("./"+reportDirName+"/"+reportName.replaceAll("jasper","pdf")); 
-                    String namafile="./"+reportDirName+"/"+reportName;
-                    JasperPrint jasperPrint = JasperFillManager.fillReport(namafile, parameters, connect);
-                    JasperExportManager.exportReportToPdfFile(jasperPrint,"./"+reportDirName+"/"+reportName.replaceAll("jasper","pdf"));
-                } catch (Exception rptexcpt) {
-                    System.out.println("Report Can't view because : " + rptexcpt);
-                    JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
-                }
-            }
-        } catch (Exception e) {
-            System.out.println(e);
+            String namafile="./"+reportDirName+"/"+reportName;
+            JasperPrint jasperPrint = JasperFillManager.fillReport(namafile, parameters, connect);
+            JasperExportManager.exportReportToPdfFile(jasperPrint,"./"+reportDirName+"/"+reportName.replaceAll("jasper","pdf"));
+            berhasil=true;
+        } catch (Exception rptexcpt) {
+            System.out.println("Report Can't view because : " + rptexcpt);
+            JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
         }
+        return berhasil;
     }
     
     @SuppressWarnings("empty-statement")
@@ -884,27 +860,8 @@ public final class validasi {
         }
     }
 
-    public void MyReportqryPDF2(String reportName,String reportDirName,String judul,String qry,Map parameters){
-        Properties systemProp = System.getProperties();
-
-        // Ambil current dir
-        String currentDir = systemProp.getProperty("user.dir");
-
-        File dir = new File(currentDir);
-
-        File fileRpt;
-        String fullPath = "";
-        if (dir.isDirectory()) {
-            String[] isiDir = dir.list();
-            for (String iDir : isiDir) {
-                fileRpt = new File(currentDir + File.separatorChar + iDir + File.separatorChar + reportDirName + File.separatorChar + reportName);
-                if (fileRpt.isFile()) { // Cek apakah file RptMaster.jrxml ada
-                    fullPath = fileRpt.toString();
-                    System.out.println("Found Report File at : " + fullPath);
-                } // end if
-            } // end for i
-        } // end if
-
+    public boolean MyReportqryPDF2(String reportName,String reportDirName,String judul,String qry,Map parameters){
+        boolean berhasil=false;
         try {
             ps=connect.prepareStatement(qry);
             try {
@@ -913,6 +870,7 @@ public final class validasi {
                 JRResultSetDataSource rsdt = new JRResultSetDataSource(rs);
                 JasperPrint jasperPrint = JasperFillManager.fillReport(namafile, parameters,rsdt);
                 JasperExportManager.exportReportToPdfFile(jasperPrint,"./"+reportDirName+"/"+reportName.replaceAll("jasper","pdf"));
+                berhasil=true;
             } catch (Exception rptexcpt) {
                 System.out.println("Report Can't view because : " + rptexcpt);
                 JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
@@ -927,6 +885,7 @@ public final class validasi {
         } catch (Exception e) {
             System.out.println(e);
         }
+        return berhasil;
     }
 
     
