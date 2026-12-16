@@ -3282,12 +3282,9 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                             param.put("noperiksa",NoPermintaan);
                             norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=? ",NoRawat);
                             param.put("norm",norm);
-                            param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",norm));
-                            param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",norm));
                             param.put("namapasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("jkel",Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("umur",Sequel.cariIsi("select umur from pasien where no_rkm_medis=?",norm));
-                            param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("pengirim",DokterPerujuk);
                             param.put("informasitambahan",InformasiTambahan);
                             param.put("diagnosa",Klinis);
@@ -3401,12 +3398,9 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                             param.put("noperiksa",NoPermintaan);
                             norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=? ",NoRawat);
                             param.put("norm",norm);
-                            param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",norm));
-                            param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",norm));
                             param.put("namapasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("jkel",Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("umur",Sequel.cariIsi("select umur from pasien where no_rkm_medis=?",norm));
-                            param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("pengirim",DokterPerujuk);
                             param.put("informasitambahan",InformasiTambahan);
                             param.put("diagnosa",Klinis);
@@ -3573,12 +3567,9 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                             param.put("noperiksa",NoPermintaan);
                             norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=? ",NoRawat);
                             param.put("norm",norm);
-                            param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",norm));
-                            param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",norm));
                             param.put("namapasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("jkel",Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("umur",Sequel.cariIsi("select umur from pasien where no_rkm_medis=?",norm));
-                            param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("pengirim",DokterPerujuk);
                             param.put("informasitambahan",InformasiTambahan);
                             param.put("diagnosa",Klinis);
@@ -3705,12 +3696,9 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                             param.put("noperiksa",NoPermintaan);
                             norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=? ",NoRawat);
                             param.put("norm",norm);
-                            param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",norm));
-                            param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",norm));
                             param.put("namapasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("jkel",Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("umur",Sequel.cariIsi("select umur from pasien where no_rkm_medis=?",norm));
-                            param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",norm));
                             param.put("pengirim",DokterPerujuk);
                             param.put("informasitambahan",InformasiTambahan);
                             param.put("diagnosa",Klinis);
@@ -4209,7 +4197,6 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                         riwayat.setLocationRelativeTo(internalFrame1);
                     }
-                    if (riwayat == null) return;
                     if (!riwayat.isVisible()) {
                         norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=? ",NoRawat);
                         riwayat.setNoRm(norm, Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",norm));
@@ -4217,9 +4204,9 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
 
                     if (riwayat.isVisible()) {
                         riwayat.toFront();
-                        return;
+                    }else{
+                        riwayat.setVisible(true);
                     }
-                    riwayat.setVisible(true);
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else{
@@ -4245,7 +4232,6 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                         riwayat.setLocationRelativeTo(internalFrame1);
                     }
-                    if (riwayat == null) return;
                     if (!riwayat.isVisible()) {
                         norm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=? ",NoRawat);
                         riwayat.setNoRm(norm, Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=? ",norm));
@@ -4253,9 +4239,9 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
 
                     if (riwayat.isVisible()) {
                         riwayat.toFront();
-                        return;
+                    }else{
+                        riwayat.setVisible(true);
                     }
-                    riwayat.setVisible(true);
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else{

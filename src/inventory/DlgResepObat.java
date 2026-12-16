@@ -1855,8 +1855,8 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(dokter.getTable().getSelectedRow()!= -1){        
-                         KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                         NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                     }  
                     KdDokter.requestFocus();
                     dokter=null;
@@ -2578,7 +2578,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 param.put("emailrs",akses.getemailrs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText())));
-                param.put("propinsirs",akses.getpropinsirs());
                 param.put("tanggal",Valid.SetTgl(DTPBeri.getSelectedItem()+""));
                 param.put("norawat",TNoRw.getText());
                 param.put("pasien",TPasien.getText());
@@ -3046,7 +3045,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 param.put("emailrs",akses.getemailrs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText())));
-                param.put("propinsirs",akses.getpropinsirs());
                 param.put("tanggal",Valid.SetTgl(DTPBeri.getSelectedItem()+""));
                 param.put("norawat",TNoRw.getText());
                 param.put("pasien",TPasien.getText());
@@ -3281,7 +3279,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         param.put("emailrs",akses.getemailrs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText())));
-                        param.put("propinsirs",akses.getpropinsirs());
                         param.put("tanggal",Valid.SetTgl(DTPBeri.getSelectedItem()+""));
                         param.put("norawat",TNoRw.getText());
                         param.put("pasien",TPasien.getText());
@@ -3470,7 +3467,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         param.put("emailrs",akses.getemailrs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText())));
-                        param.put("propinsirs",akses.getpropinsirs());
                         param.put("tanggal",Valid.SetTgl(DTPBeri.getSelectedItem()+""));
                         param.put("norawat",TNoRw.getText());
                         param.put("pasien",TPasien.getText());
