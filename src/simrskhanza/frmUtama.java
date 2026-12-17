@@ -704,6 +704,8 @@ import kepegawaian.DlgAuditFasilitasAPD;
 import kepegawaian.DlgAuditFasilitasKebersihanTangan;
 import kepegawaian.DlgRekapKepatuhanKebersihanTangan;
 import kepegawaian.DlgRekapKepatuhanBundleHAIs;
+import kepegawaian.DlgRekapKepatuhanAuditPPI;
+import laporan.DlgRekapPasienIsolasi;
 import kepegawaian.DlgAuditKamarJenazah;
 import kepegawaian.DlgDokter;
 import kepegawaian.DlgPetugas;
@@ -19194,6 +19196,28 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         DlgHome.dispose();
         this.setCursor(Cursor.getDefaultCursor());
     }
+
+    private void btnRekapKepatuhanAuditPPIActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        DlgRekapKepatuhanAuditPPI form=new DlgRekapKepatuhanAuditPPI(this,false);
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnRekapPasienIsolasiActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        DlgRekapPasienIsolasi form=new DlgRekapPasienIsolasi(this,false);
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
     
     private void btnAuditFasilitasAPDActionPerformed(java.awt.event.ActionEvent evt) {                                                        
         isTutup();
@@ -24905,7 +24929,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnJumlahPengunjungRalanPolri,btnCatatanObservasiIGD,btnCatatanObservasiRanap,btnCatatanObservasiRanapKebidanan,btnCatatanObservasiRanapPostPartum,
             btnPenilaianAwalMedisRalanTHT,btnAuditCuciTanganMedis,btnPenilaianPsikologi,btnRuangAuditKepatuhan,btnAuditPembuanganLimbah,
             btnAuditPembuanganBendaTajam,btnAuditPenangananDarah,btnAuditPengelolaanLinenKotor,btnAuditPenempatanPasien,btnAuditKamarJenazah,
-            btnAuditBundleIADP,btnAuditBundleIDO,btnAuditFasilitasKebersihanTangan,btnRekapKepatuhanKebersihanTangan,btnRekapKepatuhanBundleHAIs,btnAuditFasilitasAPD,btnAuditPembuanganLimbahCairInfeksius,
+            btnAuditBundleIADP,btnAuditBundleIDO,btnAuditFasilitasKebersihanTangan,btnRekapKepatuhanKebersihanTangan,btnRekapKepatuhanBundleHAIs,btnRekapKepatuhanAuditPPI,btnRekapPasienIsolasi,btnAuditFasilitasAPD,btnAuditPembuanganLimbahCairInfeksius,
             btnAuditSterilisasiAlat,btnPersetujuanPenolakanTindakan,btnPenilaianAwalMedisRalanPsikiatri,btnAuditBundleISK,btnAuditBundlePLABSI,
             btnAuditBundleVAP,btnAkunRekeningHtHBankPapua,btnPembayaranBankPapua,btnPenilaianAwalMedisRalanPenyakitDalam,btnPenilaianAwalMedisRalanMata,
             btnPenilaianAwalMedisRalanNeurologi,btnPenilaianAwalMedisRalanOrthopedi,btnPenilaianAwalMedisRalanBedah,btnSOAPRalanAnggotaTNI,btnSOAPRanapAnggotaTNI,
@@ -25583,16 +25607,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 Panelmenu.add(btnAuditFasilitasKebersihanTangan);                 
                 jmlmenu++;
             }
-
-            if(akses.getrekap_kepatuhan_kebersihan_tangan()==true){
-                Panelmenu.add(btnRekapKepatuhanKebersihanTangan);
-                jmlmenu++;
-            }
-
-            if(akses.getrekap_kepatuhan_bundle_hais()==true){
-                Panelmenu.add(btnRekapKepatuhanBundleHAIs);
-                jmlmenu++;
-            }
             
             if(akses.getaudit_fasilitas_apd()==true){  
                 Panelmenu.add(btnAuditFasilitasAPD);                 
@@ -25621,6 +25635,21 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             
             if(akses.getaudit_bundle_vap()==true){  
                 Panelmenu.add(btnAuditBundleVAP);                 
+                jmlmenu++;
+            }
+
+            if(akses.getrekap_kepatuhan_kebersihan_tangan()==true){
+                Panelmenu.add(btnRekapKepatuhanKebersihanTangan);
+                jmlmenu++;
+            }
+
+            if(akses.getrekap_kepatuhan_bundle_hais()==true){
+                Panelmenu.add(btnRekapKepatuhanBundleHAIs);
+                jmlmenu++;
+            }
+
+            if(akses.getrekap_kepatuhan_audit_ppi()==true){
+                Panelmenu.add(btnRekapKepatuhanAuditPPI);
                 jmlmenu++;
             }
             
@@ -27259,6 +27288,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             
             if(akses.getdata_sasaran_usialansia()==true){
                 Panelmenu.add(btnDataSasaranUsiaLansia);
+                jmlmenu++;
+            }
+
+            if(akses.getrekap_pasien_isolasi()==true){
+                Panelmenu.add(btnRekapPasienIsolasi);
                 jmlmenu++;
             }
         }else if(cmbMenu.getSelectedIndex()==10){   
@@ -31866,16 +31900,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             Panelmenu.add(btnAuditFasilitasKebersihanTangan);                 
             jmlmenu++;
         }
-
-        if(akses.getrekap_kepatuhan_kebersihan_tangan()==true){
-            Panelmenu.add(btnRekapKepatuhanKebersihanTangan);
-            jmlmenu++;
-        }
-
-        if(akses.getrekap_kepatuhan_bundle_hais()==true){
-            Panelmenu.add(btnRekapKepatuhanBundleHAIs);
-            jmlmenu++;
-        }
         
         if(akses.getaudit_fasilitas_apd()==true){  
             Panelmenu.add(btnAuditFasilitasAPD);                 
@@ -31904,6 +31928,21 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         if(akses.getaudit_bundle_vap()==true){  
             Panelmenu.add(btnAuditBundleVAP);                 
+            jmlmenu++;
+        }
+
+        if(akses.getrekap_kepatuhan_kebersihan_tangan()==true){
+            Panelmenu.add(btnRekapKepatuhanKebersihanTangan);
+            jmlmenu++;
+        }
+
+        if(akses.getrekap_kepatuhan_bundle_hais()==true){
+            Panelmenu.add(btnRekapKepatuhanBundleHAIs);
+            jmlmenu++;
+        }
+
+        if(akses.getrekap_kepatuhan_audit_ppi()==true){
+            Panelmenu.add(btnRekapKepatuhanAuditPPI);
             jmlmenu++;
         }
         
@@ -33510,6 +33549,11 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         if(akses.getdata_sasaran_usialansia()==true){
             Panelmenu.add(btnDataSasaranUsiaLansia);
+            jmlmenu++;
+        }
+
+        if(akses.getrekap_pasien_isolasi()==true){
+            Panelmenu.add(btnRekapPasienIsolasi);
             jmlmenu++;
         }
 
@@ -38306,20 +38350,6 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 jmlmenu++;
             }                
         }
-
-        if(akses.getrekap_kepatuhan_kebersihan_tangan()==true){
-            if(btnRekapKepatuhanKebersihanTangan.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
-                Panelmenu.add(btnRekapKepatuhanKebersihanTangan);
-                jmlmenu++;
-            }
-        }
-
-        if(akses.getrekap_kepatuhan_bundle_hais()==true){
-            if(btnRekapKepatuhanBundleHAIs.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
-                Panelmenu.add(btnRekapKepatuhanBundleHAIs);
-                jmlmenu++;
-            }
-        }
         
         if(akses.getaudit_fasilitas_apd()==true){  
             if(btnAuditFasilitasAPD.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
@@ -38361,6 +38391,27 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 Panelmenu.add(btnAuditBundleVAP);                 
                 jmlmenu++;
             }                
+        }
+
+        if(akses.getrekap_kepatuhan_kebersihan_tangan()==true){
+            if(btnRekapKepatuhanKebersihanTangan.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRekapKepatuhanKebersihanTangan);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getrekap_kepatuhan_bundle_hais()==true){
+            if(btnRekapKepatuhanBundleHAIs.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRekapKepatuhanBundleHAIs);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getrekap_kepatuhan_audit_ppi()==true){
+            if(btnRekapKepatuhanAuditPPI.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRekapKepatuhanAuditPPI);
+                jmlmenu++;
+            }
         }
         
         if(akses.getskp_kategori_penilaian()==true){  
@@ -40611,6 +40662,13 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 Panelmenu.add(btnDataSasaranUsiaLansia);                 
                 jmlmenu++;
             }                
+        }
+
+        if(akses.getrekap_pasien_isolasi()==true){
+            if(btnRekapPasienIsolasi.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRekapPasienIsolasi);
+                jmlmenu++;
+            }
         }
         
         if(akses.getkamar()==true){
@@ -52732,6 +52790,22 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         btnRekapKepatuhanBundleHAIs.setName("btnRekapKepatuhanBundleHAIs");
         btnRekapKepatuhanBundleHAIs.setPreferredSize(new java.awt.Dimension(200, 90));
         btnRekapKepatuhanBundleHAIs.addActionListener(this::btnRekapKepatuhanBundleHAIsActionPerformed);
+
+        btnRekapKepatuhanAuditPPI = new widget.ButtonBig();
+        btnRekapKepatuhanAuditPPI.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rekap_kepatuhan_audit_ppi.png")));
+        btnRekapKepatuhanAuditPPI.setText("Rekap Kepatuhan Audit PPI");
+        btnRekapKepatuhanAuditPPI.setIconTextGap(0);
+        btnRekapKepatuhanAuditPPI.setName("btnRekapKepatuhanAuditPPI");
+        btnRekapKepatuhanAuditPPI.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnRekapKepatuhanAuditPPI.addActionListener(this::btnRekapKepatuhanAuditPPIActionPerformed);
+
+        btnRekapPasienIsolasi = new widget.ButtonBig();
+        btnRekapPasienIsolasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rekap_pasien_isolasi.png")));
+        btnRekapPasienIsolasi.setText("Rekap Pasien Isolasi");
+        btnRekapPasienIsolasi.setIconTextGap(0);
+        btnRekapPasienIsolasi.setName("btnRekapPasienIsolasi");
+        btnRekapPasienIsolasi.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnRekapPasienIsolasi.addActionListener(this::btnRekapPasienIsolasiActionPerformed);
 
         btnSKPRekapKepatuhanPetugas = new widget.ButtonBig();
         btnSKPRekapKepatuhanPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rekap_kepatuhan_skp.png")));
