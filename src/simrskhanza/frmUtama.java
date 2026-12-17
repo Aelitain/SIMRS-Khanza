@@ -1879,6 +1879,7 @@ public class frmUtama extends javax.swing.JFrame {
         btnLaboratoriumMB = new widget.ButtonBig();
         internalFrame1 = new widget.InternalFrame();
         BtnMenu = new widget.ButtonBig();
+        BtnLog1 = new widget.ButtonBig();
         jSeparator4 = new javax.swing.JSeparator();
         BtnToolReg = new widget.ButtonBig();
         btnToolIGD = new widget.ButtonBig();
@@ -2174,7 +2175,7 @@ public class frmUtama extends javax.swing.JFrame {
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12/12/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "16/12/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
 
@@ -7276,6 +7277,21 @@ public class frmUtama extends javax.swing.JFrame {
         });
         internalFrame1.add(BtnMenu);
 
+        BtnLog1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Garden.png"))); // NOI18N
+        BtnLog1.setText("Tambahan");
+        BtnLog1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        BtnLog1.setIconTextGap(2);
+        BtnLog1.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        BtnLog1.setName("BtnLog1"); // NOI18N
+        BtnLog1.setPreferredSize(new java.awt.Dimension(78, 38));
+        BtnLog1.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
+        BtnLog1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnLog1ActionPerformed(evt);
+            }
+        });
+        internalFrame1.add(BtnLog1);
+
         jSeparator4.setBackground(new java.awt.Color(0, 158, 96));
         jSeparator4.setForeground(new java.awt.Color(0, 158, 96));
         jSeparator4.setOrientation(javax.swing.SwingConstants.VERTICAL);
@@ -7572,7 +7588,7 @@ public class frmUtama extends javax.swing.JFrame {
         internalFrame4.add(jSeparator8);
 
         jLabel1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        jLabel1.setText("Versi 26.1215");
+        jLabel1.setText("Versi 26.1216");
         jLabel1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         jLabel1.setName("jLabel1"); // NOI18N
         internalFrame4.add(jLabel1);
@@ -14668,6 +14684,10 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         About.setLocationRelativeTo(PanelWall); 
         About.setVisible(true); 
     }//GEN-LAST:event_jMenu4MouseClicked
+
+    private void BtnLog1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLog1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnLog1ActionPerformed
 
     private void btnKategoriPerpustakaanActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
@@ -24246,6 +24266,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private widget.ButtonBig BtnDpjp;
     private widget.ButtonBig BtnJadwal;
     private widget.ButtonBig BtnLog;
+    private widget.ButtonBig BtnLog1;
     private widget.Button BtnLogin;
     private widget.ButtonBig BtnMenu;
     private widget.ButtonBig BtnToolJualObat;
