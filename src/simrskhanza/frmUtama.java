@@ -2177,7 +2177,7 @@ public class frmUtama extends javax.swing.JFrame {
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "16/12/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17/12/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
 
@@ -7280,7 +7280,8 @@ public class frmUtama extends javax.swing.JFrame {
         internalFrame1.add(BtnMenu);
 
         BtnLog1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Garden.png"))); // NOI18N
-        BtnLog1.setText("Tambahan");
+        BtnLog1.setText("Custom");
+        BtnLog1.setToolTipText("");
         BtnLog1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnLog1.setIconTextGap(2);
         BtnLog1.setMargin(new java.awt.Insets(0, 0, 0, 0));
@@ -14687,7 +14688,27 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     }//GEN-LAST:event_jMenu4MouseClicked
 
     private void BtnLog1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLog1ActionPerformed
-        // TODO add your handling code here:
+        isTutup();
+        FlayMenu.removeAll();        
+        FlayMenu.add(btnPermintaanLab);
+        FlayMenu.add(btnPermintaanLabPA);
+        FlayMenu.add(btnPermintaanLabMB);
+        FlayMenu.add(btnLaboratorium);
+        FlayMenu.add(btnLaboratoriumPA);
+        FlayMenu.add(btnLaboratoriumMB);
+        if((akses.getpermintaan_lab()==true)||(akses.getperiksa_lab()==true)||(akses.getpemeriksaan_lab_pa()==true)||(akses.getpemeriksaan_lab_mb()==true)){
+            btnPermintaanLab.setEnabled(true);
+            btnPermintaanLabPA.setEnabled(true);
+            btnPermintaanLabMB.setEnabled(true);
+        }else{
+            btnPermintaanLab.setEnabled(akses.getpermintaan_lab());
+            btnPermintaanLabPA.setEnabled(akses.getpermintaan_lab());
+            btnPermintaanLabMB.setEnabled(akses.getpermintaan_lab());
+        }
+        btnLaboratorium.setEnabled(akses.getperiksa_lab());
+        btnLaboratoriumPA.setEnabled(akses.getpemeriksaan_lab_pa());
+        btnLaboratoriumMB.setEnabled(akses.getpemeriksaan_lab_mb());
+        FlayMenu.setVisible(true); 
     }//GEN-LAST:event_BtnLog1ActionPerformed
 
     private void btnKategoriPerpustakaanActionPerformed(java.awt.event.ActionEvent evt) {
