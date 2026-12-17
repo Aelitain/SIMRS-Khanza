@@ -7285,7 +7285,6 @@ public class frmUtama extends javax.swing.JFrame {
         BtnLog1.setIconTextGap(2);
         BtnLog1.setMargin(new java.awt.Insets(0, 0, 0, 0));
         BtnLog1.setName("BtnLog1"); // NOI18N
-        BtnLog1.setPreferredSize(new java.awt.Dimension(78, 38));
         BtnLog1.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
         BtnLog1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -7590,7 +7589,7 @@ public class frmUtama extends javax.swing.JFrame {
         internalFrame4.add(jSeparator8);
 
         jLabel1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        jLabel1.setText("Versi 26.1216");
+        jLabel1.setText("Versi 26.1217");
         jLabel1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         jLabel1.setName("jLabel1"); // NOI18N
         internalFrame4.add(jLabel1);
