@@ -7594,7 +7594,7 @@ public class frmUtama extends javax.swing.JFrame {
         internalFrame4.add(jSeparator8);
 
         jLabel1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        jLabel1.setText("Versi 26.1217");
+        jLabel1.setText("Versi 26.1219");
         jLabel1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         jLabel1.setName("jLabel1"); // NOI18N
         internalFrame4.add(jLabel1);
