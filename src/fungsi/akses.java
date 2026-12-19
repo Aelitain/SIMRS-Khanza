@@ -217,7 +217,7 @@ public final class akses {
             pembayaran_bank_mandiri=false,penilaian_ulang_nyeri=false,penilaian_terapi_wicara=false,bpjs_obat_23hari_apotek=false,pengkajian_restrain=false,
             bpjs_kunjungan_sep_apotek=false,bpjs_monitoring_klaim_apotek=false,bpjs_daftar_pelayanan_obat_apotek=false,penilaian_awal_medis_ralan_paru=false,
             catatan_keperawatan_ralan=false,catatan_persalinan=false,skor_aldrette_pasca_anestesi=false,skor_steward_pasca_anestesi=false,skor_bromage_pasca_anestesi=false,
-            penilaian_pre_induksi=false,hasil_usg_urologi=false,hasil_usg_gynecologi=false,hasil_pemeriksaan_ekg=false,hapus_edit_sep_bpjs=false,satu_sehat_kirim_diet=false,
+            penilaian_pre_induksi=false,hasil_usg_urologi=false,hasil_usg_gynecologi=false,hasil_pemeriksaan_ekg=false,hapus_edit_sep_bpjs=false,satu_sehat_kirim_diet=false,satu_sehat_kirim_nutritionorder=false,satu_sehat_mapping_diet=false,
             satu_sehat_mapping_obat=false,dapur_ringkasan_pembelian=false,satu_sehat_kirim_medication=false,satu_sehat_kirim_medicationrequest=false,
             penatalaksanaan_terapi_okupasi=false,satu_sehat_kirim_medicationdispense=false,hasil_usg_neonatus=false,hasil_endoskopi_faring_laring=false,
             satu_sehat_mapping_radiologi=false,satu_sehat_kirim_servicerequest_radiologi=false,hasil_endoskopi_hidung=false,satu_sehat_kirim_specimen_radiologi=false,
@@ -270,7 +270,7 @@ public final class akses {
             hasil_usg_testis=false,hasil_usg_kepala=false,hasil_usg_mammae=false,hasil_spirometri=false,surat_pernyataan_bersedia_dirujuk=false,surat_kesediaan_menunggu_igd=false,
             penilaian_awal_medis_gigi_mulut=false,laporan_meso=false,pcra_icra_kelas_kewaspadaan=false,pcra_icra_matriks_kelas_kewaspadaan=false,pcra_icra_pengkajian_risiko_infeksi=false,
             pcra_icra_item_monitoring_infeksi=false,pcra_icra_monitoring_infeksi=false,pcra_icra_item_evaluasi=false,pcra_icra_evaluasi_akhir=false,
-            pcra_icra_item_monitoring_konstruksi=false,pcra_icra_monitoring_konstruksi=false,pcra_icra_item_evaluasi_konstruksi=false,pcra_icra_evaluasi_konstruksi=false,pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,pcra_icra_pengingat_monitoring_infeksi=false,pcra_icra_analisis_temuan_konstruksi=false,pcra_icra_analisis_temuan_infeksi=false,pcra_icra_rekap_kinerja_kontraktor=false,pcra_icra_rekap_kepatuhan_konstruksi=false,pcra_icra_rekap_kepatuhan_infeksi=false,rekap_kepatuhan_kebersihan_tangan=false,skp_rekap_kepatuhan_petugas=false,rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false;
+            pcra_icra_item_monitoring_konstruksi=false,pcra_icra_monitoring_konstruksi=false,pcra_icra_item_evaluasi_konstruksi=false,pcra_icra_evaluasi_konstruksi=false,pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,pcra_icra_pengingat_monitoring_infeksi=false,pcra_icra_analisis_temuan_konstruksi=false,pcra_icra_analisis_temuan_infeksi=false,pcra_icra_rekap_kinerja_kontraktor=false,pcra_icra_rekap_kepatuhan_konstruksi=false,pcra_icra_rekap_kepatuhan_infeksi=false,rekap_kepatuhan_kebersihan_tangan=false,skp_rekap_kepatuhan_petugas=false,rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false,penilaian_awal_keperawatan_invasif_non_bedah=false;
     
     public static void setData(String user, String pass) {
         try {        
@@ -1295,6 +1295,8 @@ public final class akses {
                         akses.hasil_pemeriksaan_ekg=true;
                         akses.hapus_edit_sep_bpjs=true;
                         akses.satu_sehat_kirim_diet=true;
+                        akses.satu_sehat_kirim_nutritionorder=true;
+                        akses.satu_sehat_mapping_diet=true;
                         akses.satu_sehat_mapping_obat=true;
                         akses.dapur_ringkasan_pembelian=true;
                         akses.satu_sehat_kirim_medication=true;
@@ -1553,6 +1555,7 @@ public final class akses {
                         akses.rekap_kepatuhan_bundle_hais=true;
                         akses.rekap_kepatuhan_audit_ppi=true;
                         akses.rekap_pasien_isolasi=true;
+                        akses.penilaian_awal_keperawatan_invasif_non_bedah=true;
                     }else if(rs2.getRow()>=1){   
                         rs2.beforeFirst();
                         rs2.next();
@@ -2561,6 +2564,8 @@ public final class akses {
                         akses.hasil_pemeriksaan_ekg=rs2.getBoolean("hasil_pemeriksaan_ekg");
                         akses.hapus_edit_sep_bpjs=rs2.getBoolean("hapus_edit_sep_bpjs");
                         akses.satu_sehat_kirim_diet=rs2.getBoolean("satu_sehat_kirim_diet");
+                        akses.satu_sehat_kirim_nutritionorder=rs2.getBoolean("satu_sehat_kirim_nutritionorder");
+                        akses.satu_sehat_mapping_diet=rs2.getBoolean("satu_sehat_mapping_diet");
                         akses.satu_sehat_mapping_obat=rs2.getBoolean("satu_sehat_mapping_obat");
                         akses.dapur_ringkasan_pembelian=rs2.getBoolean("dapur_ringkasan_pembelian");
                         akses.satu_sehat_kirim_medication=rs2.getBoolean("satu_sehat_kirim_medication");
@@ -2819,6 +2824,7 @@ public final class akses {
                         akses.rekap_kepatuhan_bundle_hais=rs2.getBoolean("rekap_kepatuhan_bundle_hais");
                         akses.rekap_kepatuhan_audit_ppi=rs2.getBoolean("rekap_kepatuhan_audit_ppi");
                         akses.rekap_pasien_isolasi=rs2.getBoolean("rekap_pasien_isolasi");
+                        akses.penilaian_awal_keperawatan_invasif_non_bedah=rs2.getBoolean("penilaian_awal_keperawatan_invasif_non_bedah");
                     }else if((rs.getRow()==0)&&(rs2.getRow()==0)){
                         setLogOut();
                     }
@@ -3849,6 +3855,8 @@ public final class akses {
         akses.hasil_pemeriksaan_ekg=false;
         akses.hapus_edit_sep_bpjs=false;
         akses.satu_sehat_kirim_diet=false;
+        akses.satu_sehat_kirim_nutritionorder=false;
+        akses.satu_sehat_mapping_diet=false;
         akses.satu_sehat_mapping_obat=false;
         akses.dapur_ringkasan_pembelian=false;
         akses.satu_sehat_kirim_medication=false;
@@ -4107,6 +4115,7 @@ public final class akses {
         akses.rekap_kepatuhan_bundle_hais=false;
         akses.rekap_kepatuhan_audit_ppi=false;
         akses.rekap_pasien_isolasi=false;
+        akses.penilaian_awal_keperawatan_invasif_non_bedah=false;
     }
     
     public static int getjml1() {return akses.jml1;}    
@@ -5154,6 +5163,8 @@ public final class akses {
     public static boolean gethasil_pemeriksaan_ekg(){return akses.hasil_pemeriksaan_ekg;}
     public static boolean gethapus_edit_sep_bpjs(){return akses.hapus_edit_sep_bpjs;}
     public static boolean getsatu_sehat_kirim_diet(){return akses.satu_sehat_kirim_diet;}
+    public static boolean getsatu_sehat_kirim_nutritionorder(){return akses.satu_sehat_kirim_nutritionorder;}
+    public static boolean getsatu_sehat_mapping_diet(){return akses.satu_sehat_mapping_diet;}
     public static boolean getsatu_sehat_mapping_obat(){return akses.satu_sehat_mapping_obat;}
     public static boolean getdapur_ringkasan_pembelian(){return akses.dapur_ringkasan_pembelian;}
     public static boolean getsatu_sehat_kirim_medication(){return akses.satu_sehat_kirim_medication;}
@@ -5413,4 +5424,5 @@ public final class akses {
     public static boolean getrekap_kepatuhan_bundle_hais(){return akses.rekap_kepatuhan_bundle_hais;}
     public static boolean getrekap_kepatuhan_audit_ppi(){return akses.rekap_kepatuhan_audit_ppi;}
     public static boolean getrekap_pasien_isolasi(){return akses.rekap_pasien_isolasi;}
+    public static boolean getpenilaian_awal_keperawatan_invasif_non_bedah(){return akses.penilaian_awal_keperawatan_invasif_non_bedah;}
 }   
