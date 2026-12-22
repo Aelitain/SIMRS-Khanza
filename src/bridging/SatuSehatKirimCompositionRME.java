@@ -48,7 +48,37 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,
             tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi,tabModeTerapiWicara,tabModeTerapiOkupasi,tabModePsikologi,
             tabModePsikologiKlinis,tabModeBayiBaruLahir,tabModeAwalMedisIGD,tabModeMedisIGDPsikiatri,tabModeMCU,tabModeMedisRalanUmum,tabModeMedisRalanKandungan,tabModeMedisRalanAnak,
-            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara,tabModeSkriningRisikoKankerParu,tabModeSkriningRisikoKankerServiks,tabModeSkriningGigiMulutRemaja,tabModeSkriningGigiMulutBalita,tabModeSkriningGigiMulutDewasa,tabModeSkriningGigiMulutLansia,tabModeSkriningTBC,tabModeSkriningPSI,tabModeSkriningCURB65,tabModeSkriningPUMA,tabModeSkriningAdiksiNikotin,tabModeSkriningThalassemia,tabModeSkriningInstrumenSDQ,tabModeSkriningInstrumenSRQ,tabModeSkriningInstrumenACRS,tabModeSkriningInstrumenAMT,tabModeSkriningInstrumenESAT,tabModeSkriningMentalEmosional,tabModeSkriningKankerKolorektal,tabModeSkriningFrailtySyndrome,tabModeSkriningTOLAC,tabModeChecklistPemberianFibrinolitik,tabModeRekonsiliasiObat,tabModeKonselingFarmasi,tabModePelayananInformasiObat,tabModeLaporanMESO,tabModeTransferAntarRuang,tabModePengkajianRestrain,tabModeCatatanDokter,tabModeLaporanOperasi,tabModeResumePasienRalan,tabModeResumePasienRanap,tabModeAwalKeperawatanInvasifNonBedah;
+            tabModeMedisRalanTHT,tabModeMedisRalanPsikiatrik,tabModeMedisRalanPenyakitDalam,tabModeMedisRalanMata,tabModeMedisRalanNeurologi,tabModeMedisRalanOrthopedi,tabModeMedisRalanBedah,
+            tabModeMedisRalanBedahMulut,tabModeMedisRalanGeriatri,tabModeMedisRalanKulitKelamin,tabModeMedisRalanParu,tabModeMedisRalanJantung,tabModeMedisRalanUrologi,tabModeMedisRalanGigi,
+            tabModeMedisRalanRehabMedik,tabModeLayananKFR,tabModeLayananProgramKFR,tabModeUjiFungsiKFR,tabModeHemodialisa,tabModePemeriksaanRalan,tabModeAwalKeperawatanRanap,
+            tabModeAwalKeperawatanKandunganRanap,tabModeMedisRanapUmum,tabModeMedisRanapKandungan,tabModeMedisRanapNeonatus,tabModeAwalKeperawatanRanapBayi,tabModeMedisRanapPsikiatrik,
+            tabModeMedisHemodialisa,tabModeMedisRanapJantung,tabModeAdmisiTOLAC,tabModePenilaianBishop,tabModeEdukasiPasienKeluargaRJ,tabModePerencanaanPemulangan,tabModeMonitoringTOLAC,
+            tabModeCatatanObservasiIGD,tabModeCatatanObservasiCHBP,tabModeCatatanObservasiInduksiPersalinan,tabModeCatatanCekGDS,tabModeCatatanKeseimbanganCairan,tabModeCatatanCairanHemodialisa,
+            tabModePenilaianUlangNyeri,tabModeIntervensiNyeriFarmakologi,tabModeIntervensiNyeriNonFarmakologi,tabModePemeriksaanObstetriRalan,tabModePemeriksaanGinekologiRalan,
+            tabModeCatatanKeperawatanRalan,tabModePemeriksaanRanap,tabModePemeriksaanObstetriRanap,tabModePemeriksaanGinekologiRanap,tabModeCatatanObservasiRanap,tabModeCatatanObservasiRanapKebidanan,
+            tabModeCatatanObservasiRanapPostPartum,tabModeCatatanObservasiBayi,tabModeCatatanObservasiHemodialisa,tabModeCatatanObservasiRestrainNonFarma,tabModeCatatanObservasiVentilator,
+            tabModeCatatanKeperawatanRanap,tabModeKonsultasiMedik,tabModeKonsultasiPerawat,tabModeFollowUpDBD,tabModeMonitoringReaksiTranfusi,tabModeLaporanReaksiTransfusi,
+            tabModePenilaianLanjutanResikoJatuhDewasa,tabModePenilaianLanjutanResikoJatuhAnak,tabModePenilaianLanjutanResikoJatuhLansia,tabModePenilaianLanjutanResikoJatuhGeriatri,
+            tabModePenilaianLanjutanResikoJatuhPsikiatri,tabModePenilaianRisikoJatuhNeonatus,tabModePenilaianLanjutanSkriningFungsional,tabModePenilaianRisikoDekubitus,
+            tabModePenilaianTambahanGeriatri,tabModePenilaianTambahanBunuhDiri,tabModePenilaianTambahanPerilakuKekerasan,tabModePenilaianTambahanMelarikanDiri,tabModePemantauanPEWSAnak,
+            tabModePemantauanEWSDewasa,tabModePemantauanMEOWSObstetri,tabModePemantauanEWSNeonatus,tabModePenilaianGRACE,tabModePenilaianPreInduksi,tabModeChecklistPreOperasi,
+            tabModeSignInSebelumAnestesi,tabModeTimeOutSebelumInsisi,tabModeSignOutSebelumMenutupLuka,tabModeChecklistPostOperasi,tabModePenilaianPreOperasi,tabModeCatatanAnestesiSedasi,
+            tabModePenilaianPreAnestesi,tabModeChecklistKesiapanAnestesi,tabModeSkorAldrettePascaAnestesi,tabModeSkorStewardPascaAnestesi,tabModeSkorBromagePascaAnestesi,
+            tabModeCatatanPengkajianPaskaOperasi,tabModeCatatanObservasiRuangOperasi,tabModeChecklistKriteriaMasukHCU,tabModeChecklistKriteriaKeluarHCU,tabModeChecklistKriteriaMasukICU,
+            tabModeChecklistKriteriaKeluarICU,tabModeChecklistKriteriaMasukNICU,tabModeChecklistKriteriaKeluarNICU,tabModeChecklistKriteriaMasukPICU,tabModeChecklistKriteriaKeluarPICU,
+            tabModeChecklistKriteriaMasukIsolasi,tabModeChecklistKriteriaKeluarIsolasi,tabModeHasilUSGKandungan,tabModeHasilUSGUrologi,tabModeHasilUSGKepala,tabModeHasilUSGNeonatus,
+            tabModeHasilUSGGynecologi,tabModeHasilUSGAbdomen,tabModeHasilUSGTestis,tabModeHasilUSGMammae,tabModeHasilPemeriksaanEKG,tabModeHasilPemeriksaanSlitLamp,tabModeHasilPemeriksaanOCT,
+            tabModeHasilPemeriksaanEcho,tabModeHasilPemeriksaanEchoPediatrik,tabModeHasilPemeriksaanTreadmill,tabModeHasilPemeriksaanSpirometri,tabModeHasilEndoskopiFaringLaring,
+            tabModeHasilEndoskopiHidung,tabModeHasilEndoskopiTelinga,tabModeCatatanPersalinan,tabModeHasilPersalinanTolac,tabModeLaporanTindakan,tabModeHasilTindakanESWL,tabModePenilaianPasienTerminal,
+            tabModePenilaianKorbanKekerasan,tabModeLevelKecemasanRanapAnak,tabModePasienPenyakitMenular,tabModePasienImunitasRendah,tabModePenilaianDehidrasi,tabModePasienKeracunan,
+            tabModeSkriningNutrisiDewasa,tabModeSkriningNutrisiLansia,tabModeSkriningNutrisiAnak,tabModeSkriningGiziKehamilan,tabModeSkriningGiziLanjut,tabModeAsuhanGizi,tabModeMonitoringAsuhanGizi,
+            tabModeCatatanADIMEGizi,tabModeSkriningMerokokRemaja,tabModeSkriningKekerasanPerempuan,tabModeSkriningObesitas,tabModeSkriningDiabetesMelitus,tabModeSkriningAnemia,
+            tabModeSkriningHipertensi,tabModeSkriningPenglihatan,tabModeSkriningPendengaran,tabModeSkriningRisikoKankerPayudara,tabModeSkriningRisikoKankerParu,tabModeSkriningRisikoKankerServiks,
+            tabModeSkriningGigiMulutRemaja,tabModeSkriningGigiMulutBalita,tabModeSkriningGigiMulutDewasa,tabModeSkriningGigiMulutLansia,tabModeSkriningTBC,tabModeSkriningPSI,tabModeSkriningCURB65,
+            tabModeSkriningPUMA,tabModeSkriningAdiksiNikotin,tabModeSkriningThalassemia,tabModeSkriningInstrumenSDQ,tabModeSkriningInstrumenSRQ,tabModeSkriningInstrumenACRS,tabModeSkriningInstrumenAMT,
+            tabModeSkriningInstrumenESAT,tabModeSkriningMentalEmosional,tabModeSkriningKankerKolorektal,tabModeSkriningFrailtySyndrome,tabModeSkriningTOLAC,tabModeChecklistPemberianFibrinolitik,
+            tabModeRekonsiliasiObat,tabModeKonselingFarmasi,tabModePelayananInformasiObat,tabModeLaporanMESO,tabModeTransferAntarRuang,tabModePengkajianRestrain,tabModeCatatanDokter,
+            tabModeLaporanOperasi,tabModeResumePasienRalan,tabModeResumePasienRanap,tabModeAwalKeperawatanInvasifNonBedah,tabModePenilaianAwalFungsiKognitifMoCAINA;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -349,67 +379,46 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         siapkanTabelIGDPrimer();
         siapkanTabelIGDSekunder();
-
         siapkanTabelAwalKeperawatanIGD();
         siapkanTabelAwalKeperawatanRalan();
-
         siapkanTabelAwalKeperawatanGigi();
         siapkanTabelAwalKeperawatanBayi();
-
         siapkanTabelAwalKeperawatanKandungan();
         siapkanTabelAwalKeperawatanPsikiatri();
-
         siapkanTabelAwalKeperawatanGeriatri();
         siapkanTabelAwalFisioterapi();
-
         siapkanTabelTerapiWicara();
         siapkanTabelTerapiOkupasi();
-
         siapkanTabelPsikologi();
         siapkanTabelPsikologiKlinis();
-
         siapkanTabelBayiBaruLahir();
         siapkanTabelAwalMedisIGD();
-
         siapkanTabelMedisIGDPsikiatri();
         siapkanTabelMCU();
-
         siapkanTabelMedisRalanUmum();
         siapkanTabelMedisRalanKandungan();
-
         siapkanTabelMedisRalanAnak();
         siapkanTabelMedisRalanTHT();
-
         siapkanTabelMedisRalanPsikiatrik();
         siapkanTabelMedisRalanPenyakitDalam();
-
         siapkanTabelMedisRalanMata();
         siapkanTabelMedisRalanNeurologi();
-
         siapkanTabelMedisRalanOrthopedi();
         siapkanTabelMedisRalanBedah();
-
         siapkanTabelMedisRalanBedahMulut();
         siapkanTabelMedisRalanGeriatri();
-
         siapkanTabelMedisRalanKulitKelamin();
         siapkanTabelMedisRalanParu();
-
         siapkanTabelMedisRalanJantung();
         siapkanTabelMedisRalanUrologi();
-
         siapkanTabelMedisRalanGigi();
         siapkanTabelMedisRalanRehabMedik();
-
         siapkanTabelLayananKFR();
         siapkanTabelLayananProgramKFR();
-
         siapkanTabelUjiFungsiKFR();
         siapkanTabelHemodialisa();
-
         siapkanTabelPemeriksaanRalan();
         siapkanTabelAwalKeperawatanRanap();
-
         siapkanTabelAwalKeperawatanKandunganRanap();
         siapkanTabelMedisRanapUmum();
         siapkanTabelMedisRanapKandungan();
@@ -572,6 +581,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelResumePasienRalan();
         siapkanTabelResumePasienRanap();
         siapkanTabelAwalKeperawatanInvasifNonBedah();
+        siapkanTabelPenilaianAwalFungsiKognitifMoCAINA();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -32219,6 +32229,341 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbAwalKeperawatanInvasifNonBedah.setDefaultRenderer(Object.class, new WarnaTable());
     }
 
+    private void siapkanTabelPenilaianAwalFungsiKognitifMoCAINA() {
+        tabModePenilaianAwalFungsiKognitifMoCAINA=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Pendidikan","Lama Sekolah","ID Observation Pendidikan","Bahasa","ID Observation Bahasa","Dominan Tangan","ID Observation Dominan Tangan",
+                "Informan","Hubungan Informan","ID Observation Informan","Diagnosis Stroke Iskemik","Diagnosis Stroke Hemoragik","Diagnosis Demensia","Diagnosis Lainnya","ID Observation Diagnosis Kerja/Rujukan","Onset & Perjalanan Keluhan","ID Observation Onset & Perjalanan Keluhan",
+                "Tanggal Kejadian Stroke","Fase Stroke","ID Observation Riwayat Stroke","Keluhan Lupa","Keluhan Sulit Perhatian","Keluhan Bingung/Orientasi","Keluhan Sulit Bicara","Keluhan Perubahan Perilaku","Keluhan Kognitif Lainnya","ID Observation Keluhan Kognitif",
+                "Faktor Nyeri","Faktor Lelah/Mengantuk","Faktor Delirium Akut","Faktor Gangguan Tidur","Faktor Depresi/Cemas","Faktor Obat Sedatif","ID Observation Faktor Yang Memengaruhi","Hambatan Afasia","Hambatan Disartria","Hambatan Hemiparesis/Kelemahan Tangan",
+                "Hambatan Gangguan Penglihatan/Pendengaran","ID Observation Hambatan Pemeriksaan","Catatan Kondisi","ID Observation Catatan Kondisi","Kesadaran","Keterangan Kesadaran","ID Observation Kesadaran","Kooperatif","ID Observation Kooperatif",
+                "Kontak","ID Observation Kontak","Komunikasi","Keterangan Komunikasi","ID Observation Komunikasi","Sensorik/Motorik","ID Observation Sensorik/Motorik","Keputusan Melakukan Tes","Alasan Keputusan Tes","ID Observation Keputusan Melakukan Tes",
+                "Skor Visuospasial/Eksekutif","Catatan Visuospasial/Eksekutif","ID Observation Skor Visuospasial/Eksekutif","Skor Penamaan","Catatan Penamaan","ID Observation Skor Penamaan","Skor Atensi","Catatan Atensi","ID Observation Skor Atensi",
+                "Skor Bahasa","Catatan Bahasa","ID Observation Skor Bahasa","Skor Abstraksi","Catatan Abstraksi","ID Observation Skor Abstraksi","Skor Memori Tertunda","Catatan Memori Tertunda","ID Observation Skor Memori Tertunda","Skor Orientasi",
+                "Catatan Orientasi","ID Observation Skor Orientasi","Total Skor Mentah","ID Observation Total Skor Mentah","Tambahan Pendidikan","ID Observation Tambahan Pendidikan","Skor Akhir","ID Observation Skor Akhir","Cut-off","Acuan Cut-off",
+                "Hasil Skrining","ID Observation Hasil Skrining","Ranah Memori Terganggu","Ranah Atensi Terganggu","Ranah Eksekutif Terganggu","Ranah Visuospasial Terganggu","Ranah Bahasa Terganggu","Ranah Orientasi Terganggu","Ranah Abstraksi Terganggu",
+                "ID Observation Ranah Yang Tampak Terganggu","Dampak Aktivitas Harian","Contoh Dampak","ID Observation Dampak Aktivitas Harian","Informasi Keluarga/Pendamping","ID Observation Informasi Keluarga/Pendamping","Interpretasi Pemeriksa",
+                "ID Observation Interpretasi Pemeriksa","Kesimpulan","ID Observation Kesimpulan","Rencana Evaluasi Dokter/Sp.N","Rencana Pemeriksaan Neuropsikologi","Rencana Rehabilitasi Kognitif","Rencana Evaluasi Penyebab Reversibel","Rencana Edukasi Keluarga",
+                "ID Observation Rencana Tindak Lanjut","Waktu Evaluasi Ulang","Alasan Evaluasi Ulang","ID Observation Evaluasi Ulang","Catatan/Instruksi","ID Observation Catatan/Instruksi","NIP","ID Observation Petugas","Kode Dokter","Dokter P.J.",
+                "ID Observation Dokter P.J.","ID Composition"
+            }){
+              @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
+        };
+        tbPenilaianAwalFungsiKognitifMoCAINA.setModel(tabModePenilaianAwalFungsiKognitifMoCAINA);
+        tbPenilaianAwalFungsiKognitifMoCAINA.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbPenilaianAwalFungsiKognitifMoCAINA.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 130; i++) {
+            TableColumn column = tbPenilaianAwalFungsiKognitifMoCAINA.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(180);
+            }else if(i==10){
+                column.setPreferredWidth(180);
+            }else if(i==11){
+                column.setPreferredWidth(215);
+            }else if(i==12){
+                column.setPreferredWidth(180);
+            }else if(i==13){
+                column.setPreferredWidth(215);
+            }else if(i==14){
+                column.setPreferredWidth(180);
+            }else if(i==15){
+                column.setPreferredWidth(215);
+            }else if(i==16){
+                column.setPreferredWidth(180);
+            }else if(i==17){
+                column.setPreferredWidth(180);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(180);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(215);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(215);
+            }else if(i==26){
+                column.setPreferredWidth(180);
+            }else if(i==27){
+                column.setPreferredWidth(180);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(180);
+            }else if(i==30){
+                column.setPreferredWidth(180);
+            }else if(i==31){
+                column.setPreferredWidth(180);
+            }else if(i==32){
+                column.setPreferredWidth(180);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(180);
+            }else if(i==35){
+                column.setPreferredWidth(215);
+            }else if(i==36){
+                column.setPreferredWidth(180);
+            }else if(i==37){
+                column.setPreferredWidth(180);
+            }else if(i==38){
+                column.setPreferredWidth(180);
+            }else if(i==39){
+                column.setPreferredWidth(180);
+            }else if(i==40){
+                column.setPreferredWidth(180);
+            }else if(i==41){
+                column.setPreferredWidth(180);
+            }else if(i==42){
+                column.setPreferredWidth(215);
+            }else if(i==43){
+                column.setPreferredWidth(180);
+            }else if(i==44){
+                column.setPreferredWidth(180);
+            }else if(i==45){
+                column.setPreferredWidth(180);
+            }else if(i==46){
+                column.setPreferredWidth(180);
+            }else if(i==47){
+                column.setPreferredWidth(215);
+            }else if(i==48){
+                column.setPreferredWidth(180);
+            }else if(i==49){
+                column.setPreferredWidth(215);
+            }else if(i==50){
+                column.setPreferredWidth(180);
+            }else if(i==51){
+                column.setPreferredWidth(180);
+            }else if(i==52){
+                column.setPreferredWidth(215);
+            }else if(i==53){
+                column.setPreferredWidth(180);
+            }else if(i==54){
+                column.setPreferredWidth(215);
+            }else if(i==55){
+                column.setPreferredWidth(180);
+            }else if(i==56){
+                column.setPreferredWidth(215);
+            }else if(i==57){
+                column.setPreferredWidth(180);
+            }else if(i==58){
+                column.setPreferredWidth(180);
+            }else if(i==59){
+                column.setPreferredWidth(215);
+            }else if(i==60){
+                column.setPreferredWidth(180);
+            }else if(i==61){
+                column.setPreferredWidth(215);
+            }else if(i==62){
+                column.setPreferredWidth(180);
+            }else if(i==63){
+                column.setPreferredWidth(180);
+            }else if(i==64){
+                column.setPreferredWidth(215);
+            }else if(i==65){
+                column.setPreferredWidth(180);
+            }else if(i==66){
+                column.setPreferredWidth(180);
+            }else if(i==67){
+                column.setPreferredWidth(215);
+            }else if(i==68){
+                column.setPreferredWidth(180);
+            }else if(i==69){
+                column.setPreferredWidth(180);
+            }else if(i==70){
+                column.setPreferredWidth(215);
+            }else if(i==71){
+                column.setPreferredWidth(180);
+            }else if(i==72){
+                column.setPreferredWidth(180);
+            }else if(i==73){
+                column.setPreferredWidth(215);
+            }else if(i==74){
+                column.setPreferredWidth(180);
+            }else if(i==75){
+                column.setPreferredWidth(180);
+            }else if(i==76){
+                column.setPreferredWidth(215);
+            }else if(i==77){
+                column.setPreferredWidth(180);
+            }else if(i==78){
+                column.setPreferredWidth(180);
+            }else if(i==79){
+                column.setPreferredWidth(215);
+            }else if(i==80){
+                column.setPreferredWidth(180);
+            }else if(i==81){
+                column.setPreferredWidth(180);
+            }else if(i==82){
+                column.setPreferredWidth(215);
+            }else if(i==83){
+                column.setPreferredWidth(180);
+            }else if(i==84){
+                column.setPreferredWidth(180);
+            }else if(i==85){
+                column.setPreferredWidth(215);
+            }else if(i==86){
+                column.setPreferredWidth(180);
+            }else if(i==87){
+                column.setPreferredWidth(215);
+            }else if(i==88){
+                column.setPreferredWidth(180);
+            }else if(i==89){
+                column.setPreferredWidth(215);
+            }else if(i==90){
+                column.setPreferredWidth(180);
+            }else if(i==91){
+                column.setPreferredWidth(215);
+            }else if(i==92){
+                column.setPreferredWidth(180);
+            }else if(i==93){
+                column.setPreferredWidth(180);
+            }else if(i==94){
+                column.setPreferredWidth(180);
+            }else if(i==95){
+                column.setPreferredWidth(215);
+            }else if(i==96){
+                column.setPreferredWidth(180);
+            }else if(i==97){
+                column.setPreferredWidth(180);
+            }else if(i==98){
+                column.setPreferredWidth(180);
+            }else if(i==99){
+                column.setPreferredWidth(180);
+            }else if(i==100){
+                column.setPreferredWidth(180);
+            }else if(i==101){
+                column.setPreferredWidth(180);
+            }else if(i==102){
+                column.setPreferredWidth(180);
+            }else if(i==103){
+                column.setPreferredWidth(215);
+            }else if(i==104){
+                column.setPreferredWidth(180);
+            }else if(i==105){
+                column.setPreferredWidth(180);
+            }else if(i==106){
+                column.setPreferredWidth(215);
+            }else if(i==107){
+                column.setPreferredWidth(180);
+            }else if(i==108){
+                column.setPreferredWidth(215);
+            }else if(i==109){
+                column.setPreferredWidth(180);
+            }else if(i==110){
+                column.setPreferredWidth(215);
+            }else if(i==111){
+                column.setPreferredWidth(180);
+            }else if(i==112){
+                column.setPreferredWidth(215);
+            }else if(i==113){
+                column.setPreferredWidth(180);
+            }else if(i==114){
+                column.setPreferredWidth(180);
+            }else if(i==115){
+                column.setPreferredWidth(180);
+            }else if(i==116){
+                column.setPreferredWidth(180);
+            }else if(i==117){
+                column.setPreferredWidth(180);
+            }else if(i==118){
+                column.setPreferredWidth(215);
+            }else if(i==119){
+                column.setPreferredWidth(180);
+            }else if(i==120){
+                column.setPreferredWidth(180);
+            }else if(i==121){
+                column.setPreferredWidth(215);
+            }else if(i==122){
+                column.setPreferredWidth(180);
+            }else if(i==123){
+                column.setPreferredWidth(215);
+            }else if(i==124){
+                column.setPreferredWidth(180);
+            }else if(i==125){
+                column.setPreferredWidth(215);
+            }else if(i==126){
+                column.setPreferredWidth(180);
+            }else if(i==127){
+                column.setPreferredWidth(180);
+            }else if(i==128){
+                column.setPreferredWidth(215);
+            }else if(i==129){
+                column.setPreferredWidth(215);
+            }
+        }
+        tbPenilaianAwalFungsiKognitifMoCAINA.setDefaultRenderer(Object.class, new WarnaTable());
+    }
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -32916,6 +33261,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalAwalKeperawatanInvasifNonBedah = new widget.InternalFrame();
         ScrollAwalKeperawatanInvasifNonBedah = new widget.ScrollPane();
         tbAwalKeperawatanInvasifNonBedah = new widget.Table();
+        internalPenilaianAwalFungsiKognitifMoCAINA = new widget.InternalFrame();
+        ScrollPenilaianAwalFungsiKognitifMoCAINA = new widget.ScrollPane();
+        tbPenilaianAwalFungsiKognitifMoCAINA = new widget.Table();
         PanelAccorLaporanMESO = new widget.PanelBiasa();
         ChkAccorLaporanMESO = new widget.CekBox();
         ScrollHTMLLaporanMESO = new widget.ScrollPane();
@@ -37099,6 +37447,22 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Pengkajian Awal Keperawatan Invasif Non Bedah", internalAwalKeperawatanInvasifNonBedah);
 
+        internalPenilaianAwalFungsiKognitifMoCAINA.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalPenilaianAwalFungsiKognitifMoCAINA.setName("internalPenilaianAwalFungsiKognitifMoCAINA"); // NOI18N
+        internalPenilaianAwalFungsiKognitifMoCAINA.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollPenilaianAwalFungsiKognitifMoCAINA.setComponentPopupMenu(jPopupMenu1);
+        ScrollPenilaianAwalFungsiKognitifMoCAINA.setName("ScrollPenilaianAwalFungsiKognitifMoCAINA"); // NOI18N
+        ScrollPenilaianAwalFungsiKognitifMoCAINA.setOpaque(true);
+
+        tbPenilaianAwalFungsiKognitifMoCAINA.setComponentPopupMenu(jPopupMenu1);
+        tbPenilaianAwalFungsiKognitifMoCAINA.setName("tbPenilaianAwalFungsiKognitifMoCAINA"); // NOI18N
+        ScrollPenilaianAwalFungsiKognitifMoCAINA.setViewportView(tbPenilaianAwalFungsiKognitifMoCAINA);
+
+        internalPenilaianAwalFungsiKognitifMoCAINA.add(ScrollPenilaianAwalFungsiKognitifMoCAINA, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Pengkajian Awal Fungsi Kognitif MoCA-INA", internalPenilaianAwalFungsiKognitifMoCAINA);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -38141,6 +38505,11 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="PENGKAJIAN AWAL KEPERAWATAN INVASIF NON BEDAH";
                 namaFile="DataSatuSehatCompositionRMEPengkajianAwalKeperawatanInvasifNonBedah";
                 break;
+            case 204:
+                tabel=tbPenilaianAwalFungsiKognitifMoCAINA;
+                judul="PENGKAJIAN AWAL FUNGSI KOGNITIF MoCA-INA";
+                namaFile="DataSatuSehatCompositionRMEPengkajianAwalFungsiKognitifMoCAINA";
+                break;
             default:
                 break;
         }
@@ -38711,6 +39080,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimResumePasienRanap();
         }else if(TabRawat.getSelectedIndex()==203){
             KirimAwalKeperawatanInvasifNonBedah();
+        }else if(TabRawat.getSelectedIndex()==204){
+            KirimPenilaianAwalFungsiKognitifMoCAINA();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -39531,6 +39902,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 203:
                 for(i=0;i<tbAwalKeperawatanInvasifNonBedah.getRowCount();i++){
                     tbAwalKeperawatanInvasifNonBedah.setValueAt(true,i,0);
+                }   break;
+            case 204:
+                for(i=0;i<tbPenilaianAwalFungsiKognitifMoCAINA.getRowCount();i++){
+                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -40355,6 +40730,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbAwalKeperawatanInvasifNonBedah.getRowCount();i++){
                     tbAwalKeperawatanInvasifNonBedah.setValueAt(false,i,0);
                 }   break;
+            case 204:
+                for(i=0;i<tbPenilaianAwalFungsiKognitifMoCAINA.getRowCount();i++){
+                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -40989,6 +41368,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 203:
                 runBackground(() ->tampilAwalKeperawatanInvasifNonBedah());
                 break;
+            case 204:
+                runBackground(() ->tampilPenilaianAwalFungsiKognitifMoCAINA());
+                break;
             default:
                 break;
         }
@@ -41498,6 +41880,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateResumePasienRanap();
         }else if(TabRawat.getSelectedIndex()==203){
             UpdateAwalKeperawatanInvasifNonBedah();
+        }else if(TabRawat.getSelectedIndex()==204){
+            UpdatePenilaianAwalFungsiKognitifMoCAINA();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -42044,6 +42428,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollResumePasienRalan;
     private widget.ScrollPane ScrollResumePasienRanap;
     private widget.ScrollPane ScrollAwalKeperawatanInvasifNonBedah;
+    private widget.ScrollPane ScrollPenilaianAwalFungsiKognitifMoCAINA;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhAnak;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhDewasa;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhGeriatri;
@@ -42250,6 +42635,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalResumePasienRalan;
     private widget.InternalFrame internalResumePasienRanap;
     private widget.InternalFrame internalAwalKeperawatanInvasifNonBedah;
+    private widget.InternalFrame internalPenilaianAwalFungsiKognitifMoCAINA;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhAnak;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhDewasa;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhGeriatri;
@@ -42466,6 +42852,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbResumePasienRalan;
     private widget.Table tbResumePasienRanap;
     private widget.Table tbAwalKeperawatanInvasifNonBedah;
+    private widget.Table tbPenilaianAwalFungsiKognitifMoCAINA;
     private widget.Table tbPenilaianLanjutanResikoJatuhAnak;
     private widget.Table tbPenilaianLanjutanResikoJatuhDewasa;
     private widget.Table tbPenilaianLanjutanResikoJatuhGeriatri;
@@ -57344,6 +57731,116 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notifikasi Pengkajian Awal Medis Rawat Inap Umum : "+e);
         }
         LCount.setText(""+tabModeAwalKeperawatanInvasifNonBedah.getRowCount());
+    }
+
+    private void tampilPenilaianAwalFungsiKognitifMoCAINA() {
+        Valid.tabelKosong(tabModePenilaianAwalFungsiKognitifMoCAINA);
+        try{
+            ps=koneksi.prepareStatement(
+               "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,pegawai.no_ktp as ktppraktisi,penilaian_awal_fungsi_kognitif_moca_ina.tanggal,"+
+               "pasien.pnd,penilaian_awal_fungsi_kognitif_moca_ina.lama_sekolah,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_pendidikan,bahasa_pasien.nama_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_bahasa,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.dominan_tangan,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_dominan_tangan,penilaian_awal_fungsi_kognitif_moca_ina.informan,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.hubungan_informan,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_informan,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_iskemik,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_stroke_hemoragik,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_demensia,penilaian_awal_fungsi_kognitif_moca_ina.diagnosis_lainnya,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.id_observation_diagnosis,penilaian_awal_fungsi_kognitif_moca_ina.onset_perjalanan_keluhan,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_onset,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.tanggal_kejadian_stroke,penilaian_awal_fungsi_kognitif_moca_ina.fase_stroke,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_stroke,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.keluhan_lupa,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_perhatian,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_bingung_orientasi,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.keluhan_sulit_bicara,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_perubahan_perilaku,penilaian_awal_fungsi_kognitif_moca_ina.keluhan_kognitif_lainnya,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.id_observation_keluhan,penilaian_awal_fungsi_kognitif_moca_ina.faktor_nyeri,penilaian_awal_fungsi_kognitif_moca_ina.faktor_lelah_mengantuk,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.faktor_delirium_akut,penilaian_awal_fungsi_kognitif_moca_ina.faktor_gangguan_tidur,penilaian_awal_fungsi_kognitif_moca_ina.faktor_depresi_cemas,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.faktor_obat_sedatif,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_faktor,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_afasia,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.hambatan_disartria,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_hemiparesis,penilaian_awal_fungsi_kognitif_moca_ina.hambatan_gangguan_penglihatan_pendengaran,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.id_observation_hambatan,penilaian_awal_fungsi_kognitif_moca_ina.catatan_kondisi,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_catatan_kondisi,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.kesadaran,penilaian_awal_fungsi_kognitif_moca_ina.keterangan_kesadaran,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_kesadaran,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.kooperatif,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_kooperatif,penilaian_awal_fungsi_kognitif_moca_ina.kontak,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_kontak,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.komunikasi,penilaian_awal_fungsi_kognitif_moca_ina.keterangan_komunikasi,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_komunikasi,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.sensorik_motorik,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_sensorik_motorik,penilaian_awal_fungsi_kognitif_moca_ina.keputusan_tes,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.alasan_keputusan_tes,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_keputusan_tes,penilaian_awal_fungsi_kognitif_moca_ina.skor_visuospasial_eksekutif,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.catatan_visuospasial_eksekutif,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_skor_visuospasial_eksekutif,penilaian_awal_fungsi_kognitif_moca_ina.skor_penamaan,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.catatan_penamaan,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_skor_penamaan,penilaian_awal_fungsi_kognitif_moca_ina.skor_atensi,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.catatan_atensi,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_skor_atensi,penilaian_awal_fungsi_kognitif_moca_ina.skor_bahasa,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.catatan_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_skor_bahasa,penilaian_awal_fungsi_kognitif_moca_ina.skor_abstraksi,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.catatan_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_skor_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.skor_memori_tertunda,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.catatan_memori_tertunda,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_skor_memori_tertunda,penilaian_awal_fungsi_kognitif_moca_ina.skor_orientasi,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.catatan_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_skor_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.total_skor_mentah,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.id_observation_total_skor_mentah,penilaian_awal_fungsi_kognitif_moca_ina.tambahan_pendidikan,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_tambahan_pendidikan,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.skor_akhir,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_skor_akhir,penilaian_awal_fungsi_kognitif_moca_ina.cut_off,penilaian_awal_fungsi_kognitif_moca_ina.acuan_cut_off,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.hasil_skrining,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_hasil_skrining,penilaian_awal_fungsi_kognitif_moca_ina.ranah_memori,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.ranah_atensi,penilaian_awal_fungsi_kognitif_moca_ina.ranah_eksekutif,penilaian_awal_fungsi_kognitif_moca_ina.ranah_visuospasial,penilaian_awal_fungsi_kognitif_moca_ina.ranah_bahasa,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.ranah_orientasi,penilaian_awal_fungsi_kognitif_moca_ina.ranah_abstraksi,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_ranah,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.dampak_aktivitas_harian,penilaian_awal_fungsi_kognitif_moca_ina.contoh_dampak,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_dampak,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.informasi_keluarga,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_informasi_keluarga,penilaian_awal_fungsi_kognitif_moca_ina.interpretasi_pemeriksa,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.id_observation_interpretasi,penilaian_awal_fungsi_kognitif_moca_ina.kesimpulan,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_kesimpulan,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.rencana_evaluasi_dokter,penilaian_awal_fungsi_kognitif_moca_ina.rencana_pemeriksaan_neuropsikologi,penilaian_awal_fungsi_kognitif_moca_ina.rencana_rehabilitasi_kognitif,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.rencana_evaluasi_penyebab_reversibel,penilaian_awal_fungsi_kognitif_moca_ina.rencana_edukasi_keluarga,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_rencana,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.waktu_evaluasi_ulang,penilaian_awal_fungsi_kognitif_moca_ina.alasan_evaluasi_ulang,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_evaluasi_ulang,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.catatan_instruksi,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_catatan_instruksi,penilaian_awal_fungsi_kognitif_moca_ina.nip,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.id_observation_petugas,penilaian_awal_fungsi_kognitif_moca_ina.kd_dokter,dokter.nm_dokter,penilaian_awal_fungsi_kognitif_moca_ina.id_observation_dokter,"+
+               "penilaian_awal_fungsi_kognitif_moca_ina.id_composition "+
+               "from reg_periksa inner join penilaian_awal_fungsi_kognitif_moca_ina on reg_periksa.no_rawat=penilaian_awal_fungsi_kognitif_moca_ina.no_rawat inner join pegawai on penilaian_awal_fungsi_kognitif_moca_ina.nip=pegawai.nik "+
+               "inner join dokter on penilaian_awal_fungsi_kognitif_moca_ina.kd_dokter=dokter.kd_dokter inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
+               "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat where penilaian_awal_fungsi_kognitif_moca_ina.tanggal between ? and ? "+
+               (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?)")
+            );
+            try {
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
+                if(!TCari.getText().equals("")){
+                    ps.setString(3,"%"+TCari.getText()+"%");
+                    ps.setString(4,"%"+TCari.getText()+"%");
+                    ps.setString(5,"%"+TCari.getText()+"%");
+                    ps.setString(6,"%"+TCari.getText()+"%");
+                    ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabModePenilaianAwalFungsiKognitifMoCAINA.addRow(new Object[]{
+                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),
+                        rs.getString("ktppraktisi"),rs.getString("tanggal"),rs.getString("pnd"),rs.getString("lama_sekolah"),rs.getString("id_observation_pendidikan"),rs.getString("nama_bahasa"),
+                        rs.getString("id_observation_bahasa"),rs.getString("dominan_tangan"),rs.getString("id_observation_dominan_tangan"),rs.getString("informan"),rs.getString("hubungan_informan"),
+                        rs.getString("id_observation_informan"),rs.getString("diagnosis_stroke_iskemik"),rs.getString("diagnosis_stroke_hemoragik"),rs.getString("diagnosis_demensia"),
+                        rs.getString("diagnosis_lainnya"),rs.getString("id_observation_diagnosis"),rs.getString("onset_perjalanan_keluhan"),rs.getString("id_observation_onset"),
+                        rs.getString("tanggal_kejadian_stroke"),rs.getString("fase_stroke"),rs.getString("id_observation_stroke"),rs.getString("keluhan_lupa"),rs.getString("keluhan_sulit_perhatian"),
+                        rs.getString("keluhan_bingung_orientasi"),rs.getString("keluhan_sulit_bicara"),rs.getString("keluhan_perubahan_perilaku"),rs.getString("keluhan_kognitif_lainnya"),
+                        rs.getString("id_observation_keluhan"),rs.getString("faktor_nyeri"),rs.getString("faktor_lelah_mengantuk"),rs.getString("faktor_delirium_akut"),rs.getString("faktor_gangguan_tidur"),
+                        rs.getString("faktor_depresi_cemas"),rs.getString("faktor_obat_sedatif"),rs.getString("id_observation_faktor"),rs.getString("hambatan_afasia"),rs.getString("hambatan_disartria"),
+                        rs.getString("hambatan_hemiparesis"),rs.getString("hambatan_gangguan_penglihatan_pendengaran"),rs.getString("id_observation_hambatan"),rs.getString("catatan_kondisi"),
+                        rs.getString("id_observation_catatan_kondisi"),rs.getString("kesadaran"),rs.getString("keterangan_kesadaran"),rs.getString("id_observation_kesadaran"),rs.getString("kooperatif"),
+                        rs.getString("id_observation_kooperatif"),rs.getString("kontak"),rs.getString("id_observation_kontak"),rs.getString("komunikasi"),rs.getString("keterangan_komunikasi"),
+                        rs.getString("id_observation_komunikasi"),rs.getString("sensorik_motorik"),rs.getString("id_observation_sensorik_motorik"),rs.getString("keputusan_tes"),
+                        rs.getString("alasan_keputusan_tes"),rs.getString("id_observation_keputusan_tes"),rs.getString("skor_visuospasial_eksekutif"),rs.getString("catatan_visuospasial_eksekutif"),
+                        rs.getString("id_observation_skor_visuospasial_eksekutif"),rs.getString("skor_penamaan"),rs.getString("catatan_penamaan"),rs.getString("id_observation_skor_penamaan"),
+                        rs.getString("skor_atensi"),rs.getString("catatan_atensi"),rs.getString("id_observation_skor_atensi"),rs.getString("skor_bahasa"),rs.getString("catatan_bahasa"),
+                        rs.getString("id_observation_skor_bahasa"),rs.getString("skor_abstraksi"),rs.getString("catatan_abstraksi"),rs.getString("id_observation_skor_abstraksi"),
+                        rs.getString("skor_memori_tertunda"),rs.getString("catatan_memori_tertunda"),rs.getString("id_observation_skor_memori_tertunda"),rs.getString("skor_orientasi"),
+                        rs.getString("catatan_orientasi"),rs.getString("id_observation_skor_orientasi"),rs.getString("total_skor_mentah"),rs.getString("id_observation_total_skor_mentah"),
+                        rs.getString("tambahan_pendidikan"),rs.getString("id_observation_tambahan_pendidikan"),rs.getString("skor_akhir"),rs.getString("id_observation_skor_akhir"),
+                        rs.getString("cut_off"),rs.getString("acuan_cut_off"),rs.getString("hasil_skrining"),rs.getString("id_observation_hasil_skrining"),rs.getString("ranah_memori"),
+                        rs.getString("ranah_atensi"),rs.getString("ranah_eksekutif"),rs.getString("ranah_visuospasial"),rs.getString("ranah_bahasa"),rs.getString("ranah_orientasi"),
+                        rs.getString("ranah_abstraksi"),rs.getString("id_observation_ranah"),rs.getString("dampak_aktivitas_harian"),rs.getString("contoh_dampak"),rs.getString("id_observation_dampak"),
+                        rs.getString("informasi_keluarga"),rs.getString("id_observation_informasi_keluarga"),rs.getString("interpretasi_pemeriksa"),rs.getString("id_observation_interpretasi"),
+                        rs.getString("kesimpulan"),rs.getString("id_observation_kesimpulan"),rs.getString("rencana_evaluasi_dokter"),rs.getString("rencana_pemeriksaan_neuropsikologi"),
+                        rs.getString("rencana_rehabilitasi_kognitif"),rs.getString("rencana_evaluasi_penyebab_reversibel"),rs.getString("rencana_edukasi_keluarga"),rs.getString("id_observation_rencana"),
+                        rs.getString("waktu_evaluasi_ulang"),rs.getString("alasan_evaluasi_ulang"),rs.getString("id_observation_evaluasi_ulang"),rs.getString("catatan_instruksi"),
+                        rs.getString("id_observation_catatan_instruksi"),rs.getString("nip"),rs.getString("id_observation_petugas"),rs.getString("kd_dokter"),rs.getString("nm_dokter"),
+                        rs.getString("id_observation_dokter"),rs.getString("id_composition")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Pengkajian Awal Fungsi Kognitif MoCA-INA : "+e);
+        }
+        LCount.setText(""+tabModePenilaianAwalFungsiKognitifMoCAINA.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -519516,6 +520013,4848 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
                     masalahbuilder=null;
                     rencanabuilder=null;
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void KirimPenilaianAwalFungsiKognitifMoCAINA() {
+        for(i=0;i<tbPenilaianAwalFungsiKognitifMoCAINA.getRowCount();i++){
+            if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,0).toString().equals("true")&&(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,4).toString().equals(""))&&(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,4).toString());
+
+                    //Pendidikan
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"82589-3\"," +
+                                                    "\"display\": \"Highest level of education\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Pendidikan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Pendidikan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,9).toString()+"; Lama Sekolah : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,10).toString()+" Tahun").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_pendidikan=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,11);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pendidikan : "+e);
+                        }
+                    }
+
+                    //Bahasa
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,13).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"54899-0\"," +
+                                                    "\"display\": \"Preferred language\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Bahasa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Bahasa Sehari-hari : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,12).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_bahasa=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,13);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Bahasa : "+e);
+                        }
+                    }
+
+                    //Dominan Tangan
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,15).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"57427004\"," +
+                                                    "\"display\": \"Handedness\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Dominan Tangan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Dominan Tangan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,14).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_dominan_tangan=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,15);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dominan Tangan : "+e);
+                        }
+                    }
+
+                    //Informan
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8674-4\"," +
+                                                    "\"display\": \"History source\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Informan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Informan/Pendamping : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,16).toString()+"; Hubungan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,17).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_informan=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,18);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Informan : "+e);
+                        }
+                    }
+
+                    //Diagnosis Kerja/Rujukan
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29308-4\"," +
+                                                    "\"display\": \"Diagnosis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Diagnosis Kerja/Rujukan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Stroke Iskemik : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,19).toString()+"; Stroke Hemoragik : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,20).toString()+"; Demensia : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,21).toString()+"; Lain-lain : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_diagnosis=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,23);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosis Kerja/Rujukan : "+e);
+                        }
+                    }
+
+                    //Onset & Perjalanan Keluhan
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10164-2\"," +
+                                                    "\"display\": \"History of Present illness Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Onset & Perjalanan Keluhan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Onset & Perjalanan Keluhan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,24).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_onset=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,25);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Onset & Perjalanan Keluhan : "+e);
+                        }
+                    }
+
+                    //Riwayat Stroke
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11348-0\"," +
+                                                    "\"display\": \"History of Past illness note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Riwayat Stroke\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Tanggal Kejadian Stroke : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,26).toString()+"; Fase Stroke : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,27).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_stroke=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,28);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Stroke : "+e);
+                        }
+                    }
+
+                    //Keluhan Kognitif
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10154-3\"," +
+                                                    "\"display\": \"Chief complaint Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Keluhan Kognitif\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Lupa : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,29).toString()+"; Sulit Perhatian : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,30).toString()+"; Bingung/Orientasi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,31).toString()+"; Sulit Bicara : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,32).toString()+"; Perubahan Perilaku : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,33).toString()+"; Lain-lain : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_keluhan=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,35);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keluhan Kognitif : "+e);
+                        }
+                    }
+
+                    //Faktor Yang Memengaruhi
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,42).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Faktor Yang Memengaruhi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Nyeri : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,36).toString()+"; Lelah/Mengantuk : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,37).toString()+"; Delirium Akut : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,38).toString()+"; Gangguan Tidur : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,39).toString()+"; Depresi/Cemas : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,40).toString()+"; Obat Sedatif : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,41).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_faktor=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,42);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Yang Memengaruhi : "+e);
+                        }
+                    }
+
+                    //Hambatan Pemeriksaan
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,47).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10202-0\"," +
+                                                    "\"display\": \"Physical findings of Nervous system Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Hambatan Pemeriksaan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Afasia : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,43).toString()+"; Disartria : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,44).toString()+"; Hemiparesis/Kelemahan Tangan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,45).toString()+"; Gangguan Penglihatan/Pendengaran : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,46).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_hambatan=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,47);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hambatan Pemeriksaan : "+e);
+                        }
+                    }
+
+                    //Catatan Kondisi
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,49).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10210-3\"," +
+                                                    "\"display\": \"Physical findings of General status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Catatan Kondisi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Catatan Kondisi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,48).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_catatan_kondisi=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,49);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Catatan Kondisi : "+e);
+                        }
+                    }
+
+                    //Kesadaran
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,52).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Kesadaran\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kesadaran : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,50).toString()+"; Keterangan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,51).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_kesadaran=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,52);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesadaran : "+e);
+                        }
+                    }
+
+                    //Kooperatif
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,54).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"225598002\"," +
+                                                    "\"display\": \"Interaction with others\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Kooperatif\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kooperatif : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,53).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_kooperatif=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,54);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kooperatif : "+e);
+                        }
+                    }
+
+                    //Kontak
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,56).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"400968009\"," +
+                                                    "\"display\": \"Maintains good eye contact\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Kontak\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kontak : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,55).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_kontak=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,56);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontak : "+e);
+                        }
+                    }
+
+                    //Komunikasi
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,59).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"106132005\"," +
+                                                    "\"display\": \"Speech finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Komunikasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Komunikasi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,57).toString()+"; Keterangan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,58).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_komunikasi=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,59);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Komunikasi : "+e);
+                        }
+                    }
+
+                    //Sensorik/Motorik
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,61).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10209-5\"," +
+                                                    "\"display\": \"Physical findings of Neurologic balance and Coordination Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Sensorik/Motorik\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Sensorik/Motorik : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,60).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_sensorik_motorik=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,61);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Sensorik/Motorik : "+e);
+                        }
+                    }
+
+                    //Keputusan Melakukan Tes
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,64).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29554-3\"," +
+                                                    "\"display\": \"Procedure Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Keputusan Melakukan Tes\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Keputusan Melakukan Tes : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,62).toString()+"; Alasan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,63).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_keputusan_tes=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,64);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keputusan Melakukan Tes : "+e);
+                        }
+                    }
+
+                    //Skor Visuospasial/Eksekutif
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,67).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Visuospasial/Eksekutif\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,65).toString()+"/5; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,66).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_skor_visuospasial_eksekutif=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,67);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Visuospasial/Eksekutif : "+e);
+                        }
+                    }
+
+                    //Skor Penamaan
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,70).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Penamaan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,68).toString()+"/3; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,69).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_skor_penamaan=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,70);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Penamaan : "+e);
+                        }
+                    }
+
+                    //Skor Atensi
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,73).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Atensi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,71).toString()+"/6; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,72).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_skor_atensi=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,73);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Atensi : "+e);
+                        }
+                    }
+
+                    //Skor Bahasa
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,76).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Bahasa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,74).toString()+"/3; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,75).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_skor_bahasa=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,76);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Bahasa : "+e);
+                        }
+                    }
+
+                    //Skor Abstraksi
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,79).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Abstraksi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,77).toString()+"/2; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,78).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_skor_abstraksi=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,79);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Abstraksi : "+e);
+                        }
+                    }
+
+                    //Skor Memori Tertunda
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,82).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Memori Tertunda\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,80).toString()+"/5; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,81).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_skor_memori_tertunda=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,82);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Memori Tertunda : "+e);
+                        }
+                    }
+
+                    //Skor Orientasi
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,85).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Orientasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,83).toString()+"/6; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,84).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_skor_orientasi=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,85);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Orientasi : "+e);
+                        }
+                    }
+
+                    //Total Skor Mentah
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,87).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Total Skor Mentah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,86).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_total_skor_mentah=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,87);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor Mentah : "+e);
+                        }
+                    }
+
+                    //Tambahan Pendidikan
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,89).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Tambahan Pendidikan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,88).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_tambahan_pendidikan=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,89);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tambahan Pendidikan : "+e);
+                        }
+                    }
+
+                    //Skor Akhir
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,91).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72172-0\"," +
+                                                    "\"display\": \"Total score [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Akhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,90).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_skor_akhir=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,91);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Akhir : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,95).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75275-8\"," +
+                                                    "\"display\": \"Cognitive function [Interpretation]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Cut-off : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,92).toString()+"; Acuan Cut-off : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,93).toString()+"; Hasil Skrining : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,94).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_hasil_skrining=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,95);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Ranah Yang Tampak Terganggu
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,103).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"48767-8\"," +
+                                                    "\"display\": \"Annotation comment [Interpretation] Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Ranah Yang Tampak Terganggu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Memori : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,96).toString()+"; Atensi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,97).toString()+"; Eksekutif : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,98).toString()+"; Visuospasial : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,99).toString()+"; Bahasa : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,100).toString()+"; Orientasi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,101).toString()+"; Abstraksi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,102).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_ranah=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,103);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Ranah Yang Tampak Terganggu : "+e);
+                        }
+                    }
+
+                    //Dampak Aktivitas Harian
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,106).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"129025006\"," +
+                                                    "\"display\": \"Activity of daily living\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Dampak Aktivitas Harian\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Dampak Aktivitas Harian : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,104).toString()+"; Contoh : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,105).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_dampak=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,106);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dampak Aktivitas Harian : "+e);
+                        }
+                    }
+
+                    //Informasi Keluarga/Pendamping
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,108).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11329-0\"," +
+                                                    "\"display\": \"History general Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Informasi Keluarga/Pendamping\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Informasi Keluarga/Pendamping : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,107).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_informasi_keluarga=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,108);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Informasi Keluarga/Pendamping : "+e);
+                        }
+                    }
+
+                    //Interpretasi Pemeriksa
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,110).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"51848-0\"," +
+                                                    "\"display\": \"Evaluation Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Interpretasi Pemeriksa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Interpretasi Pemeriksa : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,109).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_interpretasi=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,110);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Interpretasi Pemeriksa : "+e);
+                        }
+                    }
+
+                    //Kesimpulan
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,112).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11450-4\"," +
+                                                    "\"display\": \"Problem list - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Kesimpulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kesimpulan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,111).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_kesimpulan=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,112);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan : "+e);
+                        }
+                    }
+
+                    //Rencana Tindak Lanjut
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,118).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"18776-5\"," +
+                                                    "\"display\": \"Plan of Care Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Rencana Tindak Lanjut\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Evaluasi Dokter/Sp.N : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,113).toString()+"; Pemeriksaan Neuropsikologi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,114).toString()+"; Rehabilitasi Kognitif : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,115).toString()+"; Evaluasi Penyebab Reversibel : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,116).toString()+"; Edukasi Keluarga : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,117).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_rencana=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,118);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rencana Tindak Lanjut : "+e);
+                        }
+                    }
+
+                    //Evaluasi Ulang
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,121).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"390906007\"," +
+                                                    "\"display\": \"Follow-up encounter\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Evaluasi Ulang\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Waktu Evaluasi Ulang : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,119).toString()+"; Alasan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,120).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_evaluasi_ulang=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,121);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Evaluasi Ulang : "+e);
+                        }
+                    }
+
+                    //Catatan/Instruksi
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,123).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Catatan/Instruksi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Catatan/Instruksi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,122).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_catatan_instruksi=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,123);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Catatan/Instruksi : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,125).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Petugas : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,124).toString()+" "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,6).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_petugas=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,125);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Dokter P.J.
+                    if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,128).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"158965000\"," +
+                                                    "\"display\": \"Medical practitioner\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Dokter P.J.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Dokter P.J. : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,126).toString()+" "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,127).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation", HttpMethod.POST, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_observation_dokter=?",2,new String[]{
+                                        response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                    })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(), i,128);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dokter P.J. : "+e);
+                        }
+                    }
+
+                    //Composition Pengkajian Awal Fungsi Kognitif MoCA-INA
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,11).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,13).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,15).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,18).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,23).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,25).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,28).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,35).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,42).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,47).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,49).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,52).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,54).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,56).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,59).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,61).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,64).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,67).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,70).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,73).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,76).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,79).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,82).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,85).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,87).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,89).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,91).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,95).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,103).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,106).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,108).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,110).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,112).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,118).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,121).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,123).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,125).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,128).toString().equals("")&&tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,129).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"I. Identitas dan Pengkajian Awal\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,13).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,15).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,18).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"II. Konteks Klinis / Kondisi Saat Pemeriksaan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,25).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,28).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,35).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,42).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,47).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,49).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"III. Observasi Klinis Sebelum Tes\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,52).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,54).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,56).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,59).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,61).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,64).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"IV. Skor Per Domain MoCA-INA\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,67).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,70).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,73).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,76).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,79).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,82).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,85).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,87).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"V. Penyesuaian Skor dan Hasil\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,89).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,91).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,95).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"VI. Interpretasi Klinis\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,103).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,106).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,108).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,110).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"VII. Kesimpulan dan Rencana Tindak Lanjut\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,112).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,118).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,121).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,123).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,125).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,128).toString()+"\"}" +
+                                                "]" +
+                                            "}" +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition",HttpMethod.POST,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            root = mapper.readTree(json);
+                            response = root.path("id");
+                            if(!response.asText().equals("")){
+                                if(Sequel.mengedittf("penilaian_awal_fungsi_kognitif_moca_ina","no_rawat=?","id_composition=?",2,new String[]{
+                                    response.asText(),tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,1).toString()
+                                })==true){
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(response.asText(),i,129);
+                                    tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(false,i,0);
+                                }
+                            }
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pengkajian Awal Fungsi Kognitif MoCA-INA : "+e);
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                }
+            }
+        }
+    }
+
+    private void UpdatePenilaianAwalFungsiKognitifMoCAINA() {
+        for(i=0;i<tbPenilaianAwalFungsiKognitifMoCAINA.getRowCount();i++){
+            if(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,0).toString().equals("true")&&(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,4).toString().equals(""))&&(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,7).toString().equals(""))){
+                try {
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,4).toString());
+
+                    //Pendidikan
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,11).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,11).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"82589-3\"," +
+                                                    "\"display\": \"Highest level of education\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Pendidikan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Pendidikan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,9).toString()+"; Lama Sekolah : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,10).toString()+" Tahun").replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,11).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Pendidikan : "+e);
+                        }
+                    }
+
+                    //Bahasa
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,13).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,13).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"54899-0\"," +
+                                                    "\"display\": \"Preferred language\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Bahasa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Bahasa Sehari-hari : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,12).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,13).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,13).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Bahasa : "+e);
+                        }
+                    }
+
+                    //Dominan Tangan
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,15).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,15).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"57427004\"," +
+                                                    "\"display\": \"Handedness\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Dominan Tangan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Dominan Tangan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,14).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,15).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,15).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dominan Tangan : "+e);
+                        }
+                    }
+
+                    //Informan
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,18).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,18).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"8674-4\"," +
+                                                    "\"display\": \"History source\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Informan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Informan/Pendamping : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,16).toString()+"; Hubungan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,17).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,18).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Informan : "+e);
+                        }
+                    }
+
+                    //Diagnosis Kerja/Rujukan
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,23).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,23).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29308-4\"," +
+                                                    "\"display\": \"Diagnosis\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Diagnosis Kerja/Rujukan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Stroke Iskemik : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,19).toString()+"; Stroke Hemoragik : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,20).toString()+"; Demensia : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,21).toString()+"; Lain-lain : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,22).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,23).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,23).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Diagnosis Kerja/Rujukan : "+e);
+                        }
+                    }
+
+                    //Onset & Perjalanan Keluhan
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,25).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,25).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10164-2\"," +
+                                                    "\"display\": \"History of Present illness Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Onset & Perjalanan Keluhan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Onset & Perjalanan Keluhan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,24).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,25).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,25).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Onset & Perjalanan Keluhan : "+e);
+                        }
+                    }
+
+                    //Riwayat Stroke
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,28).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,28).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11348-0\"," +
+                                                    "\"display\": \"History of Past illness note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Riwayat Stroke\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Tanggal Kejadian Stroke : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,26).toString()+"; Fase Stroke : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,27).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,28).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,28).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Riwayat Stroke : "+e);
+                        }
+                    }
+
+                    //Keluhan Kognitif
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,35).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,35).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10154-3\"," +
+                                                    "\"display\": \"Chief complaint Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Keluhan Kognitif\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Lupa : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,29).toString()+"; Sulit Perhatian : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,30).toString()+"; Bingung/Orientasi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,31).toString()+"; Sulit Bicara : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,32).toString()+"; Perubahan Perilaku : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,33).toString()+"; Lain-lain : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,34).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,35).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,35).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keluhan Kognitif : "+e);
+                        }
+                    }
+
+                    //Faktor Yang Memengaruhi
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,42).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,42).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75321-0\"," +
+                                                    "\"display\": \"Clinical finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Faktor Yang Memengaruhi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Nyeri : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,36).toString()+"; Lelah/Mengantuk : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,37).toString()+"; Delirium Akut : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,38).toString()+"; Gangguan Tidur : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,39).toString()+"; Depresi/Cemas : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,40).toString()+"; Obat Sedatif : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,41).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,42).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,42).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Faktor Yang Memengaruhi : "+e);
+                        }
+                    }
+
+                    //Hambatan Pemeriksaan
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,47).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,47).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10202-0\"," +
+                                                    "\"display\": \"Physical findings of Nervous system Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Hambatan Pemeriksaan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Afasia : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,43).toString()+"; Disartria : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,44).toString()+"; Hemiparesis/Kelemahan Tangan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,45).toString()+"; Gangguan Penglihatan/Pendengaran : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,46).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,47).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,47).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hambatan Pemeriksaan : "+e);
+                        }
+                    }
+
+                    //Catatan Kondisi
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,49).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,49).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10210-3\"," +
+                                                    "\"display\": \"Physical findings of General status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Catatan Kondisi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Catatan Kondisi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,48).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,49).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,49).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Catatan Kondisi : "+e);
+                        }
+                    }
+
+                    //Kesadaran
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,52).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,52).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10190-7\"," +
+                                                    "\"display\": \"Mental status Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Kesadaran\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kesadaran : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,50).toString()+"; Keterangan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,51).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,52).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,52).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesadaran : "+e);
+                        }
+                    }
+
+                    //Kooperatif
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,54).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,54).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"225598002\"," +
+                                                    "\"display\": \"Interaction with others\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Kooperatif\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kooperatif : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,53).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,54).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,54).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kooperatif : "+e);
+                        }
+                    }
+
+                    //Kontak
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,56).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,56).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"400968009\"," +
+                                                    "\"display\": \"Maintains good eye contact\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Kontak\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kontak : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,55).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,56).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,56).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kontak : "+e);
+                        }
+                    }
+
+                    //Komunikasi
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,59).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,59).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"106132005\"," +
+                                                    "\"display\": \"Speech finding\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Komunikasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Komunikasi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,57).toString()+"; Keterangan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,58).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,59).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,59).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Komunikasi : "+e);
+                        }
+                    }
+
+                    //Sensorik/Motorik
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,61).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,61).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"10209-5\"," +
+                                                    "\"display\": \"Physical findings of Neurologic balance and Coordination Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Sensorik/Motorik\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Sensorik/Motorik : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,60).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,61).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,61).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Sensorik/Motorik : "+e);
+                        }
+                    }
+
+                    //Keputusan Melakukan Tes
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,64).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,64).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"29554-3\"," +
+                                                    "\"display\": \"Procedure Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Keputusan Melakukan Tes\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Keputusan Melakukan Tes : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,62).toString()+"; Alasan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,63).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,64).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,64).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Keputusan Melakukan Tes : "+e);
+                        }
+                    }
+
+                    //Skor Visuospasial/Eksekutif
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,67).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,67).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Visuospasial/Eksekutif\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,65).toString()+"/5; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,66).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,67).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,67).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Visuospasial/Eksekutif : "+e);
+                        }
+                    }
+
+                    //Skor Penamaan
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,70).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,70).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Penamaan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,68).toString()+"/3; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,69).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,70).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,70).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Penamaan : "+e);
+                        }
+                    }
+
+                    //Skor Atensi
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,73).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,73).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Atensi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,71).toString()+"/6; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,72).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,73).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,73).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Atensi : "+e);
+                        }
+                    }
+
+                    //Skor Bahasa
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,76).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,76).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Bahasa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,74).toString()+"/3; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,75).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,76).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,76).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Bahasa : "+e);
+                        }
+                    }
+
+                    //Skor Abstraksi
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,79).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,79).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Abstraksi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,77).toString()+"/2; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,78).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,79).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,79).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Abstraksi : "+e);
+                        }
+                    }
+
+                    //Skor Memori Tertunda
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,82).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,82).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Memori Tertunda\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,80).toString()+"/5; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,81).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,82).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,82).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Memori Tertunda : "+e);
+                        }
+                    }
+
+                    //Skor Orientasi
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,85).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,85).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Orientasi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Skor : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,83).toString()+"/6; Catatan/Kesalahan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,84).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,85).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,85).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Orientasi : "+e);
+                        }
+                    }
+
+                    //Total Skor Mentah
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,87).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,87).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Total Skor Mentah\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,86).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,87).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,87).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Total Skor Mentah : "+e);
+                        }
+                    }
+
+                    //Tambahan Pendidikan
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,89).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,89).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72133-2\"," +
+                                                    "\"display\": \"Montreal Cognitive Assessment [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Tambahan Pendidikan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,88).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,89).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,89).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Tambahan Pendidikan : "+e);
+                        }
+                    }
+
+                    //Skor Akhir
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,91).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,91).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"72172-0\"," +
+                                                    "\"display\": \"Total score [MoCA]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Skor Akhir\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueInteger\": " + tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,90).toString().replaceAll("[^0-9]","") +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,91).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,91).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Skor Akhir : "+e);
+                        }
+                    }
+
+                    //Hasil Skrining
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,95).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,95).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"75275-8\"," +
+                                                    "\"display\": \"Cognitive function [Interpretation]\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Hasil Skrining\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Cut-off : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,92).toString()+"; Acuan Cut-off : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,93).toString()+"; Hasil Skrining : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,94).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,95).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,95).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Hasil Skrining : "+e);
+                        }
+                    }
+
+                    //Ranah Yang Tampak Terganggu
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,103).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,103).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"48767-8\"," +
+                                                    "\"display\": \"Annotation comment [Interpretation] Narrative\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Ranah Yang Tampak Terganggu\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Memori : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,96).toString()+"; Atensi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,97).toString()+"; Eksekutif : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,98).toString()+"; Visuospasial : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,99).toString()+"; Bahasa : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,100).toString()+"; Orientasi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,101).toString()+"; Abstraksi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,102).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,103).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,103).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Ranah Yang Tampak Terganggu : "+e);
+                        }
+                    }
+
+                    //Dampak Aktivitas Harian
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,106).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,106).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"129025006\"," +
+                                                    "\"display\": \"Activity of daily living\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Dampak Aktivitas Harian\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Dampak Aktivitas Harian : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,104).toString()+"; Contoh : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,105).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,106).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,106).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dampak Aktivitas Harian : "+e);
+                        }
+                    }
+
+                    //Informasi Keluarga/Pendamping
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,108).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,108).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11329-0\"," +
+                                                    "\"display\": \"History general Narrative - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Informasi Keluarga/Pendamping\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Informasi Keluarga/Pendamping : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,107).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,108).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,108).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Informasi Keluarga/Pendamping : "+e);
+                        }
+                    }
+
+                    //Interpretasi Pemeriksa
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,110).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,110).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"51848-0\"," +
+                                                    "\"display\": \"Evaluation Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Interpretasi Pemeriksa\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Interpretasi Pemeriksa : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,109).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,110).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,110).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Interpretasi Pemeriksa : "+e);
+                        }
+                    }
+
+                    //Kesimpulan
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,112).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,112).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"11450-4\"," +
+                                                    "\"display\": \"Problem list - Reported\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Kesimpulan\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Kesimpulan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,111).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,112).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,112).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Kesimpulan : "+e);
+                        }
+                    }
+
+                    //Rencana Tindak Lanjut
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,118).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,118).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"18776-5\"," +
+                                                    "\"display\": \"Plan of Care Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Rencana Tindak Lanjut\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Evaluasi Dokter/Sp.N : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,113).toString()+"; Pemeriksaan Neuropsikologi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,114).toString()+"; Rehabilitasi Kognitif : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,115).toString()+"; Evaluasi Penyebab Reversibel : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,116).toString()+"; Edukasi Keluarga : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,117).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,118).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,118).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Rencana Tindak Lanjut : "+e);
+                        }
+                    }
+
+                    //Evaluasi Ulang
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,121).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,121).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"390906007\"," +
+                                                    "\"display\": \"Follow-up encounter\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Evaluasi Ulang\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Waktu Evaluasi Ulang : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,119).toString()+"; Alasan : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,120).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,121).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,121).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Evaluasi Ulang : "+e);
+                        }
+                    }
+
+                    //Catatan/Instruksi
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,123).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,123).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34109-9\"," +
+                                                    "\"display\": \"Note\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Catatan/Instruksi\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Catatan/Instruksi : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,122).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,123).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,123).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Catatan/Instruksi : "+e);
+                        }
+                    }
+
+                    //Petugas
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,125).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,125).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"223366009\"," +
+                                                    "\"display\": \"Healthcare professional\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Petugas\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Petugas : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,124).toString()+" "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,6).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,125).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,125).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Petugas : "+e);
+                        }
+                    }
+
+                    //Dokter P.J.
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,128).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Observation\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,128).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"category\": [" +
+                                            "{" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/observation-category\"," +
+                                                        "\"code\": \"exam\"," +
+                                                        "\"display\": \"Exam\"" +
+                                                    "}" +
+                                                "]" +
+                                            "}" +
+                                        "]," +
+                                        "\"code\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"158965000\"," +
+                                                    "\"display\": \"Medical practitioner\"" +
+                                                "}" +
+                                            "]," +
+                                            "\"text\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA - Dokter P.J.\"" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"performer\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"effectiveDateTime\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+("Dokter P.J. : "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,126).toString()+" "+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,127).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,128).toString()+"");
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,128).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Dokter P.J. : "+e);
+                        }
+                    }
+
+                    //Composition Pengkajian Awal Fungsi Kognitif MoCA-INA
+                    if(!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,11).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,13).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,15).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,18).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,23).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,25).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,28).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,35).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,42).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,47).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,49).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,52).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,54).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,56).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,59).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,61).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,64).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,67).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,70).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,73).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,76).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,79).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,82).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,85).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,87).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,89).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,91).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,95).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,103).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,106).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,108).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,110).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,112).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,118).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,121).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,123).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,125).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,128).toString().equals("")&&!tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,129).toString().equals("")){
+                        try{
+                            headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            json = "{" +
+                                        "\"resourceType\": \"Composition\"," +
+                                        "\"id\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,129).toString()+"\"," +
+                                        "\"status\": \"final\"," +
+                                        "\"type\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://loinc.org\"," +
+                                                    "\"code\": \"34746-8\"," +
+                                                    "\"display\": \"Nurse Note\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"subject\": {" +
+                                            "\"reference\": \"Patient/"+idpasien+"\"" +
+                                        "}," +
+                                        "\"encounter\": {" +
+                                            "\"reference\": \"Encounter/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,5).toString()+"\"" +
+                                        "}," +
+                                        "\"author\": [" +
+                                            "{" +
+                                                "\"reference\": \"Practitioner/"+iddokter+"\"" +
+                                            "}" +
+                                        "]," +
+                                        "\"date\": \""+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"title\": \"Pengkajian Awal Fungsi Kognitif MoCA-INA\"," +
+                                        "\"section\": [" +
+                                            "{" +
+                                                "\"title\": \"I. Identitas dan Pengkajian Awal\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,11).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,13).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,15).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,18).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"II. Konteks Klinis / Kondisi Saat Pemeriksaan\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,23).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,25).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,28).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,35).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,42).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,47).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,49).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"III. Observasi Klinis Sebelum Tes\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,52).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,54).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,56).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,59).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,61).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,64).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"IV. Skor Per Domain MoCA-INA\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,67).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,70).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,73).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,76).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,79).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,82).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,85).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,87).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"V. Penyesuaian Skor dan Hasil\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,89).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,91).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,95).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"VI. Interpretasi Klinis\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,103).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,106).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,108).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,110).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"VII. Kesimpulan dan Rencana Tindak Lanjut\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,112).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,118).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,121).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,123).toString()+"\"}" +
+                                                "]" +
+                                            "}" + "," +
+                                            "{" +
+                                                "\"title\": \"Petugas\"," +
+                                                "\"entry\": [" +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,125).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,128).toString()+"\"}" +
+                                                "]" +
+                                            "}" +
+                                        "]" +
+                                   "}";
+                            System.out.println("URL : "+link+"/Composition/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,129).toString());
+                            System.out.println("Request JSON : "+json);
+                            requestEntity = new HttpEntity(json,headers);
+                            json=api.getRest().exchange(link+"/Composition/"+tbPenilaianAwalFungsiKognitifMoCAINA.getValueAt(i,129).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            System.out.println("Result JSON : "+json);
+                            tbPenilaianAwalFungsiKognitifMoCAINA.setValueAt(false,i,0);
+                        }catch(Exception e){
+                            System.out.println("Notifikasi Composition Pengkajian Awal Fungsi Kognitif MoCA-INA : "+e);
+                        }
+                    }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 }
