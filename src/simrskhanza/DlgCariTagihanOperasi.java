@@ -4454,6 +4454,7 @@ private void MnHapusObatOperasiActionPerformed(java.awt.event.ActionEvent evt) {
                         rs2.close();
                     }
                 } catch (Exception e) {
+                    System.out.println("Error di sini");
                     System.out.println("Notif : "+e);
                 } 
                 WindowLaporan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
