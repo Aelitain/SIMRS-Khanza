@@ -603,7 +603,7 @@ public final class PengumumanEPasien extends javax.swing.JDialog {
                         tbObat.setValueAt(KdPetugas.getText(),tbObat.getSelectedRow(),1);
                         tbObat.setValueAt(NmPetugas.getText(),tbObat.getSelectedRow(),2);
                         tbObat.setValueAt(Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),tbObat.getSelectedRow(),3);
-                        tbObat.setValueAt(Pengumuman.getText(),tbObat.getSelectedRow(),3);
+                        tbObat.setValueAt(Pengumuman.getText(),tbObat.getSelectedRow(),4);
                         emptTeks();
                 }
             }
@@ -889,7 +889,7 @@ public final class PengumumanEPasien extends javax.swing.JDialog {
 
 private void KdPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KdPetugasKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select nama from petugas where nik=?",NmPetugas,KdPetugas.getText());
+            Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",NmPetugas,KdPetugas.getText());
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnPetugasActionPerformed(null);
         }else{            

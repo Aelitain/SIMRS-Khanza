@@ -1410,7 +1410,7 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
                         if(R1.isSelected()==true){
                             pilihtampil="booking_periksa.status='Belum Dibalas'";
                         }else if(R2.isSelected()==true){
-                            pilihtampil="booking_periksa.tanggal_booking between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
+                            pilihtampil="booking_periksa.tanggal_booking between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' ";
                         }else if(R3.isSelected()==true){
                             pilihtampil="booking_periksa.tanggal between '"+Valid.SetTgl(DTPCari3.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari4.getSelectedItem()+"")+"' ";
                         }
@@ -2392,7 +2392,7 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
             if(R1.isSelected()==true){
                 pilihtampil="booking_periksa.status='Belum Dibalas'";
             }else if(R2.isSelected()==true){
-                pilihtampil="booking_periksa.tanggal_booking between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
+                pilihtampil="booking_periksa.tanggal_booking between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' ";
             }else if(R3.isSelected()==true){
                 pilihtampil="booking_periksa.tanggal between '"+Valid.SetTgl(DTPCari3.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari4.getSelectedItem()+"")+"' ";
             }
@@ -2661,10 +2661,10 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
             }
             
             Sequel.queryu4("insert into cacat_fisik values(?,?)",2,new String[]{"0","-"});
-            Sequel.queryu4("insert into penjab values(?,?)",2,new String[]{"-","-"});
+            Sequel.queryu4("insert into penjab values(?,?,'-','-','-','-','1')",2,new String[]{"-","-"});
             Sequel.queryu4("insert into bahasa_pasien values(?,?)",2,new String[]{"0","-"});
             Sequel.queryu4("insert into suku_bangsa values(?,?)",2,new String[]{"0","-"});
-            Sequel.queryu4("insert into perusahaan_pasien values(?,?,?,?,?)",2,new String[]{"-","-","-","-","-"});
+            Sequel.queryu4("insert into perusahaan_pasien values(?,?,?,?,?)",5,new String[]{"-","-","-","-","-"});
 
             autoNomor();
             if(Sequel.menyimpantf2("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{

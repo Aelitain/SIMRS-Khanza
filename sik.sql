@@ -68,7 +68,7 @@ CREATE TABLE `admisi_skoring_tolac` (
   `peluang_vbac` varchar(6) NOT NULL,
   `keputusan` enum('Lanjut TOLAC','Lakukan SC') DEFAULT NULL,
   `keterangan` varchar(100) DEFAULT NULL,
-  `kd_dokter` varchar(15) DEFAULT NULL,
+  `kd_dokter` varchar(20) DEFAULT NULL,
   `id_observation_his` varchar(40) DEFAULT '',
   `id_observation_djj` varchar(40) DEFAULT '',
   `id_observation_pembukaan` varchar(40) DEFAULT '',
@@ -2101,7 +2101,7 @@ CREATE TABLE `bayar_beban_hutang_lain` (
   `kode_pemberi_hutang` varchar(5) NOT NULL,
   `besar_cicilan` double NOT NULL,
   `keterangan` varchar(100) NOT NULL,
-  `no_hutang` varchar(15) NOT NULL,
+  `no_hutang` varchar(20) NOT NULL,
   `kd_rek` varchar(15) NOT NULL,
   `nama_bayar` varchar(50) NOT NULL,
   `no_bukti` varchar(30) NOT NULL,
@@ -2793,10 +2793,10 @@ DROP TABLE IF EXISTS `bayar_piutang_jasa_perusahaan`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `bayar_piutang_jasa_perusahaan` (
   `tgl_bayar` date NOT NULL,
-  `kode_perusahaan` varchar(5) NOT NULL,
+  `kode_perusahaan` varchar(8) NOT NULL,
   `besar_cicilan` double NOT NULL,
   `keterangan` varchar(100) NOT NULL,
-  `no_piutang` varchar(15) NOT NULL,
+  `no_piutang` varchar(20) NOT NULL,
   `kd_rek` varchar(15) NOT NULL,
   `nama_bayar` varchar(50) NOT NULL,
   PRIMARY KEY (`tgl_bayar`,`kode_perusahaan`,`no_piutang`,`kd_rek`,`nama_bayar`),
@@ -2832,7 +2832,7 @@ CREATE TABLE `bayar_piutang_lainlain` (
   `kode_peminjam` varchar(5) NOT NULL,
   `besar_cicilan` double NOT NULL,
   `keterangan` varchar(100) NOT NULL,
-  `nota_piutang` varchar(15) NOT NULL,
+  `nota_piutang` varchar(20) NOT NULL,
   `kd_rek` varchar(15) NOT NULL,
   `nama_bayar` varchar(50) NOT NULL,
   PRIMARY KEY (`tgl_bayar`,`kode_peminjam`,`nota_piutang`,`kd_rek`,`nama_bayar`),
@@ -5115,7 +5115,7 @@ CREATE TABLE `catatan_keperawatan_ralan` (
   `tanggal` date NOT NULL,
   `jam` time NOT NULL,
   `no_rawat` varchar(17) NOT NULL,
-  `uraian` varchar(1000) DEFAULT NULL,
+  `uraian` varchar(2000) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
   `id_observation_uraian` varchar(40) DEFAULT '',
   `id_composition` varchar(40) DEFAULT '',
@@ -5147,7 +5147,7 @@ CREATE TABLE `catatan_keperawatan_ranap` (
   `tanggal` date NOT NULL,
   `jam` time NOT NULL,
   `no_rawat` varchar(17) NOT NULL,
-  `uraian` varchar(1000) DEFAULT NULL,
+  `uraian` varchar(2000) DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
   `id_observation_uraian` varchar(40) DEFAULT '',
   `id_composition` varchar(40) DEFAULT '',
@@ -15810,7 +15810,7 @@ DROP TABLE IF EXISTS `labkesling_detail_pembayaran_pengujian_sampel`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `labkesling_detail_pembayaran_pengujian_sampel` (
-  `no_pembayaran` varchar(17) NOT NULL,
+  `no_pembayaran` varchar(20) NOT NULL,
   `nama_bayar` varchar(50) NOT NULL,
   `besarppn` double DEFAULT NULL,
   `besar_bayar` double DEFAULT NULL,
@@ -17004,7 +17004,7 @@ CREATE TABLE `mapping_penyakit_smart_klaim_bpjs` (
   `kode_snomed` varchar(20) DEFAULT NULL,
   `display` varchar(300) DEFAULT NULL,
   `system` varchar(100) DEFAULT NULL,
-  `icd10` varchar(10) NOT NULL,
+  `icd10` varchar(15) NOT NULL,
   PRIMARY KEY (`icd10`) USING BTREE,
   CONSTRAINT `mapping_penyakit_smart_klaim_bpjs_ibfk_1` FOREIGN KEY (`icd10`) REFERENCES `penyakit` (`kd_penyakit`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -17188,7 +17188,7 @@ CREATE TABLE `master_masalah_keperawatan` (
 
 LOCK TABLES `master_masalah_keperawatan` WRITE;
 /*!40000 ALTER TABLE `master_masalah_keperawatan` DISABLE KEYS */;
-INSERT INTO `master_masalah_keperawatan` VALUES ('001','Nyeri'),('002','Pola Tidur'),('003','Mobilitas/ Aktivitas'),('004','Integritas Kulit'),('005','Infeksi'),('006','Risiko Injury/ cedera'),('007','Nutrisi'),('008','Eliminasi'),('009','Pengetahuan / komunikasi'),('010','Keseimbangan cairan dan Elektrolit'),('011','Jalan napas/ pertukaran gas'),('012','Perawatan Luka'),('013','Konflik Peran');
+INSERT INTO `master_masalah_keperawatan` VALUES ('001','Bersihan Jalan Napas Tidak Efektif (D.0001)'),('002','Gangguan Pertukaran Gas (D.0003)'),('003','Pola Napas Tidak Efektif (D.0005)'),('004','Risiko Aspirasi (D.0006)'),('005','Penurunan Curah Jantung (D.0008)'),('006','Perfusi Perifer Tidak Efektif (D.0009)'),('007','Risiko Perdarahan (D.0012)'),('008','Risiko Perfusi Serebral Tidak Efektif (D.0017)'),('009','Defisit Nutrisi (D.0019)'),('010','Diare (D.0020)'),('011','Hipervolemia (D.0022)'),('012','Hipovolemia (D.0023)'),('013','Ketidakstabilan Kadar Glukosa Darah (D.0027)'),('014','Risiko Defisit Nutrisi (D.0032)'),('015','Risiko Syok (D.0039)'),('016','Gangguan Eliminasi Urin (D.0040)'),('017','Konstipasi (D.0049)'),('018','Retensi Urin (D.0050)'),('019','Gangguan Mobilitas Fisik (D.0054)'),('020','Gangguan Pola Tidur (D.0055)'),('021','Intoleransi Aktivitas (D.0056)'),('022','Gangguan Menelan (D.0063)'),('023','Gangguan Rasa Nyaman (D.0074)'),('024','Nausea (D.0076)'),('025','Nyeri Akut (D.0077)'),('026','Nyeri Kronis (D.0078)'),('027','Ansietas (D.0080)'),('028','Gangguan Citra Tubuh (D.0083)'),('029','Koping Tidak Efektif (D.0096)'),('030','Defisit Perawatan Diri (D.0109)'),('031','Defisit Pengetahuan (D.0111)'),('032','Manajemen Kesehatan Tidak Efektif (D.0116)'),('033','Gangguan Komunikasi Verbal (D.0119)'),('034','Gangguan Integritas Kulit/Jaringan (D.0129)'),('035','Hipertermia (D.0130)'),('036','Risiko Cedera (D.0136)'),('037','Risiko Gangguan Integritas Kulit/Jaringan (D.0139)'),('038','Risiko Infeksi (D.0142)'),('039','Risiko Jatuh (D.0143)'),('040','Risiko Luka Tekan (D.0144)');
 /*!40000 ALTER TABLE `master_masalah_keperawatan` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17212,7 +17212,7 @@ CREATE TABLE `master_masalah_keperawatan_anak` (
 
 LOCK TABLES `master_masalah_keperawatan_anak` WRITE;
 /*!40000 ALTER TABLE `master_masalah_keperawatan_anak` DISABLE KEYS */;
-INSERT INTO `master_masalah_keperawatan_anak` VALUES ('001','Nyeri Bayi'),('002','Pola tidur'),('003','Integritas Kulit'),('004','Infeksi'),('005','Nutrisi'),('006','Eliminasi'),('007','Suhu tubuh'),('008','Pengetahuan/ Komunikasi'),('009','Keseimbangan cairan dan Elektrolit'),('010','Perfusi Jaringan'),('011','Jalan napas/pertukaran gas'),('012','Mobilitas/Aktivitas'),('013','Risiko Injury/cedera');
+INSERT INTO `master_masalah_keperawatan_anak` VALUES ('001','Bersihan Jalan Napas Tidak Efektif (D.0001)'),('002','Gangguan Pertukaran Gas (D.0003)'),('003','Pola Napas Tidak Efektif (D.0005)'),('004','Risiko Aspirasi (D.0006)'),('005','Perfusi Perifer Tidak Efektif (D.0009)'),('006','Defisit Nutrisi (D.0019)'),('007','Diare (D.0020)'),('008','Hipovolemia (D.0023)'),('009','Menyusui Tidak Efektif (D.0029)'),('010','Risiko Defisit Nutrisi (D.0032)'),('011','Risiko Hipovolemia (D.0034)'),('012','Risiko Ketidakseimbangan Cairan (D.0036)'),('013','Gangguan Eliminasi Urin (D.0040)'),('014','Konstipasi (D.0049)'),('015','Gangguan Mobilitas Fisik (D.0054)'),('016','Gangguan Pola Tidur (D.0055)'),('017','Intoleransi Aktivitas (D.0056)'),('018','Gangguan Rasa Nyaman (D.0074)'),('019','Nausea (D.0076)'),('020','Nyeri Akut (D.0077)'),('021','Ansietas (D.0080)'),('022','Gangguan Tumbuh Kembang (D.0106)'),('023','Risiko Gangguan Perkembangan (D.0107)'),('024','Risiko Gangguan Pertumbuhan (D.0108)'),('025','Defisit Pengetahuan (D.0111)'),('026','Gangguan Integritas Kulit/Jaringan (D.0129)'),('027','Hipertermia (D.0130)'),('028','Hipotermia (D.0131)'),('029','Risiko Cedera (D.0136)'),('030','Risiko Gangguan Integritas Kulit/Jaringan (D.0139)'),('031','Risiko Infeksi (D.0142)'),('032','Risiko Jatuh (D.0143)'),('033','Risiko Termoregulasi Tidak Efektif (D.0148)');
 /*!40000 ALTER TABLE `master_masalah_keperawatan_anak` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17236,7 +17236,7 @@ CREATE TABLE `master_masalah_keperawatan_geriatri` (
 
 LOCK TABLES `master_masalah_keperawatan_geriatri` WRITE;
 /*!40000 ALTER TABLE `master_masalah_keperawatan_geriatri` DISABLE KEYS */;
-INSERT INTO `master_masalah_keperawatan_geriatri` VALUES ('001','tes 1'),('002','tes 2');
+INSERT INTO `master_masalah_keperawatan_geriatri` VALUES ('001','Bersihan Jalan Napas Tidak Efektif (D.0001)'),('002','Pola Napas Tidak Efektif (D.0005)'),('003','Perfusi Perifer Tidak Efektif (D.0009)'),('004','Risiko Perfusi Serebral Tidak Efektif (D.0017)'),('005','Defisit Nutrisi (D.0019)'),('006','Hipervolemia (D.0022)'),('007','Ketidakstabilan Kadar Glukosa Darah (D.0027)'),('008','Risiko Defisit Nutrisi (D.0032)'),('009','Gangguan Eliminasi Urin (D.0040)'),('010','Inkontinensia Fekal (D.0041)'),('011','Inkontinensia Urin Fungsional (D.0044)'),('012','Konstipasi (D.0049)'),('013','Retensi Urin (D.0050)'),('014','Gangguan Mobilitas Fisik (D.0054)'),('015','Gangguan Pola Tidur (D.0055)'),('016','Intoleransi Aktivitas (D.0056)'),('017','Keletihan (D.0057)'),('018','Gangguan Memori (D.0062)'),('019','Gangguan Menelan (D.0063)'),('020','Konfusi Akut (D.0064)'),('021','Konfusi Kronis (D.0065)'),('022','Risiko Konfusi Akut (D.0068)'),('023','Nyeri Akut (D.0077)'),('024','Nyeri Kronis (D.0078)'),('025','Ansietas (D.0080)'),('026','Berduka (D.0081)'),('027','Keputusasaan (D.0088)'),('028','Koping Tidak Efektif (D.0096)'),('029','Defisit Perawatan Diri (D.0109)'),('030','Defisit Pengetahuan (D.0111)'),('031','Ketidakpatuhan (D.0114)'),('032','Manajemen Kesehatan Tidak Efektif (D.0116)'),('033','Isolasi Sosial (D.0121)'),('034','Ketegangan Peran Pemberi Asuhan (D.0124)'),('035','Gangguan Integritas Kulit/Jaringan (D.0129)'),('036','Risiko Cedera (D.0136)'),('037','Risiko Gangguan Integritas Kulit/Jaringan (D.0139)'),('038','Risiko Infeksi (D.0142)'),('039','Risiko Jatuh (D.0143)'),('040','Risiko Luka Tekan (D.0144)');
 /*!40000 ALTER TABLE `master_masalah_keperawatan_geriatri` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17260,7 +17260,7 @@ CREATE TABLE `master_masalah_keperawatan_gigi` (
 
 LOCK TABLES `master_masalah_keperawatan_gigi` WRITE;
 /*!40000 ALTER TABLE `master_masalah_keperawatan_gigi` DISABLE KEYS */;
-INSERT INTO `master_masalah_keperawatan_gigi` VALUES ('001','Resiko Infeksi'),('002','Nyeri'),('003','Gangguan rasa nyaman/gatal'),('004','Infeksi'),('005','Resiko terjadi perdarahan'),('006','Gangguan body image'),('007','Gangguan komunikasi'),('008','Marah/cemas/takut'),('009','Lubang gigi yang tidak dirawat'),('010','Kurang pengetahuan tentang kesehatan gigi dan mulut');
+INSERT INTO `master_masalah_keperawatan_gigi` VALUES ('001','Gangguan Rasa Nyaman (D.0074)'),('002','Nyeri Akut (D.0077)'),('003','Nyeri Kronis (D.0078)'),('004','Risiko Perdarahan (D.0012)'),('005','Risiko Infeksi (D.0142)'),('006','Gangguan Integritas Kulit/Jaringan (D.0129)'),('007','Gangguan Menelan (D.0063)'),('008','Risiko Defisit Nutrisi (D.0032)'),('009','Ansietas (D.0080)'),('010','Gangguan Citra Tubuh (D.0083)'),('011','Gangguan Komunikasi Verbal (D.0119)'),('012','Defisit Perawatan Diri (D.0109)'),('013','Defisit Pengetahuan (D.0111)'),('014','Pemeliharaan Kesehatan Tidak Efektif (D.0117)'),('015','Risiko Alergi (D.0134)');
 /*!40000 ALTER TABLE `master_masalah_keperawatan_gigi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17284,8 +17284,80 @@ CREATE TABLE `master_masalah_keperawatan_igd` (
 
 LOCK TABLES `master_masalah_keperawatan_igd` WRITE;
 /*!40000 ALTER TABLE `master_masalah_keperawatan_igd` DISABLE KEYS */;
-INSERT INTO `master_masalah_keperawatan_igd` VALUES ('001','Bersihkan Jalan Nafas Tidak Efektif'),('002','Pola Nafas Tidak Efektif'),('003','Gangguan Pertukaran Gas'),('004','Gangguan Perfusi Jaringan Serbral/Perifer'),('005','Nyeri'),('006','Gangguan Hemodinamik'),('007','Resiko Penyebaran Toksik/Resiko Infeksi'),('008','Penurunan Curah Jantung'),('009','Intoleransi Aktifitas'),('010','Gangguan Ketidakstabilan Kadar Glukosa Darah'),('011','Gangguan Keseimbangan Cairan Dan Elektrolit'),('012','Peningkatan Suhu Tubuh'),('013','Resiko Cidera/jatuh'),('014','Lain-lain');
+INSERT INTO `master_masalah_keperawatan_igd` VALUES ('001','Bersihan Jalan Napas Tidak Efektif (D.0001)'),('002','Gangguan Pertukaran Gas (D.0003)'),('003','Gangguan Ventilasi Spontan (D.0004)'),('004','Pola Napas Tidak Efektif (D.0005)'),('005','Risiko Aspirasi (D.0006)'),('006','Gangguan Sirkulasi Spontan (D.0007)'),('007','Penurunan Curah Jantung (D.0008)'),('008','Perfusi Perifer Tidak Efektif (D.0009)'),('009','Risiko Perdarahan (D.0012)'),('010','Risiko Perfusi Serebral Tidak Efektif (D.0017)'),('011','Diare (D.0020)'),('012','Hipervolemia (D.0022)'),('013','Hipovolemia (D.0023)'),('014','Ketidakstabilan Kadar Glukosa Darah (D.0027)'),('015','Risiko Ketidakseimbangan Cairan (D.0036)'),('016','Risiko Ketidakseimbangan Elektrolit (D.0037)'),('017','Risiko Syok (D.0039)'),('018','Retensi Urin (D.0050)'),('019','Gangguan Mobilitas Fisik (D.0054)'),('020','Intoleransi Aktivitas (D.0056)'),('021','Konfusi Akut (D.0064)'),('022','Penurunan Kapasitas Adaptif Intrakranial (D.0066)'),('023','Nausea (D.0076)'),('024','Nyeri Akut (D.0077)'),('025','Ansietas (D.0080)'),('026','Gangguan Integritas Kulit/Jaringan (D.0129)'),('027','Hipertermia (D.0130)'),('028','Hipotermia (D.0131)'),('029','Perilaku Kekerasan (D.0132)'),('030','Risiko Alergi (D.0134)'),('031','Risiko Cedera (D.0136)'),('032','Risiko Infeksi (D.0142)'),('033','Risiko Jatuh (D.0143)');
 /*!40000 ALTER TABLE `master_masalah_keperawatan_igd` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `master_masalah_keperawatan_intensif`
+--
+
+DROP TABLE IF EXISTS `master_masalah_keperawatan_intensif`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `master_masalah_keperawatan_intensif` (
+  `kode_masalah` varchar(3) NOT NULL,
+  `nama_masalah` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`kode_masalah`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `master_masalah_keperawatan_intensif`
+--
+
+LOCK TABLES `master_masalah_keperawatan_intensif` WRITE;
+/*!40000 ALTER TABLE `master_masalah_keperawatan_intensif` DISABLE KEYS */;
+INSERT INTO `master_masalah_keperawatan_intensif` VALUES ('001','Bersihan Jalan Napas Tidak Efektif (D.0001)'),('002','Gangguan Penyapihan Ventilator (D.0002)'),('003','Gangguan Pertukaran Gas (D.0003)'),('004','Gangguan Ventilasi Spontan (D.0004)'),('005','Pola Napas Tidak Efektif (D.0005)'),('006','Risiko Aspirasi (D.0006)'),('007','Gangguan Sirkulasi Spontan (D.0007)'),('008','Penurunan Curah Jantung (D.0008)'),('009','Perfusi Perifer Tidak Efektif (D.0009)'),('010','Risiko Perdarahan (D.0012)'),('011','Risiko Perfusi Serebral Tidak Efektif (D.0017)'),('012','Defisit Nutrisi (D.0019)'),('013','Hipervolemia (D.0022)'),('014','Hipovolemia (D.0023)'),('015','Ketidakstabilan Kadar Glukosa Darah (D.0027)'),('016','Risiko Ketidakseimbangan Elektrolit (D.0037)'),('017','Risiko Syok (D.0039)'),('018','Gangguan Eliminasi Urin (D.0040)'),('019','Gangguan Mobilitas Fisik (D.0054)'),('020','Konfusi Akut (D.0064)'),('021','Penurunan Kapasitas Adaptif Intrakranial (D.0066)'),('022','Nyeri Akut (D.0077)'),('023','Ansietas (D.0080)'),('024','Defisit Perawatan Diri (D.0109)'),('025','Gangguan Komunikasi Verbal (D.0119)'),('026','Gangguan Integritas Kulit/Jaringan (D.0129)'),('027','Hipertermia (D.0130)'),('028','Risiko Gangguan Integritas Kulit/Jaringan (D.0139)'),('029','Risiko Infeksi (D.0142)'),('030','Risiko Jatuh (D.0143)');
+/*!40000 ALTER TABLE `master_masalah_keperawatan_intensif` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `master_masalah_keperawatan_intensif_anak`
+--
+
+DROP TABLE IF EXISTS `master_masalah_keperawatan_intensif_anak`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `master_masalah_keperawatan_intensif_anak` (
+  `kode_masalah` varchar(3) NOT NULL,
+  `nama_masalah` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`kode_masalah`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `master_masalah_keperawatan_intensif_anak`
+--
+
+LOCK TABLES `master_masalah_keperawatan_intensif_anak` WRITE;
+/*!40000 ALTER TABLE `master_masalah_keperawatan_intensif_anak` DISABLE KEYS */;
+INSERT INTO `master_masalah_keperawatan_intensif_anak` VALUES ('001','Bersihan Jalan Napas Tidak Efektif (D.0001)'),('002','Gangguan Penyapihan Ventilator (D.0002)'),('003','Gangguan Pertukaran Gas (D.0003)'),('004','Gangguan Ventilasi Spontan (D.0004)'),('005','Pola Napas Tidak Efektif (D.0005)'),('006','Risiko Aspirasi (D.0006)'),('007','Gangguan Sirkulasi Spontan (D.0007)'),('008','Penurunan Curah Jantung (D.0008)'),('009','Perfusi Perifer Tidak Efektif (D.0009)'),('010','Risiko Perdarahan (D.0012)'),('011','Risiko Perfusi Serebral Tidak Efektif (D.0017)'),('012','Defisit Nutrisi (D.0019)'),('013','Diare (D.0020)'),('014','Hipervolemia (D.0022)'),('015','Hipovolemia (D.0023)'),('016','Ketidakstabilan Kadar Glukosa Darah (D.0027)'),('017','Risiko Defisit Nutrisi (D.0032)'),('018','Risiko Ketidakseimbangan Cairan (D.0036)'),('019','Risiko Ketidakseimbangan Elektrolit (D.0037)'),('020','Gangguan Eliminasi Urin (D.0040)'),('021','Gangguan Mobilitas Fisik (D.0054)'),('022','Penurunan Kapasitas Adaptif Intrakranial (D.0066)'),('023','Nyeri Akut (D.0077)'),('024','Ansietas (D.0080)'),('025','Gangguan Tumbuh Kembang (D.0106)'),('026','Defisit Perawatan Diri (D.0109)'),('027','Defisit Pengetahuan (D.0111)'),('028','Gangguan Integritas Kulit/Jaringan (D.0129)'),('029','Hipertermia (D.0130)'),('030','Hipotermia (D.0131)'),('031','Risiko Cedera (D.0136)'),('032','Risiko Gangguan Integritas Kulit/Jaringan (D.0139)'),('033','Risiko Infeksi (D.0142)'),('034','Risiko Jatuh (D.0143)'),('035','Risiko Luka Tekan (D.0144)');
+/*!40000 ALTER TABLE `master_masalah_keperawatan_intensif_anak` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `master_masalah_keperawatan_intensif_neonatus`
+--
+
+DROP TABLE IF EXISTS `master_masalah_keperawatan_intensif_neonatus`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `master_masalah_keperawatan_intensif_neonatus` (
+  `kode_masalah` varchar(3) NOT NULL,
+  `nama_masalah` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`kode_masalah`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `master_masalah_keperawatan_intensif_neonatus`
+--
+
+LOCK TABLES `master_masalah_keperawatan_intensif_neonatus` WRITE;
+/*!40000 ALTER TABLE `master_masalah_keperawatan_intensif_neonatus` DISABLE KEYS */;
+INSERT INTO `master_masalah_keperawatan_intensif_neonatus` VALUES ('001','Bersihan Jalan Napas Tidak Efektif (D.0001)'),('002','Gangguan Penyapihan Ventilator (D.0002)'),('003','Gangguan Pertukaran Gas (D.0003)'),('004','Gangguan Ventilasi Spontan (D.0004)'),('005','Pola Napas Tidak Efektif (D.0005)'),('006','Risiko Aspirasi (D.0006)'),('007','Penurunan Curah Jantung (D.0008)'),('008','Perfusi Perifer Tidak Efektif (D.0009)'),('009','Risiko Perdarahan (D.0012)'),('010','Risiko Perfusi Serebral Tidak Efektif (D.0017)'),('011','Defisit Nutrisi (D.0019)'),('012','Hipovolemia (D.0023)'),('013','Ikterik Neonatus (D.0024)'),('014','Ketidakstabilan Kadar Glukosa Darah (D.0027)'),('015','Menyusui Tidak Efektif (D.0029)'),('016','Risiko Defisit Nutrisi (D.0032)'),('017','Risiko Ketidakseimbangan Cairan (D.0036)'),('018','Risiko Ketidakseimbangan Elektrolit (D.0037)'),('019','Nyeri Akut (D.0077)'),('020','Ansietas (D.0080)'),('021','Gangguan Tumbuh Kembang (D.0106)'),('022','Defisit Pengetahuan (D.0111)'),('023','Risiko Gangguan Perlekatan (D.0127)'),('024','Gangguan Integritas Kulit/Jaringan (D.0129)'),('025','Hipertermia (D.0130)'),('026','Hipotermia (D.0131)'),('027','Risiko Cedera (D.0136)'),('028','Risiko Gangguan Integritas Kulit/Jaringan (D.0139)'),('029','Risiko Hipotermia (D.0140)'),('030','Risiko Infeksi (D.0142)'),('031','Risiko Jatuh (D.0143)'),('032','Risiko Luka Tekan (D.0144)'),('033','Termoregulasi Tidak Efektif (D.0149)');
+/*!40000 ALTER TABLE `master_masalah_keperawatan_intensif_neonatus` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -17308,7 +17380,7 @@ CREATE TABLE `master_masalah_keperawatan_mata` (
 
 LOCK TABLES `master_masalah_keperawatan_mata` WRITE;
 /*!40000 ALTER TABLE `master_masalah_keperawatan_mata` DISABLE KEYS */;
-INSERT INTO `master_masalah_keperawatan_mata` VALUES ('001','MATA');
+INSERT INTO `master_masalah_keperawatan_mata` VALUES ('001','Gangguan Persepsi Sensori (D.0085)'),('002','Gangguan Rasa Nyaman (D.0074)'),('003','Nyeri Akut (D.0077)'),('004','Nyeri Kronis (D.0078)'),('005','Risiko Infeksi (D.0142)'),('006','Gangguan Integritas Kulit/Jaringan (D.0129)'),('007','Risiko Cedera (D.0136)'),('008','Risiko Jatuh (D.0143)'),('009','Ansietas (D.0080)'),('010','Gangguan Citra Tubuh (D.0083)'),('011','Defisit Perawatan Diri (D.0109)'),('012','Defisit Pengetahuan (D.0111)'),('013','Manajemen Kesehatan Tidak Efektif (D.0116)');
 /*!40000 ALTER TABLE `master_masalah_keperawatan_mata` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17332,7 +17404,7 @@ CREATE TABLE `master_masalah_keperawatan_neonatus` (
 
 LOCK TABLES `master_masalah_keperawatan_neonatus` WRITE;
 /*!40000 ALTER TABLE `master_masalah_keperawatan_neonatus` DISABLE KEYS */;
-INSERT INTO `master_masalah_keperawatan_neonatus` VALUES ('001','tes'),('002','tes2');
+INSERT INTO `master_masalah_keperawatan_neonatus` VALUES ('001','Bersihan Jalan Napas Tidak Efektif (D.0001)'),('002','Gangguan Pertukaran Gas (D.0003)'),('003','Pola Napas Tidak Efektif (D.0005)'),('004','Risiko Aspirasi (D.0006)'),('005','Perfusi Perifer Tidak Efektif (D.0009)'),('006','Defisit Nutrisi (D.0019)'),('007','Hipovolemia (D.0023)'),('008','Ikterik Neonatus (D.0024)'),('009','Ketidakstabilan Kadar Glukosa Darah (D.0027)'),('010','Menyusui Tidak Efektif (D.0029)'),('011','Risiko Defisit Nutrisi (D.0032)'),('012','Risiko Hipovolemia (D.0034)'),('013','Risiko Ikterik Neonatus (D.0035)'),('014','Risiko Ketidakseimbangan Cairan (D.0036)'),('015','Disorganisasi Perilaku Bayi (D.0053)'),('016','Risiko Disorganisasi Perilaku Bayi (D.0059)'),('017','Nyeri Akut (D.0077)'),('018','Ansietas (D.0080)'),('019','Risiko Gangguan Pertumbuhan (D.0108)'),('020','Defisit Pengetahuan (D.0111)'),('021','Risiko Gangguan Perlekatan (D.0127)'),('022','Gangguan Integritas Kulit/Jaringan (D.0129)'),('023','Hipertermia (D.0130)'),('024','Hipotermia (D.0131)'),('025','Risiko Gangguan Integritas Kulit/Jaringan (D.0139)'),('026','Risiko Hipotermia (D.0140)'),('027','Risiko Infeksi (D.0142)'),('028','Risiko Termoregulasi Tidak Efektif (D.0148)'),('029','Termoregulasi Tidak Efektif (D.0149)');
 /*!40000 ALTER TABLE `master_masalah_keperawatan_neonatus` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17356,7 +17428,7 @@ CREATE TABLE `master_masalah_keperawatan_psikiatri` (
 
 LOCK TABLES `master_masalah_keperawatan_psikiatri` WRITE;
 /*!40000 ALTER TABLE `master_masalah_keperawatan_psikiatri` DISABLE KEYS */;
-INSERT INTO `master_masalah_keperawatan_psikiatri` VALUES ('001','tes psikiatri 1'),('002','tes psikitari 2');
+INSERT INTO `master_masalah_keperawatan_psikiatri` VALUES ('001','Gangguan Persepsi Sensori (D.0085)'),('002','Waham (D.0105)'),('003','Perilaku Kekerasan (D.0132)'),('004','Risiko Perilaku Kekerasan (D.0146)'),('005','Risiko Bunuh Diri (D.0135)'),('006','Risiko Mutilasi Diri (D.0145)'),('007','Isolasi Sosial (D.0121)'),('008','Gangguan Interaksi Sosial (D.0118)'),('009','Harga Diri Rendah Kronis (D.0086)'),('010','Harga Diri Rendah Situasional (D.0087)'),('011','Ansietas (D.0080)'),('012','Berduka (D.0081)'),('013','Distres Spiritual (D.0082)'),('014','Gangguan Citra Tubuh (D.0083)'),('015','Gangguan Identitas Diri (D.0084)'),('016','Keputusasaan (D.0088)'),('017','Ketidakberdayaan (D.0092)'),('018','Ketidakmampuan Koping Keluarga (D.0093)'),('019','Koping Tidak Efektif (D.0096)'),('020','Perilaku Kesehatan Cenderung Berisiko (D.0099)'),('021','Sindrom Pasca Trauma (D.0104)'),('022','Gangguan Pola Tidur (D.0055)'),('023','Defisit Perawatan Diri (D.0109)'),('024','Ketidakpatuhan (D.0114)'),('025','Manajemen Kesehatan Tidak Efektif (D.0116)');
 /*!40000 ALTER TABLE `master_masalah_keperawatan_psikiatri` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17431,7 +17503,7 @@ CREATE TABLE `master_rencana_keperawatan` (
 
 LOCK TABLES `master_rencana_keperawatan` WRITE;
 /*!40000 ALTER TABLE `master_rencana_keperawatan` DISABLE KEYS */;
-INSERT INTO `master_rencana_keperawatan` VALUES ('001','001','DIRAWAT'),('001','002','DIPELUK'),('002','003','TIDUR AJA'),('002','004','BANGUN PAGI');
+INSERT INTO `master_rencana_keperawatan` VALUES ('001','001','Monitor pola napas (frekuensi, kedalaman, usaha napas), bunyi napas tambahan dan sputum (jumlah, warna, aroma)'),('001','002','Pertahankan kepatenan jalan napas, posisikan semi fowler/fowler, lakukan fisioterapi dada dan penghisapan lendir bila perlu'),('001','003','Ajarkan teknik batuk efektif dan anjurkan asupan cairan 2000 ml/hari bila tidak kontraindikasi'),('001','004','Kolaborasi pemberian bronkodilator, ekspektoran, mukolitik bila perlu'),('002','005','Monitor frekuensi, irama, kedalaman dan upaya napas, saturasi oksigen dan nilai analisa gas darah'),('002','006','Berikan terapi oksigen sesuai kebutuhan dan monitor efektivitasnya'),('002','007','Posisikan pasien untuk memaksimalkan ventilasi dan jelaskan tujuan serta prosedur pemantauan'),('002','008','Kolaborasi penentuan dosis oksigen dan pemeriksaan analisa gas darah'),('003','009','Monitor pola napas (frekuensi, kedalaman, usaha napas) dan saturasi oksigen'),('003','010','Posisikan semi fowler atau fowler dan berikan oksigen sesuai indikasi'),('003','011','Ajarkan teknik napas dalam dan batuk efektif'),('003','012','Kolaborasi pemberian bronkodilator bila perlu'),('004','013','Monitor tingkat kesadaran, refleks batuk dan kemampuan menelan'),('004','014','Posisikan semi fowler 30-45 derajat 30 menit sebelum dan sesudah pemberian makan'),('004','015','Periksa posisi dan residu selang makan (NGT/OGT) sebelum pemberian makan, berikan makanan dalam porsi kecil dan lunak'),('004','016','Siapkan dan lakukan penghisapan jalan napas bila perlu, ajarkan keluarga cara pemberian makan yang aman'),('005','017','Monitor tekanan darah, frekuensi dan irama nadi, saturasi oksigen dan gambaran EKG'),('005','018','Monitor intake-output cairan, berat badan dan tanda edema'),('005','019','Posisikan semi fowler, batasi aktivitas dan berikan oksigen sesuai indikasi'),('005','020','Kolaborasi pemberian antiaritmia, inotropik, diuretik sesuai indikasi'),('006','021','Periksa sirkulasi perifer (nadi perifer, edema, pengisian kapiler, warna, suhu akral)'),('006','022','Monitor panas, kemerahan, nyeri atau bengkak pada ekstremitas'),('006','023','Hindari pemasangan infus atau pengukuran tekanan darah di area keterbatasan perfusi, lakukan perawatan kaki dan kuku'),('006','024','Anjurkan berolahraga rutin, berhenti merokok dan minum obat pengontrol tekanan darah/kolesterol secara teratur'),('007','025','Monitor tanda dan gejala perdarahan serta nilai hemoglobin, hematokrit, trombosit dan faal hemostasis'),('007','026','Pertahankan bed rest selama perdarahan, hindari tindakan invasif yang tidak perlu'),('007','027','Anjurkan menghindari aspirin/antikoagulan tanpa resep dan segera melapor bila terjadi perdarahan'),('007','028','Kolaborasi pemberian produk darah atau obat pengontrol perdarahan bila perlu'),('008','029','Monitor tingkat kesadaran (GCS), ukuran dan reaksi pupil serta tanda peningkatan tekanan intrakranial'),('008','030','Monitor tekanan darah, MAP dan saturasi oksigen'),('008','031','Posisikan kepala elevasi 15-30 derajat dengan posisi netral, minimalkan stimulus'),('008','032','Kolaborasi pemberian terapi sesuai indikasi'),('009','033','Identifikasi status nutrisi, alergi/intoleransi makanan dan kebutuhan kalori'),('009','034','Monitor asupan makanan, berat badan dan hasil laboratorium'),('009','035','Berikan makanan tinggi kalori tinggi protein dalam porsi kecil tapi sering, lakukan oral hygiene sebelum makan'),('009','036','Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien'),('010','037','Identifikasi penyebab diare, monitor warna, volume, frekuensi dan konsistensi tinja'),('010','038','Monitor tanda dan gejala hipovolemia (takikardia, nadi lemah, turgor kulit menurun, mukosa kering)'),('010','039','Berikan asupan cairan oral (oralit) sedikit tapi sering, anjurkan menghindari makanan pembentuk gas, pedas dan mengandung laktosa'),('010','040','Kolaborasi pemberian cairan intravena dan obat antimotilitas/pengeras feses sesuai indikasi'),('011','041','Periksa tanda dan gejala hipervolemia (edema, ortopnea, dispnea, JVP meningkat, suara napas tambahan)'),('011','042','Monitor intake-output cairan dan berat badan harian pada waktu yang sama'),('011','043','Batasi asupan cairan dan garam, tinggikan kepala tempat tidur 30-40 derajat'),('011','044','Kolaborasi pemberian diuretik dan penggantian kehilangan kalium akibat diuretik'),('012','045','Periksa tanda dan gejala hipovolemia (nadi cepat lemah, tekanan darah turun, turgor kulit menurun, membran mukosa kering)'),('012','046','Monitor intake-output cairan dan produksi urin'),('012','047','Berikan asupan cairan oral dan posisi modified Trendelenburg bila perlu'),('012','048','Kolaborasi pemberian cairan intravena isotonis/koloid/produk darah sesuai indikasi'),('013','049','Monitor kadar glukosa darah, tanda dan gejala hiperglikemia atau hipoglikemia'),('013','050','Berikan karbohidrat sederhana/dextrose bila hipoglikemia sesuai protokol'),('013','051','Anjurkan kepatuhan terhadap diet, olahraga dan pemantauan glukosa darah mandiri'),('013','052','Kolaborasi pemberian insulin atau obat hipoglikemik oral sesuai indikasi'),('014','053','Identifikasi status nutrisi, alergi/intoleransi makanan dan kebutuhan kalori'),('014','054','Monitor asupan makanan dan berat badan'),('014','055','Sajikan makanan secara menarik dan suhu yang sesuai, berikan makanan dalam porsi kecil tapi sering'),('014','056','Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien'),('015','057','Monitor status kardiopulmonal (frekuensi dan kekuatan nadi, frekuensi napas, tekanan darah, MAP)'),('015','058','Monitor status oksigenasi, cairan (intake-output, pengisian kapiler, turgor) dan tingkat kesadaran'),('015','059','Pasang jalur intravena, berikan oksigen untuk mempertahankan saturasi lebih dari 94%'),('015','060','Kolaborasi pemberian cairan intravena dan terapi sesuai indikasi'),('016','061','Monitor eliminasi urin (frekuensi, konsistensi, aroma, volume dan warna)'),('016','062','Catat waktu dan haluaran berkemih, batasi asupan cairan bila perlu'),('016','063','Ajarkan tanda dan gejala infeksi saluran kemih serta minum yang cukup bila tidak kontraindikasi'),('016','064','Kolaborasi pemberian obat supositoria uretra bila perlu'),('017','065','Periksa tanda dan gejala konstipasi, monitor pergerakan usus dan karakteristik feses'),('017','066','Anjurkan diet tinggi serat dan asupan cairan cukup bila tidak kontraindikasi'),('017','067','Lakukan masase abdomen dan anjurkan mobilisasi sesuai toleransi'),('017','068','Kolaborasi penggunaan obat pencahar bila perlu'),('018','069','Identifikasi tanda dan gejala retensi urin, monitor intake-output dan distensi kandung kemih'),('018','070','Pasang kateter urin bila perlu dan pertahankan sistem drainase tertutup'),('018','071','Ajarkan cara melakukan rangsangan berkemih'),('018','072','Kolaborasi tindakan dan terapi sesuai indikasi'),('019','073','Identifikasi adanya nyeri atau keluhan fisik lainnya serta toleransi fisik melakukan pergerakan'),('019','074','Fasilitasi aktivitas mobilisasi dengan alat bantu (pagar tempat tidur, tongkat, kursi roda)'),('019','075','Lakukan latihan rentang gerak (ROM) aktif/pasif dan alih baring tiap 2 jam bila tirah baring'),('019','076','Libatkan keluarga untuk membantu pasien dalam meningkatkan pergerakan'),('020','077','Identifikasi pola aktivitas dan tidur serta faktor pengganggu tidur (fisik dan/atau psikologis)'),('020','078','Modifikasi lingkungan (pencahayaan, kebisingan, suhu), batasi waktu tidur siang bila perlu'),('020','079','Tetapkan jadwal tidur rutin dan lakukan prosedur untuk meningkatkan kenyamanan'),('020','080','Anjurkan menghindari makanan/minuman yang mengganggu tidur (kopi, teh) menjelang tidur'),('021','081','Identifikasi gangguan fungsi tubuh yang mengakibatkan kelelahan dan monitor respons terhadap aktivitas'),('021','082','Sediakan lingkungan nyaman dan rendah stimulus, berikan aktivitas distraksi yang menenangkan'),('021','083','Anjurkan tirah baring dan melakukan aktivitas secara bertahap'),('021','084','Kolaborasi dengan ahli gizi tentang cara meningkatkan asupan makanan'),('022','085','Monitor kemampuan menelan, refleks batuk dan tanda aspirasi'),('022','086','Posisikan duduk tegak 90 derajat saat makan dan 30 menit sesudahnya, berikan makanan lunak dalam porsi kecil'),('022','087','Lakukan oral hygiene sebelum dan sesudah makan'),('022','088','Kolaborasi dengan tenaga kesehatan lain (terapi wicara/ahli gizi) dalam memberikan terapi menelan'),('023','089','Identifikasi keluhan ketidaknyamanan, lokasi dan faktor pencetusnya'),('023','090','Berikan posisi yang nyaman dan ciptakan lingkungan yang tenang'),('023','091','Ajarkan teknik relaksasi dan distraksi'),('023','092','Kolaborasi pemberian terapi (analgetik, antihistamin, antipruritus) sesuai indikasi'),('024','093','Identifikasi pengalaman mual dan faktor penyebab mual (pengobatan, prosedur)'),('024','094','Kendalikan faktor lingkungan penyebab mual (bau tidak sedap, suara, rangsangan visual), berikan makanan dingin dan cairan bening'),('024','095','Anjurkan istirahat cukup, makan sedikit tapi sering dan teknik nonfarmakologis untuk mengatasi mual'),('024','096','Kolaborasi pemberian antiemetik bila perlu'),('025','097','Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas dan intensitas nyeri serta skala nyeri'),('025','098','Identifikasi faktor yang memperberat dan memperingan nyeri'),('025','099','Berikan teknik nonfarmakologis (kompres, relaksasi napas dalam, distraksi) dan kontrol lingkungan yang memperberat nyeri'),('025','100','Kolaborasi pemberian analgetik sesuai indikasi dan evaluasi efeknya'),('026','101','Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas, intensitas nyeri dan pengaruhnya terhadap kualitas hidup'),('026','102','Fasilitasi istirahat dan tidur, berikan teknik nonfarmakologis untuk mengurangi nyeri'),('026','103','Ajarkan strategi meredakan nyeri dan pemantauan nyeri secara mandiri'),('026','104','Kolaborasi pemberian analgetik dan rujukan ke layanan manajemen nyeri bila perlu'),('027','105','Identifikasi tingkat ansietas dan monitor tanda ansietas verbal maupun nonverbal'),('027','106','Ciptakan suasana terapeutik untuk menumbuhkan kepercayaan, temani pasien untuk mengurangi kecemasan'),('027','107','Jelaskan prosedur termasuk sensasi yang mungkin dialami dan informasikan kondisi secara faktual'),('027','108','Latih teknik relaksasi dan libatkan keluarga untuk mendampingi pasien'),('028','109','Identifikasi harapan citra tubuh berdasarkan tahap perkembangan dan perubahan citra tubuh yang mengakibatkan isolasi sosial'),('028','110','Diskusikan perubahan tubuh dan fungsinya, perbedaan penampilan fisik terhadap harga diri'),('028','111','Jelaskan kepada keluarga tentang perawatan perubahan citra tubuh'),('028','112','Anjurkan mengungkapkan gambaran diri terhadap citra tubuh dan menggunakan alat bantu (pakaian, wig, kosmetik) bila perlu'),('029','113','Identifikasi kemampuan koping yang dimiliki dan dampak situasi terhadap peran serta hubungan'),('029','114','Diskusikan perubahan peran yang dialami, gunakan pendekatan yang tenang dan meyakinkan'),('029','115','Anjurkan menggunakan sumber spiritual, mengungkapkan perasaan dan persepsi'),('029','116','Latih penggunaan teknik relaksasi dan keterampilan sosial, libatkan keluarga dan sistem pendukung'),('030','117','Identifikasi kebiasaan dan tingkat kemandirian aktivitas perawatan diri'),('030','118','Sediakan lingkungan terapeutik dan siapkan keperluan pribadi, jaga privasi pasien'),('030','119','Dampingi dan bantu perawatan diri (mandi, berpakaian, makan, toileting) sesuai kebutuhan sampai mandiri'),('030','120','Anjurkan melakukan perawatan diri secara konsisten sesuai kemampuan dan libatkan keluarga'),('031','121','Identifikasi kesiapan dan kemampuan menerima informasi'),('031','122','Sediakan materi dan media pendidikan kesehatan, jadwalkan pendidikan kesehatan sesuai kesepakatan'),('031','123','Jelaskan faktor risiko, penyakit, pengobatan dan perawatan yang dapat dilakukan di rumah'),('031','124','Berikan kesempatan untuk bertanya dan evaluasi pemahaman pasien/keluarga'),('032','125','Identifikasi kesiapan dan kemampuan menerima informasi serta faktor yang mempengaruhi manajemen kesehatan'),('032','126','Bantu menyusun rencana perawatan diri, jadwal minum obat dan kontrol rutin'),('032','127','Ajarkan perilaku hidup bersih dan sehat serta cara mengelola penyakit di rumah'),('032','128','Libatkan keluarga dalam perencanaan dan pelaksanaan perawatan'),('033','129','Monitor kecepatan, tekanan, kuantitas, volume dan diksi bicara serta proses kognitif yang berkaitan dengan bicara'),('033','130','Gunakan metode komunikasi alternatif (menulis, isyarat, gambar, papan komunikasi)'),('033','131','Gunakan kalimat singkat dan sederhana, berikan waktu yang cukup untuk merespons'),('033','132','Libatkan keluarga, rujuk ke terapis wicara bila perlu'),('034','133','Identifikasi penyebab gangguan integritas kulit/jaringan dan monitor karakteristik luka (drainase, warna, ukuran, bau)'),('034','134','Ubah posisi tiap 2 jam bila tirah baring, pertahankan kulit bersih dan kering'),('034','135','Lakukan perawatan luka sesuai jenis luka dengan teknik steril'),('034','136','Anjurkan asupan nutrisi dan cairan yang cukup, kolaborasi pemberian terapi topikal/antibiotik bila perlu'),('035','137','Identifikasi penyebab hipertermia dan monitor suhu tubuh'),('035','138','Monitor kadar elektrolit, haluaran urin dan komplikasi akibat hipertermia'),('035','139','Longgarkan pakaian, lakukan pendinginan eksternal (kompres hangat/dingin) dan berikan cairan oral'),('035','140','Kolaborasi pemberian cairan dan elektrolit intravena serta antipiretik bila perlu'),('036','141','Identifikasi area lingkungan dan faktor yang berpotensi menyebabkan cedera'),('036','142','Sediakan pencahayaan memadai, pastikan bel panggilan mudah dijangkau, pasang pagar tempat tidur'),('036','143','Pertahankan posisi tempat tidur rendah dan roda terkunci'),('036','144','Jelaskan alasan intervensi pencegahan cedera kepada pasien dan keluarga'),('037','145','Identifikasi penyebab gangguan integritas kulit dan kondisi kulit (kelembapan, kemerahan, lecet)'),('037','146','Ubah posisi tiap 2 jam bila tirah baring, bersihkan dan keringkan area perineal setelah eliminasi'),('037','147','Gunakan produk berbahan petroleum/minyak pada kulit kering dan hindari produk berbahan alkohol'),('037','148','Anjurkan menggunakan pelembap, minum air yang cukup dan meningkatkan asupan nutrisi'),('038','149','Monitor tanda dan gejala infeksi lokal dan sistemik'),('038','150','Cuci tangan sebelum dan sesudah kontak dengan pasien dan lingkungan pasien (5 momen)'),('038','151','Pertahankan teknik aseptik pada tindakan invasif dan batasi jumlah pengunjung'),('038','152','Ajarkan cara mencuci tangan dan memeriksa kondisi luka, kolaborasi pemberian antibiotik bila perlu'),('039','153','Identifikasi faktor risiko jatuh dan hitung risiko jatuh dengan skala yang ditetapkan rumah sakit'),('039','154','Pasang gelang dan penanda risiko jatuh'),('039','155','Pastikan roda tempat tidur terkunci dan pagar tempat tidur terpasang, posisikan tempat tidur rendah'),('039','156','Anjurkan keluarga mendampingi dan memanggil perawat bila butuh bantuan'),('040','157','Periksa luka tekan dengan skala Braden/Norton dan kondisi kulit di area tonjolan tulang'),('040','158','Ubah posisi dengan hati-hati tiap 1-2 jam, gunakan kasur/bantalan antidekubitus'),('040','159','Jaga kulit tetap bersih dan kering, hindari pijat di atas tonjolan tulang'),('040','160','Pastikan asupan nutrisi dan cairan cukup, ajarkan keluarga cara mencegah luka tekan');
 /*!40000 ALTER TABLE `master_rencana_keperawatan` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17458,7 +17530,7 @@ CREATE TABLE `master_rencana_keperawatan_anak` (
 
 LOCK TABLES `master_rencana_keperawatan_anak` WRITE;
 /*!40000 ALTER TABLE `master_rencana_keperawatan_anak` DISABLE KEYS */;
-INSERT INTO `master_rencana_keperawatan_anak` VALUES ('001','001','Bayi Disapa'),('001','002','Ditanya'),('002','003','Suruh tidur cepat'),('002','004','Kasih obat tidur');
+INSERT INTO `master_rencana_keperawatan_anak` VALUES ('001','001','Monitor pola napas (frekuensi, kedalaman, usaha napas), bunyi napas tambahan dan sputum (jumlah, warna, aroma)'),('001','002','Pertahankan kepatenan jalan napas, posisikan semi fowler/fowler, lakukan fisioterapi dada dan penghisapan lendir bila perlu'),('001','003','Ajarkan teknik batuk efektif dan anjurkan asupan cairan 2000 ml/hari bila tidak kontraindikasi'),('001','004','Kolaborasi pemberian bronkodilator, ekspektoran, mukolitik bila perlu'),('002','005','Monitor frekuensi, irama, kedalaman dan upaya napas, saturasi oksigen dan nilai analisa gas darah'),('002','006','Berikan terapi oksigen sesuai kebutuhan dan monitor efektivitasnya'),('002','007','Posisikan pasien untuk memaksimalkan ventilasi dan jelaskan tujuan serta prosedur pemantauan'),('002','008','Kolaborasi penentuan dosis oksigen dan pemeriksaan analisa gas darah'),('003','009','Monitor pola napas (frekuensi, kedalaman, usaha napas) dan saturasi oksigen'),('003','010','Posisikan semi fowler atau fowler dan berikan oksigen sesuai indikasi'),('003','011','Ajarkan teknik napas dalam dan batuk efektif'),('003','012','Kolaborasi pemberian bronkodilator bila perlu'),('004','013','Monitor tingkat kesadaran, refleks batuk dan kemampuan menelan'),('004','014','Posisikan semi fowler 30-45 derajat 30 menit sebelum dan sesudah pemberian makan'),('004','015','Periksa posisi dan residu selang makan (NGT/OGT) sebelum pemberian makan, berikan makanan dalam porsi kecil dan lunak'),('004','016','Siapkan dan lakukan penghisapan jalan napas bila perlu, ajarkan keluarga cara pemberian makan yang aman'),('005','017','Periksa sirkulasi perifer (nadi perifer, edema, pengisian kapiler, warna, suhu akral)'),('005','018','Monitor panas, kemerahan, nyeri atau bengkak pada ekstremitas'),('005','019','Hindari pemasangan infus atau pengukuran tekanan darah di area keterbatasan perfusi, lakukan perawatan kaki dan kuku'),('005','020','Anjurkan berolahraga rutin, berhenti merokok dan minum obat pengontrol tekanan darah/kolesterol secara teratur'),('006','021','Identifikasi status nutrisi, alergi/intoleransi makanan dan kebutuhan kalori'),('006','022','Monitor asupan makanan, berat badan dan hasil laboratorium'),('006','023','Berikan makanan tinggi kalori tinggi protein dalam porsi kecil tapi sering, lakukan oral hygiene sebelum makan'),('006','024','Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien'),('007','025','Identifikasi penyebab diare, monitor warna, volume, frekuensi dan konsistensi tinja'),('007','026','Monitor tanda dan gejala hipovolemia (takikardia, nadi lemah, turgor kulit menurun, mukosa kering)'),('007','027','Berikan asupan cairan oral (oralit) sedikit tapi sering, anjurkan menghindari makanan pembentuk gas, pedas dan mengandung laktosa'),('007','028','Kolaborasi pemberian cairan intravena dan obat antimotilitas/pengeras feses sesuai indikasi'),('008','029','Periksa tanda dan gejala hipovolemia (nadi cepat lemah, tekanan darah turun, turgor kulit menurun, membran mukosa kering)'),('008','030','Monitor intake-output cairan dan produksi urin'),('008','031','Berikan asupan cairan oral dan posisi modified Trendelenburg bila perlu'),('008','032','Kolaborasi pemberian cairan intravena isotonis/koloid/produk darah sesuai indikasi'),('009','033','Identifikasi kesiapan dan kemampuan ibu menerima informasi serta tujuan atau keinginan menyusui'),('009','034','Dukung ibu meningkatkan kepercayaan diri dalam menyusui, libatkan sistem pendukung (suami, keluarga)'),('009','035','Ajarkan posisi menyusui dan perlekatan (latch on) yang benar serta perawatan payudara'),('009','036','Jelaskan manfaat menyusui bagi ibu dan bayi, anjurkan menyusui sesuai kebutuhan bayi'),('010','037','Identifikasi status nutrisi, alergi/intoleransi makanan dan kebutuhan kalori'),('010','038','Monitor asupan makanan dan berat badan'),('010','039','Sajikan makanan secara menarik dan suhu yang sesuai, berikan makanan dalam porsi kecil tapi sering'),('010','040','Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien'),('011','041','Monitor tanda dan gejala hipovolemia (frekuensi nadi, tekanan darah, turgor kulit, membran mukosa)'),('011','042','Monitor intake-output cairan dan berat badan'),('011','043','Berikan asupan cairan oral sesuai kebutuhan'),('011','044','Kolaborasi pemberian cairan intravena bila perlu'),('012','045','Monitor status hidrasi (frekuensi nadi, kekuatan nadi, akral, pengisian kapiler, turgor kulit, tekanan darah)'),('012','046','Monitor intake-output cairan dan berat badan'),('012','047','Berikan asupan cairan sesuai kebutuhan'),('012','048','Kolaborasi pemberian cairan intravena dan diuretik bila perlu'),('013','049','Monitor eliminasi urin (frekuensi, konsistensi, aroma, volume dan warna)'),('013','050','Catat waktu dan haluaran berkemih, batasi asupan cairan bila perlu'),('013','051','Ajarkan tanda dan gejala infeksi saluran kemih serta minum yang cukup bila tidak kontraindikasi'),('013','052','Kolaborasi pemberian obat supositoria uretra bila perlu'),('014','053','Periksa tanda dan gejala konstipasi, monitor pergerakan usus dan karakteristik feses'),('014','054','Anjurkan diet tinggi serat dan asupan cairan cukup bila tidak kontraindikasi'),('014','055','Lakukan masase abdomen dan anjurkan mobilisasi sesuai toleransi'),('014','056','Kolaborasi penggunaan obat pencahar bila perlu'),('015','057','Identifikasi adanya nyeri atau keluhan fisik lainnya serta toleransi fisik melakukan pergerakan'),('015','058','Fasilitasi aktivitas mobilisasi dengan alat bantu (pagar tempat tidur, tongkat, kursi roda)'),('015','059','Lakukan latihan rentang gerak (ROM) aktif/pasif dan alih baring tiap 2 jam bila tirah baring'),('015','060','Libatkan keluarga untuk membantu pasien dalam meningkatkan pergerakan'),('016','061','Identifikasi pola aktivitas dan tidur serta faktor pengganggu tidur (fisik dan/atau psikologis)'),('016','062','Modifikasi lingkungan (pencahayaan, kebisingan, suhu), batasi waktu tidur siang bila perlu'),('016','063','Tetapkan jadwal tidur rutin dan lakukan prosedur untuk meningkatkan kenyamanan'),('016','064','Anjurkan menghindari makanan/minuman yang mengganggu tidur (kopi, teh) menjelang tidur'),('017','065','Identifikasi gangguan fungsi tubuh yang mengakibatkan kelelahan dan monitor respons terhadap aktivitas'),('017','066','Sediakan lingkungan nyaman dan rendah stimulus, berikan aktivitas distraksi yang menenangkan'),('017','067','Anjurkan tirah baring dan melakukan aktivitas secara bertahap'),('017','068','Kolaborasi dengan ahli gizi tentang cara meningkatkan asupan makanan'),('018','069','Identifikasi keluhan ketidaknyamanan, lokasi dan faktor pencetusnya'),('018','070','Berikan posisi yang nyaman dan ciptakan lingkungan yang tenang'),('018','071','Ajarkan teknik relaksasi dan distraksi'),('018','072','Kolaborasi pemberian terapi (analgetik, antihistamin, antipruritus) sesuai indikasi'),('019','073','Identifikasi pengalaman mual dan faktor penyebab mual (pengobatan, prosedur)'),('019','074','Kendalikan faktor lingkungan penyebab mual (bau tidak sedap, suara, rangsangan visual), berikan makanan dingin dan cairan bening'),('019','075','Anjurkan istirahat cukup, makan sedikit tapi sering dan teknik nonfarmakologis untuk mengatasi mual'),('019','076','Kolaborasi pemberian antiemetik bila perlu'),('020','077','Identifikasi lokasi, karakteristik, durasi, frekuensi dan intensitas nyeri dengan skala sesuai usia (FLACC/Wong Baker Faces/NRS)'),('020','078','Identifikasi faktor yang memperberat dan memperingan nyeri'),('020','079','Berikan teknik nonfarmakologis sesuai usia (distraksi bermain, kompres, sentuhan, pelukan orang tua) dan kontrol lingkungan'),('020','080','Kolaborasi pemberian analgetik sesuai indikasi dan evaluasi efeknya'),('021','081','Identifikasi tingkat ansietas anak dan orang tua serta tanda ansietas verbal maupun nonverbal'),('021','082','Ciptakan suasana terapeutik, izinkan orang tua mendampingi dan sediakan mainan/benda kesayangan anak'),('021','083','Jelaskan prosedur dengan bahasa sesuai usia anak dan informasikan kondisi anak kepada orang tua secara faktual'),('021','084','Gunakan teknik distraksi/terapi bermain sesuai usia'),('022','085','Identifikasi pencapaian tugas perkembangan anak sesuai usia'),('022','086','Pertahankan kenyamanan anak, fasilitasi stimulasi motorik, bahasa, sosial dan kognitif sesuai usia'),('022','087','Dukung anak berinteraksi dengan anak lain dan mengekspresikan diri'),('022','088','Ajarkan orang tua tentang milestone perkembangan dan cara stimulasi di rumah, rujuk ke tumbuh kembang bila perlu'),('023','089','Identifikasi faktor risiko keterlambatan perkembangan dan pencapaian tugas perkembangan sesuai usia'),('023','090','Fasilitasi stimulasi perkembangan sesuai usia (motorik, bahasa, sosial, kognitif)'),('023','091','Libatkan orang tua dalam kegiatan stimulasi perkembangan'),('023','092','Ajarkan orang tua melakukan pemantauan perkembangan dan kapan harus mencari bantuan'),('024','093','Monitor pertumbuhan anak (berat badan, panjang/tinggi badan, lingkar kepala) dan plot pada kurva pertumbuhan'),('024','094','Identifikasi asupan nutrisi dan faktor yang mempengaruhi pertumbuhan'),('024','095','Berikan nutrisi sesuai kebutuhan usia anak'),('024','096','Ajarkan orang tua tentang pemberian makan dan pemantauan pertumbuhan, kolaborasi dengan ahli gizi'),('025','097','Identifikasi kesiapan dan kemampuan orang tua menerima informasi'),('025','098','Sediakan materi dan media pendidikan kesehatan, jadwalkan pendidikan kesehatan sesuai kesepakatan'),('025','099','Jelaskan penyakit, pengobatan, nutrisi, imunisasi dan perawatan anak di rumah'),('025','100','Berikan kesempatan orang tua bertanya dan evaluasi pemahaman orang tua'),('026','101','Identifikasi penyebab gangguan integritas kulit/jaringan dan monitor karakteristik luka (drainase, warna, ukuran, bau)'),('026','102','Ubah posisi tiap 2 jam bila tirah baring, pertahankan kulit bersih dan kering'),('026','103','Lakukan perawatan luka sesuai jenis luka dengan teknik steril'),('026','104','Anjurkan asupan nutrisi dan cairan yang cukup, kolaborasi pemberian terapi topikal/antibiotik bila perlu'),('027','105','Identifikasi penyebab hipertermia dan monitor suhu tubuh'),('027','106','Monitor kadar elektrolit, haluaran urin dan komplikasi akibat hipertermia'),('027','107','Longgarkan pakaian, lakukan pendinginan eksternal (kompres hangat/dingin) dan berikan cairan oral'),('027','108','Kolaborasi pemberian cairan dan elektrolit intravena serta antipiretik bila perlu'),('028','109','Monitor suhu tubuh dan identifikasi penyebab hipotermia'),('028','110','Sediakan lingkungan yang hangat, ganti pakaian/linen yang basah'),('028','111','Lakukan penghangatan pasif (selimut, penutup kepala) atau aktif eksternal (inkubator, radiant warmer, kompres hangat)'),('028','112','Anjurkan makan/minum hangat bila memungkinkan, kolaborasi penghangatan aktif internal bila perlu'),('029','113','Identifikasi area lingkungan dan faktor yang berpotensi menyebabkan cedera pada anak'),('029','114','Jauhkan benda tajam/berbahaya dan obat dari jangkauan anak, pasang pagar tempat tidur'),('029','115','Pastikan bel panggilan mudah dijangkau orang tua'),('029','116','Jelaskan kepada orang tua cara mencegah cedera pada anak'),('030','117','Identifikasi penyebab gangguan integritas kulit dan kondisi kulit (kelembapan, kemerahan, lecet)'),('030','118','Ubah posisi tiap 2 jam bila tirah baring, bersihkan dan keringkan area perineal setelah eliminasi'),('030','119','Gunakan produk berbahan petroleum/minyak pada kulit kering dan hindari produk berbahan alkohol'),('030','120','Anjurkan menggunakan pelembap, minum air yang cukup dan meningkatkan asupan nutrisi'),('031','121','Monitor tanda dan gejala infeksi lokal dan sistemik'),('031','122','Cuci tangan sebelum dan sesudah kontak dengan pasien dan lingkungan pasien (5 momen)'),('031','123','Pertahankan teknik aseptik pada tindakan invasif dan batasi jumlah pengunjung'),('031','124','Ajarkan cara mencuci tangan dan memeriksa kondisi luka, kolaborasi pemberian antibiotik bila perlu'),('032','125','Identifikasi faktor risiko jatuh dan hitung risiko jatuh dengan skala Humpty Dumpty'),('032','126','Pasang gelang dan penanda risiko jatuh'),('032','127','Pastikan pagar tempat tidur/boks bayi selalu terpasang dan roda terkunci'),('032','128','Anjurkan orang tua selalu mendampingi anak dan memanggil perawat bila butuh bantuan'),('033','129','Monitor suhu tubuh tiap 2 jam, warna dan suhu kulit'),('033','130','Pertahankan suhu lingkungan netral, gunakan inkubator/radiant warmer sesuai kebutuhan'),('033','131','Berikan selimut/penutup kepala dan hindari paparan dingin, segera ganti pakaian basah'),('033','132','Ajarkan orang tua cara menjaga kehangatan bayi (metode kanguru, bedong)');
 /*!40000 ALTER TABLE `master_rencana_keperawatan_anak` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17485,7 +17557,7 @@ CREATE TABLE `master_rencana_keperawatan_geriatri` (
 
 LOCK TABLES `master_rencana_keperawatan_geriatri` WRITE;
 /*!40000 ALTER TABLE `master_rencana_keperawatan_geriatri` DISABLE KEYS */;
-INSERT INTO `master_rencana_keperawatan_geriatri` VALUES ('001','001','tes juga'),('001','002','tes lagi');
+INSERT INTO `master_rencana_keperawatan_geriatri` VALUES ('001','001','Monitor pola napas (frekuensi, kedalaman, usaha napas), bunyi napas tambahan dan sputum (jumlah, warna, aroma)'),('001','002','Pertahankan kepatenan jalan napas, posisikan semi fowler/fowler, lakukan fisioterapi dada dan penghisapan lendir bila perlu'),('001','003','Ajarkan teknik batuk efektif dan anjurkan asupan cairan 2000 ml/hari bila tidak kontraindikasi'),('001','004','Kolaborasi pemberian bronkodilator, ekspektoran, mukolitik bila perlu'),('002','005','Monitor pola napas (frekuensi, kedalaman, usaha napas) dan saturasi oksigen'),('002','006','Posisikan semi fowler atau fowler dan berikan oksigen sesuai indikasi'),('002','007','Ajarkan teknik napas dalam dan batuk efektif'),('002','008','Kolaborasi pemberian bronkodilator bila perlu'),('003','009','Periksa sirkulasi perifer (nadi perifer, edema, pengisian kapiler, warna, suhu akral)'),('003','010','Monitor panas, kemerahan, nyeri atau bengkak pada ekstremitas'),('003','011','Hindari pemasangan infus atau pengukuran tekanan darah di area keterbatasan perfusi, lakukan perawatan kaki dan kuku'),('003','012','Anjurkan berolahraga rutin, berhenti merokok dan minum obat pengontrol tekanan darah/kolesterol secara teratur'),('004','013','Monitor tingkat kesadaran (GCS), ukuran dan reaksi pupil serta tanda peningkatan tekanan intrakranial'),('004','014','Monitor tekanan darah, MAP dan saturasi oksigen'),('004','015','Posisikan kepala elevasi 15-30 derajat dengan posisi netral, minimalkan stimulus'),('004','016','Kolaborasi pemberian terapi sesuai indikasi'),('005','017','Identifikasi status nutrisi, alergi/intoleransi makanan dan kebutuhan kalori'),('005','018','Monitor asupan makanan, berat badan dan hasil laboratorium'),('005','019','Berikan makanan tinggi kalori tinggi protein dalam porsi kecil tapi sering, lakukan oral hygiene sebelum makan'),('005','020','Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien'),('006','021','Periksa tanda dan gejala hipervolemia (edema, ortopnea, dispnea, JVP meningkat, suara napas tambahan)'),('006','022','Monitor intake-output cairan dan berat badan harian pada waktu yang sama'),('006','023','Batasi asupan cairan dan garam, tinggikan kepala tempat tidur 30-40 derajat'),('006','024','Kolaborasi pemberian diuretik dan penggantian kehilangan kalium akibat diuretik'),('007','025','Monitor kadar glukosa darah, tanda dan gejala hiperglikemia atau hipoglikemia'),('007','026','Berikan karbohidrat sederhana/dextrose bila hipoglikemia sesuai protokol'),('007','027','Anjurkan kepatuhan terhadap diet, olahraga dan pemantauan glukosa darah mandiri'),('007','028','Kolaborasi pemberian insulin atau obat hipoglikemik oral sesuai indikasi'),('008','029','Identifikasi status nutrisi, alergi/intoleransi makanan dan kebutuhan kalori'),('008','030','Monitor asupan makanan dan berat badan'),('008','031','Sajikan makanan secara menarik dan suhu yang sesuai, berikan makanan dalam porsi kecil tapi sering'),('008','032','Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien'),('009','033','Monitor eliminasi urin (frekuensi, konsistensi, aroma, volume dan warna)'),('009','034','Catat waktu dan haluaran berkemih, batasi asupan cairan bila perlu'),('009','035','Ajarkan tanda dan gejala infeksi saluran kemih serta minum yang cukup bila tidak kontraindikasi'),('009','036','Kolaborasi pemberian obat supositoria uretra bila perlu'),('010','037','Identifikasi penyebab inkontinensia fekal dan monitor kondisi kulit perianal'),('010','038','Bersihkan daerah perianal dengan sabun dan air, jaga kebersihan tempat tidur dan pakaian'),('010','039','Lakukan program latihan usus (bowel training) dan anjurkan mencatat karakteristik feses'),('010','040','Kolaborasi penggunaan supositoria bila perlu'),('011','041','Identifikasi kebiasaan berkemih dan hambatan untuk mencapai toilet'),('011','042','Buat jadwal berkemih teratur dan sediakan pispot/urinal yang mudah dijangkau'),('011','043','Jaga privasi dan kebersihan kulit area perineal'),('011','044','Anjurkan keluarga membantu pasien ke toilet sesuai jadwal'),('012','045','Periksa tanda dan gejala konstipasi, monitor pergerakan usus dan karakteristik feses'),('012','046','Anjurkan diet tinggi serat dan asupan cairan cukup bila tidak kontraindikasi'),('012','047','Lakukan masase abdomen dan anjurkan mobilisasi sesuai toleransi'),('012','048','Kolaborasi penggunaan obat pencahar bila perlu'),('013','049','Identifikasi tanda dan gejala retensi urin, monitor intake-output dan distensi kandung kemih'),('013','050','Pasang kateter urin bila perlu dan pertahankan sistem drainase tertutup'),('013','051','Ajarkan cara melakukan rangsangan berkemih'),('013','052','Kolaborasi tindakan dan terapi sesuai indikasi'),('014','053','Identifikasi adanya nyeri atau keluhan fisik lainnya serta toleransi fisik melakukan pergerakan'),('014','054','Fasilitasi aktivitas mobilisasi dengan alat bantu (pagar tempat tidur, tongkat, kursi roda)'),('014','055','Lakukan latihan rentang gerak (ROM) aktif/pasif dan alih baring tiap 2 jam bila tirah baring'),('014','056','Libatkan keluarga untuk membantu pasien dalam meningkatkan pergerakan'),('015','057','Identifikasi pola aktivitas dan tidur serta faktor pengganggu tidur (fisik dan/atau psikologis)'),('015','058','Modifikasi lingkungan (pencahayaan, kebisingan, suhu), batasi waktu tidur siang bila perlu'),('015','059','Tetapkan jadwal tidur rutin dan lakukan prosedur untuk meningkatkan kenyamanan'),('015','060','Anjurkan menghindari makanan/minuman yang mengganggu tidur (kopi, teh) menjelang tidur'),('016','061','Identifikasi gangguan fungsi tubuh yang mengakibatkan kelelahan dan monitor respons terhadap aktivitas'),('016','062','Sediakan lingkungan nyaman dan rendah stimulus, berikan aktivitas distraksi yang menenangkan'),('016','063','Anjurkan tirah baring dan melakukan aktivitas secara bertahap'),('016','064','Kolaborasi dengan ahli gizi tentang cara meningkatkan asupan makanan'),('017','065','Identifikasi gangguan fungsi tubuh yang mengakibatkan kelelahan, monitor pola dan jam tidur'),('017','066','Fasilitasi duduk di sisi tempat tidur bila tidak dapat berpindah atau berjalan'),('017','067','Anjurkan melakukan aktivitas secara bertahap dan menghubungi perawat bila keluhan kelelahan tidak berkurang'),('017','068','Ajarkan strategi koping untuk mengurangi kelelahan'),('018','069','Identifikasi masalah memori yang dialami dan monitor perilaku serta perubahan memori selama terapi'),('018','070','Rencanakan metode mengajar sesuai kemampuan pasien, stimulasi memori dengan mengulang pikiran yang terakhir kali diucapkan'),('018','071','Fasilitasi mengingat kembali pengalaman masa lalu dan tugas yang sesuai dengan kemampuan'),('018','072','Ajarkan teknik memori yang tepat (imajinasi visual, perangkat mnemonik, catatan, jadwal) kepada pasien dan keluarga'),('019','073','Monitor kemampuan menelan, refleks batuk dan tanda aspirasi'),('019','074','Posisikan duduk tegak 90 derajat saat makan dan 30 menit sesudahnya, berikan makanan lunak dalam porsi kecil'),('019','075','Lakukan oral hygiene sebelum dan sesudah makan'),('019','076','Kolaborasi dengan tenaga kesehatan lain (terapi wicara/ahli gizi) dalam memberikan terapi menelan'),('020','077','Identifikasi faktor risiko delirium (gangguan penglihatan/pendengaran, nyeri, obat, gangguan tidur) dan monitor status neurologis'),('020','078','Lakukan reorientasi (waktu, tempat, orang), sediakan lingkungan aman dan pencahayaan sesuai siklus siang-malam'),('020','079','Gunakan kalimat sederhana dan langsung, hindari stimulus berlebihan'),('020','080','Libatkan keluarga dan kolaborasi terapi sesuai indikasi'),('021','081','Identifikasi tingkat kemampuan kognitif dan riwayat kebiasaan pasien'),('021','082','Sediakan lingkungan aman, konsisten dan familiar, gunakan penanda orientasi (jam, kalender, foto)'),('021','083','Berikan aktivitas sederhana sesuai kemampuan dan jadwal rutinitas harian yang konsisten'),('021','084','Ajarkan keluarga cara perawatan dan komunikasi dengan pasien demensia'),('022','085','Identifikasi faktor risiko delirium dan monitor status neurologis secara berkala'),('022','086','Lakukan reorientasi secara rutin, sediakan jam, kalender dan pencahayaan sesuai siklus siang-malam'),('022','087','Pastikan kebutuhan tidur, nutrisi, hidrasi dan eliminasi terpenuhi, gunakan alat bantu dengar/penglihatan bila ada'),('022','088','Libatkan keluarga dalam mendampingi pasien'),('023','089','Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas dan intensitas nyeri serta skala nyeri'),('023','090','Identifikasi faktor yang memperberat dan memperingan nyeri'),('023','091','Berikan teknik nonfarmakologis (kompres, relaksasi napas dalam, distraksi) dan kontrol lingkungan yang memperberat nyeri'),('023','092','Kolaborasi pemberian analgetik sesuai indikasi dan evaluasi efeknya'),('024','093','Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas, intensitas nyeri dan pengaruhnya terhadap kualitas hidup'),('024','094','Fasilitasi istirahat dan tidur, berikan teknik nonfarmakologis untuk mengurangi nyeri'),('024','095','Ajarkan strategi meredakan nyeri dan pemantauan nyeri secara mandiri'),('024','096','Kolaborasi pemberian analgetik dan rujukan ke layanan manajemen nyeri bila perlu'),('025','097','Identifikasi tingkat ansietas dan monitor tanda ansietas verbal maupun nonverbal'),('025','098','Ciptakan suasana terapeutik untuk menumbuhkan kepercayaan, temani pasien untuk mengurangi kecemasan'),('025','099','Jelaskan prosedur termasuk sensasi yang mungkin dialami dan informasikan kondisi secara faktual'),('025','100','Latih teknik relaksasi dan libatkan keluarga untuk mendampingi pasien'),('026','101','Identifikasi kehilangan yang dihadapi dan proses berduka yang dialami'),('026','102','Tunjukkan sikap menerima dan empati, motivasi pasien untuk mengungkapkan perasaan kehilangan'),('026','103','Fasilitasi melakukan kebiasaan sesuai dengan budaya, agama dan norma sosial'),('026','104','Anjurkan mengidentifikasi ketakutan terbesar terhadap kehilangan dan menggunakan sumber pendukung'),('027','105','Identifikasi harapan pasien dan keluarga dalam pencapaian hidup'),('027','106','Sadarkan bahwa kondisi yang dialami memiliki nilai penting, bantu mengembangkan sumber spiritual diri'),('027','107','Pandu mengingat kembali kenangan yang menyenangkan, libatkan pasien aktif dalam perawatan'),('027','108','Ajarkan mengembangkan harapan realistis dan libatkan keluarga'),('028','109','Identifikasi kemampuan koping yang dimiliki dan dampak situasi terhadap peran serta hubungan'),('028','110','Diskusikan perubahan peran yang dialami, gunakan pendekatan yang tenang dan meyakinkan'),('028','111','Anjurkan menggunakan sumber spiritual, mengungkapkan perasaan dan persepsi'),('028','112','Latih penggunaan teknik relaksasi dan keterampilan sosial, libatkan keluarga dan sistem pendukung'),('029','113','Identifikasi kebiasaan dan tingkat kemandirian aktivitas perawatan diri'),('029','114','Sediakan lingkungan terapeutik dan siapkan keperluan pribadi, jaga privasi pasien'),('029','115','Dampingi dan bantu perawatan diri (mandi, berpakaian, makan, toileting) sesuai kebutuhan sampai mandiri'),('029','116','Anjurkan melakukan perawatan diri secara konsisten sesuai kemampuan dan libatkan keluarga'),('030','117','Identifikasi kesiapan dan kemampuan lansia serta pendamping menerima informasi'),('030','118','Sediakan materi pendidikan kesehatan dengan huruf besar dan bahasa sederhana'),('030','119','Jelaskan penyakit, jadwal dan cara minum obat serta perawatan di rumah, ulangi informasi penting'),('030','120','Berikan kesempatan bertanya dan evaluasi pemahaman lansia/pendamping'),('031','121','Identifikasi faktor penyebab ketidakpatuhan terhadap program pengobatan'),('031','122','Buat komitmen dan jadwal pengobatan bersama pasien dan keluarga'),('031','123','Informasikan manfaat dan akibat bila tidak patuh terhadap program pengobatan'),('031','124','Libatkan keluarga sebagai pengawas minum obat dan kontrol rutin'),('032','125','Identifikasi kesiapan dan kemampuan menerima informasi serta faktor yang mempengaruhi manajemen kesehatan'),('032','126','Bantu menyusun rencana perawatan diri, jadwal minum obat dan kontrol rutin'),('032','127','Ajarkan perilaku hidup bersih dan sehat serta cara mengelola penyakit di rumah'),('032','128','Libatkan keluarga dalam perencanaan dan pelaksanaan perawatan'),('033','129','Identifikasi penyebab menarik diri dan kemampuan berinteraksi dengan orang lain'),('033','130','Bina hubungan saling percaya, diskusikan keuntungan berinteraksi dan kerugian tidak berinteraksi'),('033','131','Latih berinteraksi secara bertahap (dengan perawat, satu orang, kelompok) dan masukkan dalam jadwal kegiatan harian'),('033','132','Libatkan keluarga untuk memberikan dukungan dalam berinteraksi'),('034','133','Identifikasi beban dan kemampuan pemberi asuhan dalam merawat pasien'),('034','134','Dengarkan perasaan dan masalah pemberi asuhan, berikan dukungan dan penguatan positif'),('034','135','Ajarkan teknik perawatan pasien dan manajemen stres bagi pemberi asuhan'),('034','136','Fasilitasi pemanfaatan sumber dukungan (keluarga lain, kelompok pendukung, layanan sosial)'),('035','137','Identifikasi penyebab gangguan integritas kulit/jaringan dan monitor karakteristik luka (drainase, warna, ukuran, bau)'),('035','138','Ubah posisi tiap 2 jam bila tirah baring, pertahankan kulit bersih dan kering'),('035','139','Lakukan perawatan luka sesuai jenis luka dengan teknik steril'),('035','140','Anjurkan asupan nutrisi dan cairan yang cukup, kolaborasi pemberian terapi topikal/antibiotik bila perlu'),('036','141','Identifikasi area lingkungan dan faktor yang berpotensi menyebabkan cedera'),('036','142','Sediakan pencahayaan memadai, pastikan bel panggilan mudah dijangkau, pasang pagar tempat tidur'),('036','143','Pertahankan posisi tempat tidur rendah dan roda terkunci'),('036','144','Jelaskan alasan intervensi pencegahan cedera kepada pasien dan keluarga'),('037','145','Identifikasi penyebab gangguan integritas kulit dan kondisi kulit (kelembapan, kemerahan, lecet)'),('037','146','Ubah posisi tiap 2 jam bila tirah baring, bersihkan dan keringkan area perineal setelah eliminasi'),('037','147','Gunakan produk berbahan petroleum/minyak pada kulit kering dan hindari produk berbahan alkohol'),('037','148','Anjurkan menggunakan pelembap, minum air yang cukup dan meningkatkan asupan nutrisi'),('038','149','Monitor tanda dan gejala infeksi lokal dan sistemik'),('038','150','Cuci tangan sebelum dan sesudah kontak dengan pasien dan lingkungan pasien (5 momen)'),('038','151','Pertahankan teknik aseptik pada tindakan invasif dan batasi jumlah pengunjung'),('038','152','Ajarkan cara mencuci tangan dan memeriksa kondisi luka, kolaborasi pemberian antibiotik bila perlu'),('039','153','Identifikasi faktor risiko jatuh (riwayat jatuh, gangguan keseimbangan, penglihatan, obat) dan hitung risiko jatuh dengan skala Morse/Ontario'),('039','154','Pasang penanda risiko jatuh, pastikan alas kaki tidak licin dan alat bantu jalan tersedia'),('039','155','Pastikan lingkungan aman (pencahayaan cukup, lantai kering, pegangan di kamar mandi)'),('039','156','Anjurkan keluarga mendampingi dan ajarkan latihan keseimbangan sesuai kemampuan'),('040','157','Periksa luka tekan dengan skala Braden/Norton dan kondisi kulit di area tonjolan tulang'),('040','158','Ubah posisi dengan hati-hati tiap 1-2 jam, gunakan kasur/bantalan antidekubitus'),('040','159','Jaga kulit tetap bersih dan kering, hindari pijat di atas tonjolan tulang'),('040','160','Pastikan asupan nutrisi dan cairan cukup, ajarkan keluarga cara mencegah luka tekan');
 /*!40000 ALTER TABLE `master_rencana_keperawatan_geriatri` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17512,7 +17584,7 @@ CREATE TABLE `master_rencana_keperawatan_gigi` (
 
 LOCK TABLES `master_rencana_keperawatan_gigi` WRITE;
 /*!40000 ALTER TABLE `master_rencana_keperawatan_gigi` DISABLE KEYS */;
-INSERT INTO `master_rencana_keperawatan_gigi` VALUES ('001','001','Diberikan Antibiotik'),('002','002','Diberikan Antinyeri');
+INSERT INTO `master_rencana_keperawatan_gigi` VALUES ('001','001','Identifikasi keluhan ketidaknyamanan di area gigi dan mulut (gatal, ngilu, sensitif) dan faktor pencetusnya'),('001','002','Berikan posisi yang nyaman dan ciptakan lingkungan yang tenang selama tindakan'),('001','003','Anjurkan menghindari makanan/minuman yang terlalu panas, dingin, manis atau asam'),('001','004','Kolaborasi pemberian terapi sesuai indikasi'),('002','005','Identifikasi lokasi, karakteristik, durasi, frekuensi dan intensitas nyeri gigi/mulut'),('002','006','Identifikasi faktor yang memperberat nyeri (makanan dingin/panas, mengunyah)'),('002','007','Berikan kompres dingin di area pipi pascatindakan dan ajarkan teknik relaksasi napas dalam'),('002','008','Kolaborasi pemberian analgetik sesuai indikasi dan evaluasi efeknya'),('003','009','Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas, intensitas nyeri dan pengaruhnya terhadap kualitas hidup'),('003','010','Fasilitasi istirahat dan tidur, berikan teknik nonfarmakologis untuk mengurangi nyeri'),('003','011','Ajarkan strategi meredakan nyeri dan pemantauan nyeri secara mandiri'),('003','012','Kolaborasi pemberian analgetik dan rujukan ke layanan manajemen nyeri bila perlu'),('004','013','Monitor perdarahan pascatindakan (pencabutan, kuretase, operasi minor)'),('004','014','Lakukan penekanan dengan tampon kasa steril pada area perdarahan selama 30-60 menit'),('004','015','Anjurkan tidak berkumur kuat, tidak menghisap area luka dan tidak makan/minum panas selama 24 jam'),('004','016','Kolaborasi pemberian obat hemostatik bila perlu'),('005','017','Monitor tanda dan gejala infeksi gigi/mulut (bengkak, kemerahan, nanah, demam, bau mulut)'),('005','018','Pertahankan teknik aseptik selama tindakan dan sterilitas alat'),('005','019','Ajarkan menjaga kebersihan mulut dan merawat area luka pascatindakan'),('005','020','Kolaborasi pemberian antibiotik bila perlu'),('006','021','Identifikasi lesi atau luka pada mukosa mulut, gusi dan jaringan sekitar gigi'),('006','022','Lakukan perawatan luka/lesi mukosa sesuai prosedur'),('006','023','Anjurkan menggunakan sikat gigi berbulu lembut dan menghindari makanan yang mengiritasi'),('006','024','Kolaborasi pemberian obat topikal sesuai indikasi'),('007','025','Monitor kemampuan mengunyah dan menelan pascatindakan'),('007','026','Berikan makanan lunak dan tidak panas dalam porsi kecil'),('007','027','Anjurkan mengunyah di sisi yang tidak dilakukan tindakan'),('007','028','Kolaborasi dengan ahli gizi bila asupan tidak adekuat'),('008','029','Identifikasi asupan makanan dan kesulitan mengunyah akibat masalah gigi/mulut'),('008','030','Anjurkan makanan lunak bergizi dalam porsi kecil tapi sering'),('008','031','Monitor berat badan bila keluhan berlangsung lama'),('008','032','Kolaborasi dengan ahli gizi bila perlu'),('009','033','Identifikasi tingkat kecemasan/rasa takut terhadap perawatan gigi'),('009','034','Ciptakan suasana tenang dan nyaman, temani pasien selama tindakan'),('009','035','Jelaskan prosedur dan sensasi yang mungkin dialami (teknik tell-show-do)'),('009','036','Latih teknik relaksasi napas dalam dan distraksi'),('010','037','Identifikasi perasaan pasien terhadap perubahan penampilan gigi/wajah'),('010','038','Diskusikan perubahan dan pilihan perawatan (gigi tiruan, estetika) yang tersedia'),('010','039','Berikan dukungan dan penguatan positif'),('010','040','Libatkan keluarga dalam memberikan dukungan'),('011','041','Identifikasi hambatan bicara akibat kondisi gigi/mulut atau tindakan'),('011','042','Gunakan metode komunikasi alternatif (menulis, isyarat) selama ada hambatan'),('011','043','Berikan waktu yang cukup untuk merespons'),('011','044','Libatkan pendamping dalam komunikasi'),('012','045','Identifikasi kebiasaan menyikat gigi dan menjaga kebersihan mulut'),('012','046','Lakukan pemeriksaan plak (indeks plak/OHI-S) dan tunjukkan area yang belum bersih'),('012','047','Ajarkan teknik menyikat gigi yang benar, penggunaan benang gigi dan obat kumur'),('012','048','Anjurkan menyikat gigi minimal 2 kali sehari (pagi setelah sarapan dan malam sebelum tidur)'),('013','049','Identifikasi kesiapan dan kemampuan menerima informasi tentang kesehatan gigi dan mulut'),('013','050','Sediakan media pendidikan kesehatan gigi (model gigi, gambar, leaflet)'),('013','051','Jelaskan penyebab karies dan penyakit gusi, pola makan sehat dan perawatan gigi di rumah'),('013','052','Berikan kesempatan bertanya dan evaluasi pemahaman pasien/keluarga'),('014','053','Identifikasi perilaku pemeliharaan kesehatan gigi (gigi berlubang yang tidak dirawat, jarang kontrol)'),('014','054','Jelaskan akibat gigi berlubang yang tidak dirawat dan manfaat perawatan dini'),('014','055','Anjurkan pemeriksaan gigi rutin setiap 6 bulan dan penambalan/perawatan gigi berlubang'),('014','056','Libatkan keluarga dalam mendukung pemeliharaan kesehatan gigi'),('015','057','Identifikasi riwayat alergi (obat anestesi lokal, antibiotik, lateks) dan pasang penanda alergi'),('015','058','Hindari pemberian bahan/obat penyebab alergi'),('015','059','Monitor tanda dan gejala reaksi alergi setelah pemberian anestesi lokal/obat'),('015','060','Siapkan obat dan alat kegawatdaruratan, kolaborasi penanganan reaksi alergi');
 /*!40000 ALTER TABLE `master_rencana_keperawatan_gigi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17539,8 +17611,89 @@ CREATE TABLE `master_rencana_keperawatan_igd` (
 
 LOCK TABLES `master_rencana_keperawatan_igd` WRITE;
 /*!40000 ALTER TABLE `master_rencana_keperawatan_igd` DISABLE KEYS */;
-INSERT INTO `master_rencana_keperawatan_igd` VALUES ('001','001','tes 1'),('001','002','tes 2');
+INSERT INTO `master_rencana_keperawatan_igd` VALUES ('001','001','Monitor pola napas (frekuensi, kedalaman, usaha napas), bunyi napas tambahan dan sputum (jumlah, warna, aroma)'),('001','002','Pertahankan kepatenan jalan napas, posisikan semi fowler/fowler, lakukan fisioterapi dada dan penghisapan lendir bila perlu'),('001','003','Ajarkan teknik batuk efektif dan anjurkan asupan cairan 2000 ml/hari bila tidak kontraindikasi'),('001','004','Kolaborasi pemberian bronkodilator, ekspektoran, mukolitik bila perlu'),('002','005','Monitor frekuensi, irama, kedalaman dan upaya napas, saturasi oksigen dan nilai analisa gas darah'),('002','006','Berikan terapi oksigen sesuai kebutuhan dan monitor efektivitasnya'),('002','007','Posisikan pasien untuk memaksimalkan ventilasi dan jelaskan tujuan serta prosedur pemantauan'),('002','008','Kolaborasi penentuan dosis oksigen dan pemeriksaan analisa gas darah'),('003','009','Monitor status respirasi, oksigenasi dan tanda kelelahan otot bantu napas'),('003','010','Pertahankan kepatenan jalan napas, siapkan bantuan ventilasi (BVM/ventilator)'),('003','011','Monitor efek ventilasi terhadap status oksigenasi secara berkala'),('003','012','Kolaborasi pemilihan mode dan pengaturan ventilasi mekanik'),('004','013','Monitor pola napas (frekuensi, kedalaman, usaha napas) dan saturasi oksigen'),('004','014','Posisikan semi fowler atau fowler dan berikan oksigen sesuai indikasi'),('004','015','Ajarkan teknik napas dalam dan batuk efektif'),('004','016','Kolaborasi pemberian bronkodilator bila perlu'),('005','017','Monitor tingkat kesadaran, refleks batuk dan kemampuan menelan'),('005','018','Posisikan semi fowler 30-45 derajat 30 menit sebelum dan sesudah pemberian makan'),('005','019','Periksa posisi dan residu selang makan (NGT/OGT) sebelum pemberian makan, berikan makanan dalam porsi kecil dan lunak'),('005','020','Siapkan dan lakukan penghisapan jalan napas bila perlu, ajarkan keluarga cara pemberian makan yang aman'),('006','021','Identifikasi henti jantung/henti napas, nilai respons, napas dan nadi'),('006','022','Aktifkan sistem kode biru dan lakukan resusitasi jantung paru sesuai algoritma'),('006','023','Pasang monitor jantung, siapkan defibrilator dan akses intravena'),('006','024','Kolaborasi pemberian obat resusitasi dan tindakan bantuan hidup lanjut'),('007','025','Monitor tekanan darah, frekuensi dan irama nadi, saturasi oksigen dan gambaran EKG'),('007','026','Monitor intake-output cairan, berat badan dan tanda edema'),('007','027','Posisikan semi fowler, batasi aktivitas dan berikan oksigen sesuai indikasi'),('007','028','Kolaborasi pemberian antiaritmia, inotropik, diuretik sesuai indikasi'),('008','029','Periksa sirkulasi perifer (nadi perifer, edema, pengisian kapiler, warna, suhu akral)'),('008','030','Monitor panas, kemerahan, nyeri atau bengkak pada ekstremitas'),('008','031','Hindari pemasangan infus atau pengukuran tekanan darah di area keterbatasan perfusi, lakukan perawatan kaki dan kuku'),('008','032','Anjurkan berolahraga rutin, berhenti merokok dan minum obat pengontrol tekanan darah/kolesterol secara teratur'),('009','033','Monitor tanda dan gejala perdarahan serta nilai hemoglobin, hematokrit, trombosit dan faal hemostasis'),('009','034','Pertahankan bed rest selama perdarahan, hindari tindakan invasif yang tidak perlu'),('009','035','Anjurkan menghindari aspirin/antikoagulan tanpa resep dan segera melapor bila terjadi perdarahan'),('009','036','Kolaborasi pemberian produk darah atau obat pengontrol perdarahan bila perlu'),('010','037','Monitor tingkat kesadaran (GCS), ukuran dan reaksi pupil serta tanda peningkatan tekanan intrakranial'),('010','038','Monitor tekanan darah, MAP dan saturasi oksigen'),('010','039','Posisikan kepala elevasi 15-30 derajat dengan posisi netral, minimalkan stimulus'),('010','040','Kolaborasi pemberian terapi sesuai indikasi'),('011','041','Identifikasi penyebab diare, monitor warna, volume, frekuensi dan konsistensi tinja'),('011','042','Monitor tanda dan gejala hipovolemia (takikardia, nadi lemah, turgor kulit menurun, mukosa kering)'),('011','043','Berikan asupan cairan oral (oralit) sedikit tapi sering, anjurkan menghindari makanan pembentuk gas, pedas dan mengandung laktosa'),('011','044','Kolaborasi pemberian cairan intravena dan obat antimotilitas/pengeras feses sesuai indikasi'),('012','045','Periksa tanda dan gejala hipervolemia (edema, ortopnea, dispnea, JVP meningkat, suara napas tambahan)'),('012','046','Monitor intake-output cairan dan berat badan harian pada waktu yang sama'),('012','047','Batasi asupan cairan dan garam, tinggikan kepala tempat tidur 30-40 derajat'),('012','048','Kolaborasi pemberian diuretik dan penggantian kehilangan kalium akibat diuretik'),('013','049','Periksa tanda dan gejala hipovolemia (nadi cepat lemah, tekanan darah turun, turgor kulit menurun, membran mukosa kering)'),('013','050','Monitor intake-output cairan dan produksi urin'),('013','051','Berikan asupan cairan oral dan posisi modified Trendelenburg bila perlu'),('013','052','Kolaborasi pemberian cairan intravena isotonis/koloid/produk darah sesuai indikasi'),('014','053','Monitor kadar glukosa darah, tanda dan gejala hiperglikemia atau hipoglikemia'),('014','054','Berikan karbohidrat sederhana/dextrose bila hipoglikemia sesuai protokol'),('014','055','Anjurkan kepatuhan terhadap diet, olahraga dan pemantauan glukosa darah mandiri'),('014','056','Kolaborasi pemberian insulin atau obat hipoglikemik oral sesuai indikasi'),('015','057','Monitor status hidrasi (frekuensi nadi, kekuatan nadi, akral, pengisian kapiler, turgor kulit, tekanan darah)'),('015','058','Monitor intake-output cairan dan berat badan'),('015','059','Berikan asupan cairan sesuai kebutuhan'),('015','060','Kolaborasi pemberian cairan intravena dan diuretik bila perlu'),('016','061','Identifikasi kemungkinan penyebab ketidakseimbangan elektrolit'),('016','062','Monitor kadar elektrolit serum dan tanda/gejala ketidakseimbangan elektrolit'),('016','063','Monitor EKG bila terdapat gangguan kalium, kalsium atau magnesium'),('016','064','Kolaborasi pemberian koreksi elektrolit sesuai indikasi'),('017','065','Monitor status kardiopulmonal (frekuensi dan kekuatan nadi, frekuensi napas, tekanan darah, MAP)'),('017','066','Monitor status oksigenasi, cairan (intake-output, pengisian kapiler, turgor) dan tingkat kesadaran'),('017','067','Pasang jalur intravena, berikan oksigen untuk mempertahankan saturasi lebih dari 94%'),('017','068','Kolaborasi pemberian cairan intravena dan terapi sesuai indikasi'),('018','069','Identifikasi tanda dan gejala retensi urin, monitor intake-output dan distensi kandung kemih'),('018','070','Pasang kateter urin bila perlu dan pertahankan sistem drainase tertutup'),('018','071','Ajarkan cara melakukan rangsangan berkemih'),('018','072','Kolaborasi tindakan dan terapi sesuai indikasi'),('019','073','Identifikasi adanya nyeri atau keluhan fisik lainnya serta toleransi fisik melakukan pergerakan'),('019','074','Fasilitasi aktivitas mobilisasi dengan alat bantu (pagar tempat tidur, tongkat, kursi roda)'),('019','075','Lakukan latihan rentang gerak (ROM) aktif/pasif dan alih baring tiap 2 jam bila tirah baring'),('019','076','Libatkan keluarga untuk membantu pasien dalam meningkatkan pergerakan'),('020','077','Identifikasi gangguan fungsi tubuh yang mengakibatkan kelelahan dan monitor respons terhadap aktivitas'),('020','078','Sediakan lingkungan nyaman dan rendah stimulus, berikan aktivitas distraksi yang menenangkan'),('020','079','Anjurkan tirah baring dan melakukan aktivitas secara bertahap'),('020','080','Kolaborasi dengan ahli gizi tentang cara meningkatkan asupan makanan'),('021','081','Identifikasi faktor risiko delirium (gangguan penglihatan/pendengaran, nyeri, obat, gangguan tidur) dan monitor status neurologis'),('021','082','Lakukan reorientasi (waktu, tempat, orang), sediakan lingkungan aman dan pencahayaan sesuai siklus siang-malam'),('021','083','Gunakan kalimat sederhana dan langsung, hindari stimulus berlebihan'),('021','084','Libatkan keluarga dan kolaborasi terapi sesuai indikasi'),('022','085','Identifikasi penyebab dan monitor tanda/gejala peningkatan tekanan intrakranial (tekanan darah meningkat, bradikardia, pola napas ireguler, kesadaran menurun)'),('022','086','Monitor MAP, status pernapasan dan intake-output cairan'),('022','087','Pertahankan posisi kepala netral elevasi 30 derajat, minimalkan stimulus dan hindari manuver valsava'),('022','088','Kolaborasi pemberian sedasi, antikonvulsan, diuretik osmosis sesuai indikasi'),('023','089','Identifikasi pengalaman mual dan faktor penyebab mual (pengobatan, prosedur)'),('023','090','Kendalikan faktor lingkungan penyebab mual (bau tidak sedap, suara, rangsangan visual), berikan makanan dingin dan cairan bening'),('023','091','Anjurkan istirahat cukup, makan sedikit tapi sering dan teknik nonfarmakologis untuk mengatasi mual'),('023','092','Kolaborasi pemberian antiemetik bila perlu'),('024','093','Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas dan intensitas nyeri serta skala nyeri'),('024','094','Identifikasi faktor yang memperberat dan memperingan nyeri'),('024','095','Berikan teknik nonfarmakologis (kompres, relaksasi napas dalam, distraksi) dan kontrol lingkungan yang memperberat nyeri'),('024','096','Kolaborasi pemberian analgetik sesuai indikasi dan evaluasi efeknya'),('025','097','Identifikasi tingkat ansietas dan monitor tanda ansietas verbal maupun nonverbal'),('025','098','Ciptakan suasana terapeutik untuk menumbuhkan kepercayaan, temani pasien untuk mengurangi kecemasan'),('025','099','Jelaskan prosedur termasuk sensasi yang mungkin dialami dan informasikan kondisi secara faktual'),('025','100','Latih teknik relaksasi dan libatkan keluarga untuk mendampingi pasien'),('026','101','Identifikasi jenis dan penyebab luka (luka robek, lecet, bakar, tusuk) serta monitor karakteristik luka'),('026','102','Lakukan pembersihan/irigasi luka dengan cairan fisiologis dan hentikan perdarahan'),('026','103','Lakukan perawatan luka (penjahitan, pembalutan) dengan teknik steril sesuai indikasi'),('026','104','Kolaborasi pemberian antitetanus, antibiotik dan analgetik sesuai indikasi'),('027','105','Identifikasi penyebab hipertermia dan monitor suhu tubuh'),('027','106','Monitor kadar elektrolit, haluaran urin dan komplikasi akibat hipertermia'),('027','107','Longgarkan pakaian, lakukan pendinginan eksternal (kompres hangat/dingin) dan berikan cairan oral'),('027','108','Kolaborasi pemberian cairan dan elektrolit intravena serta antipiretik bila perlu'),('028','109','Monitor suhu tubuh dan identifikasi penyebab hipotermia'),('028','110','Sediakan lingkungan yang hangat, ganti pakaian/linen yang basah'),('028','111','Lakukan penghangatan pasif (selimut, penutup kepala) atau aktif eksternal (inkubator, radiant warmer, kompres hangat)'),('028','112','Anjurkan makan/minum hangat bila memungkinkan, kolaborasi penghangatan aktif internal bila perlu'),('029','113','Identifikasi tanda dan gejala perilaku kekerasan serta faktor pencetusnya'),('029','114','Pertahankan lingkungan bebas dari bahaya, jauhkan benda berbahaya, lakukan pendekatan dengan tenang'),('029','115','Latih cara mengontrol marah (napas dalam, pukul bantal, verbal, spiritual, minum obat teratur)'),('029','116','Lakukan pengekangan fisik sesuai prosedur bila perlu dan kolaborasi pemberian obat sesuai indikasi'),('030','117','Identifikasi riwayat alergi (obat, makanan, lateks, lingkungan) dan pasang penanda alergi'),('030','118','Hindari pemberian bahan/obat penyebab alergi'),('030','119','Monitor tanda dan gejala reaksi alergi setelah pemberian obat/tindakan'),('030','120','Siapkan obat dan alat kegawatdaruratan, kolaborasi pemberian antihistamin/kortikosteroid bila terjadi reaksi'),('031','121','Identifikasi area lingkungan dan faktor yang berpotensi menyebabkan cedera'),('031','122','Sediakan pencahayaan memadai, pastikan bel panggilan mudah dijangkau, pasang pagar tempat tidur'),('031','123','Pertahankan posisi tempat tidur rendah dan roda terkunci'),('031','124','Jelaskan alasan intervensi pencegahan cedera kepada pasien dan keluarga'),('032','125','Monitor tanda dan gejala infeksi lokal dan sistemik'),('032','126','Cuci tangan sebelum dan sesudah kontak dengan pasien dan lingkungan pasien (5 momen)'),('032','127','Pertahankan teknik aseptik pada tindakan invasif dan batasi jumlah pengunjung'),('032','128','Ajarkan cara mencuci tangan dan memeriksa kondisi luka, kolaborasi pemberian antibiotik bila perlu'),('033','129','Identifikasi faktor risiko jatuh dan hitung risiko jatuh dengan skala yang ditetapkan rumah sakit'),('033','130','Pasang gelang dan penanda risiko jatuh'),('033','131','Pastikan roda tempat tidur terkunci dan pagar tempat tidur terpasang, posisikan tempat tidur rendah'),('033','132','Anjurkan keluarga mendampingi dan memanggil perawat bila butuh bantuan');
 /*!40000 ALTER TABLE `master_rencana_keperawatan_igd` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `master_rencana_keperawatan_intensif`
+--
+
+DROP TABLE IF EXISTS `master_rencana_keperawatan_intensif`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `master_rencana_keperawatan_intensif` (
+  `kode_masalah` varchar(3) NOT NULL,
+  `kode_rencana` varchar(3) NOT NULL,
+  `rencana_keperawatan` varchar(1000) NOT NULL,
+  PRIMARY KEY (`kode_rencana`),
+  KEY `kode_masalah` (`kode_masalah`),
+  CONSTRAINT `master_rencana_keperawatan_intensif_ibfk_1` FOREIGN KEY (`kode_masalah`) REFERENCES `master_masalah_keperawatan_intensif` (`kode_masalah`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `master_rencana_keperawatan_intensif`
+--
+
+LOCK TABLES `master_rencana_keperawatan_intensif` WRITE;
+/*!40000 ALTER TABLE `master_rencana_keperawatan_intensif` DISABLE KEYS */;
+INSERT INTO `master_rencana_keperawatan_intensif` VALUES ('001','001','Monitor pola napas (frekuensi, kedalaman, usaha napas), bunyi napas tambahan dan sputum'),('001','002','Pertahankan kepatenan jalan napas, posisikan semi fowler/fowler'),('001','003','Lakukan penghisapan lendir (suction) kurang dari 15 detik sesuai indikasi, berikan oksigen sebelum dan sesudahnya'),('001','004','Kolaborasi pemberian bronkodilator, ekspektoran, mukolitik bila perlu'),('002','005','Periksa kemampuan untuk disapih (hemodinamik stabil, kondisi optimal, bebas infeksi)'),('002','006','Monitor tanda kelelahan otot pernapasan, saturasi oksigen dan status hemodinamik selama penyapihan'),('002','007','Lakukan uji coba napas spontan (spontaneous breathing trial) sesuai protokol'),('002','008','Berikan dukungan psikologis dan ajarkan cara pengontrolan napas saat penyapihan'),('003','009','Monitor frekuensi, irama, kedalaman dan upaya napas, saturasi oksigen dan nilai AGD'),('003','010','Berikan terapi oksigen sesuai kebutuhan dan monitor efektivitasnya'),('003','011','Posisikan pasien untuk memaksimalkan ventilasi'),('003','012','Kolaborasi penentuan dosis oksigen dan pemeriksaan analisa gas darah'),('004','013','Monitor status respirasi dan oksigenasi, tanda kelelahan otot bantu napas'),('004','014','Pertahankan kepatenan jalan napas, siapkan bantuan ventilasi (BVM/ventilator)'),('004','015','Monitor efek ventilator terhadap status oksigenasi, cek alarm dan setting ventilator secara berkala'),('004','016','Kolaborasi pemilihan mode dan pengaturan ventilasi mekanik'),('005','017','Monitor pola napas (frekuensi, kedalaman, usaha napas) dan saturasi oksigen'),('005','018','Posisikan semi fowler atau fowler'),('005','019','Berikan oksigen sesuai indikasi'),('005','020','Ajarkan teknik napas dalam dan batuk efektif bila memungkinkan'),('006','021','Monitor tingkat kesadaran, refleks batuk dan kemampuan menelan'),('006','022','Posisikan semi fowler 30-45 derajat, terutama saat dan setelah pemberian makan'),('006','023','Periksa posisi dan residu NGT/OGT sebelum pemberian makan'),('006','024','Siapkan dan lakukan penghisapan jalan napas bila perlu'),('007','025','Identifikasi henti jantung/henti napas, nilai respons, napas dan nadi'),('007','026','Aktifkan sistem kode biru dan lakukan resusitasi jantung paru sesuai algoritma'),('007','027','Pasang monitor jantung, siapkan defibrilator dan akses intravena'),('007','028','Kolaborasi pemberian obat resusitasi dan tindakan bantuan hidup lanjut'),('008','029','Monitor tekanan darah, frekuensi dan irama nadi, saturasi oksigen, EKG dan CVP bila terpasang'),('008','030','Monitor intake-output cairan, berat badan dan tanda edema'),('008','031','Posisikan semi fowler, batasi aktivitas dan berikan oksigen sesuai indikasi'),('008','032','Kolaborasi pemberian antiaritmia, inotropik, diuretik sesuai indikasi'),('009','033','Periksa sirkulasi perifer (nadi perifer, edema, CRT, warna, suhu akral)'),('009','034','Monitor panas, kemerahan, nyeri atau bengkak pada ekstremitas'),('009','035','Hindari pemasangan infus atau pengukuran tekanan darah di area keterbatasan perfusi'),('009','036','Kolaborasi pemberian terapi sesuai indikasi'),('010','037','Monitor tanda dan gejala perdarahan serta nilai hemoglobin, hematokrit, trombosit dan faal hemostasis'),('010','038','Monitor tanda vital ortostatik dan perdarahan dari area pemasangan alat invasif'),('010','039','Pertahankan bed rest selama perdarahan, hindari tindakan invasif yang tidak perlu'),('010','040','Kolaborasi pemberian produk darah atau obat pengontrol perdarahan bila perlu'),('011','041','Monitor tingkat kesadaran (GCS), ukuran dan reaksi pupil serta tanda peningkatan TIK'),('011','042','Monitor tekanan darah, MAP dan saturasi oksigen'),('011','043','Posisikan kepala elevasi 15-30 derajat dengan posisi netral, minimalkan stimulus'),('011','044','Kolaborasi pemberian terapi sesuai indikasi'),('012','045','Identifikasi status nutrisi, alergi/intoleransi makanan dan kebutuhan kalori'),('012','046','Monitor asupan makanan, berat badan dan hasil laboratorium'),('012','047','Berikan makanan/nutrisi enteral sesuai program, periksa residu lambung'),('012','048','Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien'),('013','049','Periksa tanda dan gejala hipervolemia (edema, ortopnea, JVP, suara napas tambahan)'),('013','050','Monitor intake-output cairan, berat badan harian dan CVP bila terpasang'),('013','051','Batasi asupan cairan dan garam, tinggikan kepala tempat tidur 30-40 derajat'),('013','052','Kolaborasi pemberian diuretik dan penggantian kehilangan kalium akibat diuretik'),('014','053','Periksa tanda dan gejala hipovolemia (nadi cepat lemah, tekanan darah turun, turgor menurun, CRT memanjang)'),('014','054','Monitor intake-output cairan dan produksi urin'),('014','055','Berikan posisi modified Trendelenburg bila perlu'),('014','056','Kolaborasi pemberian cairan IV isotonis/koloid/produk darah sesuai indikasi'),('015','057','Monitor kadar glukosa darah sesuai program'),('015','058','Monitor tanda dan gejala hiperglikemia atau hipoglikemia'),('015','059','Berikan karbohidrat sederhana/dextrose bila hipoglikemia sesuai protokol'),('015','060','Kolaborasi pemberian insulin atau terapi lain sesuai indikasi'),('016','061','Identifikasi kemungkinan penyebab ketidakseimbangan elektrolit'),('016','062','Monitor kadar elektrolit serum dan tanda/gejala ketidakseimbangan elektrolit'),('016','063','Monitor EKG bila terdapat gangguan kalium, kalsium atau magnesium'),('016','064','Kolaborasi pemberian koreksi elektrolit sesuai indikasi'),('017','065','Monitor status kardiopulmonal (frekuensi dan kekuatan nadi, frekuensi napas, tekanan darah, MAP)'),('017','066','Monitor status oksigenasi, cairan (intake-output, CRT, turgor) dan tingkat kesadaran'),('017','067','Pasang jalur IV, berikan oksigen untuk mempertahankan saturasi lebih dari 94%'),('017','068','Kolaborasi pemberian cairan IV dan terapi sesuai indikasi'),('018','069','Monitor eliminasi urin (frekuensi, konsistensi, aroma, volume dan warna)'),('018','070','Rawat kateter urin dan pertahankan sistem drainase tertutup'),('018','071','Catat waktu dan haluaran urin, monitor tanda infeksi saluran kemih'),('018','072','Kolaborasi terapi sesuai indikasi'),('019','073','Identifikasi toleransi fisik dan kemampuan melakukan pergerakan'),('019','074','Lakukan alih baring/mobilisasi bertahap minimal setiap 2 jam bila tidak kontraindikasi'),('019','075','Fasilitasi latihan rentang gerak (ROM) aktif/pasif'),('019','076','Libatkan keluarga dalam membantu pergerakan pasien'),('020','077','Identifikasi faktor risiko delirium (gangguan penglihatan/pendengaran, nyeri, obat, gangguan tidur)'),('020','078','Monitor status neurologis dan tingkat delirium secara berkala'),('020','079','Lakukan reorientasi (waktu, tempat, orang), sediakan lingkungan aman dan pencahayaan sesuai siklus siang-malam'),('020','080','Libatkan keluarga dan kolaborasi terapi sesuai indikasi'),('021','081','Identifikasi penyebab dan monitor tanda/gejala peningkatan TIK (tekanan darah meningkat, bradikardia, pola napas ireguler, kesadaran menurun)'),('021','082','Monitor MAP, CVP, status pernapasan dan intake-output cairan'),('021','083','Pertahankan posisi kepala netral elevasi 30 derajat, minimalkan stimulus dan hindari manuver valsava'),('021','084','Kolaborasi pemberian sedasi, antikonvulsan, diuretik osmosis sesuai indikasi'),('022','085','Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas dan intensitas nyeri dengan skala yang sesuai (NRS/CPOT bila terventilasi)'),('022','086','Identifikasi faktor yang memperberat dan memperingan nyeri'),('022','087','Berikan teknik nonfarmakologis dan kontrol lingkungan yang memperberat nyeri'),('022','088','Kolaborasi pemberian analgetik sesuai indikasi dan evaluasi efeknya'),('023','089','Identifikasi tingkat ansietas dan monitor tanda ansietas verbal maupun nonverbal'),('023','090','Ciptakan suasana terapeutik untuk menumbuhkan kepercayaan, temani pasien bila memungkinkan'),('023','091','Jelaskan prosedur, sensasi yang mungkin dialami, dan informasikan kondisi secara faktual'),('023','092','Libatkan keluarga dan latih teknik relaksasi'),('024','093','Identifikasi kebiasaan dan kemampuan aktivitas perawatan diri sesuai usia'),('024','094','Bantu kebersihan diri (mandi, oral hygiene, berpakaian, toileting) sesuai kebutuhan'),('024','095','Siapkan keperluan pribadi dan jaga privasi pasien'),('024','096','Fasilitasi kemandirian, libatkan keluarga'),('025','097','Monitor kemampuan bicara dan pendengaran pasien (termasuk pasien terintubasi)'),('025','098','Gunakan metode komunikasi alternatif (papan tulis, gambar, isyarat, kedipan mata)'),('025','099','Gunakan kalimat singkat dan sederhana, beri waktu untuk merespons'),('025','100','Libatkan keluarga dalam berkomunikasi dengan pasien'),('026','101','Identifikasi penyebab gangguan integritas kulit dan monitor karakteristik luka'),('026','102','Ubah posisi tiap 2 jam bila tirah baring, gunakan alas/kasur antidekubitus'),('026','103','Lakukan perawatan luka sesuai jenis luka dengan teknik steril'),('026','104','Kolaborasi pemberian terapi topikal/nutrisi untuk penyembuhan luka'),('027','105','Identifikasi penyebab hipertermia dan monitor suhu tubuh'),('027','106','Monitor kadar elektrolit, haluaran urin dan komplikasi akibat hipertermia'),('027','107','Longgarkan pakaian, lakukan pendinginan eksternal (kompres) dan basahi permukaan tubuh'),('027','108','Kolaborasi pemberian cairan dan elektrolit IV serta antipiretik bila perlu'),('028','109','Identifikasi risiko dekubitus dengan skala yang ditetapkan rumah sakit'),('028','110','Ubah posisi dengan hati-hati tiap 1-2 jam, pertahankan kulit bersih dan kering'),('028','111','Gunakan bantalan/kasur antidekubitus pada area tonjolan tulang'),('028','112','Pastikan asupan nutrisi dan cairan cukup'),('029','113','Monitor tanda dan gejala infeksi lokal dan sistemik'),('029','114','Cuci tangan sebelum dan sesudah kontak dengan pasien dan lingkungan pasien (5 momen)'),('029','115','Pertahankan teknik aseptik dan bundle pencegahan infeksi pada alat invasif (CVC, kateter urin, ventilator)'),('029','116','Kolaborasi pemberian antibiotik bila perlu'),('030','117','Identifikasi faktor risiko jatuh dan hitung risiko jatuh dengan skala Morse'),('030','118','Pasang gelang dan penanda risiko jatuh'),('030','119','Pastikan roda tempat tidur terkunci dan pagar tempat tidur terpasang, posisikan tempat tidur rendah'),('030','120','Anjurkan keluarga mendampingi dan memanggil perawat bila butuh bantuan');
+/*!40000 ALTER TABLE `master_rencana_keperawatan_intensif` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `master_rencana_keperawatan_intensif_anak`
+--
+
+DROP TABLE IF EXISTS `master_rencana_keperawatan_intensif_anak`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `master_rencana_keperawatan_intensif_anak` (
+  `kode_masalah` varchar(3) NOT NULL,
+  `kode_rencana` varchar(3) NOT NULL,
+  `rencana_keperawatan` varchar(1000) NOT NULL,
+  PRIMARY KEY (`kode_rencana`),
+  KEY `kode_masalah` (`kode_masalah`),
+  CONSTRAINT `master_rencana_keperawatan_intensif_anak_ibfk_1` FOREIGN KEY (`kode_masalah`) REFERENCES `master_masalah_keperawatan_intensif_anak` (`kode_masalah`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `master_rencana_keperawatan_intensif_anak`
+--
+
+LOCK TABLES `master_rencana_keperawatan_intensif_anak` WRITE;
+/*!40000 ALTER TABLE `master_rencana_keperawatan_intensif_anak` DISABLE KEYS */;
+INSERT INTO `master_rencana_keperawatan_intensif_anak` VALUES ('001','001','Monitor pola napas, bunyi napas tambahan, sekret dan saturasi oksigen'),('001','002','Pertahankan kepatenan jalan napas dengan posisi sesuai usia (ekstensi ringan/ganjal bahu pada bayi, semi fowler pada anak)'),('001','003','Lakukan penghisapan lendir sesuai ukuran kateter dan tekanan untuk anak, kurang dari 10 detik, berikan oksigen sebelum dan sesudahnya'),('001','004','Kolaborasi pemberian nebulisasi, bronkodilator dan mukolitik sesuai dosis berat badan'),('002','005','Periksa kemampuan untuk disapih (hemodinamik stabil, kondisi optimal, bebas infeksi)'),('002','006','Monitor tanda kelelahan otot pernapasan, saturasi oksigen dan status hemodinamik selama penyapihan'),('002','007','Lakukan uji coba napas spontan sesuai protokol dan berikan dukungan psikologis'),('002','008','Kolaborasi dengan dokter dalam menentukan kesiapan dan metode penyapihan'),('003','009','Monitor frekuensi, irama, kedalaman dan upaya napas, saturasi oksigen dan nilai analisa gas darah'),('003','010','Berikan terapi oksigen sesuai kebutuhan dan monitor efektivitasnya'),('003','011','Posisikan pasien untuk memaksimalkan ventilasi dan jelaskan tujuan serta prosedur pemantauan'),('003','012','Kolaborasi penentuan dosis oksigen dan pemeriksaan analisa gas darah'),('004','013','Monitor status respirasi, oksigenasi dan tanda kelelahan otot bantu napas'),('004','014','Pertahankan kepatenan jalan napas, siapkan bantuan ventilasi (BVM/ventilator)'),('004','015','Monitor efek ventilasi terhadap status oksigenasi secara berkala'),('004','016','Kolaborasi pemilihan mode dan pengaturan ventilasi mekanik'),('005','017','Monitor pola napas (frekuensi, kedalaman, usaha napas) dan saturasi oksigen'),('005','018','Posisikan semi fowler atau fowler dan berikan oksigen sesuai indikasi'),('005','019','Ajarkan teknik napas dalam dan batuk efektif'),('005','020','Kolaborasi pemberian bronkodilator bila perlu'),('006','021','Monitor tingkat kesadaran, refleks batuk dan kemampuan menelan'),('006','022','Posisikan semi fowler 30-45 derajat 30 menit sebelum dan sesudah pemberian makan'),('006','023','Periksa posisi dan residu selang makan (NGT/OGT) sebelum pemberian makan, berikan makanan dalam porsi kecil dan lunak'),('006','024','Siapkan dan lakukan penghisapan jalan napas bila perlu, ajarkan keluarga cara pemberian makan yang aman'),('007','025','Identifikasi henti jantung/henti napas, nilai respons, napas dan nadi'),('007','026','Aktifkan sistem kode biru dan lakukan resusitasi jantung paru sesuai algoritma'),('007','027','Pasang monitor jantung, siapkan defibrilator dan akses intravena'),('007','028','Kolaborasi pemberian obat resusitasi dan tindakan bantuan hidup lanjut'),('008','029','Monitor tekanan darah, frekuensi dan irama nadi, saturasi oksigen dan gambaran EKG'),('008','030','Monitor intake-output cairan, berat badan dan tanda edema'),('008','031','Posisikan semi fowler, batasi aktivitas dan berikan oksigen sesuai indikasi'),('008','032','Kolaborasi pemberian antiaritmia, inotropik, diuretik sesuai indikasi'),('009','033','Periksa sirkulasi perifer (nadi perifer, CRT, warna kulit, suhu akral, edema)'),('009','034','Monitor area pemasangan infus/akses vaskuler terhadap pucat, sianosis, nyeri atau bengkak'),('009','035','Pertahankan kehangatan tubuh anak dan hindari pengukuran tekanan darah di ekstremitas yang terganggu perfusinya'),('009','036','Kolaborasi pemberian cairan dan obat sesuai indikasi'),('010','037','Monitor tanda dan gejala perdarahan serta nilai hemoglobin, hematokrit, trombosit dan faal hemostasis'),('010','038','Batasi aktivitas anak selama perdarahan, hindari tindakan invasif yang tidak perlu'),('010','039','Lakukan penekanan lebih lama pada area tusukan, anjurkan orang tua segera melapor bila tampak perdarahan'),('010','040','Kolaborasi pemberian produk darah atau obat pengontrol perdarahan bila perlu'),('011','041','Monitor tingkat kesadaran (GCS), ukuran dan reaksi pupil serta tanda peningkatan tekanan intrakranial'),('011','042','Monitor tekanan darah, MAP dan saturasi oksigen'),('011','043','Posisikan kepala elevasi 15-30 derajat dengan posisi netral, minimalkan stimulus'),('011','044','Kolaborasi pemberian terapi sesuai indikasi'),('012','045','Identifikasi status gizi anak (BB/U, TB/U, BB/TB, LILA) dan hasil skrining STRONGkids'),('012','046','Monitor asupan, toleransi minum/makan, residu lambung dan berat badan harian'),('012','047','Berikan ASI/susu/diet sesuai program, lewat selang makan bila tidak dapat per oral'),('012','048','Kolaborasi dengan dokter dan ahli gizi menentukan kebutuhan kalori dan nutrisi enteral/parenteral sesuai berat badan'),('013','049','Identifikasi penyebab diare, monitor warna, volume, frekuensi dan konsistensi tinja'),('013','050','Monitor tanda dan gejala hipovolemia (takikardia, nadi lemah, turgor kulit menurun, mukosa kering)'),('013','051','Berikan asupan cairan oral (oralit) sedikit tapi sering, anjurkan menghindari makanan pembentuk gas, pedas dan mengandung laktosa'),('013','052','Kolaborasi pemberian cairan intravena dan obat antimotilitas/pengeras feses sesuai indikasi'),('014','053','Periksa tanda dan gejala hipervolemia (edema, ortopnea, dispnea, JVP meningkat, suara napas tambahan)'),('014','054','Monitor intake-output cairan dan berat badan harian pada waktu yang sama'),('014','055','Batasi asupan cairan dan garam, tinggikan kepala tempat tidur 30-40 derajat'),('014','056','Kolaborasi pemberian diuretik dan penggantian kehilangan kalium akibat diuretik'),('015','057','Periksa tanda dan gejala hipovolemia (nadi cepat lemah, CRT > 2 detik, akral dingin, ubun-ubun cekung, mukosa kering, turgor menurun)'),('015','058','Monitor intake-output dan produksi urin per kgBB per jam'),('015','059','Berikan asupan cairan oral sedikit tapi sering bila memungkinkan'),('015','060','Kolaborasi pemberian cairan intravena/bolus sesuai berat badan dan evaluasi respon'),('016','061','Monitor kadar glukosa darah, tanda dan gejala hiperglikemia atau hipoglikemia'),('016','062','Berikan karbohidrat sederhana/dextrose bila hipoglikemia sesuai protokol'),('016','063','Anjurkan kepatuhan terhadap diet, olahraga dan pemantauan glukosa darah mandiri'),('016','064','Kolaborasi pemberian insulin atau obat hipoglikemik oral sesuai indikasi'),('017','065','Identifikasi status nutrisi, alergi/intoleransi makanan dan kebutuhan kalori'),('017','066','Monitor asupan makanan dan berat badan'),('017','067','Sajikan makanan secara menarik dan suhu yang sesuai, berikan makanan dalam porsi kecil tapi sering'),('017','068','Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien'),('018','069','Monitor status hidrasi (frekuensi nadi, kekuatan nadi, akral, pengisian kapiler, turgor kulit, tekanan darah)'),('018','070','Monitor intake-output cairan dan berat badan'),('018','071','Berikan asupan cairan sesuai kebutuhan'),('018','072','Kolaborasi pemberian cairan intravena dan diuretik bila perlu'),('019','073','Identifikasi kemungkinan penyebab ketidakseimbangan elektrolit'),('019','074','Monitor kadar elektrolit serum dan tanda/gejala ketidakseimbangan elektrolit'),('019','075','Monitor EKG bila terdapat gangguan kalium, kalsium atau magnesium'),('019','076','Kolaborasi pemberian koreksi elektrolit sesuai indikasi'),('020','077','Monitor eliminasi urin (frekuensi, konsistensi, aroma, volume dan warna)'),('020','078','Catat waktu dan haluaran berkemih, batasi asupan cairan bila perlu'),('020','079','Ajarkan tanda dan gejala infeksi saluran kemih serta minum yang cukup bila tidak kontraindikasi'),('020','080','Kolaborasi pemberian obat supositoria uretra bila perlu'),('021','081','Identifikasi adanya nyeri atau keluhan fisik lainnya serta toleransi fisik melakukan pergerakan'),('021','082','Fasilitasi aktivitas mobilisasi dengan alat bantu (pagar tempat tidur, tongkat, kursi roda)'),('021','083','Lakukan latihan rentang gerak (ROM) aktif/pasif dan alih baring tiap 2 jam bila tirah baring'),('021','084','Libatkan keluarga untuk membantu pasien dalam meningkatkan pergerakan'),('022','085','Identifikasi penyebab dan monitor tanda/gejala peningkatan tekanan intrakranial (tekanan darah meningkat, bradikardia, pola napas ireguler, kesadaran menurun)'),('022','086','Monitor MAP, status pernapasan dan intake-output cairan'),('022','087','Pertahankan posisi kepala netral elevasi 30 derajat, minimalkan stimulus dan hindari manuver valsava'),('022','088','Kolaborasi pemberian sedasi, antikonvulsan, diuretik osmosis sesuai indikasi'),('023','089','Identifikasi lokasi, karakteristik, durasi, frekuensi dan intensitas nyeri dengan skala sesuai usia (FLACC/Wong Baker Faces/NRS)'),('023','090','Identifikasi faktor yang memperberat dan memperingan nyeri'),('023','091','Berikan teknik nonfarmakologis sesuai usia (distraksi bermain, kompres, sentuhan, pelukan orang tua) dan kontrol lingkungan'),('023','092','Kolaborasi pemberian analgetik sesuai indikasi dan evaluasi efeknya'),('024','093','Identifikasi tingkat ansietas anak dan orang tua serta tanda ansietas verbal maupun nonverbal'),('024','094','Ciptakan suasana terapeutik, izinkan orang tua mendampingi dan sediakan mainan/benda kesayangan anak'),('024','095','Jelaskan prosedur dengan bahasa sesuai usia anak dan informasikan kondisi anak kepada orang tua secara faktual'),('024','096','Gunakan teknik distraksi/terapi bermain sesuai usia'),('025','097','Identifikasi pencapaian tugas perkembangan anak sesuai usia'),('025','098','Pertahankan kenyamanan anak, fasilitasi stimulasi motorik, bahasa, sosial dan kognitif sesuai usia'),('025','099','Dukung anak berinteraksi dengan anak lain dan mengekspresikan diri'),('025','100','Ajarkan orang tua tentang milestone perkembangan dan cara stimulasi di rumah, rujuk ke tumbuh kembang bila perlu'),('026','101','Identifikasi kebiasaan dan tingkat kemandirian anak dalam perawatan diri sesuai usia'),('026','102','Siapkan keperluan pribadi dan jaga privasi anak'),('026','103','Bantu perawatan diri anak (mandi, berpakaian, makan, toileting) sesuai kebutuhan'),('026','104','Libatkan orang tua dalam perawatan diri anak'),('027','105','Identifikasi kesiapan dan kemampuan orang tua menerima informasi'),('027','106','Sediakan materi dan media pendidikan kesehatan, jadwalkan pendidikan kesehatan sesuai kesepakatan'),('027','107','Jelaskan penyakit, pengobatan, nutrisi, imunisasi dan perawatan anak di rumah'),('027','108','Berikan kesempatan orang tua bertanya dan evaluasi pemahaman orang tua'),('028','109','Identifikasi penyebab gangguan integritas kulit/jaringan dan monitor karakteristik luka (drainase, warna, ukuran, bau)'),('028','110','Ubah posisi tiap 2 jam bila tirah baring, pertahankan kulit bersih dan kering'),('028','111','Lakukan perawatan luka sesuai jenis luka dengan teknik steril'),('028','112','Anjurkan asupan nutrisi dan cairan yang cukup, kolaborasi pemberian terapi topikal/antibiotik bila perlu'),('029','113','Monitor suhu tubuh tiap 1-2 jam dan tanda dehidrasi'),('029','114','Longgarkan pakaian, berikan kompres hangat dan cukupi asupan cairan/ASI'),('029','115','Pantau tanda kejang demam pada anak dengan riwayat kejang'),('029','116','Kolaborasi pemberian antipiretik sesuai dosis berat badan dan cairan intravena bila perlu'),('030','117','Monitor suhu tubuh dan identifikasi penyebab hipotermia'),('030','118','Sediakan lingkungan yang hangat, ganti pakaian/linen yang basah'),('030','119','Lakukan penghangatan pasif (selimut, penutup kepala) atau aktif eksternal (inkubator, radiant warmer, kompres hangat)'),('030','120','Anjurkan makan/minum hangat bila memungkinkan, kolaborasi penghangatan aktif internal bila perlu'),('031','121','Identifikasi area lingkungan dan faktor yang berpotensi menyebabkan cedera pada anak'),('031','122','Jauhkan benda tajam/berbahaya dan obat dari jangkauan anak, pasang pagar tempat tidur'),('031','123','Pastikan bel panggilan mudah dijangkau orang tua'),('031','124','Jelaskan kepada orang tua cara mencegah cedera pada anak'),('032','125','Identifikasi penyebab gangguan integritas kulit dan kondisi kulit (kelembapan, kemerahan, lecet)'),('032','126','Ubah posisi tiap 2 jam bila tirah baring, bersihkan dan keringkan area perineal setelah eliminasi'),('032','127','Gunakan produk berbahan petroleum/minyak pada kulit kering dan hindari produk berbahan alkohol'),('032','128','Anjurkan menggunakan pelembap, minum air yang cukup dan meningkatkan asupan nutrisi'),('033','129','Monitor tanda dan gejala infeksi lokal dan sistemik'),('033','130','Cuci tangan sebelum dan sesudah kontak dengan pasien dan lingkungan pasien (5 momen)'),('033','131','Pertahankan teknik aseptik pada tindakan invasif dan batasi jumlah pengunjung'),('033','132','Ajarkan cara mencuci tangan dan memeriksa kondisi luka, kolaborasi pemberian antibiotik bila perlu'),('034','133','Identifikasi faktor risiko jatuh dan hitung risiko jatuh dengan skala Humpty Dumpty'),('034','134','Pasang gelang dan penanda risiko jatuh'),('034','135','Pastikan pagar tempat tidur/boks bayi selalu terpasang dan roda terkunci'),('034','136','Anjurkan orang tua selalu mendampingi anak dan memanggil perawat bila butuh bantuan'),('035','137','Periksa risiko luka tekan dengan skala Braden Q dan kondisi kulit di area tonjolan tulang serta area pemasangan alat medis'),('035','138','Ubah posisi dengan hati-hati tiap 2 jam, gunakan bantalan/kasur antidekubitus sesuai ukuran anak'),('035','139','Jaga kulit tetap bersih dan kering, periksa kulit di bawah plester, selang dan sensor secara berkala'),('035','140','Libatkan orang tua dalam perawatan kulit dan perubahan posisi');
+/*!40000 ALTER TABLE `master_rencana_keperawatan_intensif_anak` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `master_rencana_keperawatan_intensif_neonatus`
+--
+
+DROP TABLE IF EXISTS `master_rencana_keperawatan_intensif_neonatus`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `master_rencana_keperawatan_intensif_neonatus` (
+  `kode_masalah` varchar(3) NOT NULL,
+  `kode_rencana` varchar(3) NOT NULL,
+  `rencana_keperawatan` varchar(1000) NOT NULL,
+  PRIMARY KEY (`kode_rencana`),
+  KEY `kode_masalah` (`kode_masalah`),
+  CONSTRAINT `master_rencana_keperawatan_intensif_neonatus_ibfk_1` FOREIGN KEY (`kode_masalah`) REFERENCES `master_masalah_keperawatan_intensif_neonatus` (`kode_masalah`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `master_rencana_keperawatan_intensif_neonatus`
+--
+
+LOCK TABLES `master_rencana_keperawatan_intensif_neonatus` WRITE;
+/*!40000 ALTER TABLE `master_rencana_keperawatan_intensif_neonatus` DISABLE KEYS */;
+INSERT INTO `master_rencana_keperawatan_intensif_neonatus` VALUES ('001','001','Monitor pola napas, bunyi napas tambahan, sekret dan saturasi oksigen bayi'),('001','002','Pertahankan posisi kepala sedikit ekstensi (sniffing position), ganjal bahu bila perlu'),('001','003','Lakukan penghisapan lendir dengan kateter dan tekanan sesuai ukuran bayi, kurang dari 10 detik, berikan oksigen sebelum dan sesudahnya'),('001','004','Kolaborasi pemberian terapi inhalasi sesuai indikasi'),('002','005','Periksa kesiapan bayi untuk disapih (hemodinamik stabil, setting ventilator minimal, bebas infeksi)'),('002','006','Monitor tanda kelelahan otot napas, apnea, saturasi oksigen dan analisa gas darah selama penyapihan'),('002','007','Lakukan penyapihan bertahap sesuai protokol (ventilator ke NIPPV/CPAP)'),('002','008','Kolaborasi pemberian kafein sitrat bila prematur sesuai indikasi'),('003','009','Monitor frekuensi, irama, kedalaman dan upaya napas, saturasi oksigen dan nilai analisa gas darah'),('003','010','Berikan terapi oksigen sesuai kebutuhan dan monitor efektivitasnya'),('003','011','Posisikan pasien untuk memaksimalkan ventilasi dan jelaskan tujuan serta prosedur pemantauan'),('003','012','Kolaborasi penentuan dosis oksigen dan pemeriksaan analisa gas darah'),('004','013','Monitor status respirasi, skor Downes, apnea dan saturasi oksigen'),('004','014','Pertahankan kepatenan jalan napas dan posisi ETT/prong CPAP'),('004','015','Monitor setting dan alarm CPAP/ventilator secara berkala'),('004','016','Kolaborasi pemilihan mode ventilasi dan pemberian surfaktan sesuai indikasi'),('005','017','Monitor frekuensi napas, retraksi dada, pernapasan cuping hidung, apnea dan saturasi oksigen'),('005','018','Posisikan bayi dengan kepala sedikit ekstensi dan pertahankan kepatenan jalan napas'),('005','019','Berikan oksigen/bantuan napas (CPAP) sesuai indikasi'),('005','020','Kolaborasi pemberian terapi sesuai indikasi'),('006','021','Monitor kemampuan menghisap-menelan, residu lambung, distensi abdomen dan saturasi oksigen saat minum'),('006','022','Tinggikan kepala bayi 30 derajat saat dan setelah pemberian minum'),('006','023','Periksa posisi dan residu OGT/NGT sebelum pemberian minum, berikan ASI/susu sedikit tapi sering'),('006','024','Siapkan dan lakukan penghisapan lendir bila perlu'),('007','025','Monitor frekuensi dan irama jantung, tekanan darah, CRT, saturasi pre dan post duktal'),('007','026','Monitor intake-output, produksi urin dan berat badan harian'),('007','027','Pertahankan suhu lingkungan netral dan minimal handling untuk mengurangi kebutuhan oksigen'),('007','028','Kolaborasi pemberian inotropik, diuretik dan pemeriksaan ekokardiografi sesuai indikasi'),('008','029','Periksa sirkulasi perifer (nadi femoral dan perifer, CRT, warna kulit, mottled, suhu akral)'),('008','030','Monitor area pemasangan kateter umbilikal/infus terhadap pucat, sianosis atau bengkak'),('008','031','Pertahankan kehangatan bayi dan suhu lingkungan netral'),('008','032','Kolaborasi pemberian cairan dan obat sesuai indikasi'),('009','033','Monitor tanda perdarahan (tali pusat, area tusukan, saluran cerna, petekie) serta nilai hemoglobin, trombosit dan faal hemostasis'),('009','034','Pastikan vitamin K sudah diberikan sesuai program'),('009','035','Minimalkan tusukan, lakukan penekanan lebih lama pada area tusukan dan pantau kateter umbilikal'),('009','036','Kolaborasi pemberian produk darah sesuai indikasi'),('010','037','Monitor tingkat kesadaran, aktivitas, tangis, tonus, ubun-ubun besar, pupil dan tanda kejang'),('010','038','Monitor tekanan darah, frekuensi jantung dan saturasi oksigen, hindari fluktuasi tekanan darah'),('010','039','Posisikan kepala netral di garis tengah dengan elevasi 15-30 derajat, minimal handling'),('010','040','Kolaborasi pemeriksaan USG kepala dan pemberian terapi sesuai indikasi'),('011','041','Monitor kemampuan menghisap, menelan, toleransi minum, residu lambung dan berat badan harian'),('011','042','Berikan ASI/susu formula sesuai kebutuhan melalui menyusu langsung, cup feeding atau selang orogastrik'),('011','043','Posisikan bayi semi ekstensi saat dan setelah pemberian minum'),('011','044','Kolaborasi dengan dokter dan ahli gizi dalam menentukan jumlah kalori dan nutrisi parenteral bila perlu'),('012','045','Periksa tanda hipovolemia (takikardia, CRT > 3 detik, akral dingin, ubun-ubun cekung, produksi urin < 1 ml/kgBB/jam)'),('012','046','Monitor intake-output dan berat badan harian dengan timbangan yang sama'),('012','047','Pertahankan kebutuhan cairan sesuai berat badan dan usia hari'),('012','048','Kolaborasi pemberian cairan intravena/bolus sesuai berat badan'),('013','049','Monitor ikterik pada sklera dan kulit bayi, bilirubin serum, berat badan dan pola menyusu'),('013','050','Lakukan fototerapi sesuai program: buka pakaian bayi, tutup mata dan genitalia, ubah posisi tiap 2-3 jam'),('013','051','Monitor suhu tubuh, hidrasi dan eliminasi bayi selama fototerapi'),('013','052','Anjurkan ibu menyusui sesering mungkin (8-12 kali/hari), kolaborasi pemeriksaan bilirubin serum'),('014','053','Monitor kadar glukosa darah bayi sesuai program serta tanda hipoglikemia (tremor, letargi, malas minum, apnea)'),('014','054','Berikan ASI/susu segera sesuai kebutuhan bila bayi mampu minum'),('014','055','Pertahankan suhu tubuh bayi dalam batas normal'),('014','056','Kolaborasi pemberian dextrose intravena sesuai protokol'),('015','057','Identifikasi kesiapan dan kemampuan ibu menerima informasi serta tujuan atau keinginan menyusui'),('015','058','Dukung ibu meningkatkan kepercayaan diri dalam menyusui, libatkan sistem pendukung (suami, keluarga)'),('015','059','Ajarkan posisi menyusui dan perlekatan (latch on) yang benar serta perawatan payudara'),('015','060','Jelaskan manfaat menyusui bagi ibu dan bayi, anjurkan menyusui sesuai kebutuhan bayi'),('016','061','Identifikasi kemampuan minum, toleransi minum dan kebutuhan kalori sesuai berat badan'),('016','062','Monitor asupan, residu lambung dan berat badan harian'),('016','063','Berikan ASI/ASI perah sedini mungkin, naikkan volume bertahap sesuai toleransi'),('016','064','Kolaborasi dengan ahli gizi untuk menentukan nutrisi enteral dan parenteral'),('017','065','Monitor status hidrasi (frekuensi nadi, kekuatan nadi, akral, pengisian kapiler, turgor kulit, tekanan darah)'),('017','066','Monitor intake-output cairan dan berat badan'),('017','067','Berikan asupan cairan sesuai kebutuhan'),('017','068','Kolaborasi pemberian cairan intravena dan diuretik bila perlu'),('018','069','Identifikasi kemungkinan penyebab ketidakseimbangan elektrolit'),('018','070','Monitor kadar elektrolit serum dan tanda/gejala ketidakseimbangan elektrolit'),('018','071','Monitor EKG bila terdapat gangguan kalium, kalsium atau magnesium'),('018','072','Kolaborasi pemberian koreksi elektrolit sesuai indikasi'),('019','073','Identifikasi nyeri dengan skala neonatus (NIPS bayi cukup bulan, PIPP-R bayi prematur, N-PASS bayi terventilasi/tersedasi)'),('019','074','Berikan teknik nonfarmakologis (sukrosa oral, menyusui, nesting, facilitated tucking, metode kanguru) saat prosedur menyakitkan'),('019','075','Kurangi stimulus cahaya dan suara, kelompokkan tindakan (minimal handling)'),('019','076','Kolaborasi pemberian analgetik/sedasi sesuai indikasi dan evaluasi skor nyeri'),('020','077','Identifikasi tingkat kecemasan orang tua terhadap kondisi bayi'),('020','078','Fasilitasi orang tua mengunjungi dan menyentuh bayi, dengarkan perasaan dan pertanyaan orang tua'),('020','079','Informasikan kondisi dan perkembangan bayi secara faktual dan berkala'),('020','080','Libatkan orang tua dalam perawatan bayi sesuai kemampuan'),('021','081','Identifikasi usia gestasi koreksi dan respon perilaku bayi terhadap stimulus'),('021','082','Lakukan perawatan perkembangan (developmental care): nesting, posisi fleksi, kurangi cahaya dan suara'),('021','083','Kelompokkan tindakan dan hormati waktu tidur bayi'),('021','084','Libatkan orang tua dalam perawatan metode kanguru dan stimulasi sesuai kondisi bayi'),('022','085','Identifikasi kesiapan dan kemampuan orang tua menerima informasi'),('022','086','Sediakan materi dan media pendidikan kesehatan perawatan bayi'),('022','087','Jelaskan cara menyusui, perawatan tali pusat, menjaga kehangatan, tanda bahaya bayi baru lahir dan imunisasi'),('022','088','Berikan kesempatan orang tua bertanya dan praktik merawat bayi sebelum pulang'),('023','089','Identifikasi faktor penghambat perlekatan orang tua dan bayi'),('023','090','Fasilitasi kontak kulit ke kulit (metode kanguru) dan kunjungan orang tua'),('023','091','Libatkan orang tua dalam perawatan bayi (memandikan, mengganti popok, menyusui)'),('023','092','Ajarkan orang tua mengenali isyarat dan kebutuhan bayi'),('024','093','Identifikasi kondisi kulit bayi, tali pusat dan area pemasangan alat (infus, plester, sensor)'),('024','094','Lakukan perawatan tali pusat kering dan bersih, ganti posisi sensor/probe secara berkala'),('024','095','Gunakan perekat yang lembut, jaga kulit tetap bersih dan kering'),('024','096','Kolaborasi pemberian terapi topikal bila perlu'),('025','097','Monitor suhu tubuh bayi dan identifikasi penyebab hipertermia (lingkungan, infeksi, dehidrasi)'),('025','098','Atur suhu inkubator/lingkungan, longgarkan pakaian/bedong'),('025','099','Berikan ASI/cairan sesuai kebutuhan'),('025','100','Kolaborasi pemberian cairan intravena dan antipiretik bila perlu'),('026','101','Monitor suhu tubuh bayi dan identifikasi penyebab hipotermia'),('026','102','Tempatkan bayi di inkubator/radiant warmer atau lakukan metode kanguru'),('026','103','Berikan penutup kepala dan selimut hangat, ganti popok/pakaian yang basah'),('026','104','Kolaborasi penanganan hipotermia sesuai protokol'),('027','105','Identifikasi faktor yang berpotensi menyebabkan cedera pada bayi (alat, selang, inkubator)'),('027','106','Pastikan selang, kabel dan kateter terfiksasi aman serta pintu inkubator tertutup'),('027','107','Pastikan identitas bayi terpasang dan cocokkan sebelum setiap tindakan'),('027','108','Jelaskan kepada orang tua cara menyentuh dan menggendong bayi dengan aman'),('028','109','Identifikasi kondisi kulit bayi (kemerahan, lecet, ruam popok)'),('028','110','Ganti popok segera bila basah/kotor, bersihkan dan keringkan area perineal'),('028','111','Ubah posisi bayi secara berkala'),('028','112','Ajarkan orang tua cara merawat kulit bayi'),('029','113','Monitor suhu tubuh dan faktor risiko hipotermia'),('029','114','Sediakan lingkungan yang hangat (suhu ruangan, selimut, penutup kepala)'),('029','115','Hindari paparan dingin, segera keringkan dan ganti pakaian/linen yang basah'),('029','116','Ajarkan keluarga cara menjaga kehangatan pasien'),('030','117','Monitor tanda dan gejala infeksi/sepsis neonatorum (suhu tidak stabil, malas minum, letargi, tali pusat kemerahan/berbau)'),('030','118','Cuci tangan sebelum dan sesudah kontak dengan bayi, gunakan alat pribadi untuk setiap bayi'),('030','119','Lakukan perawatan tali pusat dan pertahankan teknik aseptik pada tindakan invasif'),('030','120','Batasi pengunjung, kolaborasi pemberian antibiotik bila perlu'),('031','121','Lakukan pencegahan jatuh pada semua neonatus'),('031','122','Pastikan pintu/jendela inkubator tertutup dan terkunci serta pagar box terpasang'),('031','123','Jangan tinggalkan bayi saat inkubator/box terbuka, pasang gelang identitas dan penanda risiko jatuh'),('031','124','Ajarkan orang tua cara menggendong dan memindahkan bayi dengan aman'),('032','125','Periksa kulit bayi di area tonjolan tulang dan area pemasangan alat (prong CPAP, sensor, plester, selang)'),('032','126','Ubah posisi bayi tiap 2-3 jam dengan nesting, gunakan bantalan lembut'),('032','127','Pasang pelindung septum hidung pada penggunaan CPAP dan pindahkan probe saturasi secara berkala'),('032','128','Jaga kulit tetap bersih, kering dan lembab'),('033','129','Monitor suhu tubuh, warna dan suhu kulit serta tanda hipotermia/hipertermia'),('033','130','Pertahankan suhu lingkungan netral, atur suhu inkubator/radiant warmer sesuai kebutuhan'),('033','131','Lakukan penghangatan atau pendinginan sesuai kondisi'),('033','132','Ajarkan orang tua cara menjaga suhu tubuh bayi, kolaborasi pemberian antipiretik bila perlu');
+/*!40000 ALTER TABLE `master_rencana_keperawatan_intensif_neonatus` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -17566,7 +17719,7 @@ CREATE TABLE `master_rencana_keperawatan_mata` (
 
 LOCK TABLES `master_rencana_keperawatan_mata` WRITE;
 /*!40000 ALTER TABLE `master_rencana_keperawatan_mata` DISABLE KEYS */;
-INSERT INTO `master_rencana_keperawatan_mata` VALUES ('001','001','tes');
+INSERT INTO `master_rencana_keperawatan_mata` VALUES ('001','001','Identifikasi gangguan penglihatan (ketajaman penglihatan, lapang pandang) dan dampaknya terhadap aktivitas'),('001','002','Orientasikan pasien pada lingkungan, letakkan barang di tempat yang mudah dijangkau dan sampaikan kehadiran saat mendekat'),('001','003','Sediakan pencahayaan yang cukup dan anjurkan menggunakan alat bantu penglihatan (kacamata, kaca pembesar)'),('001','004','Libatkan keluarga untuk membantu aktivitas pasien'),('002','005','Identifikasi keluhan mata (gatal, panas, berpasir, silau, berair) dan faktor pencetusnya'),('002','006','Kompres mata sesuai indikasi dan ciptakan lingkungan dengan pencahayaan redup bila silau'),('002','007','Anjurkan tidak menggosok mata, menghindari debu/asap dan menggunakan pelindung mata'),('002','008','Kolaborasi pemberian obat tetes/salep mata sesuai indikasi'),('003','009','Identifikasi lokasi, karakteristik, durasi dan intensitas nyeri mata serta keluhan penyerta (penglihatan kabur, mual)'),('003','010','Identifikasi faktor yang memperberat nyeri (cahaya, gerakan mata, mengedan)'),('003','011','Berikan posisi nyaman, kurangi cahaya dan ajarkan teknik relaksasi'),('003','012','Kolaborasi pemberian analgetik/obat penurun tekanan bola mata sesuai indikasi'),('004','013','Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas, intensitas nyeri dan pengaruhnya terhadap kualitas hidup'),('004','014','Fasilitasi istirahat dan tidur, berikan teknik nonfarmakologis untuk mengurangi nyeri'),('004','015','Ajarkan strategi meredakan nyeri dan pemantauan nyeri secara mandiri'),('004','016','Kolaborasi pemberian analgetik dan rujukan ke layanan manajemen nyeri bila perlu'),('005','017','Monitor tanda dan gejala infeksi mata (kemerahan, kotoran mata, bengkak, nyeri meningkat)'),('005','018','Cuci tangan sebelum dan sesudah tindakan, pertahankan teknik aseptik saat memberikan obat mata'),('005','019','Ajarkan cara meneteskan obat mata yang benar, menjaga kebersihan mata dan tidak menggosok mata'),('005','020','Kolaborasi pemberian antibiotik tetes/salep mata sesuai indikasi'),('006','021','Identifikasi luka/cedera pada kelopak, konjungtiva atau kornea'),('006','022','Lakukan irigasi mata dengan cairan fisiologis bila ada benda asing/zat kimia sesuai indikasi'),('006','023','Pasang penutup/pelindung mata sesuai indikasi'),('006','024','Kolaborasi penanganan luka mata dan pemberian obat sesuai indikasi'),('007','025','Identifikasi keterbatasan penglihatan dan faktor lingkungan yang berpotensi menyebabkan cedera'),('007','026','Sediakan lingkungan aman, singkirkan halangan di jalur berjalan dan pastikan bel panggilan mudah dijangkau'),('007','027','Anjurkan menggunakan pelindung mata pascatindakan dan menghindari membungkuk/mengangkat beban berat'),('007','028','Libatkan keluarga untuk mendampingi pasien'),('008','029','Identifikasi faktor risiko jatuh dan hitung risiko jatuh dengan skala yang ditetapkan rumah sakit'),('008','030','Pasang gelang dan penanda risiko jatuh'),('008','031','Pastikan roda tempat tidur terkunci dan pagar tempat tidur terpasang, posisikan tempat tidur rendah'),('008','032','Anjurkan keluarga mendampingi dan memanggil perawat bila butuh bantuan'),('009','033','Identifikasi tingkat ansietas dan monitor tanda ansietas verbal maupun nonverbal'),('009','034','Ciptakan suasana terapeutik untuk menumbuhkan kepercayaan, temani pasien untuk mengurangi kecemasan'),('009','035','Jelaskan prosedur termasuk sensasi yang mungkin dialami dan informasikan kondisi secara faktual'),('009','036','Latih teknik relaksasi dan libatkan keluarga untuk mendampingi pasien'),('010','037','Identifikasi harapan citra tubuh berdasarkan tahap perkembangan dan perubahan citra tubuh yang mengakibatkan isolasi sosial'),('010','038','Diskusikan perubahan tubuh dan fungsinya, perbedaan penampilan fisik terhadap harga diri'),('010','039','Jelaskan kepada keluarga tentang perawatan perubahan citra tubuh'),('010','040','Anjurkan mengungkapkan gambaran diri terhadap citra tubuh dan menggunakan alat bantu (pakaian, wig, kosmetik) bila perlu'),('011','041','Identifikasi tingkat kemandirian aktivitas perawatan diri akibat gangguan penglihatan'),('011','042','Atur barang keperluan pribadi pada tempat yang tetap dan mudah dijangkau'),('011','043','Bantu perawatan diri sesuai kebutuhan sampai mandiri'),('011','044','Libatkan keluarga dalam membantu perawatan diri'),('012','045','Identifikasi kesiapan dan kemampuan menerima informasi tentang penyakit mata'),('012','046','Sediakan materi pendidikan kesehatan dengan huruf besar/media audio'),('012','047','Jelaskan penyakit, cara meneteskan obat mata, perawatan pascatindakan dan jadwal kontrol'),('012','048','Berikan kesempatan bertanya dan evaluasi pemahaman pasien/keluarga'),('013','049','Identifikasi kesiapan dan kemampuan menerima informasi serta faktor yang mempengaruhi manajemen kesehatan'),('013','050','Bantu menyusun rencana perawatan diri, jadwal minum obat dan kontrol rutin'),('013','051','Ajarkan perilaku hidup bersih dan sehat serta cara mengelola penyakit di rumah'),('013','052','Libatkan keluarga dalam perencanaan dan pelaksanaan perawatan');
 /*!40000 ALTER TABLE `master_rencana_keperawatan_mata` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17593,7 +17746,7 @@ CREATE TABLE `master_rencana_keperawatan_neonatus` (
 
 LOCK TABLES `master_rencana_keperawatan_neonatus` WRITE;
 /*!40000 ALTER TABLE `master_rencana_keperawatan_neonatus` DISABLE KEYS */;
-INSERT INTO `master_rencana_keperawatan_neonatus` VALUES ('001','001','tes'),('002','002','asas');
+INSERT INTO `master_rencana_keperawatan_neonatus` VALUES ('001','001','Monitor pola napas, bunyi napas tambahan dan sekret pada jalan napas bayi'),('001','002','Posisikan kepala sedikit ekstensi (sniffing position) dan lakukan penghisapan lendir hidung/mulut bila perlu'),('001','003','Berikan oksigen sesuai indikasi'),('001','004','Kolaborasi pemberian terapi inhalasi sesuai indikasi'),('002','005','Monitor frekuensi, irama, kedalaman dan upaya napas, saturasi oksigen dan nilai analisa gas darah'),('002','006','Berikan terapi oksigen sesuai kebutuhan dan monitor efektivitasnya'),('002','007','Posisikan pasien untuk memaksimalkan ventilasi dan jelaskan tujuan serta prosedur pemantauan'),('002','008','Kolaborasi penentuan dosis oksigen dan pemeriksaan analisa gas darah'),('003','009','Monitor frekuensi napas, retraksi dada, pernapasan cuping hidung, apnea dan saturasi oksigen'),('003','010','Posisikan bayi dengan kepala sedikit ekstensi dan pertahankan kepatenan jalan napas'),('003','011','Berikan oksigen/bantuan napas (CPAP) sesuai indikasi'),('003','012','Kolaborasi pemberian terapi sesuai indikasi'),('004','013','Monitor tingkat kesadaran, refleks batuk dan kemampuan menelan'),('004','014','Posisikan semi fowler 30-45 derajat 30 menit sebelum dan sesudah pemberian makan'),('004','015','Periksa posisi dan residu selang makan (NGT/OGT) sebelum pemberian makan, berikan makanan dalam porsi kecil dan lunak'),('004','016','Siapkan dan lakukan penghisapan jalan napas bila perlu, ajarkan keluarga cara pemberian makan yang aman'),('005','017','Periksa sirkulasi perifer (nadi perifer, edema, pengisian kapiler, warna, suhu akral)'),('005','018','Monitor panas, kemerahan, nyeri atau bengkak pada ekstremitas'),('005','019','Hindari pemasangan infus atau pengukuran tekanan darah di area keterbatasan perfusi, lakukan perawatan kaki dan kuku'),('005','020','Anjurkan berolahraga rutin, berhenti merokok dan minum obat pengontrol tekanan darah/kolesterol secara teratur'),('006','021','Monitor kemampuan menghisap, menelan, toleransi minum, residu lambung dan berat badan harian'),('006','022','Berikan ASI/susu formula sesuai kebutuhan melalui menyusu langsung, cup feeding atau selang orogastrik'),('006','023','Posisikan bayi semi ekstensi saat dan setelah pemberian minum'),('006','024','Kolaborasi dengan dokter dan ahli gizi dalam menentukan jumlah kalori dan nutrisi parenteral bila perlu'),('007','025','Periksa tanda dan gejala hipovolemia (nadi cepat lemah, tekanan darah turun, turgor kulit menurun, membran mukosa kering)'),('007','026','Monitor intake-output cairan dan produksi urin'),('007','027','Berikan asupan cairan oral dan posisi modified Trendelenburg bila perlu'),('007','028','Kolaborasi pemberian cairan intravena isotonis/koloid/produk darah sesuai indikasi'),('008','029','Monitor ikterik pada sklera dan kulit bayi, bilirubin serum, berat badan dan pola menyusu'),('008','030','Lakukan fototerapi sesuai program: buka pakaian bayi, tutup mata dan genitalia, ubah posisi tiap 2-3 jam'),('008','031','Monitor suhu tubuh, hidrasi dan eliminasi bayi selama fototerapi'),('008','032','Anjurkan ibu menyusui sesering mungkin (8-12 kali/hari), kolaborasi pemeriksaan bilirubin serum'),('009','033','Monitor kadar glukosa darah bayi sesuai program serta tanda hipoglikemia (tremor, letargi, malas minum, apnea)'),('009','034','Berikan ASI/susu segera sesuai kebutuhan bila bayi mampu minum'),('009','035','Pertahankan suhu tubuh bayi dalam batas normal'),('009','036','Kolaborasi pemberian dextrose intravena sesuai protokol'),('010','037','Identifikasi kesiapan dan kemampuan ibu menerima informasi serta tujuan atau keinginan menyusui'),('010','038','Dukung ibu meningkatkan kepercayaan diri dalam menyusui, libatkan sistem pendukung (suami, keluarga)'),('010','039','Ajarkan posisi menyusui dan perlekatan (latch on) yang benar serta perawatan payudara'),('010','040','Jelaskan manfaat menyusui bagi ibu dan bayi, anjurkan menyusui sesuai kebutuhan bayi'),('011','041','Identifikasi status nutrisi, alergi/intoleransi makanan dan kebutuhan kalori'),('011','042','Monitor asupan makanan dan berat badan'),('011','043','Sajikan makanan secara menarik dan suhu yang sesuai, berikan makanan dalam porsi kecil tapi sering'),('011','044','Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien'),('012','045','Monitor tanda dan gejala hipovolemia (frekuensi nadi, tekanan darah, turgor kulit, membran mukosa)'),('012','046','Monitor intake-output cairan dan berat badan'),('012','047','Berikan asupan cairan oral sesuai kebutuhan'),('012','048','Kolaborasi pemberian cairan intravena bila perlu'),('013','049','Monitor ikterik pada sklera dan kulit bayi serta faktor risikonya'),('013','050','Monitor kecukupan asupan ASI/susu, berat badan dan eliminasi bayi'),('013','051','Anjurkan ibu menyusui sesering mungkin (8-12 kali/hari)'),('013','052','Kolaborasi pemeriksaan bilirubin serum bila perlu'),('014','053','Monitor status hidrasi (frekuensi nadi, kekuatan nadi, akral, pengisian kapiler, turgor kulit, tekanan darah)'),('014','054','Monitor intake-output cairan dan berat badan'),('014','055','Berikan asupan cairan sesuai kebutuhan'),('014','056','Kolaborasi pemberian cairan intravena dan diuretik bila perlu'),('015','057','Monitor tanda-tanda stres bayi (perubahan warna kulit, saturasi oksigen, gerakan menyentak, menguap, menangis)'),('015','058','Kurangi stimulus lingkungan (cahaya, suara), lakukan perawatan dengan prinsip minimal handling'),('015','059','Posisikan bayi dengan nesting/bedong dalam posisi fleksi, fasilitasi metode kanguru bila memungkinkan'),('015','060','Ajarkan orang tua mengenali tanda stres dan cara menenangkan bayi'),('016','061','Monitor tanda-tanda stres bayi dan faktor lingkungan yang dapat menimbulkan stres'),('016','062','Kurangi stimulus lingkungan (cahaya, suara), kelompokkan tindakan perawatan (minimal handling)'),('016','063','Posisikan bayi dengan nesting/bedong dalam posisi fleksi'),('016','064','Libatkan orang tua dalam perawatan bayi (sentuhan, metode kanguru)'),('017','065','Identifikasi nyeri dengan skala nyeri neonatus (NIPS/PIPP)'),('017','066','Berikan teknik nonfarmakologis (sukrosa oral, menyusui, nesting, sentuhan, metode kanguru) saat prosedur yang menyakitkan'),('017','067','Kurangi stimulus lingkungan dan kelompokkan tindakan perawatan'),('017','068','Kolaborasi pemberian analgetik sesuai indikasi'),('018','069','Identifikasi tingkat kecemasan orang tua terhadap kondisi bayi'),('018','070','Fasilitasi orang tua mengunjungi dan menyentuh bayi, dengarkan perasaan dan pertanyaan orang tua'),('018','071','Informasikan kondisi dan perkembangan bayi secara faktual dan berkala'),('018','072','Libatkan orang tua dalam perawatan bayi sesuai kemampuan'),('019','073','Monitor pertumbuhan anak (berat badan, panjang/tinggi badan, lingkar kepala) dan plot pada kurva pertumbuhan'),('019','074','Identifikasi asupan nutrisi dan faktor yang mempengaruhi pertumbuhan'),('019','075','Berikan nutrisi sesuai kebutuhan usia anak'),('019','076','Ajarkan orang tua tentang pemberian makan dan pemantauan pertumbuhan, kolaborasi dengan ahli gizi'),('020','077','Identifikasi kesiapan dan kemampuan orang tua menerima informasi'),('020','078','Sediakan materi dan media pendidikan kesehatan perawatan bayi'),('020','079','Jelaskan cara menyusui, perawatan tali pusat, menjaga kehangatan, tanda bahaya bayi baru lahir dan imunisasi'),('020','080','Berikan kesempatan orang tua bertanya dan praktik merawat bayi sebelum pulang'),('021','081','Identifikasi faktor penghambat perlekatan orang tua dan bayi'),('021','082','Fasilitasi kontak kulit ke kulit (metode kanguru) dan kunjungan orang tua'),('021','083','Libatkan orang tua dalam perawatan bayi (memandikan, mengganti popok, menyusui)'),('021','084','Ajarkan orang tua mengenali isyarat dan kebutuhan bayi'),('022','085','Identifikasi kondisi kulit bayi, tali pusat dan area pemasangan alat (infus, plester, sensor)'),('022','086','Lakukan perawatan tali pusat kering dan bersih, ganti posisi sensor/probe secara berkala'),('022','087','Gunakan perekat yang lembut, jaga kulit tetap bersih dan kering'),('022','088','Kolaborasi pemberian terapi topikal bila perlu'),('023','089','Monitor suhu tubuh bayi dan identifikasi penyebab hipertermia (lingkungan, infeksi, dehidrasi)'),('023','090','Atur suhu inkubator/lingkungan, longgarkan pakaian/bedong'),('023','091','Berikan ASI/cairan sesuai kebutuhan'),('023','092','Kolaborasi pemberian cairan intravena dan antipiretik bila perlu'),('024','093','Monitor suhu tubuh bayi dan identifikasi penyebab hipotermia'),('024','094','Tempatkan bayi di inkubator/radiant warmer atau lakukan metode kanguru'),('024','095','Berikan penutup kepala dan selimut hangat, ganti popok/pakaian yang basah'),('024','096','Kolaborasi penanganan hipotermia sesuai protokol'),('025','097','Identifikasi kondisi kulit bayi (kemerahan, lecet, ruam popok)'),('025','098','Ganti popok segera bila basah/kotor, bersihkan dan keringkan area perineal'),('025','099','Ubah posisi bayi secara berkala'),('025','100','Ajarkan orang tua cara merawat kulit bayi'),('026','101','Monitor suhu tubuh dan faktor risiko hipotermia'),('026','102','Sediakan lingkungan yang hangat (suhu ruangan, selimut, penutup kepala)'),('026','103','Hindari paparan dingin, segera keringkan dan ganti pakaian/linen yang basah'),('026','104','Ajarkan keluarga cara menjaga kehangatan pasien'),('027','105','Monitor tanda dan gejala infeksi/sepsis neonatorum (suhu tidak stabil, malas minum, letargi, tali pusat kemerahan/berbau)'),('027','106','Cuci tangan sebelum dan sesudah kontak dengan bayi, gunakan alat pribadi untuk setiap bayi'),('027','107','Lakukan perawatan tali pusat dan pertahankan teknik aseptik pada tindakan invasif'),('027','108','Batasi pengunjung, kolaborasi pemberian antibiotik bila perlu'),('028','109','Monitor suhu tubuh tiap 2 jam, warna dan suhu kulit'),('028','110','Pertahankan suhu lingkungan netral, gunakan inkubator/radiant warmer sesuai kebutuhan'),('028','111','Berikan selimut/penutup kepala dan hindari paparan dingin, segera ganti pakaian basah'),('028','112','Ajarkan orang tua cara menjaga kehangatan bayi (metode kanguru, bedong)'),('029','113','Monitor suhu tubuh, warna dan suhu kulit serta tanda hipotermia/hipertermia'),('029','114','Pertahankan suhu lingkungan netral, atur suhu inkubator/radiant warmer sesuai kebutuhan'),('029','115','Lakukan penghangatan atau pendinginan sesuai kondisi'),('029','116','Ajarkan orang tua cara menjaga suhu tubuh bayi, kolaborasi pemberian antipiretik bila perlu');
 /*!40000 ALTER TABLE `master_rencana_keperawatan_neonatus` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17620,7 +17773,7 @@ CREATE TABLE `master_rencana_keperawatan_psikiatri` (
 
 LOCK TABLES `master_rencana_keperawatan_psikiatri` WRITE;
 /*!40000 ALTER TABLE `master_rencana_keperawatan_psikiatri` DISABLE KEYS */;
-INSERT INTO `master_rencana_keperawatan_psikiatri` VALUES ('001','001','rencana 1'),('002','002','rencana 2'),('001','003','sasasass');
+INSERT INTO `master_rencana_keperawatan_psikiatri` VALUES ('001','001','Monitor perilaku yang mengindikasikan halusinasi (isi, waktu, frekuensi, situasi pemicu dan respons)'),('001','002','Pertahankan lingkungan yang aman, diskusikan perasaan dan respons terhadap halusinasi'),('001','003','Ajarkan cara mengontrol halusinasi (menghardik, bercakap-cakap, melakukan aktivitas terjadwal, minum obat teratur)'),('001','004','Kolaborasi pemberian obat antipsikotik dan antiansietas bila perlu'),('002','005','Monitor waham yang isinya membahayakan diri sendiri, orang lain dan lingkungan'),('002','006','Bina hubungan interpersonal saling percaya, tunjukkan sikap tidak menghakimi, hindari berdebat tentang keyakinan yang keliru'),('002','007','Diskusikan kebutuhan yang tidak terpenuhi dan latih kemampuan positif yang dimiliki, orientasikan pada realitas'),('002','008','Kolaborasi pemberian obat sesuai indikasi dan anjurkan minum obat secara teratur'),('003','009','Identifikasi tanda dan gejala perilaku kekerasan serta faktor pencetusnya'),('003','010','Pertahankan lingkungan bebas dari bahaya, jauhkan benda berbahaya, lakukan pendekatan dengan tenang'),('003','011','Latih cara mengontrol marah (napas dalam, pukul bantal, verbal, spiritual, minum obat teratur)'),('003','012','Lakukan pengekangan fisik sesuai prosedur bila perlu dan kolaborasi pemberian obat sesuai indikasi'),('004','013','Identifikasi tanda dan faktor risiko perilaku kekerasan'),('004','014','Pertahankan lingkungan bebas dari bahaya, lakukan pendekatan dengan tenang dan tidak konfrontatif'),('004','015','Latih cara mengontrol marah (napas dalam, pukul bantal, verbal, spiritual, minum obat teratur)'),('004','016','Libatkan keluarga dalam perawatan, kolaborasi pemberian obat sesuai indikasi'),('005','017','Identifikasi gejala risiko bunuh diri (gangguan mood, halusinasi, delusi, panik, penyalahgunaan zat) dan keinginan bunuh diri'),('005','018','Pastikan lingkungan aman, singkirkan benda berbahaya dan lakukan pengawasan ketat'),('005','019','Diskusikan rencana bunuh diri, latih cara mencegah dan mengatasi keinginan bunuh diri, buat kontrak tidak melukai diri'),('005','020','Libatkan keluarga dalam pengawasan dan kolaborasi tindakan keselamatan dengan psikiater'),('006','021','Identifikasi faktor pencetus dan tanda perilaku mutilasi diri'),('006','022','Pertahankan lingkungan aman, singkirkan benda berbahaya dan lakukan pengawasan'),('006','023','Diskusikan perasaan pasien dan latih cara alternatif mengungkapkan emosi'),('006','024','Libatkan keluarga dalam pengawasan dan kolaborasi pemberian obat sesuai indikasi'),('007','025','Identifikasi penyebab menarik diri dan kemampuan berinteraksi dengan orang lain'),('007','026','Bina hubungan saling percaya, diskusikan keuntungan berinteraksi dan kerugian tidak berinteraksi'),('007','027','Latih berinteraksi secara bertahap (dengan perawat, satu orang, kelompok) dan masukkan dalam jadwal kegiatan harian'),('007','028','Libatkan keluarga untuk memberikan dukungan dalam berinteraksi'),('008','029','Identifikasi kemampuan berinteraksi dengan orang lain dan hambatan melakukan interaksi'),('008','030','Motivasi meningkatkan keterlibatan dalam suatu hubungan, berikan umpan balik positif dalam perawatan diri'),('008','031','Latih keterampilan sosial secara bertahap (berkenalan, bercakap-cakap, melakukan kegiatan bersama)'),('008','032','Libatkan keluarga selama latihan keterampilan sosial'),('009','033','Identifikasi budaya, agama, ras, jenis kelamin dan usia terhadap harga diri serta verbalisasi yang merendahkan diri'),('009','034','Diskusikan kemampuan dan aspek positif yang dimiliki, beri pujian atas kemampuan yang dilakukan'),('009','035','Latih kegiatan sesuai kemampuan yang dipilih pasien secara terjadwal'),('009','036','Libatkan keluarga untuk memberikan dukungan dan pujian'),('010','037','Identifikasi situasi pencetus penurunan harga diri dan verbalisasi yang merendahkan diri'),('010','038','Motivasi terlibat dalam verbalisasi positif untuk diri sendiri, diskusikan pengalaman yang meningkatkan harga diri'),('010','039','Latih cara berpikir dan berperilaku positif sesuai kemampuan'),('010','040','Anjurkan keluarga memberikan dukungan dan penguatan positif'),('011','041','Identifikasi tingkat ansietas dan monitor tanda ansietas verbal maupun nonverbal'),('011','042','Ciptakan suasana terapeutik untuk menumbuhkan kepercayaan, temani pasien untuk mengurangi kecemasan'),('011','043','Jelaskan prosedur termasuk sensasi yang mungkin dialami dan informasikan kondisi secara faktual'),('011','044','Latih teknik relaksasi dan libatkan keluarga untuk mendampingi pasien'),('012','045','Identifikasi kehilangan yang dihadapi dan proses berduka yang dialami'),('012','046','Tunjukkan sikap menerima dan empati, motivasi pasien untuk mengungkapkan perasaan kehilangan'),('012','047','Fasilitasi melakukan kebiasaan sesuai dengan budaya, agama dan norma sosial'),('012','048','Anjurkan mengidentifikasi ketakutan terbesar terhadap kehilangan dan menggunakan sumber pendukung'),('013','049','Identifikasi perasaan khawatir, kesepian dan ketidakberdayaan serta pandangan tentang hubungan antara spiritual dan kesehatan'),('013','050','Berikan kesempatan mengekspresikan perasaan tentang penyakit dan kematian, berikan kesempatan berdoa/beribadah'),('013','051','Fasilitasi pasien melakukan kegiatan ibadah sesuai keyakinan'),('013','052','Atur kunjungan dengan rohaniawan bila perlu'),('014','053','Identifikasi harapan citra tubuh berdasarkan tahap perkembangan dan perubahan citra tubuh yang mengakibatkan isolasi sosial'),('014','054','Diskusikan perubahan tubuh dan fungsinya, perbedaan penampilan fisik terhadap harga diri'),('014','055','Jelaskan kepada keluarga tentang perawatan perubahan citra tubuh'),('014','056','Anjurkan mengungkapkan gambaran diri terhadap citra tubuh dan menggunakan alat bantu (pakaian, wig, kosmetik) bila perlu'),('015','057','Identifikasi persepsi pasien terhadap diri dan perilaku yang menunjukkan gangguan identitas'),('015','058','Bantu pasien mengidentifikasi nilai, kekuatan dan peran yang dimiliki'),('015','059','Berikan umpan balik positif dan dorong pasien membedakan diri sendiri dengan orang lain'),('015','060','Libatkan keluarga dalam memberikan dukungan, kolaborasi dengan dokter/psikolog bila perlu'),('016','061','Identifikasi harapan pasien dan keluarga dalam pencapaian hidup'),('016','062','Sadarkan bahwa kondisi yang dialami memiliki nilai penting, bantu mengembangkan sumber spiritual diri'),('016','063','Pandu mengingat kembali kenangan yang menyenangkan, libatkan pasien aktif dalam perawatan'),('016','064','Ajarkan mengembangkan harapan realistis dan libatkan keluarga'),('017','065','Identifikasi perasaan tidak berdaya dan situasi yang memicunya'),('017','066','Bantu pasien mengidentifikasi hal yang masih dapat dikendalikan dan libatkan dalam pengambilan keputusan perawatan'),('017','067','Berikan penguatan positif terhadap upaya pasien dalam mengendalikan situasi'),('017','068','Libatkan keluarga dalam memberikan dukungan'),('018','069','Identifikasi respons emosional keluarga terhadap kondisi pasien dan beban prognosis secara psikologis'),('018','070','Dengarkan masalah, perasaan dan pertanyaan keluarga, fasilitasi pengungkapan perasaan antara pasien dan keluarga'),('018','071','Informasikan kemajuan pasien secara berkala dan fasilitasi memperoleh pengetahuan, keterampilan serta peralatan perawatan'),('018','072','Rujuk untuk terapi keluarga atau kelompok pendukung bila perlu'),('019','073','Identifikasi kemampuan koping yang dimiliki dan dampak situasi terhadap peran serta hubungan'),('019','074','Diskusikan perubahan peran yang dialami, gunakan pendekatan yang tenang dan meyakinkan'),('019','075','Anjurkan menggunakan sumber spiritual, mengungkapkan perasaan dan persepsi'),('019','076','Latih penggunaan teknik relaksasi dan keterampilan sosial, libatkan keluarga dan sistem pendukung'),('020','077','Identifikasi perilaku kesehatan berisiko dan kesiapan pasien untuk berubah'),('020','078','Berikan informasi tentang risiko perilaku dan manfaat perubahan perilaku'),('020','079','Bantu menetapkan tujuan perubahan perilaku yang realistis dan berikan penguatan positif'),('020','080','Libatkan keluarga dan kelompok pendukung dalam program perubahan perilaku'),('021','081','Identifikasi pengalaman traumatis, tanda dan gejala stres pascatrauma (kilas balik, mimpi buruk, menghindar)'),('021','082','Ciptakan lingkungan yang aman dan terapeutik, dengarkan pasien dengan empati'),('021','083','Ajarkan teknik relaksasi dan strategi koping adaptif'),('021','084','Libatkan keluarga dan kolaborasi dengan psikolog/psikiater bila perlu'),('022','085','Identifikasi pola tidur, faktor pengganggu tidur dan obat yang dikonsumsi'),('022','086','Ciptakan lingkungan yang tenang dan tetapkan jadwal tidur rutin'),('022','087','Ajarkan teknik relaksasi dan sleep hygiene (hindari kafein, batasi tidur siang)'),('022','088','Kolaborasi pemberian obat tidur sesuai indikasi'),('023','089','Identifikasi kebiasaan dan tingkat kemandirian perawatan diri (mandi, berdandan, makan, toileting)'),('023','090','Diskusikan pentingnya kebersihan diri dan dampak tidak merawat diri'),('023','091','Latih cara merawat diri secara bertahap dan masukkan dalam jadwal kegiatan harian'),('023','092','Berikan pujian atas kemampuan merawat diri dan libatkan keluarga'),('024','093','Identifikasi faktor penyebab ketidakpatuhan terhadap program pengobatan'),('024','094','Buat komitmen dan jadwal pengobatan bersama pasien dan keluarga'),('024','095','Informasikan manfaat dan akibat bila tidak patuh terhadap program pengobatan'),('024','096','Libatkan keluarga sebagai pengawas minum obat dan kontrol rutin'),('025','097','Identifikasi kesiapan dan kemampuan menerima informasi serta faktor yang mempengaruhi manajemen kesehatan'),('025','098','Bantu menyusun rencana perawatan diri, jadwal minum obat dan kontrol rutin'),('025','099','Ajarkan perilaku hidup bersih dan sehat serta cara mengelola penyakit di rumah'),('025','100','Libatkan keluarga dalam perencanaan dan pelaksanaan perawatan');
 /*!40000 ALTER TABLE `master_rencana_keperawatan_psikiatri` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -18467,7 +18620,6 @@ CREATE TABLE `mpp_evaluasi_masalah` (
 
 LOCK TABLES `mpp_evaluasi_masalah` WRITE;
 /*!40000 ALTER TABLE `mpp_evaluasi_masalah` DISABLE KEYS */;
-INSERT INTO `mpp_evaluasi_masalah` VALUES ('2026/02/25/000005','2026-06-11 13:36:09','001'),('2026/02/25/000005','2026-06-11 13:36:09','002'),('2026/02/25/000005','2026-06-19 10:49:36','001'),('2026/02/25/000005','2026-06-19 10:49:36','002'),('2026/02/25/000005','2026-06-22 10:26:31','001'),('2026/03/11/000003','2026-04-10 11:16:37','001'),('2026/03/11/000003','2026-04-10 11:16:37','002'),('2026/04/07/000001','2026-04-13 13:31:12','001'),('2026/06/22/000004','2026-07-28 09:20:36','001');
 /*!40000 ALTER TABLE `mpp_evaluasi_masalah` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -21123,7 +21275,7 @@ CREATE TABLE `pegawai` (
   `nama` varchar(50) NOT NULL,
   `jk` enum('Pria','Wanita') NOT NULL,
   `jbtn` varchar(25) NOT NULL,
-  `jnj_jabatan` varchar(5) NOT NULL,
+  `jnj_jabatan` varchar(10) NOT NULL,
   `kode_kelompok` varchar(3) NOT NULL,
   `kode_resiko` varchar(3) NOT NULL,
   `kode_emergency` varchar(3) NOT NULL,
@@ -23241,7 +23393,6 @@ CREATE TABLE `penilaian_awal_keperawatan_gigi_masalah` (
 
 LOCK TABLES `penilaian_awal_keperawatan_gigi_masalah` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_gigi_masalah` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_gigi_masalah` VALUES ('2026/12/01/000001','001',''),('2026/12/01/000001','002','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_gigi_masalah` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -23397,8 +23548,1083 @@ CREATE TABLE `penilaian_awal_keperawatan_igd_masalah` (
 
 LOCK TABLES `penilaian_awal_keperawatan_igd_masalah` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_igd_masalah` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_igd_masalah` VALUES ('2026/05/12/000001','001',''),('2026/06/22/000002','001',''),('2026/06/29/000003','001',''),('2026/07/21/000004','001',''),('2026/08/25/000001','001','d37b50db-89ad-4192-b6ef-6c9774d976d1'),('2026/09/14/000002','001',''),('2026/10/05/000001','001',''),('2026/10/05/000001','002',''),('2026/12/01/000001','001',''),('2026/12/01/000001','002','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_igd_masalah` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_anak`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_anak`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_anak` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `nip` varchar(20) NOT NULL,
+  `kd_dokter` varchar(20) NOT NULL,
+  `kd_kamar` varchar(15) NOT NULL,
+  `cara_masuk` enum('IGD','IRJ','Rujukan','Lainnya') NOT NULL,
+  `keterangan_cara_masuk` varchar(50) NOT NULL,
+  `informasi` enum('Pasien','Orang Tua','Keluarga Lain') NOT NULL,
+  `hubungan_informan` varchar(30) NOT NULL,
+  `nama_informan` varchar(50) NOT NULL,
+  `diagnosis_medis` varchar(150) NOT NULL,
+  `kondisi_tiba` enum('Jalan','Digendong','Kursi Roda','Tempat Tidur/Brankar','Lainnya') NOT NULL,
+  `keterangan_kondisi_tiba` varchar(50) NOT NULL,
+  `kasus_trauma` enum('Non Trauma','KLL','KDRT/Child Abuse','Jatuh','Lainnya') NOT NULL,
+  `keterangan_kasus_trauma` varchar(50) NOT NULL,
+  `keluhan_utama` varchar(150) NOT NULL,
+  `lama_keluhan` varchar(30) NOT NULL,
+  `riwayat_penyakit_sekarang` varchar(500) NOT NULL,
+  `rpd_asma` enum('Tidak','Ya') NOT NULL,
+  `rpd_kejang_epilepsi` enum('Tidak','Ya') NOT NULL,
+  `rpd_jantung_bawaan` enum('Tidak','Ya') NOT NULL,
+  `rpd_tbc` enum('Tidak','Ya') NOT NULL,
+  `rpd_thalasemia` enum('Tidak','Ya') NOT NULL,
+  `rpd_diare` enum('Tidak','Ya') NOT NULL,
+  `rpd_dbd` enum('Tidak','Ya') NOT NULL,
+  `rpd_lainnya` varchar(100) NOT NULL,
+  `pernah_dirawat` enum('Tidak','Ya') NOT NULL,
+  `dirawat_kapan` varchar(30) NOT NULL,
+  `dirawat_dimana` varchar(50) NOT NULL,
+  `dirawat_sakit_apa` varchar(50) NOT NULL,
+  `riwayat_operasi` varchar(150) NOT NULL,
+  `riwayat_transfusi` enum('Tidak','Ya') NOT NULL,
+  `reaksi_transfusi` varchar(50) NOT NULL,
+  `obat_saat_ini` varchar(200) NOT NULL,
+  `alergi` varchar(80) NOT NULL,
+  `rpk_asma` enum('Tidak','Ya') NOT NULL,
+  `rpk_hipertensi` enum('Tidak','Ya') NOT NULL,
+  `rpk_jantung` enum('Tidak','Ya') NOT NULL,
+  `rpk_diabetes` enum('Tidak','Ya') NOT NULL,
+  `rpk_thalasemia` enum('Tidak','Ya') NOT NULL,
+  `rpk_tbc` enum('Tidak','Ya') NOT NULL,
+  `rpk_lainnya` varchar(100) NOT NULL,
+  `anak_ke` varchar(2) NOT NULL,
+  `jumlah_saudara` varchar(2) NOT NULL,
+  `usia_kehamilan` enum('Aterm','Preterm','Postterm') NOT NULL,
+  `minggu_kehamilan` varchar(2) NOT NULL,
+  `cara_lahir` enum('Spontan','Sectio Caesarea','Vakum','Forsep') NOT NULL,
+  `menangis_spontan` enum('Ya','Tidak') NOT NULL,
+  `bb_lahir` varchar(5) NOT NULL,
+  `pb_lahir` varchar(5) NOT NULL,
+  `riwayat_kuning` enum('Tidak','Ya') NOT NULL,
+  `kelainan_bawaan` varchar(100) NOT NULL,
+  `status_imunisasi` enum('Lengkap Sesuai Usia','Tidak Lengkap','Tidak Pernah','Tidak Tahu') NOT NULL,
+  `imunisasi_hepatitis_b` enum('Tidak','Ya') NOT NULL,
+  `imunisasi_bcg` enum('Tidak','Ya') NOT NULL,
+  `imunisasi_polio` enum('Tidak','Ya') NOT NULL,
+  `imunisasi_dpt_hb_hib` enum('Tidak','Ya') NOT NULL,
+  `imunisasi_campak_mr` enum('Tidak','Ya') NOT NULL,
+  `imunisasi_pcv` enum('Tidak','Ya') NOT NULL,
+  `imunisasi_rotavirus` enum('Tidak','Ya') NOT NULL,
+  `imunisasi_influenza` enum('Tidak','Ya') NOT NULL,
+  `imunisasi_lainnya` varchar(100) NOT NULL,
+  `usia_tengkurap` varchar(20) NOT NULL,
+  `usia_duduk` varchar(20) NOT NULL,
+  `usia_berdiri` varchar(20) NOT NULL,
+  `usia_berjalan` varchar(20) NOT NULL,
+  `usia_bicara` varchar(20) NOT NULL,
+  `usia_gigi_pertama` varchar(20) NOT NULL,
+  `asi_sampai_usia` varchar(20) NOT NULL,
+  `susu_formula_mulai` varchar(20) NOT NULL,
+  `mpasi_mulai` varchar(20) NOT NULL,
+  `gangguan_perkembangan` varchar(100) NOT NULL,
+  `kesadaran` enum('Compos Mentis','Apatis','Somnolen','Sopor','Koma') NOT NULL,
+  `gcs_e` varchar(2) NOT NULL,
+  `gcs_m` varchar(2) NOT NULL,
+  `gcs_v` varchar(2) NOT NULL,
+  `td` varchar(8) NOT NULL,
+  `nadi` varchar(5) NOT NULL,
+  `suhu` varchar(5) NOT NULL,
+  `rr` varchar(5) NOT NULL,
+  `spo2` varchar(5) NOT NULL,
+  `bb` varchar(5) NOT NULL,
+  `tb` varchar(5) NOT NULL,
+  `lingkar_kepala` varchar(5) NOT NULL,
+  `lila` varchar(5) NOT NULL,
+  `status_fungsional` enum('Mandiri Sesuai Usia','Dibantu Sebagian','Dibantu Penuh') NOT NULL,
+  `bentuk_dada` enum('Simetris','Asimetris') NOT NULL,
+  `suara_napas` enum('Vesikuler','Stridor','Ronchi','Wheezing','Grunting') NOT NULL,
+  `obstruksi_jalan_napas` enum('Tidak Ada','Ada') NOT NULL,
+  `jenis_napas` enum('Normal','Dispnea','Kussmaul','Cheyne-Stokes') NOT NULL,
+  `irama_napas` enum('Normal','Bradipnea','Takipnea') NOT NULL,
+  `retraksi_dada` enum('Tidak Ada','Ringan','Sedang','Berat') NOT NULL,
+  `keterangan_retraksi_dada` varchar(50) NOT NULL,
+  `pernapasan_cuping_hidung` enum('Tidak Ada','Ada') NOT NULL,
+  `batuk` enum('Tidak Ada','Ada') NOT NULL,
+  `sekret` enum('Tidak Ada','Ada') NOT NULL,
+  `alat_bantu_napas` enum('Tidak Ada','Nasal Kanul','Masker','HFNC','CPAP','Ventilator') NOT NULL,
+  `keterangan_alat_bantu_napas` varchar(50) NOT NULL,
+  `ukuran_jenis_airway` varchar(50) NOT NULL,
+  `wsd` varchar(100) NOT NULL,
+  `nadi_perifer` enum('Teraba Kuat','Teraba Lemah','Tidak Teraba') NOT NULL,
+  `irama_jantung` enum('Reguler','Irreguler') NOT NULL,
+  `bunyi_jantung` enum('Normal','Murmur','Gallop') NOT NULL,
+  `crt` varchar(5) NOT NULL,
+  `akral` enum('Hangat','Dingin') NOT NULL,
+  `sianosis` enum('Tidak','Perifer','Sentral') NOT NULL,
+  `akses_iv_perifer` enum('Tidak','Ya') NOT NULL,
+  `akses_cvc` enum('Tidak','Ya') NOT NULL,
+  `akses_arteri_line` enum('Tidak','Ya') NOT NULL,
+  `akses_intraosseus` enum('Tidak','Ya') NOT NULL,
+  `keterangan_akses_vaskuler` varchar(100) NOT NULL,
+  `ubun_ubun` enum('Datar','Cekung','Cembung','Sudah Menutup') NOT NULL,
+  `tangis` enum('Kuat','Lemah','Merintih','Tidak Menangis') NOT NULL,
+  `kejang` enum('Tidak','Ya') NOT NULL,
+  `pupil` varchar(100) NOT NULL,
+  `refleks_fisiologis` varchar(100) NOT NULL,
+  `refleks_patologis` varchar(100) NOT NULL,
+  `rangsang_meningeal` varchar(100) NOT NULL,
+  `mukosa_mulut` varchar(50) NOT NULL,
+  `abdomen` varchar(50) NOT NULL,
+  `peristaltik` varchar(50) NOT NULL,
+  `selang_makan` enum('Tidak Ada','NGT','OGT') NOT NULL,
+  `bab` varchar(50) NOT NULL,
+  `produksi_urin` varchar(50) NOT NULL,
+  `intake_oral` varchar(6) NOT NULL,
+  `intake_parenteral` varchar(6) NOT NULL,
+  `alat_bantu_kateter` varchar(50) NOT NULL,
+  `diet` varchar(50) NOT NULL,
+  `pergerakan` varchar(50) NOT NULL,
+  `kekuatan_otot` varchar(50) NOT NULL,
+  `turgor_kulit` enum('Baik','Menurun') NOT NULL,
+  `warna_kulit` varchar(50) NOT NULL,
+  `luka_dekubitus` varchar(100) NOT NULL,
+  `respon_anak` enum('Tenang/Kooperatif','Takut/Menangis','Menolak','Tidak Dapat Dinilai') NOT NULL,
+  `kecemasan_orang_tua` enum('Tidak','Ringan','Sedang','Berat') NOT NULL,
+  `tinggal_dengan` enum('Orang Tua','Keluarga Lain','Panti/Asrama') NOT NULL,
+  `kebutuhan_spiritual` enum('Tidak Ada','Ada') NOT NULL,
+  `keterangan_kebutuhan_spiritual` varchar(100) NOT NULL,
+  `nilai_kepercayaan` enum('Tidak Ada','Ada') NOT NULL,
+  `keterangan_nilai_kepercayaan` varchar(100) NOT NULL,
+  `kendala_biaya` enum('Tidak','Ya') NOT NULL,
+  `keterangan_kendala_biaya` varchar(100) NOT NULL,
+  `laboratorium` varchar(500) NOT NULL,
+  `radiologi` varchar(500) NOT NULL,
+  `perlu_penerjemah` enum('Tidak','Ya') NOT NULL,
+  `bahasa_penerjemah` varchar(30) NOT NULL,
+  `pendidikan_orang_tua` enum('-','SD','SMP','SLTA','Akademi/PT','Pasca Sarjana') NOT NULL,
+  `hambatan_bahasa` enum('Tidak','Ya') NOT NULL,
+  `hambatan_cemas` enum('Tidak','Ya') NOT NULL,
+  `hambatan_kognitif` enum('Tidak','Ya') NOT NULL,
+  `hambatan_pendengaran` enum('Tidak','Ya') NOT NULL,
+  `hambatan_penglihatan` enum('Tidak','Ya') NOT NULL,
+  `hambatan_emosi` enum('Tidak','Ya') NOT NULL,
+  `hambatan_buta_huruf` enum('Tidak','Ya') NOT NULL,
+  `hambatan_budaya_spiritual_agama` enum('Tidak','Ya') NOT NULL,
+  `hambatan_lainnya` varchar(50) NOT NULL,
+  `belajar_menulis` enum('Tidak','Ya') NOT NULL,
+  `belajar_diskusi` enum('Tidak','Ya') NOT NULL,
+  `belajar_mendengar` enum('Tidak','Ya') NOT NULL,
+  `belajar_demonstrasi` enum('Tidak','Ya') NOT NULL,
+  `belajar_membaca` enum('Tidak','Ya') NOT NULL,
+  `belajar_audio_visual` enum('Tidak','Ya') NOT NULL,
+  `info_proses_penyakit` enum('Tidak','Ya') NOT NULL,
+  `info_terapi_obat` enum('Tidak','Ya') NOT NULL,
+  `info_perawatan_di_rumah` enum('Tidak','Ya') NOT NULL,
+  `info_lainnya` varchar(50) NOT NULL,
+  `humpty_dumpty_skala1` enum('Kurang Dari 3 Tahun','3 - < 7 Tahun','7 - < 13 Tahun','>= 13 Tahun') NOT NULL,
+  `humpty_dumpty_nilai1` tinyint(4) NOT NULL,
+  `humpty_dumpty_skala2` enum('Laki-Laki','Perempuan') NOT NULL,
+  `humpty_dumpty_nilai2` tinyint(4) NOT NULL,
+  `humpty_dumpty_skala3` enum('Neurologi','Respiratori, Dehidrasi, Anemia, Anoreksia, Sinkop','Perilaku','Lain-lain') NOT NULL,
+  `humpty_dumpty_nilai3` tinyint(4) NOT NULL,
+  `humpty_dumpty_skala4` enum('Keterbatasan Daya Pikir','Pelupa, Berkurangnya Orientasi Sekitar','Dapat Menggunakan Daya Pikir Tanpa Hambatan') NOT NULL,
+  `humpty_dumpty_nilai4` tinyint(4) NOT NULL,
+  `humpty_dumpty_skala5` enum('Riwayat Jatuh/Bayi-Balita Ditempatkan Di Tempat Tidur','Menggunakan Alat Bantu/Bayi-Balita Dalam Ayunan','Pasien Di Tempat Tidur Standar','Area Pasien Rawat Jalan') NOT NULL,
+  `humpty_dumpty_nilai5` tinyint(4) NOT NULL,
+  `humpty_dumpty_skala6` enum('Dalam 24 Jam','Dalam 48 Jam','Lebih Dari 48 Jam/Tidak Ada Respon') NOT NULL,
+  `humpty_dumpty_nilai6` tinyint(4) NOT NULL,
+  `humpty_dumpty_skala7` enum('Bersamaan Sedatif, Barbiturat, Antidepresan, Diuretik, Narkotik','Salah Satu Dari Obat Di Atas','Obat-obatan Lainnya/Tanpa Obat') NOT NULL,
+  `humpty_dumpty_nilai7` tinyint(4) NOT NULL,
+  `humpty_dumpty_total` tinyint(4) NOT NULL,
+  `strongkids_skala1` enum('Tidak','Ya') NOT NULL,
+  `strongkids_nilai1` tinyint(4) NOT NULL,
+  `strongkids_skala2` enum('Tidak','Ya') NOT NULL,
+  `strongkids_nilai2` tinyint(4) NOT NULL,
+  `strongkids_skala3` enum('Tidak','Ya') NOT NULL,
+  `strongkids_nilai3` tinyint(4) NOT NULL,
+  `strongkids_skala4` enum('Tidak','Ya') NOT NULL,
+  `strongkids_nilai4` tinyint(4) NOT NULL,
+  `strongkids_total` tinyint(4) NOT NULL,
+  `berisiko_diare_kronik` enum('Tidak','Ya') NOT NULL,
+  `berisiko_penyakit_jantung_bawaan` enum('Tidak','Ya') NOT NULL,
+  `berisiko_hiv` enum('Tidak','Ya') NOT NULL,
+  `berisiko_kanker` enum('Tidak','Ya') NOT NULL,
+  `berisiko_hati_kronik` enum('Tidak','Ya') NOT NULL,
+  `berisiko_ginjal_kronik` enum('Tidak','Ya') NOT NULL,
+  `berisiko_tb_paru` enum('Tidak','Ya') NOT NULL,
+  `berisiko_kelainan_anatomi_mulut` enum('Tidak','Ya') NOT NULL,
+  `berisiko_trauma` enum('Tidak','Ya') NOT NULL,
+  `berisiko_kelainan_metabolik` enum('Tidak','Ya') NOT NULL,
+  `berisiko_retardasi_mental` enum('Tidak','Ya') NOT NULL,
+  `berisiko_keterlambatan_perkembangan` enum('Tidak','Ya') NOT NULL,
+  `berisiko_operasi_mayor` enum('Tidak','Ya') NOT NULL,
+  `berisiko_stoma` enum('Tidak','Ya') NOT NULL,
+  `berisiko_luka_bakar` enum('Tidak','Ya') NOT NULL,
+  `berisiko_lainnya` varchar(100) NOT NULL,
+  `diberitahukan_ke_gizi` enum('Tidak','Ya') NOT NULL,
+  `jam_diberitahukan_ke_gizi` varchar(5) NOT NULL,
+  `dibaca_ahli_gizi` enum('Tidak','Ya') NOT NULL,
+  `jam_dibaca_ahli_gizi` varchar(5) NOT NULL,
+  `keluhan_nyeri` enum('Tidak','Ya') NOT NULL,
+  `alat_ukur_nyeri` enum('FLACC','Wong Baker Face','NRS','Comfort Scale') NOT NULL,
+  `skala_nyeri` varchar(3) NOT NULL,
+  `kategori_nyeri` enum('Tidak Nyeri','Nyeri Ringan','Nyeri Sedang','Nyeri Berat') NOT NULL,
+  `lokasi_nyeri` varchar(100) NOT NULL,
+  `lama_nyeri` enum('< 3 Bulan - Akut','>= 3 Bulan - Kronik') NOT NULL,
+  `peringan_nyeri_kompres` enum('Tidak','Ya') NOT NULL,
+  `peringan_nyeri_digendong` enum('Tidak','Ya') NOT NULL,
+  `peringan_nyeri_minum_obat` enum('Tidak','Ya') NOT NULL,
+  `peringan_nyeri_berubah_posisi` enum('Tidak','Ya') NOT NULL,
+  `peringan_nyeri_lainnya` varchar(50) NOT NULL,
+  `rencana` varchar(1000) NOT NULL,
+  `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  `id_observation_informasi` varchar(40) DEFAULT '',
+  `id_condition_diagnosis_medis` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_riwayat_dirawat` varchar(40) DEFAULT '',
+  `id_observation_riwayat_operasi` varchar(40) DEFAULT '',
+  `id_observation_riwayat_transfusi` varchar(40) DEFAULT '',
+  `id_observation_obat` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_urutan_anak` varchar(40) DEFAULT '',
+  `id_observation_riwayat_kelahiran` varchar(40) DEFAULT '',
+  `id_observation_bb_lahir` varchar(40) DEFAULT '',
+  `id_observation_pb_lahir` varchar(40) DEFAULT '',
+  `id_observation_imunisasi` varchar(40) DEFAULT '',
+  `id_observation_tumbuh_kembang` varchar(40) DEFAULT '',
+  `id_observation_riwayat_asi` varchar(40) DEFAULT '',
+  `id_observation_kesadaran` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_spo2` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_lingkar_kepala` varchar(40) DEFAULT '',
+  `id_observation_lila` varchar(40) DEFAULT '',
+  `id_observation_status_fungsional` varchar(40) DEFAULT '',
+  `id_observation_pernapasan` varchar(40) DEFAULT '',
+  `id_observation_kardiovaskuler` varchar(40) DEFAULT '',
+  `id_observation_akses_vaskuler` varchar(40) DEFAULT '',
+  `id_observation_persyarafan` varchar(40) DEFAULT '',
+  `id_observation_pencernaan` varchar(40) DEFAULT '',
+  `id_observation_perkemihan` varchar(40) DEFAULT '',
+  `id_observation_diet` varchar(40) DEFAULT '',
+  `id_observation_muskuloskeletal` varchar(40) DEFAULT '',
+  `id_observation_integumen` varchar(40) DEFAULT '',
+  `id_observation_psikologis` varchar(40) DEFAULT '',
+  `id_observation_tinggal_dengan` varchar(40) DEFAULT '',
+  `id_observation_spiritual` varchar(40) DEFAULT '',
+  `id_observation_biaya` varchar(40) DEFAULT '',
+  `id_observation_laboratorium` varchar(40) DEFAULT '',
+  `id_observation_radiologi` varchar(40) DEFAULT '',
+  `id_observation_penerjemah` varchar(40) DEFAULT '',
+  `id_observation_pendidikan` varchar(40) DEFAULT '',
+  `id_observation_hambatan_belajar` varchar(40) DEFAULT '',
+  `id_observation_cara_belajar` varchar(40) DEFAULT '',
+  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_observation_risiko_jatuh` varchar(40) DEFAULT '',
+  `id_observation_skrining_gizi` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_careplan_rencana` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
+  PRIMARY KEY (`no_rawat`),
+  KEY `nip` (`nip`),
+  KEY `kd_dokter` (`kd_dokter`),
+  KEY `kd_kamar` (`kd_kamar`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_4` FOREIGN KEY (`kd_kamar`) REFERENCES `kamar` (`kd_kamar`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_anak`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_anak` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_anak` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_anak` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_anak_masalah`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_anak_masalah`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_anak_masalah` (
+  `no_rawat` varchar(17) NOT NULL,
+  `kode_masalah` varchar(3) NOT NULL,
+  `id_condition_masalah` varchar(40) DEFAULT '',
+  PRIMARY KEY (`no_rawat`,`kode_masalah`),
+  KEY `kode_masalah` (`kode_masalah`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_masalah_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_anak` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_masalah_ibfk_2` FOREIGN KEY (`kode_masalah`) REFERENCES `master_masalah_keperawatan_intensif_anak` (`kode_masalah`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_anak_masalah`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_anak_masalah` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_anak_masalah` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_anak_masalah` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_anak_rencana`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_anak_rencana`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_anak_rencana` (
+  `no_rawat` varchar(17) NOT NULL,
+  `kode_rencana` varchar(3) NOT NULL,
+  `id_careplan_rencana` varchar(40) DEFAULT '',
+  PRIMARY KEY (`no_rawat`,`kode_rencana`),
+  KEY `kode_rencana` (`kode_rencana`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_rencana_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_anak` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_rencana_ibfk_2` FOREIGN KEY (`kode_rencana`) REFERENCES `master_rencana_keperawatan_intensif_anak` (`kode_rencana`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_anak_rencana`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_anak_rencana` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_anak_rencana` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_anak_rencana` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_dewasa`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_dewasa`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `nip` varchar(20) NOT NULL,
+  `kd_dokter` varchar(20) NOT NULL,
+  `kd_kamar` varchar(15) NOT NULL,
+  `cara_masuk` enum('IGD','IRJ','Lainnya') NOT NULL,
+  `keterangan_cara_masuk` varchar(50) NOT NULL,
+  `informasi` enum('Pasien','Lainnya') NOT NULL,
+  `hubungan_informan` varchar(30) NOT NULL,
+  `nama_informan` varchar(50) NOT NULL,
+  `diagnosis_medis` varchar(150) NOT NULL,
+  `kondisi_tiba` enum('Jalan','Dipapah','Kursi Roda','Tempat Tidur','Lainnya') NOT NULL,
+  `keterangan_kondisi_tiba` varchar(50) NOT NULL,
+  `kasus_trauma` enum('Non Trauma','KLL','KDRT','Kecelakaan Kerja','Child Abuse','Lainnya') NOT NULL,
+  `keterangan_kasus_trauma` varchar(50) NOT NULL,
+  `rpd_diabetes` enum('Tidak','Ya') NOT NULL,
+  `rpd_hepatitis` enum('Tidak','Ya') NOT NULL,
+  `rpd_stroke` enum('Tidak','Ya') NOT NULL,
+  `rpd_ginjal` enum('Tidak','Ya') NOT NULL,
+  `rpd_hipertensi` enum('Tidak','Ya') NOT NULL,
+  `rpd_tbc` enum('Tidak','Ya') NOT NULL,
+  `rpd_jantung` enum('Tidak','Ya') NOT NULL,
+  `rpd_keganasan` enum('Tidak','Ya') NOT NULL,
+  `rpd_lainnya` varchar(100) NOT NULL,
+  `pernah_dirawat` enum('Tidak','Ya') NOT NULL,
+  `dirawat_kapan` varchar(30) NOT NULL,
+  `dirawat_dimana` varchar(50) NOT NULL,
+  `dirawat_sakit_apa` varchar(50) NOT NULL,
+  `riwayat_operasi` varchar(150) NOT NULL,
+  `obat_saat_ini` varchar(200) NOT NULL,
+  `komplementer_jamu_herbal` enum('Tidak','Ya') NOT NULL,
+  `komplementer_akupunktur` enum('Tidak','Ya') NOT NULL,
+  `komplementer_pijat_massage` enum('Tidak','Ya') NOT NULL,
+  `komplementer_lainnya` varchar(50) NOT NULL,
+  `alergi` varchar(80) NOT NULL,
+  `merokok` enum('Tidak','Ya') NOT NULL,
+  `jumlah_rokok` varchar(5) NOT NULL,
+  `alkohol` enum('Tidak','Ya') NOT NULL,
+  `jumlah_alkohol` varchar(5) NOT NULL,
+  `obat_tidur_narkoba` enum('Tidak','Ya') NOT NULL,
+  `olahraga` enum('Tidak','Ya') NOT NULL,
+  `rpk_asma` enum('Tidak','Ya') NOT NULL,
+  `rpk_hipertensi` enum('Tidak','Ya') NOT NULL,
+  `rpk_jantung` enum('Tidak','Ya') NOT NULL,
+  `rpk_diabetes` enum('Tidak','Ya') NOT NULL,
+  `rpk_lainnya` varchar(100) NOT NULL,
+  `keluhan_utama` varchar(150) NOT NULL,
+  `lama_keluhan` varchar(30) NOT NULL,
+  `mulai_timbul_keluhan` varchar(50) NOT NULL,
+  `sifat_keluhan` varchar(50) NOT NULL,
+  `penyerta_nyeri` enum('Tidak','Ya') NOT NULL,
+  `penyerta_deformitas` enum('Tidak','Ya') NOT NULL,
+  `penyerta_hilang_fungsi` enum('Tidak','Ya') NOT NULL,
+  `penyerta_kekakuan_sendi` enum('Tidak','Ya') NOT NULL,
+  `penyerta_bengkak_hematoma` enum('Tidak','Ya') NOT NULL,
+  `penyerta_keterbatasan_gerak` enum('Tidak','Ya') NOT NULL,
+  `faktor_pencetus` enum('Trauma','Infeksi','Lain-lain') NOT NULL,
+  `keterangan_faktor_pencetus` varchar(50) NOT NULL,
+  `perjalanan_penyakit` enum('Akut','Kronis') NOT NULL,
+  `pengobatan_dilakukan` varchar(500) NOT NULL,
+  `kesadaran` enum('Compos Mentis','Apatis','Somnolen','Sopor','Koma') NOT NULL,
+  `gcs_e` varchar(2) NOT NULL,
+  `gcs_m` varchar(2) NOT NULL,
+  `gcs_v` varchar(2) NOT NULL,
+  `td` varchar(8) NOT NULL,
+  `nadi` varchar(5) NOT NULL,
+  `suhu` varchar(5) NOT NULL,
+  `rr` varchar(5) NOT NULL,
+  `spo2` varchar(5) NOT NULL,
+  `bb` varchar(5) NOT NULL,
+  `tb` varchar(5) NOT NULL,
+  `lingkar_kepala` varchar(5) NOT NULL,
+  `penglihatan` enum('Normal','Kabur','Kacamata','Lensa Kontak','Tuna Netra') NOT NULL,
+  `penciuman` enum('Normal','Tidak Normal') NOT NULL,
+  `pendengaran` enum('Normal','Tuli Kanan','Tuli Kiri','Tuli Kanan & Kiri','Alat Bantu Dengar Kanan','Alat Bantu Dengar Kiri','Alat Bantu Dengar Kanan & Kiri') NOT NULL,
+  `kognitif` enum('Orientasi Penuh','Pelupa','Bingung','Tidak Dapat Dimengerti') NOT NULL,
+  `aktivitas_sehari_hari` enum('Mandiri','Bantuan Minimal','Bantuan Sebagian','Ketergantungan Total') NOT NULL,
+  `berjalan` enum('Tidak Ada Kesulitan','Perlu Bantuan','Sering Jatuh','Kelumpuhan') NOT NULL,
+  `bentuk_dada` enum('Simetris','Asimetris') NOT NULL,
+  `suara_napas` enum('Vesikuler','Stridor','Ronchi','Wheezing','Grunting') NOT NULL,
+  `obstruksi_jalan_napas` enum('Tidak Ada','Ada') NOT NULL,
+  `jenis_napas` enum('Normal','Dispnea','Kussmaul','Cheyne-Stokes') NOT NULL,
+  `irama_napas` enum('Normal','Bradipnea','Takipnea') NOT NULL,
+  `batuk` enum('Tidak Ada','Ada') NOT NULL,
+  `sekret` enum('Tidak Ada','Ada') NOT NULL,
+  `retraksi_dada` enum('Tidak Ada','Ada') NOT NULL,
+  `keterangan_retraksi_dada` varchar(50) NOT NULL,
+  `pernapasan_cuping_hidung` enum('Tidak Ada','Ada') NOT NULL,
+  `alat_bantu_napas` enum('Tidak Ada','Ada') NOT NULL,
+  `keterangan_alat_bantu_napas` varchar(50) NOT NULL,
+  `penggunaan_ventilator` enum('Tidak','Ya') NOT NULL,
+  `wsd` varchar(100) NOT NULL,
+  `nadi_karotis` enum('Teraba','Tidak Teraba') NOT NULL,
+  `nadi_perifer` enum('Teraba','Tidak Teraba') NOT NULL,
+  `nyeri_dada` enum('Tidak Ada','Ada') NOT NULL,
+  `irama_jantung` enum('Reguler','Irreguler') NOT NULL,
+  `bunyi_jantung` enum('Normal','Murmur','Gallop') NOT NULL,
+  `crt` varchar(5) NOT NULL,
+  `akral` enum('Hangat','Dingin') NOT NULL,
+  `jvp` varchar(50) NOT NULL,
+  `cvp` varchar(50) NOT NULL,
+  `interpretasi_ekg` varchar(150) NOT NULL,
+  `refleks_fisiologis` varchar(100) NOT NULL,
+  `refleks_patologis` varchar(100) NOT NULL,
+  `keluhan_pusing` varchar(100) NOT NULL,
+  `pupil` varchar(100) NOT NULL,
+  `tanda_ptik` varchar(100) NOT NULL,
+  `curiga_fraktur_cervikal` varchar(100) NOT NULL,
+  `tekanan_intrakranial` varchar(100) NOT NULL,
+  `kebersihan_genital` varchar(100) NOT NULL,
+  `keluhan_kencing` varchar(100) NOT NULL,
+  `produksi_urin` varchar(50) NOT NULL,
+  `intake_oral` varchar(6) NOT NULL,
+  `intake_parenteral` varchar(6) NOT NULL,
+  `alat_bantu_kateter` varchar(50) NOT NULL,
+  `mukosa_mulut` varchar(50) NOT NULL,
+  `tenggorokan` varchar(50) NOT NULL,
+  `abdomen` varchar(50) NOT NULL,
+  `nyeri_tekan` varchar(50) NOT NULL,
+  `luka_operasi` varchar(50) NOT NULL,
+  `jejas_abdomen` varchar(50) NOT NULL,
+  `peristaltik` varchar(50) NOT NULL,
+  `bab` varchar(50) NOT NULL,
+  `konsistensi_bab` varchar(50) NOT NULL,
+  `diet` varchar(50) NOT NULL,
+  `porsi_makan` varchar(50) NOT NULL,
+  `pergerakan_sendi` varchar(50) NOT NULL,
+  `kekuatan_otot` varchar(50) NOT NULL,
+  `kelainan_ekstremitas` varchar(50) NOT NULL,
+  `kelainan_tulang_belakang` varchar(50) NOT NULL,
+  `fraktur` varchar(50) NOT NULL,
+  `traksi_spalk_gips` varchar(50) NOT NULL,
+  `sindrom_kompartemen` varchar(50) NOT NULL,
+  `kulit` varchar(50) NOT NULL,
+  `dekubitus` varchar(50) NOT NULL,
+  `luka` varchar(50) NOT NULL,
+  `hipoglikemia` varchar(100) NOT NULL,
+  `hiperglikemia` varchar(100) NOT NULL,
+  `status_psikologis` enum('Tenang','Cemas','Takut','Marah','Sedih','Gelisah','Lainnya') NOT NULL,
+  `keterangan_psikologis` varchar(50) NOT NULL,
+  `hubungan_keluarga` enum('Baik','Tidak Baik') NOT NULL,
+  `tinggal_dengan` enum('Sendiri','Suami/Istri','Anak','Orang Tua','Lainnya') NOT NULL,
+  `keterangan_tinggal_dengan` varchar(50) NOT NULL,
+  `kebutuhan_spiritual` enum('Tidak Ada','Ada') NOT NULL,
+  `keterangan_kebutuhan_spiritual` varchar(100) NOT NULL,
+  `nilai_kepercayaan` enum('Tidak Ada','Ada') NOT NULL,
+  `keterangan_nilai_kepercayaan` varchar(100) NOT NULL,
+  `kendala_biaya` enum('Tidak','Ya') NOT NULL,
+  `keterangan_kendala_biaya` varchar(100) NOT NULL,
+  `personal_hygiene` varchar(100) NOT NULL,
+  `kebutuhan_tidur` varchar(100) NOT NULL,
+  `laboratorium` varchar(500) NOT NULL,
+  `radiologi` varchar(500) NOT NULL,
+  `bicara` enum('Normal','Gangguan Bicara') NOT NULL,
+  `keterangan_bicara` varchar(50) NOT NULL,
+  `bahasa_aktif_pasif` enum('Aktif','Pasif') NOT NULL,
+  `perlu_penerjemah` enum('Tidak','Ya') NOT NULL,
+  `bahasa_penerjemah` varchar(30) NOT NULL,
+  `bahasa_isyarat` enum('Tidak','Ya') NOT NULL,
+  `hambatan_bahasa` enum('Tidak','Ya') NOT NULL,
+  `hambatan_cemas` enum('Tidak','Ya') NOT NULL,
+  `hambatan_kognitif` enum('Tidak','Ya') NOT NULL,
+  `hambatan_pendengaran` enum('Tidak','Ya') NOT NULL,
+  `hambatan_penglihatan` enum('Tidak','Ya') NOT NULL,
+  `hambatan_emosi` enum('Tidak','Ya') NOT NULL,
+  `hambatan_hilang_memori` enum('Tidak','Ya') NOT NULL,
+  `hambatan_motivasi_buruk` enum('Tidak','Ya') NOT NULL,
+  `hambatan_kesulitan_bicara` enum('Tidak','Ya') NOT NULL,
+  `hambatan_keterbatasan_fisik` enum('Tidak','Ya') NOT NULL,
+  `hambatan_buta_huruf` enum('Tidak','Ya') NOT NULL,
+  `hambatan_budaya_spiritual_agama` enum('Tidak','Ya') NOT NULL,
+  `hambatan_lainnya` varchar(50) NOT NULL,
+  `belajar_menulis` enum('Tidak','Ya') NOT NULL,
+  `belajar_diskusi` enum('Tidak','Ya') NOT NULL,
+  `belajar_mendengar` enum('Tidak','Ya') NOT NULL,
+  `belajar_demonstrasi` enum('Tidak','Ya') NOT NULL,
+  `belajar_membaca` enum('Tidak','Ya') NOT NULL,
+  `belajar_audio_visual` enum('Tidak','Ya') NOT NULL,
+  `pendidikan_pj` enum('-','TK','SD','SMP','SLTA','Akademi/PT','Pasca Sarjana','Lain-lain') NOT NULL,
+  `keterangan_pendidikan_pj` varchar(50) NOT NULL,
+  `info_proses_penyakit` enum('Tidak','Ya') NOT NULL,
+  `info_terapi_obat` enum('Tidak','Ya') NOT NULL,
+  `info_lainnya` varchar(50) NOT NULL,
+  `kategori_pasien` enum('Dewasa','Geriatri') NOT NULL,
+  `morse_skala1` enum('Tidak','Ya') NOT NULL,
+  `morse_nilai1` tinyint(4) NOT NULL,
+  `morse_skala2` enum('Tidak','Ya') NOT NULL,
+  `morse_nilai2` tinyint(4) NOT NULL,
+  `morse_skala3` enum('Tidak Ada/Kursi Roda/Perawat/Tirah Baring','Kruk/Tongkat/Walker','Berpegangan Pada Perabot') NOT NULL,
+  `morse_nilai3` tinyint(4) NOT NULL,
+  `morse_skala4` enum('Tidak','Ya') NOT NULL,
+  `morse_nilai4` tinyint(4) NOT NULL,
+  `morse_skala5` enum('Normal/Tirah Baring/Imobilisasi','Lemah','Terganggu') NOT NULL,
+  `morse_nilai5` tinyint(4) NOT NULL,
+  `morse_skala6` enum('Sadar Akan Kemampuan Diri Sendiri','Sering Lupa Akan Keterbatasan Yang Dimiliki') NOT NULL,
+  `morse_nilai6` tinyint(4) NOT NULL,
+  `morse_total` tinyint(4) NOT NULL,
+  `mst_skala1` enum('Tidak','Tidak Yakin (Baju Lebih Longgar)','Ya, 1-5 Kg','Ya, 6-10 Kg','Ya, 11-15 Kg','Ya, > 15 Kg','Ya, Tidak Tahu Berapa Kg') NOT NULL,
+  `mst_nilai1` tinyint(4) NOT NULL,
+  `mst_skala2` enum('Tidak','Ya') NOT NULL,
+  `mst_nilai2` tinyint(4) NOT NULL,
+  `mst_total` tinyint(4) NOT NULL,
+  `diagnosis_khusus_gizi` enum('Tidak','Ya') NOT NULL,
+  `keterangan_diagnosis_khusus_gizi` varchar(100) NOT NULL,
+  `mna_skala1` enum('Penurunan Asupan Yang Besar','Penurunan Asupan Sedang','Tidak Ada Penurunan Asupan') NOT NULL,
+  `mna_nilai1` tinyint(4) NOT NULL,
+  `mna_skala2` enum('Penurunan BB > 3 Kg','Tidak Diketahui','Penurunan BB 1-3 Kg','Tidak Ada Penurunan BB') NOT NULL,
+  `mna_nilai2` tinyint(4) NOT NULL,
+  `mna_skala3` enum('Tidak Dapat Turun Dari Tempat Tidur/Kursi Roda','Dapat Turun, Tidak Dapat Berjalan Jauh','Dapat Berjalan Jauh') NOT NULL,
+  `mna_nilai3` tinyint(4) NOT NULL,
+  `mna_skala4` enum('Ya','Tidak') NOT NULL,
+  `mna_nilai4` tinyint(4) NOT NULL,
+  `mna_skala5` enum('Demensia Berat','Demensia Ringan','Tidak Ada Gangguan') NOT NULL,
+  `mna_nilai5` tinyint(4) NOT NULL,
+  `mna_skala6` enum('IMT < 19','IMT 19 - < 21','IMT 21 - < 23','IMT >= 23','Lingkar Betis < 31 Cm','Lingkar Betis >= 31 Cm') NOT NULL,
+  `mna_nilai6` tinyint(4) NOT NULL,
+  `mna_total` tinyint(4) NOT NULL,
+  `diberitahukan_ke_gizi` enum('Tidak','Ya') NOT NULL,
+  `jam_diberitahukan_ke_gizi` varchar(5) NOT NULL,
+  `dibaca_ahli_gizi` enum('Tidak','Ya') NOT NULL,
+  `jam_dibaca_ahli_gizi` varchar(5) NOT NULL,
+  `keluhan_nyeri` enum('Tidak','Ya') NOT NULL,
+  `alat_ukur_nyeri` enum('NRS','Wong Baker Face','CPOT','FLACC','Comfort Scale') NOT NULL,
+  `skala_nyeri` varchar(3) NOT NULL,
+  `kategori_nyeri` enum('Tidak Nyeri','Nyeri Ringan','Nyeri Sedang','Nyeri Berat') NOT NULL,
+  `lokasi_nyeri` varchar(100) NOT NULL,
+  `nyeri_berpindah` enum('Tidak','Ya') NOT NULL,
+  `lama_nyeri` enum('< 3 Bulan - Akut','>= 3 Bulan - Kronik') NOT NULL,
+  `frekuensi_nyeri` enum('1-2 Jam','3-4 Jam') NOT NULL,
+  `durasi_nyeri` enum('< 30 Menit','> 30 Menit') NOT NULL,
+  `rasa_nyeri_tajam` enum('Tidak','Ya') NOT NULL,
+  `rasa_nyeri_tumpul` enum('Tidak','Ya') NOT NULL,
+  `rasa_nyeri_ditarik` enum('Tidak','Ya') NOT NULL,
+  `rasa_nyeri_ditusuk` enum('Tidak','Ya') NOT NULL,
+  `rasa_nyeri_dipukul` enum('Tidak','Ya') NOT NULL,
+  `rasa_nyeri_dibakar` enum('Tidak','Ya') NOT NULL,
+  `rasa_nyeri_berdenyut` enum('Tidak','Ya') NOT NULL,
+  `rasa_nyeri_ditikam` enum('Tidak','Ya') NOT NULL,
+  `rasa_nyeri_kram` enum('Tidak','Ya') NOT NULL,
+  `peringan_nyeri_kompres` enum('Tidak','Ya') NOT NULL,
+  `peringan_nyeri_aktivitas` enum('Tidak','Ya') NOT NULL,
+  `peringan_nyeri_minum_obat` enum('Tidak','Ya') NOT NULL,
+  `peringan_nyeri_berubah_posisi` enum('Tidak','Ya') NOT NULL,
+  `peringan_nyeri_lainnya` varchar(50) NOT NULL,
+  `rencana` varchar(1000) NOT NULL,
+  `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  `id_observation_informasi` varchar(40) DEFAULT '',
+  `id_condition_diagnosis_medis` varchar(40) DEFAULT '',
+  `id_observation_rpd` varchar(40) DEFAULT '',
+  `id_observation_riwayat_dirawat` varchar(40) DEFAULT '',
+  `id_observation_obat` varchar(40) DEFAULT '',
+  `id_observation_alergi` varchar(40) DEFAULT '',
+  `id_observation_kebiasaan` varchar(40) DEFAULT '',
+  `id_observation_rpk` varchar(40) DEFAULT '',
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_rps` varchar(40) DEFAULT '',
+  `id_observation_kesadaran` varchar(40) DEFAULT '',
+  `id_observation_td` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_rr` varchar(40) DEFAULT '',
+  `id_observation_spo2` varchar(40) DEFAULT '',
+  `id_observation_bb` varchar(40) DEFAULT '',
+  `id_observation_tb` varchar(40) DEFAULT '',
+  `id_observation_lingkar_kepala` varchar(40) DEFAULT '',
+  `id_observation_sensorik` varchar(40) DEFAULT '',
+  `id_observation_kognitif` varchar(40) DEFAULT '',
+  `id_observation_status_fungsional` varchar(40) DEFAULT '',
+  `id_observation_pernapasan` varchar(40) DEFAULT '',
+  `id_observation_kardiovaskuler` varchar(40) DEFAULT '',
+  `id_observation_ekg` varchar(40) DEFAULT '',
+  `id_observation_persyarafan` varchar(40) DEFAULT '',
+  `id_observation_perkemihan` varchar(40) DEFAULT '',
+  `id_observation_pencernaan` varchar(40) DEFAULT '',
+  `id_observation_diet` varchar(40) DEFAULT '',
+  `id_observation_muskuloskeletal` varchar(40) DEFAULT '',
+  `id_observation_integumen` varchar(40) DEFAULT '',
+  `id_observation_endokrin` varchar(40) DEFAULT '',
+  `id_observation_psikologis` varchar(40) DEFAULT '',
+  `id_observation_hubungan` varchar(40) DEFAULT '',
+  `id_observation_spiritual` varchar(40) DEFAULT '',
+  `id_observation_biaya` varchar(40) DEFAULT '',
+  `id_observation_laboratorium` varchar(40) DEFAULT '',
+  `id_observation_radiologi` varchar(40) DEFAULT '',
+  `id_observation_komunikasi` varchar(40) DEFAULT '',
+  `id_observation_hambatan_belajar` varchar(40) DEFAULT '',
+  `id_observation_pendidikan_pj` varchar(40) DEFAULT '',
+  `id_observation_edukasi` varchar(40) DEFAULT '',
+  `id_observation_risiko_jatuh` varchar(40) DEFAULT '',
+  `id_observation_skrining_gizi` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_careplan_rencana` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
+  PRIMARY KEY (`no_rawat`),
+  KEY `nip` (`nip`),
+  KEY `kd_dokter` (`kd_dokter`),
+  KEY `kd_kamar` (`kd_kamar`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_4` FOREIGN KEY (`kd_kamar`) REFERENCES `kamar` (`kd_kamar`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_dewasa`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_dewasa` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_dewasa_masalah`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_dewasa_masalah`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa_masalah` (
+  `no_rawat` varchar(17) NOT NULL,
+  `kode_masalah` varchar(3) NOT NULL,
+  `id_condition_masalah` varchar(40) DEFAULT '',
+  PRIMARY KEY (`no_rawat`,`kode_masalah`),
+  KEY `kode_masalah` (`kode_masalah`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_masalah_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_dewasa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_masalah_ibfk_2` FOREIGN KEY (`kode_masalah`) REFERENCES `master_masalah_keperawatan_intensif` (`kode_masalah`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_dewasa_masalah`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_dewasa_masalah` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_masalah` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_masalah` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_dewasa_rencana`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_dewasa_rencana`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa_rencana` (
+  `no_rawat` varchar(17) NOT NULL,
+  `kode_rencana` varchar(3) NOT NULL,
+  `id_careplan_rencana` varchar(40) DEFAULT '',
+  PRIMARY KEY (`no_rawat`,`kode_rencana`),
+  KEY `kode_rencana` (`kode_rencana`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_rencana_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_dewasa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_rencana_ibfk_2` FOREIGN KEY (`kode_rencana`) REFERENCES `master_rencana_keperawatan_intensif` (`kode_rencana`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_dewasa_rencana`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_dewasa_rencana` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_rencana` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_rencana` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_neonatus`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_neonatus`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `nip` varchar(20) NOT NULL,
+  `kd_dokter` varchar(20) NOT NULL,
+  `kd_kamar` varchar(15) NOT NULL,
+  `asal_pasien` enum('Kamar Bersalin','Kamar Operasi','IGD','Perinatologi','Rujukan Luar','Lainnya') NOT NULL,
+  `keterangan_asal_pasien` varchar(50) NOT NULL,
+  `cara_masuk` enum('Inkubator Transport','Baby Box','Digendong','Lainnya') NOT NULL,
+  `informasi` enum('Ibu','Ayah','Keluarga Lain','Petugas/Rekam Medis Rujukan') NOT NULL,
+  `hubungan_informan` varchar(30) NOT NULL,
+  `nama_informan` varchar(50) NOT NULL,
+  `diagnosis_medis` varchar(150) NOT NULL,
+  `alasan_masuk` varchar(150) NOT NULL,
+  `alergi` varchar(80) NOT NULL,
+  `gravida` varchar(2) NOT NULL,
+  `partus` varchar(2) NOT NULL,
+  `abortus` varchar(2) NOT NULL,
+  `usia_kehamilan` varchar(2) NOT NULL,
+  `anc` enum('Teratur','Tidak Teratur','Tidak Pernah') NOT NULL,
+  `tempat_anc` varchar(50) NOT NULL,
+  `penyakit_ibu_diabetes` enum('Tidak','Ya') NOT NULL,
+  `penyakit_ibu_hipertensi_preeklamsia` enum('Tidak','Ya') NOT NULL,
+  `penyakit_ibu_jantung` enum('Tidak','Ya') NOT NULL,
+  `penyakit_ibu_asma` enum('Tidak','Ya') NOT NULL,
+  `penyakit_ibu_tbc` enum('Tidak','Ya') NOT NULL,
+  `penyakit_ibu_hepatitis_b` enum('Tidak','Ya') NOT NULL,
+  `penyakit_ibu_hiv` enum('Tidak','Ya') NOT NULL,
+  `penyakit_ibu_sifilis` enum('Tidak','Ya') NOT NULL,
+  `penyakit_ibu_isk` enum('Tidak','Ya') NOT NULL,
+  `penyakit_ibu_lainnya` varchar(100) NOT NULL,
+  `obat_selama_hamil` varchar(150) NOT NULL,
+  `steroid_antenatal` enum('Tidak','Ya, Lengkap','Ya, Tidak Lengkap') NOT NULL,
+  `mgso4` enum('Tidak','Ya') NOT NULL,
+  `golongan_darah_ibu` enum('A +','A -','B +','B -','AB +','AB -','O +','O -','-') NOT NULL,
+  `kebiasaan_ibu_merokok` enum('Tidak','Ya') NOT NULL,
+  `kebiasaan_ibu_alkohol` enum('Tidak','Ya') NOT NULL,
+  `kebiasaan_ibu_narkoba` enum('Tidak','Ya') NOT NULL,
+  `jam_lahir` varchar(5) NOT NULL,
+  `tempat_lahir` enum('RS Ini','RS/Klinik Lain','Bidan/Puskesmas','Rumah') NOT NULL,
+  `kelahiran` enum('Tunggal','Gemelli') NOT NULL,
+  `presentasi` enum('Kepala','Bokong/Sungsang','Lintang') NOT NULL,
+  `cara_persalinan` enum('Spontan','Sectio Caesarea','Vakum','Forsep','Lainnya') NOT NULL,
+  `indikasi_persalinan` varchar(100) NOT NULL,
+  `air_ketuban` enum('Jernih','Hijau/Mekonium','Keruh/Berbau','Darah') NOT NULL,
+  `kpd` enum('Tidak','< 12 Jam','12 - 18 Jam','> 18 Jam') NOT NULL,
+  `tali_pusat_lahir` enum('Segar','Layu','Simpul','Lilitan') NOT NULL,
+  `apgar_1` varchar(2) NOT NULL,
+  `apgar_5` varchar(2) NOT NULL,
+  `apgar_10` varchar(2) NOT NULL,
+  `resusitasi_langkah_awal` enum('Tidak','Ya') NOT NULL,
+  `resusitasi_vtp` enum('Tidak','Ya') NOT NULL,
+  `resusitasi_cpap_kamar_bersalin` enum('Tidak','Ya') NOT NULL,
+  `resusitasi_intubasi` enum('Tidak','Ya') NOT NULL,
+  `resusitasi_kompresi_dada` enum('Tidak','Ya') NOT NULL,
+  `resusitasi_obat_adrenalin` enum('Tidak','Ya') NOT NULL,
+  `mayor_ibu_demam` enum('Tidak','Ya') NOT NULL,
+  `mayor_kpd_24_jam` enum('Tidak','Ya') NOT NULL,
+  `mayor_ketuban_hijau` enum('Tidak','Ya') NOT NULL,
+  `mayor_korioamnionitis` enum('Tidak','Ya') NOT NULL,
+  `mayor_fetal_distress` enum('Tidak','Ya') NOT NULL,
+  `mayor_total` tinyint(4) NOT NULL,
+  `minor_kpd_12_jam` enum('Tidak','Ya') NOT NULL,
+  `minor_asfiksia` enum('Tidak','Ya') NOT NULL,
+  `minor_bblr` enum('Tidak','Ya') NOT NULL,
+  `minor_uk_37_minggu` enum('Tidak','Ya') NOT NULL,
+  `minor_gemelli` enum('Tidak','Ya') NOT NULL,
+  `minor_keputihan` enum('Tidak','Ya') NOT NULL,
+  `minor_isk_ibu` enum('Tidak','Ya') NOT NULL,
+  `minor_ibu_suhu` enum('Tidak','Ya') NOT NULL,
+  `minor_total` tinyint(4) NOT NULL,
+  `bb_lahir` varchar(5) NOT NULL,
+  `bb_sekarang` varchar(5) NOT NULL,
+  `pb` varchar(5) NOT NULL,
+  `lk` varchar(5) NOT NULL,
+  `ld` varchar(5) NOT NULL,
+  `lp` varchar(5) NOT NULL,
+  `usia_gestasi` varchar(2) NOT NULL,
+  `masa_gestasi` enum('Kurang Bulan','Cukup Bulan','Lebih Bulan') NOT NULL,
+  `pertumbuhan` enum('Sesuai Masa Kehamilan','Kecil Masa Kehamilan','Besar Masa Kehamilan') NOT NULL,
+  `golongan_darah_bayi` enum('A +','A -','B +','B -','AB +','AB -','O +','O -','-') NOT NULL,
+  `kelainan_kongenital` varchar(100) NOT NULL,
+  `keadaan_umum` enum('Baik','Sedang','Lemah','Buruk') NOT NULL,
+  `aktivitas` enum('Aktif','Kurang Aktif','Letargi','Tidak Ada Respon') NOT NULL,
+  `suhu` varchar(5) NOT NULL,
+  `hr` varchar(5) NOT NULL,
+  `rr` varchar(5) NOT NULL,
+  `td` varchar(8) NOT NULL,
+  `spo2_pre_duktal` varchar(5) NOT NULL,
+  `spo2_post_duktal` varchar(5) NOT NULL,
+  `gds` varchar(5) NOT NULL,
+  `crt` varchar(5) NOT NULL,
+  `termoregulasi` enum('Inkubator','Radiant Warmer','Box Bayi','Perawatan Metode Kanguru') NOT NULL,
+  `suhu_alat` varchar(5) NOT NULL,
+  `kelembaban` varchar(5) NOT NULL,
+  `downes_skala1` enum('< 60 x/mnt','60 - 80 x/mnt','> 80 x/mnt') NOT NULL,
+  `downes_nilai1` tinyint(4) NOT NULL,
+  `downes_skala2` enum('Tidak Ada Retraksi','Retraksi Ringan','Retraksi Berat') NOT NULL,
+  `downes_nilai2` tinyint(4) NOT NULL,
+  `downes_skala3` enum('Tidak Ada Sianosis','Sianosis Hilang Dengan O2','Sianosis Menetap Walau Diberi O2') NOT NULL,
+  `downes_nilai3` tinyint(4) NOT NULL,
+  `downes_skala4` enum('Udara Masuk','Penurunan Ringan Udara Masuk','Tidak Ada Udara Masuk') NOT NULL,
+  `downes_nilai4` tinyint(4) NOT NULL,
+  `downes_skala5` enum('Tidak Merintih','Terdengar Dengan Stetoskop','Terdengar Tanpa Stetoskop') NOT NULL,
+  `downes_nilai5` tinyint(4) NOT NULL,
+  `downes_total` tinyint(4) NOT NULL,
+  `pola_napas` enum('Teratur','Tidak Teratur','Periodik','Apnea') NOT NULL,
+  `suara_napas` enum('Vesikuler','Ronchi','Wheezing','Stridor') NOT NULL,
+  `episode_apnea` varchar(50) NOT NULL,
+  `pernapasan_cuping_hidung` enum('Tidak Ada','Ada') NOT NULL,
+  `alat_bantu_napas` enum('Tidak Ada','Nasal Kanul','Headbox','CPAP','HFNC','NIPPV','Ventilator Konvensional','HFOV') NOT NULL,
+  `setting_alat_bantu_napas` varchar(100) NOT NULL,
+  `ett` varchar(50) NOT NULL,
+  `surfaktan` enum('Tidak','Ya') NOT NULL,
+  `keterangan_surfaktan` varchar(100) NOT NULL,
+  `irama_jantung` enum('Reguler','Irreguler') NOT NULL,
+  `bunyi_jantung` enum('Normal','Murmur','Gallop') NOT NULL,
+  `nadi_femoral` enum('Teraba Kuat','Teraba Lemah','Tidak Teraba') NOT NULL,
+  `akral` enum('Hangat','Dingin') NOT NULL,
+  `edema` enum('Tidak','Ya') NOT NULL,
+  `warna_perfusi` enum('Merah Muda','Pucat','Sianosis Perifer','Sianosis Sentral','Mottled') NOT NULL,
+  `akses_iv_perifer` enum('Tidak','Ya') NOT NULL,
+  `akses_uvc` enum('Tidak','Ya') NOT NULL,
+  `akses_uac` enum('Tidak','Ya') NOT NULL,
+  `akses_picc` enum('Tidak','Ya') NOT NULL,
+  `keterangan_akses_vaskuler` varchar(100) NOT NULL,
+  `tangis` enum('Kuat','Lemah','Merintih','Melengking','Tidak Menangis') NOT NULL,
+  `tonus_otot` enum('Normal','Hipotonus','Hipertonus') NOT NULL,
+  `ubun_ubun_besar` enum('Datar','Cekung','Menonjol') NOT NULL,
+  `kejang` enum('Tidak','Ya') NOT NULL,
+  `keterangan_kejang` varchar(50) NOT NULL,
+  `refleks_hisap` enum('Tidak','Ya') NOT NULL,
+  `refleks_menelan` enum('Tidak','Ya') NOT NULL,
+  `refleks_moro` enum('Tidak','Ya') NOT NULL,
+  `refleks_rooting` enum('Tidak','Ya') NOT NULL,
+  `refleks_genggam` enum('Tidak','Ya') NOT NULL,
+  `pupil` varchar(50) NOT NULL,
+  `abdomen` enum('Supel','Distensi','Tegang') NOT NULL,
+  `bising_usus` enum('Normal','Menurun','Meningkat','Tidak Ada') NOT NULL,
+  `muntah` enum('Tidak','Ya') NOT NULL,
+  `residu_lambung` enum('Tidak Ada','Jernih','Susu','Hijau/Bilious','Darah') NOT NULL,
+  `mekonium_pertama` enum('Belum','Sudah') NOT NULL,
+  `anus` enum('Paten','Tidak Paten/Atresia') NOT NULL,
+  `selang_makan` enum('Tidak Ada','OGT','NGT') NOT NULL,
+  `cara_minum` enum('Puasa','Menyusu Langsung','Dot','Cup/Sendok','OGT/NGT') NOT NULL,
+  `jenis_nutrisi` enum('Puasa','ASI','ASI Perah','Susu Formula','Parenteral') NOT NULL,
+  `volume_frekuensi_nutrisi` varchar(100) NOT NULL,
+  `bak` enum('Belum','Sudah') NOT NULL,
+  `produksi_urin` varchar(50) NOT NULL,
+  `genitalia` enum('Normal','Hipospadia','Epispadia','Ambigus','Hidrokel','Lainnya') NOT NULL,
+  `keterangan_genitalia` varchar(50) NOT NULL,
+  `warna_kulit` enum('Merah Muda','Pucat','Ikterik','Sianosis','Pletora') NOT NULL,
+  `ikterik_kramer` enum('Tidak Ada','Zona 1','Zona 2','Zona 3','Zona 4','Zona 5') NOT NULL,
+  `fototerapi` enum('Tidak','Ya') NOT NULL,
+  `tali_pusat` enum('Segar','Basah','Kering','Kemerahan/Berbau','Terpasang Kateter Umbilikal') NOT NULL,
+  `kulit` enum('Utuh','Ruam','Lecet/Luka','Memar','Petekie','Bula') NOT NULL,
+  `risiko_luka_tekan_alat` varchar(100) NOT NULL,
+  `gerakan` enum('Aktif','Kurang Aktif','Tidak Aktif') NOT NULL,
+  `kelainan_trauma_lahir` varchar(100) NOT NULL,
+  `kondisi_psikologis_orang_tua` enum('Tenang','Cemas','Takut','Sedih','Marah','Lainnya') NOT NULL,
+  `keterangan_kondisi_psikologis` varchar(50) NOT NULL,
+  `menerima_kondisi_bayi` enum('Menerima','Belum Menerima') NOT NULL,
+  `bonding_ibu_bayi` enum('Sudah','Belum','Tidak Memungkinkan') NOT NULL,
+  `ibu_dirawat_di` enum('RS Ini','RS Lain','Tidak Dirawat') NOT NULL,
+  `hubungan_keluarga` enum('Baik','Tidak Baik') NOT NULL,
+  `kebutuhan_spiritual` enum('Tidak Ada','Ada') NOT NULL,
+  `keterangan_kebutuhan_spiritual` varchar(100) NOT NULL,
+  `nilai_kepercayaan` enum('Tidak Ada','Ada') NOT NULL,
+  `keterangan_nilai_kepercayaan` varchar(100) NOT NULL,
+  `kendala_biaya` enum('Tidak','Ya') NOT NULL,
+  `keterangan_kendala_biaya` varchar(100) NOT NULL,
+  `laboratorium` varchar(500) NOT NULL,
+  `radiologi` varchar(500) NOT NULL,
+  `perlu_penerjemah` enum('Tidak','Ya') NOT NULL,
+  `bahasa_penerjemah` varchar(30) NOT NULL,
+  `pendidikan_orang_tua` enum('-','SD','SMP','SLTA','Akademi/PT','Pasca Sarjana') NOT NULL,
+  `hambatan_bahasa` enum('Tidak','Ya') NOT NULL,
+  `hambatan_cemas` enum('Tidak','Ya') NOT NULL,
+  `hambatan_kognitif` enum('Tidak','Ya') NOT NULL,
+  `hambatan_pendengaran` enum('Tidak','Ya') NOT NULL,
+  `hambatan_penglihatan` enum('Tidak','Ya') NOT NULL,
+  `hambatan_emosi` enum('Tidak','Ya') NOT NULL,
+  `hambatan_buta_huruf` enum('Tidak','Ya') NOT NULL,
+  `hambatan_budaya_spiritual_agama` enum('Tidak','Ya') NOT NULL,
+  `hambatan_lainnya` varchar(50) NOT NULL,
+  `belajar_menulis` enum('Tidak','Ya') NOT NULL,
+  `belajar_diskusi` enum('Tidak','Ya') NOT NULL,
+  `belajar_mendengar` enum('Tidak','Ya') NOT NULL,
+  `belajar_demonstrasi` enum('Tidak','Ya') NOT NULL,
+  `belajar_membaca` enum('Tidak','Ya') NOT NULL,
+  `belajar_audio_visual` enum('Tidak','Ya') NOT NULL,
+  `info_kondisi_bayi` enum('Tidak','Ya') NOT NULL,
+  `info_asi` enum('Tidak','Ya') NOT NULL,
+  `info_pmk` enum('Tidak','Ya') NOT NULL,
+  `info_tali_pusat` enum('Tidak','Ya') NOT NULL,
+  `info_pencegahan_infeksi` enum('Tidak','Ya') NOT NULL,
+  `info_tanda_bahaya` enum('Tidak','Ya') NOT NULL,
+  `info_lainnya` varchar(50) NOT NULL,
+  `jatuh_pintu_inkubator_terkunci` enum('Tidak','Ya') NOT NULL,
+  `jatuh_pagar_box_terpasang` enum('Tidak','Ya') NOT NULL,
+  `jatuh_tidak_ditinggal` enum('Tidak','Ya') NOT NULL,
+  `jatuh_gelang_penanda` enum('Tidak','Ya') NOT NULL,
+  `jatuh_edukasi_orang_tua` enum('Tidak','Ya') NOT NULL,
+  `jatuh_lainnya` varchar(100) NOT NULL,
+  `gizi_skala1` enum('Tidak','Ya') NOT NULL,
+  `gizi_nilai1` tinyint(4) NOT NULL,
+  `gizi_skala2` enum('Tidak','Ya') NOT NULL,
+  `gizi_nilai2` tinyint(4) NOT NULL,
+  `gizi_skala3` enum('Tidak','Ya') NOT NULL,
+  `gizi_nilai3` tinyint(4) NOT NULL,
+  `gizi_skala4` enum('Tidak','Ya') NOT NULL,
+  `gizi_nilai4` tinyint(4) NOT NULL,
+  `gizi_total` tinyint(4) NOT NULL,
+  `diberitahukan_ke_gizi` enum('Tidak','Ya') NOT NULL,
+  `jam_diberitahukan_ke_gizi` varchar(5) NOT NULL,
+  `dibaca_ahli_gizi` enum('Tidak','Ya') NOT NULL,
+  `jam_dibaca_ahli_gizi` varchar(5) NOT NULL,
+  `alat_ukur_nyeri` enum('NIPS','PIPP-R','N-PASS') NOT NULL,
+  `nips_skala1` enum('Otot Relaks/Wajah Tenang','Meringis/Alis Berkerut') NOT NULL,
+  `nips_nilai1` tinyint(4) NOT NULL,
+  `nips_skala2` enum('Tidak Menangis','Merengek/Mengerang Lemah','Menangis Keras/Melengking/Tanpa Suara (Intubasi)') NOT NULL,
+  `nips_nilai2` tinyint(4) NOT NULL,
+  `nips_skala3` enum('Relaks/Bernapas Biasa','Perubahan Napas/Tidak Teratur/Menahan Napas') NOT NULL,
+  `nips_nilai3` tinyint(4) NOT NULL,
+  `nips_skala4` enum('Relaks','Fleksi/Ekstensi Tegang') NOT NULL,
+  `nips_nilai4` tinyint(4) NOT NULL,
+  `nips_skala5` enum('Relaks','Fleksi/Ekstensi Tegang') NOT NULL,
+  `nips_nilai5` tinyint(4) NOT NULL,
+  `nips_skala6` enum('Tidur/Bangun Tenang','Gelisah') NOT NULL,
+  `nips_nilai6` tinyint(4) NOT NULL,
+  `nips_total` tinyint(4) NOT NULL,
+  `pippr_skala1` enum('Naik 0 - 4 x/mnt','Naik 5 - 14 x/mnt','Naik 15 - 24 x/mnt','Naik >= 25 x/mnt') NOT NULL,
+  `pippr_nilai1` tinyint(4) NOT NULL,
+  `pippr_skala2` enum('Turun 0 - 2 %','Turun 3 - 5 %','Turun 6 - 8 %','Turun >= 9 % Atau O2 Dinaikkan') NOT NULL,
+  `pippr_nilai2` tinyint(4) NOT NULL,
+  `pippr_skala3` enum('Tidak Ada (< 3 Detik)','Minimal (3 - 10 Detik)','Sedang (11 - 20 Detik)','Maksimal (> 20 Detik)') NOT NULL,
+  `pippr_nilai3` tinyint(4) NOT NULL,
+  `pippr_skala4` enum('Tidak Ada (< 3 Detik)','Minimal (3 - 10 Detik)','Sedang (11 - 20 Detik)','Maksimal (> 20 Detik)') NOT NULL,
+  `pippr_nilai4` tinyint(4) NOT NULL,
+  `pippr_skala5` enum('Tidak Ada (< 3 Detik)','Minimal (3 - 10 Detik)','Sedang (11 - 20 Detik)','Maksimal (> 20 Detik)') NOT NULL,
+  `pippr_nilai5` tinyint(4) NOT NULL,
+  `pippr_skala6` enum('>= 36 Minggu','32 - 35 Minggu','28 - 31 Minggu','< 28 Minggu') NOT NULL,
+  `pippr_nilai6` tinyint(4) NOT NULL,
+  `pippr_skala7` enum('Aktif/Bangun, Mata Terbuka, Ada Gerakan Wajah','Tenang/Bangun, Mata Terbuka, Tanpa Gerakan Wajah','Aktif/Tidur, Mata Tertutup, Ada Gerakan Wajah','Tenang/Tidur, Mata Tertutup, Tanpa Gerakan Wajah') NOT NULL,
+  `pippr_nilai7` tinyint(4) NOT NULL,
+  `pippr_total` tinyint(4) NOT NULL,
+  `npass_skala1` enum('Tidak Menangis Dengan Stimulus Nyeri','Merintih/Menangis Minimal Dengan Stimulus Nyeri','Menangis Sesuai, Tidak Rewel','Rewel/Menangis Berkala, Dapat Ditenangkan','Melengking/Menangis Tanpa Suara Terus Menerus, Tidak Dapat Ditenangkan') NOT NULL,
+  `npass_nilai1` tinyint(4) NOT NULL,
+  `npass_skala2` enum('Tidak Terbangun Dengan Stimulus, Tanpa Gerakan Spontan','Terbangun Minimal Dengan Stimulus, Sedikit Gerakan Spontan','Sesuai Usia Gestasi','Gelisah, Menggeliat, Sering Terbangun','Melengkung, Menendang, Terus Terjaga/Tidak Bergerak (Tanpa Sedasi)') NOT NULL,
+  `npass_nilai2` tinyint(4) NOT NULL,
+  `npass_skala3` enum('Mulut Lemas, Tanpa Ekspresi','Ekspresi Minimal Dengan Stimulus','Rileks, Sesuai','Ekspresi Nyeri Sesekali','Ekspresi Nyeri Terus Menerus') NOT NULL,
+  `npass_nilai3` tinyint(4) NOT NULL,
+  `npass_skala4` enum('Tanpa Refleks Genggam, Tonus Flaksid','Refleks Genggam Lemah, Tonus Menurun','Tangan Dan Kaki Rileks, Tonus Normal','Jari Mengepal/Mengembang Sesekali, Tubuh Tidak Tegang','Jari Mengepal/Mengembang Terus, Tubuh Tegang') NOT NULL,
+  `npass_nilai4` tinyint(4) NOT NULL,
+  `npass_skala5` enum('Tanpa Variasi Dengan Stimulus, Hipoventilasi/Apnea','Variasi < 10% Dari Baseline Dengan Stimulus','Dalam Baseline/Normal Sesuai Usia Gestasi','Naik 10 - 20% Dari Baseline, SaO2 76 - 85% Dengan Stimulus, Cepat Pulih','Naik > 20% Dari Baseline, SaO2 <= 75% Dengan Stimulus, Lambat Pulih/Tidak Sinkron Ventilator') NOT NULL,
+  `npass_nilai5` tinyint(4) NOT NULL,
+  `npass_skala6` enum('>= 36 Minggu','32 - 35 Minggu','28 - 31 Minggu','< 28 Minggu') NOT NULL,
+  `npass_nilai6` tinyint(4) NOT NULL,
+  `npass_nyeri_total` tinyint(4) NOT NULL,
+  `npass_sedasi_total` tinyint(4) NOT NULL,
+  `lokasi_nyeri` varchar(100) NOT NULL,
+  `tindakan_nyeri` varchar(150) NOT NULL,
+  `rencana` varchar(1000) NOT NULL,
+  PRIMARY KEY (`no_rawat`),
+  KEY `nip` (`nip`),
+  KEY `kd_dokter` (`kd_dokter`),
+  KEY `kd_kamar` (`kd_kamar`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_4` FOREIGN KEY (`kd_kamar`) REFERENCES `kamar` (`kd_kamar`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_neonatus`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_neonatus` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_neonatus_masalah`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_neonatus_masalah`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus_masalah` (
+  `no_rawat` varchar(17) NOT NULL,
+  `kode_masalah` varchar(3) NOT NULL,
+  PRIMARY KEY (`no_rawat`,`kode_masalah`),
+  KEY `kode_masalah` (`kode_masalah`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_masalah_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_neonatus` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_masalah_ibfk_2` FOREIGN KEY (`kode_masalah`) REFERENCES `master_masalah_keperawatan_intensif_neonatus` (`kode_masalah`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_neonatus_masalah`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_neonatus_masalah` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus_masalah` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus_masalah` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_neonatus_rencana`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_neonatus_rencana`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus_rencana` (
+  `no_rawat` varchar(17) NOT NULL,
+  `kode_rencana` varchar(3) NOT NULL,
+  PRIMARY KEY (`no_rawat`,`kode_rencana`),
+  KEY `kode_rencana` (`kode_rencana`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_rencana_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_neonatus` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_rencana_ibfk_2` FOREIGN KEY (`kode_rencana`) REFERENCES `master_rencana_keperawatan_intensif_neonatus` (`kode_rencana`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_neonatus_rencana`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_neonatus_rencana` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus_rencana` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_neonatus_rencana` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -24408,7 +25634,6 @@ CREATE TABLE `penilaian_awal_keperawatan_ralan_bayi_masalah` (
 
 LOCK TABLES `penilaian_awal_keperawatan_ralan_bayi_masalah` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi_masalah` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_ralan_bayi_masalah` VALUES ('2026/12/22/000003','001','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi_masalah` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24571,7 +25796,6 @@ CREATE TABLE `penilaian_awal_keperawatan_ralan_masalah` (
 
 LOCK TABLES `penilaian_awal_keperawatan_ralan_masalah` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_masalah` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_ralan_masalah` VALUES ('2026/02/25/000001','001',''),('2026/03/11/000001','001',''),('2026/03/11/000001','003',''),('2026/04/10/000001','001',''),('2026/04/10/000001','002',''),('2026/04/13/000001','001',''),('2026/05/25/000001','001',''),('2026/05/25/000001','002',''),('2026/05/28/000001','001',''),('2026/07/21/000001','001',''),('2026/08/06/000001','001',''),('2026/08/11/000001','001',''),('2026/08/11/000001','002',''),('2026/08/19/000001','001',''),('2026/09/03/000001','001',''),('2026/09/16/000002','001',''),('2026/09/16/000002','002',''),('2026/09/20/000002','001',''),('2026/09/20/000002','002',''),('2026/10/22/000001','001',''),('2026/10/22/000001','002',''),('2026/11/06/000002','001',''),('2026/11/10/000001','001',''),('2026/11/10/000001','003',''),('2026/11/18/000001','001','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_masalah` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24599,7 +25823,6 @@ CREATE TABLE `penilaian_awal_keperawatan_ralan_masalah_geriatri` (
 
 LOCK TABLES `penilaian_awal_keperawatan_ralan_masalah_geriatri` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_masalah_geriatri` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_ralan_masalah_geriatri` VALUES ('2026/04/02/000001','001','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_masalah_geriatri` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24832,7 +26055,6 @@ CREATE TABLE `penilaian_awal_keperawatan_ralan_rencana` (
 
 LOCK TABLES `penilaian_awal_keperawatan_ralan_rencana` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_ralan_rencana` VALUES ('2026/02/25/000001','001',''),('2026/03/11/000001','001',''),('2026/03/11/000001','002',''),('2026/04/10/000001','001',''),('2026/04/10/000001','002',''),('2026/04/13/000001','001',''),('2026/04/13/000001','002',''),('2026/05/25/000001','002',''),('2026/05/25/000001','003',''),('2026/07/21/000001','001',''),('2026/07/21/000001','002',''),('2026/08/06/000001','001',''),('2026/08/19/000001','001',''),('2026/09/03/000001','001',''),('2026/09/16/000002','001',''),('2026/09/16/000002','003',''),('2026/09/20/000002','001',''),('2026/09/20/000002','002',''),('2026/10/22/000001','001',''),('2026/10/22/000001','002',''),('2026/11/06/000002','001',''),('2026/11/10/000001','001',''),('2026/11/10/000001','002',''),('2026/11/18/000001','001','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24860,7 +26082,6 @@ CREATE TABLE `penilaian_awal_keperawatan_ralan_rencana_anak` (
 
 LOCK TABLES `penilaian_awal_keperawatan_ralan_rencana_anak` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_anak` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_ralan_rencana_anak` VALUES ('2026/12/22/000003','001','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_anak` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24888,7 +26109,6 @@ CREATE TABLE `penilaian_awal_keperawatan_ralan_rencana_geriatri` (
 
 LOCK TABLES `penilaian_awal_keperawatan_ralan_rencana_geriatri` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_geriatri` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_ralan_rencana_geriatri` VALUES ('2026/04/02/000001','001','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_geriatri` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24916,7 +26136,6 @@ CREATE TABLE `penilaian_awal_keperawatan_ralan_rencana_gigi` (
 
 LOCK TABLES `penilaian_awal_keperawatan_ralan_rencana_gigi` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_gigi` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_ralan_rencana_gigi` VALUES ('2026/12/01/000001','001',''),('2026/12/01/000001','002','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_gigi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24944,7 +26163,6 @@ CREATE TABLE `penilaian_awal_keperawatan_ralan_rencana_igd` (
 
 LOCK TABLES `penilaian_awal_keperawatan_ralan_rencana_igd` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_igd` DISABLE KEYS */;
-INSERT INTO `penilaian_awal_keperawatan_ralan_rencana_igd` VALUES ('2026/05/12/000001','001',''),('2026/06/22/000002','001',''),('2026/06/29/000003','001',''),('2026/07/21/000004','001',''),('2026/08/25/000001','001','b088a4c0-c297-4be7-aaad-27c86316478b'),('2026/09/14/000002','001',''),('2026/10/05/000001','001',''),('2026/12/01/000001','001',''),('2026/12/01/000001','002','');
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_igd` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25045,7 +26263,7 @@ CREATE TABLE `penilaian_awal_keperawatan_ranap` (
   `pemeriksaan_gastrointestinal_lidah_keterangan` varchar(50) NOT NULL,
   `pemeriksaan_gastrointestinal_tenggorokan` enum('TAK','Gangguan Menelan','Sakit Menelan','Lain-lain') NOT NULL,
   `pemeriksaan_gastrointestinal_tenggorokan_keterangan` varchar(50) NOT NULL,
-  `pemeriksaan_gastrointestinal_abdomen` enum('Supel','Asictes',' Tegang','Nyeri Tekan/Lepas','Lain-lain') NOT NULL,
+  `pemeriksaan_gastrointestinal_abdomen` enum('Supel','Asictes',' Tegang','Nyeri Tekan/Lepas','Lain-lain','Tegang') NOT NULL,
   `pemeriksaan_gastrointestinal_abdomen_keterangan` varchar(50) NOT NULL,
   `pemeriksaan_gastrointestinal_peistatik_usus` enum('TAK','Tidak Ada Bising Usus','Hiperistaltik') NOT NULL,
   `pemeriksaan_gastrointestinal_anus` enum('TAK','Atresia Ani') NOT NULL,
@@ -25778,12 +26996,12 @@ CREATE TABLE `penilaian_awal_keperawatan_ranap_neonatus` (
   `suku` varchar(20) NOT NULL,
   `pendidikan` varchar(20) NOT NULL,
   `pembayaran` varchar(40) NOT NULL,
-  `tinggal_bersama` enum('Suami','Orang Tua',' Teman','Anak','Sendiri','Lainnya') NOT NULL,
+  `tinggal_bersama` enum('Suami','Orang Tua',' Teman','Anak','Sendiri','Lainnya','Teman') NOT NULL,
   `tinggal_bersama_keterangan` varchar(30) NOT NULL,
   `hubungan_keluarga` enum('Harmonis','Kurang Harmonis','Tidak Harmonis','Konflik Besar') NOT NULL,
   `respon_emosi` enum('Takut Terhadap Terapi / Pembedahan / Lingkungan RS','Marah / Tegang','Sedih','Menangis','Senang','Takut','Mampu Menahan Diri','Cemas','Rendah Diri','Gelisah','Tenang','Mudah Tersinggung') NOT NULL,
   `bahasa_sehari_hari` varchar(20) NOT NULL,
-  `kemampuan_bacatulis` enum('Baik',' Kurang','Tidak Bisa') NOT NULL,
+  `kemampuan_bacatulis` enum('Baik',' Kurang','Tidak Bisa','Kurang') NOT NULL,
   `butuh_penterjemah` enum('Tidak','Ya') NOT NULL,
   `butuh_penterjemah_keterangan` varchar(20) NOT NULL,
   `terdapat_hambatan_belajar` enum('Tidak','Ya') NOT NULL,
@@ -27016,7 +28234,7 @@ CREATE TABLE `penilaian_mcu` (
   `leher` enum('Tidak Membesar','Membesar','-') NOT NULL,
   `inguinal` enum('Tidak Membesar','Membesar','-') NOT NULL,
   `oedema` enum('Tidak Ada','Ada','-') NOT NULL,
-  `sinus_frontalis` enum('Tidak Ada','Ada','=') NOT NULL,
+  `sinus_frontalis` enum('Tidak Ada','Ada','=','-') NOT NULL,
   `sinus_maxilaris` enum('Tidak Ada','Ada','-') NOT NULL,
   `rambut` varchar(100) NOT NULL,
   `palpebra` enum('Normal','Oedem','Ptosis','-') NOT NULL,
@@ -27037,7 +28255,7 @@ CREATE TABLE `penilaian_mcu` (
   `septum_nasi` enum('Normal','Deviasi','-') NOT NULL,
   `lubang_hidung` enum('Lapang','Rhinore','Epistaksis','-') NOT NULL,
   `sinus` enum('Normal','Tidak Normal','-') NOT NULL,
-  `bibir` enum('Lembab','Kering') NOT NULL,
+  `bibir` enum('Lembab','Kering','-') NOT NULL,
   `gusi` enum('Normal','Tidak Normal','-') NOT NULL,
   `gigi` enum('Normal','Tidak Normal','-') NOT NULL,
   `caries` enum('Tidak Ada','Ada','-') NOT NULL,
@@ -27051,7 +28269,7 @@ CREATE TABLE `penilaian_mcu` (
   `perkusi_dada` enum('Sonor','Pekak','-') NOT NULL,
   `bunyi_napas` enum('Vesikuler','Bronkhial','Trakeal','-') NOT NULL,
   `bunyi_tambahan` enum('Tidak Ada','Wheezing','Ronchi','-') NOT NULL,
-  `ictus_cordis` enum('Tidak Terlihat','Terlihat',' Teraba','Tidak Teraba','-') NOT NULL,
+  `ictus_cordis` enum('Tidak Terlihat','Terlihat',' Teraba','Tidak Teraba','-','Teraba') NOT NULL,
   `bunyi_jantung` enum('Reguler','Irreguler','Gallop','Lain-lain','-') NOT NULL,
   `batas` enum('Normal','Melebar','-') NOT NULL,
   `mamae` enum('Normal','Tidak Normal','-') NOT NULL,
@@ -27551,14 +28769,14 @@ CREATE TABLE `penilaian_medis_ralan_bedah` (
   `rpd` varchar(1000) NOT NULL DEFAULT '',
   `rpo` varchar(1000) NOT NULL,
   `alergi` varchar(80) NOT NULL DEFAULT '',
-  `kesadaran` enum('Compos Mentis','Apatis','Delirum') NOT NULL,
+  `kesadaran` enum('Compos Mentis','Apatis','Delirum','Somnolen','Sopor','Koma') NOT NULL,
   `status` varchar(50) NOT NULL,
   `td` varchar(8) NOT NULL DEFAULT '',
   `nadi` varchar(5) NOT NULL DEFAULT '',
   `suhu` varchar(5) NOT NULL,
   `rr` varchar(5) NOT NULL DEFAULT '',
   `bb` varchar(5) NOT NULL,
-  `nyeri` varchar(5) NOT NULL DEFAULT '',
+  `nyeri` varchar(50) NOT NULL DEFAULT '',
   `gcs` varchar(10) NOT NULL,
   `kepala` enum('Normal','Abnormal','Tidak Diperiksa') NOT NULL,
   `thoraks` enum('Normal','Abnormal','Tidak Diperiksa') NOT NULL,
@@ -28155,8 +29373,8 @@ CREATE TABLE `penilaian_medis_ralan_kulitdankelamin` (
   `rps` varchar(2000) NOT NULL,
   `rpd` varchar(1000) NOT NULL DEFAULT '',
   `rpo` varchar(1000) NOT NULL,
-  `rpk` varchar(50) NOT NULL DEFAULT '',
-  `kesadaran` enum('Compos Mentis','Apatis','Delirum') NOT NULL,
+  `rpk` varchar(1000) NOT NULL DEFAULT '',
+  `kesadaran` enum('Compos Mentis','Apatis','Delirum','Somnolen','Sopor','Koma') NOT NULL,
   `status` varchar(15) NOT NULL,
   `td` varchar(8) NOT NULL DEFAULT '',
   `nadi` varchar(5) NOT NULL DEFAULT '',
@@ -28166,12 +29384,12 @@ CREATE TABLE `penilaian_medis_ralan_kulitdankelamin` (
   `nyeri` varchar(50) NOT NULL DEFAULT '',
   `gcs` varchar(10) NOT NULL,
   `statusderma` varchar(1000) NOT NULL,
-  `pemeriksaan` varchar(100) NOT NULL,
+  `pemeriksaan` varchar(1000) NOT NULL,
   `diagnosis` varchar(500) NOT NULL,
   `diagnosis2` varchar(500) NOT NULL,
   `permasalahan` varchar(500) NOT NULL,
   `terapi` varchar(500) NOT NULL,
-  `tindakan` varchar(100) NOT NULL,
+  `tindakan` varchar(500) NOT NULL,
   `edukasi` varchar(500) NOT NULL,
   `id_observation_anamnesis` varchar(40) DEFAULT '',
   `id_observation_keluhan_utama` varchar(40) DEFAULT '',
@@ -28347,7 +29565,7 @@ CREATE TABLE `penilaian_medis_ralan_neurologi` (
   `rpd` varchar(1000) NOT NULL DEFAULT '',
   `rpo` varchar(1000) NOT NULL,
   `alergi` varchar(80) NOT NULL DEFAULT '',
-  `kesadaran` enum('Compos Mentis','Apatis','Delirum') NOT NULL,
+  `kesadaran` enum('Compos Mentis','Apatis','Delirum','Somnolen','Sopor','Koma') NOT NULL,
   `status` enum('Skor < 2','Skor >= 2') NOT NULL,
   `td` varchar(8) NOT NULL DEFAULT '',
   `nadi` varchar(5) NOT NULL DEFAULT '',
@@ -28436,14 +29654,14 @@ CREATE TABLE `penilaian_medis_ralan_orthopedi` (
   `rpd` varchar(1000) NOT NULL DEFAULT '',
   `rpo` varchar(1000) NOT NULL,
   `alergi` varchar(80) NOT NULL DEFAULT '',
-  `kesadaran` enum('Compos Mentis','Apatis','Delirum') NOT NULL,
+  `kesadaran` enum('Compos Mentis','Apatis','Delirum','Somnolen','Sopor','Koma') NOT NULL,
   `status` varchar(50) NOT NULL,
   `td` varchar(8) NOT NULL DEFAULT '',
   `nadi` varchar(5) NOT NULL DEFAULT '',
   `suhu` varchar(5) NOT NULL,
   `rr` varchar(5) NOT NULL DEFAULT '',
   `bb` varchar(5) NOT NULL,
-  `nyeri` varchar(5) NOT NULL DEFAULT '',
+  `nyeri` varchar(50) NOT NULL DEFAULT '',
   `gcs` varchar(10) NOT NULL,
   `kepala` enum('Normal','Abnormal','Tidak Diperiksa') NOT NULL,
   `thoraks` enum('Normal','Abnormal','Tidak Diperiksa') NOT NULL,
@@ -28522,7 +29740,7 @@ CREATE TABLE `penilaian_medis_ralan_paru` (
   `rpd` varchar(1000) NOT NULL DEFAULT '',
   `rpo` varchar(1000) NOT NULL,
   `alergi` varchar(80) NOT NULL DEFAULT '',
-  `kesadaran` enum('Compos Mentis','Apatis','Delirum') NOT NULL,
+  `kesadaran` enum('Compos Mentis','Apatis','Delirum','Somnolen','Sopor','Koma') NOT NULL,
   `status` varchar(50) NOT NULL,
   `td` varchar(8) NOT NULL DEFAULT '',
   `nadi` varchar(5) NOT NULL DEFAULT '',
@@ -28783,7 +30001,7 @@ CREATE TABLE `penilaian_medis_ralan_rehab_medik` (
   `rps` varchar(2000) DEFAULT NULL,
   `rpd` varchar(1000) DEFAULT '',
   `alergi` varchar(80) DEFAULT '',
-  `kesadaran` enum('Compos Mentis','Apatis','Delirum') DEFAULT NULL,
+  `kesadaran` enum('Compos Mentis','Apatis','Delirum','Somnolen','Sopor','Koma') DEFAULT NULL,
   `nyeri` enum('Tidak Nyeri','Nyeri Sedang','Nyeri Sangat Hebat') DEFAULT NULL,
   `skala_nyeri` enum('0','1','2','3','4','5','6','7','8','9','10') DEFAULT NULL,
   `td` varchar(8) DEFAULT '',
@@ -31270,7 +32488,7 @@ CREATE TABLE `permintaan_binrohtal` (
   `no_surat` varchar(20) NOT NULL,
   `no_rawat` varchar(17) NOT NULL,
   `tanggal` datetime NOT NULL,
-  `kd_bangsal` varchar(4) NOT NULL,
+  `kd_bangsal` varchar(5) NOT NULL,
   `jns_permintaan` enum('Pasien Meminta Sendiri','Keluarga Meminta','Rekomendasi Petugas') DEFAULT NULL,
   `agama` varchar(12) NOT NULL,
   `jns_pelayanan` enum('Konseling Rohani','Doa / Pendampingan Spiritual','Ibadah Khusus','Pendampingan Menjelang Tindakan Medis','Pendampingan Pasien Kritis / Akhir Hayat','Lainnya') DEFAULT NULL,
@@ -34964,30 +36182,6 @@ INSERT INTO `saran_kesan_lab` VALUES ('2026/04/07/000001','2026-04-07','10:56:22
 UNLOCK TABLES;
 
 --
--- Table structure for table `satu_sehat_account`
---
-
-DROP TABLE IF EXISTS `satu_sehat_account`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `satu_sehat_account` (
-  `no_rawat` varchar(17) NOT NULL,
-  `id_account` varchar(40) NOT NULL DEFAULT '',
-  PRIMARY KEY (`no_rawat`),
-  CONSTRAINT `satu_sehat_account_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `satu_sehat_account`
---
-
-LOCK TABLES `satu_sehat_account` WRITE;
-/*!40000 ALTER TABLE `satu_sehat_account` DISABLE KEYS */;
-/*!40000 ALTER TABLE `satu_sehat_account` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `satu_sehat_allergy_intolerance`
 --
 
@@ -35096,6 +36290,34 @@ CREATE TABLE `satu_sehat_condition` (
 LOCK TABLES `satu_sehat_condition` WRITE;
 /*!40000 ALTER TABLE `satu_sehat_condition` DISABLE KEYS */;
 /*!40000 ALTER TABLE `satu_sehat_condition` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `satu_sehat_coverage`
+--
+
+DROP TABLE IF EXISTS `satu_sehat_coverage`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `satu_sehat_coverage` (
+  `no_rkm_medis` varchar(15) NOT NULL,
+  `kd_pj` char(3) NOT NULL,
+  `id_coverage` varchar(40) NOT NULL,
+  `no_peserta` varchar(50) NOT NULL,
+  PRIMARY KEY (`no_rkm_medis`,`kd_pj`),
+  KEY `kd_pj` (`kd_pj`),
+  CONSTRAINT `satu_sehat_coverage_ibfk_1` FOREIGN KEY (`no_rkm_medis`) REFERENCES `pasien` (`no_rkm_medis`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `satu_sehat_coverage_ibfk_2` FOREIGN KEY (`kd_pj`) REFERENCES `satu_sehat_mapping_penjab` (`kd_pj`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `satu_sehat_coverage`
+--
+
+LOCK TABLES `satu_sehat_coverage` WRITE;
+/*!40000 ALTER TABLE `satu_sehat_coverage` DISABLE KEYS */;
+/*!40000 ALTER TABLE `satu_sehat_coverage` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -35652,8 +36874,10 @@ DROP TABLE IF EXISTS `satu_sehat_mapping_penjab`;
 CREATE TABLE `satu_sehat_mapping_penjab` (
   `kd_pj` char(3) NOT NULL,
   `id_organization` varchar(40) NOT NULL,
-  `kode_tipe` varchar(10) NOT NULL,
+  `code` varchar(30) NOT NULL,
+  `system` varchar(100) NOT NULL,
   `display` varchar(100) NOT NULL,
+  `nama_organization` varchar(100) NOT NULL,
   PRIMARY KEY (`kd_pj`),
   CONSTRAINT `satu_sehat_mapping_penjab_ibfk_1` FOREIGN KEY (`kd_pj`) REFERENCES `penjab` (`kd_pj`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -35665,6 +36889,7 @@ CREATE TABLE `satu_sehat_mapping_penjab` (
 
 LOCK TABLES `satu_sehat_mapping_penjab` WRITE;
 /*!40000 ALTER TABLE `satu_sehat_mapping_penjab` DISABLE KEYS */;
+INSERT INTO `satu_sehat_mapping_penjab` VALUES ('BPJ','100071505','BPJS-K','http://terminology.kemkes.go.id/CodeSystem/coverage-type','BPJS-K','BPJS Kesehatan');
 /*!40000 ALTER TABLE `satu_sehat_mapping_penjab` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -41867,7 +43092,7 @@ CREATE TABLE `skrining_tolac` (
   `kesimpulan` enum('Kandidat TOLAC','Rujuk SC Elektif') DEFAULT NULL,
   `edukasi_diberikan` enum('Ya','Tidak') DEFAULT NULL,
   `keterangan` varchar(100) NOT NULL,
-  `kd_dokter` varchar(15) DEFAULT NULL,
+  `kd_dokter` varchar(20) DEFAULT NULL,
   `id_condition_diagnosa` varchar(40) DEFAULT '',
   `id_observation_gpa` varchar(40) DEFAULT '',
   `id_observation_riwayat_sc` varchar(40) DEFAULT '',
@@ -42417,7 +43642,7 @@ DROP TABLE IF EXISTS `surat_keluar_kendali`;
 CREATE TABLE `surat_keluar_kendali` (
   `no_kendali` varchar(15) NOT NULL,
   `kd_indeks` varchar(5) NOT NULL,
-  `no_urut` varchar(5) NOT NULL,
+  `no_urut` varchar(15) NOT NULL,
   `tgl_selesai` date NOT NULL,
   `tgl_kembali` date NOT NULL,
   `kepada` varchar(100) NOT NULL,
@@ -42897,7 +44122,7 @@ DROP TABLE IF EXISTS `surat_masuk_kendali`;
 CREATE TABLE `surat_masuk_kendali` (
   `no_kendali` varchar(15) NOT NULL,
   `kd_indeks` varchar(5) NOT NULL,
-  `no_urut` varchar(5) NOT NULL,
+  `no_urut` varchar(15) NOT NULL,
   `tgl_selesai` date NOT NULL,
   `tgl_kembali` date NOT NULL,
   `kepada` varchar(100) NOT NULL,
@@ -43041,7 +44266,7 @@ CREATE TABLE `surat_pengajuan_cuti_pasien` (
   `no_surat` varchar(20) NOT NULL,
   `no_rawat` varchar(17) NOT NULL,
   `tanggal` datetime NOT NULL,
-  `kd_bangsal` varchar(4) NOT NULL,
+  `kd_bangsal` varchar(5) NOT NULL,
   `pembuat_pengajuan` varchar(50) NOT NULL,
   `alamat_pembuat_pengajuan` varchar(100) NOT NULL,
   `tgl_lahir_pembuat_pengajuan` date NOT NULL,
@@ -43711,7 +44936,7 @@ CREATE TABLE `surat_pulang_atas_permintaan_sendiri` (
   `umur` varchar(3) NOT NULL,
   `jkpj` enum('L','P') NOT NULL,
   `alamat` varchar(100) NOT NULL,
-  `hubungan` enum('Suami','Istri','Anak','Ayah','Ibu','Saudara','Keponakan') NOT NULL,
+  `hubungan` enum('Suami','Istri','Anak','Ayah','Ibu','Saudara','Keponakan','Diri Sendiri') NOT NULL,
   `saksi_keluarga` varchar(50) NOT NULL,
   `nip` varchar(20) NOT NULL,
   PRIMARY KEY (`no_surat`),
@@ -49028,8 +50253,17 @@ CREATE TABLE `user` (
   `satu_sehat_kirim_nutritionorder` enum('true','false') DEFAULT NULL,
   `satu_sehat_mapping_diet` enum('true','false') DEFAULT NULL,
   `penilaian_awal_fungsi_kognitif_moca_ina` enum('true','false') DEFAULT NULL,
-  `satu_sehat_kirim_account` enum('true','false') DEFAULT NULL,
   `satu_sehat_mapping_penjab` enum('true','false') DEFAULT NULL,
+  `satu_sehat_coverage` enum('true','false') DEFAULT NULL,
+  `penilaian_awal_keperawatan_intensif_dewasa` enum('true','false') DEFAULT NULL,
+  `master_masalah_keperawatan_intensif` enum('true','false') DEFAULT NULL,
+  `master_rencana_keperawatan_intensif` enum('true','false') DEFAULT NULL,
+  `penilaian_awal_keperawatan_intensif_anak` enum('true','false') DEFAULT NULL,
+  `master_masalah_keperawatan_intensif_anak` enum('true','false') DEFAULT NULL,
+  `master_rencana_keperawatan_intensif_anak` enum('true','false') DEFAULT NULL,
+  `penilaian_awal_keperawatan_intensif_neonatus` enum('true','false') DEFAULT NULL,
+  `master_masalah_keperawatan_intensif_neonatus` enum('true','false') DEFAULT NULL,
+  `master_rencana_keperawatan_intensif_neonatus` enum('true','false') DEFAULT NULL,
   PRIMARY KEY (`id_user`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -49040,7 +50274,7 @@ CREATE TABLE `user` (
 
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
-INSERT INTO `user` VALUES ('$ó5ìžHÉïËvg‘ÑInc','	.Ò½,iA–RÂøu™','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true',NULL,NULL),('wb‚M_Æ‹ª«í£Àæ¸','SÝ\n³bÔè\rDk¶»#Õj','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true',NULL,NULL);
+INSERT INTO `user` VALUES ('$ó5ìžHÉïËvg‘ÑInc','	.Ò½,iA–RÂøu™','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),('ÎL¥ùx_¿`_y\\/®','™_s\0„¿qŒ­+P\"£','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true','true',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -50076,4 +51310,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-23 10:23:44
+-- Dump completed on 2026-12-24  0:09:51
