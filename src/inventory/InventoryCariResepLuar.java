@@ -891,26 +891,26 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='4' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DAFTAR RESEP OBAT YANG DITEBUS KELUAR OLEH PASIEN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Resep</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Resep</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Peresep</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='4' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DAFTAR RESEP OBAT YANG DITEBUS KELUAR OLEH PASIEN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Resep</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Resep</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Peresep</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,3).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,3).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -933,26 +933,26 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='4' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DAFTAR RESEP OBAT YANG DITEBUS KELUAR OLEH PASIEN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Resep</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Resep</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Peresep</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='4' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DAFTAR RESEP OBAT YANG DITEBUS KELUAR OLEH PASIEN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Resep</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Resep</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Peresep</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,3).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,3).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -975,26 +975,26 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='4' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DAFTAR RESEP OBAT YANG DITEBUS KELUAR OLEH PASIEN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Resep</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Resep</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Peresep</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='4' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DAFTAR RESEP OBAT YANG DITEBUS KELUAR OLEH PASIEN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Resep</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Resep</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Peresep</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbResep.getValueAt(i,3).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbResep.getValueAt(i,3).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1134,7 +1134,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
         if(tbTambahan.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_RIGHT){
                 i=tbTambahan.getSelectedColumn();
-                if(i==5){
+                if(i==3){
                     pilihan=1;
                     if (aturanpakai == null || !aturanpakai.isDisplayable()) {
                         aturanpakai=new DlgCariAturanPakai(null,false);
@@ -1144,10 +1144,10 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                             public void windowClosed(WindowEvent e) {
                                 if(aturanpakai.getTable().getSelectedRow()!= -1){
                                     if(pilihan==1){
-                                        tbTambahan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan.getSelectedRow(),5);
+                                        tbTambahan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan.getSelectedRow(),3);
                                         tbTambahan.requestFocus();
                                     }else if(pilihan==2){
-                                        tbTambahan1.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan1.getSelectedRow(),5);
+                                        tbTambahan1.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan1.getSelectedRow(),2);
                                         tbTambahan1.requestFocus();
                                     }
                                 }
@@ -1174,7 +1174,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
         if(tbTambahan1.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_RIGHT){
                 i=tbTambahan1.getSelectedColumn();
-                if(i==5){
+                if(i==2){
                     pilihan=2;
                     if (aturanpakai == null || !aturanpakai.isDisplayable()) {
                         aturanpakai=new DlgCariAturanPakai(null,false);
@@ -1184,10 +1184,10 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                             public void windowClosed(WindowEvent e) {
                                 if(aturanpakai.getTable().getSelectedRow()!= -1){
                                     if(pilihan==1){
-                                        tbTambahan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan.getSelectedRow(),5);
+                                        tbTambahan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan.getSelectedRow(),3);
                                         tbTambahan.requestFocus();
                                     }else if(pilihan==2){
-                                        tbTambahan1.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan1.getSelectedRow(),5);
+                                        tbTambahan1.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbTambahan1.getSelectedRow(),2);
                                         tbTambahan1.requestFocus();
                                     }
                                 }

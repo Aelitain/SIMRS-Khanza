@@ -562,26 +562,26 @@ public final class DlgBarcode extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='4' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>KARTU BARCODE<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pegawai</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barcode</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='4' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>KARTU BARCODE<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pegawai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barcode</b></td>").
+                                    append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -604,26 +604,26 @@ public final class DlgBarcode extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='4' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>KARTU BARCODE<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pegawai</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barcode</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='4' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>KARTU BARCODE<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pegawai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barcode</b></td>").
+                                    append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -646,26 +646,26 @@ public final class DlgBarcode extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='4' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>KARTU BARCODE<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pegawai</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barcode</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='4' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>KARTU BARCODE<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pegawai</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Barcode</b></td>").
+                                    append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -701,42 +701,28 @@ public final class DlgBarcode extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        if(TCari.getText().trim().equals("")){                
-                            Map<String, Object> param = new HashMap<>();
-                            param.put("parameter","%"+TCari.getText().trim()+"%");     
-                            param.put("namars",akses.getnamars());
-                            param.put("alamatrs",akses.getalamatrs());
-                            param.put("kotars",akses.getkabupatenrs());
-                            param.put("propinsirs",akses.getpropinsirs());
-                            param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                            Valid.MyReport("rptBarcode.jasper","report","::[ Kartu Barcode ]::",param);
-                        }else if(! TCari.getText().trim().equals("")){                
-                            Map<String, Object> param = new HashMap<>();
-                            param.put("parameter","%"+TCari.getText().trim()+"%");     
-                            param.put("namars",akses.getnamars());
-                            param.put("alamatrs",akses.getalamatrs());
-                            param.put("kotars",akses.getkabupatenrs());
-                            param.put("propinsirs",akses.getpropinsirs());
-                            param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                            Valid.MyReportqry("rptBarcode.jasper","report","::[ Kartu Barcode ]::","select pegawai.id, "+
-                                            "pegawai.nik,"+
-                                            "pegawai.nama,"+
-                                            "pegawai.jk,"+
-                                            "pegawai.jbtn,"+
-                                            "pegawai.jnj_jabatan,"+
-                                            "pegawai.departemen,"+
-                                            "pegawai.bidang,"+
-                                            "barcode.barcode "+
-                                            "from pegawai inner join jnj_jabatan on pegawai.jnj_jabatan=jnj_jabatan.kode "+
-                                            "inner join barcode ON pegawai.id = barcode.id where "+
-                               "pegawai.nik like '%"+TCari.getText().trim()+"%' "+
-                               "or pegawai.nama like '%"+TCari.getText().trim()+"%' "+
-                               "order by pegawai.nik",param);
-                        }
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("parameter","%"+TCari.getText().trim()+"%");
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptBarcode.jasper","report","::[ Kartu Barcode ]::","select pegawai.id, "+
+                                        "pegawai.nik,"+
+                                        "pegawai.nama,"+
+                                        "pegawai.jk,"+
+                                        "pegawai.jbtn,"+
+                                        "pegawai.jnj_jabatan,"+
+                                        "pegawai.departemen,"+
+                                        "pegawai.bidang,"+
+                                        "barcode.barcode "+
+                                        "from pegawai inner join jnj_jabatan on pegawai.jnj_jabatan=jnj_jabatan.kode "+
+                                        "inner join barcode on pegawai.id=barcode.id where pegawai.stts_aktif<>'KELUAR' and "+
+                                        "(pegawai.nik like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%' or barcode.barcode like '%"+TCari.getText().trim()+"%') "+
+                                        "order by pegawai.nik",param);
                         break;
                 }
             }catch(Exception e){

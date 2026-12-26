@@ -1154,6 +1154,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                 param.put("kamar",kamar);
                 param.put("namakamar",namakamar);
                 param.put("diagnosa",diagnosa);
+                param.put("kesan","");
+                param.put("saran","");
                 param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
@@ -1353,6 +1355,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -1556,6 +1560,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -1849,6 +1855,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -2082,6 +2090,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -2393,7 +2403,7 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
 
 private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
    try{
-       for(i=0;i<tbPemeriksaan.getRowCount();i++){ 
+       for(i=tbPemeriksaan.getRowCount()-1;i>=0;i--){
           if(tbPemeriksaan.getValueAt(i,0).toString().equals("true")){
               tabMode.removeRow(i);
           }
@@ -4308,7 +4318,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                     tbPemeriksaan.getValueAt(i,13).toString(),tbPemeriksaan.getValueAt(i,14).toString(),tbPemeriksaan.getValueAt(i,15).toString(),tbPemeriksaan.getValueAt(i,8).toString()
                                 })==true){
                                     if(!noorder.equals("")){
-                                        if(Sequel.cariIsi("select permintaan_detail_permintaan_lab.stts_bayar from permintaan_detail_permintaan_lab where permintaan_detail_permintaan_lab.noorder='"+noorder+"' and permintaan_detail_permintaan_lab.kd_jenis_prw='"+tbPemeriksaan.getValueAt(i,15).toString()+"' and permintaan_detail_permintaan_lab.id_template='"+tbPemeriksaan.getValueAt(i,6).toString()+"'").equals("Belum")){
+                                        if(Sequel.cariIsi("select permintaan_detail_permintaan_lab.stts_bayar from permintaan_detail_permintaan_lab where permintaan_detail_permintaan_lab.noorder='"+noorder+"' and permintaan_detail_permintaan_lab.kd_jenis_prw='"+tbPemeriksaan.getValueAt(i,16).toString()+"' and permintaan_detail_permintaan_lab.id_template='"+tbPemeriksaan.getValueAt(i,7).toString()+"'").equals("Belum")){
                                             ttlbhp=ttlbhp+Double.parseDouble(tbPemeriksaan.getValueAt(i,10).toString());
                                             ttljmdokter=ttljmdokter+Double.parseDouble(tbPemeriksaan.getValueAt(i,12).toString());
                                             ttljmpetugas=ttljmpetugas+Double.parseDouble(tbPemeriksaan.getValueAt(i,13).toString());

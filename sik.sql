@@ -7831,17 +7831,17 @@ CREATE TABLE `data_triase_igd` (
   `suhu` varchar(5) NOT NULL,
   `saturasi_o2` varchar(3) NOT NULL,
   `nyeri` varchar(5) NOT NULL,
-  `id_observation_cara_masuk` varchar(40) DEFAULT NULL,
-  `id_observation_alat_transportasi` varchar(40) DEFAULT NULL,
-  `id_observation_alasan_kedatangan` varchar(40) DEFAULT NULL,
-  `id_observation_macam_kasus` varchar(40) DEFAULT NULL,
-  `id_observation_tekanan_darah` varchar(40) DEFAULT NULL,
-  `id_observation_nadi` varchar(40) DEFAULT NULL,
-  `id_observation_pernapasan` varchar(40) DEFAULT NULL,
-  `id_observation_suhu` varchar(40) DEFAULT NULL,
-  `id_observation_saturasi_o2` varchar(40) DEFAULT NULL,
-  `id_observation_nyeri` varchar(40) DEFAULT NULL,
-  `id_composition` varchar(40) DEFAULT NULL,
+  `id_observation_cara_masuk` varchar(40) DEFAULT '',
+  `id_observation_alat_transportasi` varchar(40) DEFAULT '',
+  `id_observation_alasan_kedatangan` varchar(40) DEFAULT '',
+  `id_observation_macam_kasus` varchar(40) DEFAULT '',
+  `id_observation_tekanan_darah` varchar(40) DEFAULT '',
+  `id_observation_nadi` varchar(40) DEFAULT '',
+  `id_observation_pernapasan` varchar(40) DEFAULT '',
+  `id_observation_suhu` varchar(40) DEFAULT '',
+  `id_observation_saturasi_o2` varchar(40) DEFAULT '',
+  `id_observation_nyeri` varchar(40) DEFAULT '',
+  `id_composition` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`),
   KEY `kode_kasus` (`kode_kasus`),
   CONSTRAINT `data_triase_igd_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -7869,7 +7869,7 @@ DROP TABLE IF EXISTS `data_triase_igddetail_skala1`;
 CREATE TABLE `data_triase_igddetail_skala1` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_skala1` varchar(3) NOT NULL,
-  `id_observation_skala1` varchar(40) DEFAULT NULL,
+  `id_observation_skala1` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_skala1`),
   KEY `data_triase_igddetail_skala1_ibfk_1` (`kode_skala1`),
   CONSTRAINT `data_triase_igddetail_skala1_ibfk_1` FOREIGN KEY (`kode_skala1`) REFERENCES `master_triase_skala1` (`kode_skala1`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -7897,7 +7897,7 @@ DROP TABLE IF EXISTS `data_triase_igddetail_skala2`;
 CREATE TABLE `data_triase_igddetail_skala2` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_skala2` varchar(3) NOT NULL,
-  `id_observation_skala2` varchar(40) DEFAULT NULL,
+  `id_observation_skala2` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_skala2`),
   KEY `kode_skala2` (`kode_skala2`),
   CONSTRAINT `data_triase_igddetail_skala2_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `data_triase_igd` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -7924,7 +7924,7 @@ DROP TABLE IF EXISTS `data_triase_igddetail_skala3`;
 CREATE TABLE `data_triase_igddetail_skala3` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_skala3` varchar(3) NOT NULL,
-  `id_observation_skala3` varchar(40) DEFAULT NULL,
+  `id_observation_skala3` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_skala3`),
   KEY `kode_skala3` (`kode_skala3`),
   CONSTRAINT `data_triase_igddetail_skala3_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `data_triase_igd` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -7952,7 +7952,7 @@ DROP TABLE IF EXISTS `data_triase_igddetail_skala4`;
 CREATE TABLE `data_triase_igddetail_skala4` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_skala4` varchar(3) NOT NULL,
-  `id_observation_skala4` varchar(40) DEFAULT NULL,
+  `id_observation_skala4` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_skala4`),
   KEY `kode_skala4` (`kode_skala4`),
   CONSTRAINT `data_triase_igddetail_skala4_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `data_triase_igd` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -7979,7 +7979,7 @@ DROP TABLE IF EXISTS `data_triase_igddetail_skala5`;
 CREATE TABLE `data_triase_igddetail_skala5` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_skala5` varchar(3) NOT NULL,
-  `id_observation_skala5` varchar(40) DEFAULT NULL,
+  `id_observation_skala5` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_skala5`),
   KEY `kode_skala5` (`kode_skala5`),
   CONSTRAINT `data_triase_igddetail_skala5_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `data_triase_igd` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -8011,10 +8011,10 @@ CREATE TABLE `data_triase_igdprimer` (
   `plan` enum('Ruang Resusitasi','Ruang Kritis') NOT NULL,
   `tanggaltriase` datetime NOT NULL,
   `nik` varchar(20) NOT NULL,
-  `id_observation_keluhan_utama` varchar(40) DEFAULT NULL,
-  `id_observation_kebutuhan_khusus` varchar(40) DEFAULT NULL,
-  `id_observation_catatan` varchar(40) DEFAULT NULL,
-  `id_careplan_keputusan` varchar(40) DEFAULT NULL,
+  `id_observation_keluhan_utama` varchar(40) DEFAULT '',
+  `id_observation_kebutuhan_khusus` varchar(40) DEFAULT '',
+  `id_observation_catatan` varchar(40) DEFAULT '',
+  `id_careplan_keputusan` varchar(40) DEFAULT '',
   `id_observation_skala` varchar(40) NOT NULL,
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nik`),
@@ -8047,9 +8047,9 @@ CREATE TABLE `data_triase_igdsekunder` (
   `plan` enum('Zona Kuning','Zona Hijau') NOT NULL,
   `tanggaltriase` datetime NOT NULL,
   `nik` varchar(20) NOT NULL,
-  `id_clinicalimpression_anamnesa` varchar(40) DEFAULT NULL,
-  `id_observation_catatan` varchar(40) DEFAULT NULL,
-  `id_careplan_keputusan` varchar(40) DEFAULT NULL,
+  `id_clinicalimpression_anamnesa` varchar(40) DEFAULT '',
+  `id_observation_catatan` varchar(40) DEFAULT '',
+  `id_careplan_keputusan` varchar(40) DEFAULT '',
   `id_observation_skala` varchar(40) NOT NULL,
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nik`),
@@ -23256,6 +23256,7 @@ CREATE TABLE `penilaian_awal_fungsi_kognitif_moca_ina` (
 
 LOCK TABLES `penilaian_awal_fungsi_kognitif_moca_ina` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_fungsi_kognitif_moca_ina` DISABLE KEYS */;
+INSERT INTO `penilaian_awal_fungsi_kognitif_moca_ina` VALUES ('2026/04/07/000001','2026-12-24 17:55:54','12/09/1988/001','D0000004','','Kanan','1','2','Tidak','Tidak','Tidak','3','4	','5','Fase Pemulihan','Tidak','Tidak','Tidak','Tidak','Tidak','6','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','7','Compos Mentis','8','Kurang','Kurang','Afasia Ekspresif','9','10','Dapat Dilakukan Lengkap','11',5,'12',0,'13',0,'14',3,'15',1,'16',0,'17',0,'18',9,0,9,26,'19','Di Bawah Cut-off','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak','Tidak Tampak','20','21	','22\n	','Skrining Tidak Menunjukkan Penurunan Bermakna','Tidak','Tidak','Tidak','Tidak','Tidak','23','24	','25','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','');
 /*!40000 ALTER TABLE `penilaian_awal_fungsi_kognitif_moca_ina` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -23534,7 +23535,7 @@ DROP TABLE IF EXISTS `penilaian_awal_keperawatan_igd_masalah`;
 CREATE TABLE `penilaian_awal_keperawatan_igd_masalah` (
   `no_rawat` varchar(17) NOT NULL,
   `kode_masalah` varchar(3) NOT NULL,
-  `id_condition_masalah` varchar(40) DEFAULT NULL,
+  `id_condition_masalah` varchar(40) DEFAULT '',
   PRIMARY KEY (`no_rawat`,`kode_masalah`),
   KEY `kode_masalah` (`kode_masalah`) USING BTREE,
   CONSTRAINT `penilaian_awal_keperawatan_igd_masalah_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_igd` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -23563,12 +23564,10 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_anak` (
   `tanggal` datetime NOT NULL,
   `nip` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
-  `kd_kamar` varchar(15) NOT NULL,
   `cara_masuk` enum('IGD','IRJ','Rujukan','Lainnya') NOT NULL,
   `keterangan_cara_masuk` varchar(50) NOT NULL,
-  `informasi` enum('Pasien','Orang Tua','Keluarga Lain') NOT NULL,
-  `hubungan_informan` varchar(30) NOT NULL,
-  `nama_informan` varchar(50) NOT NULL,
+  `informasi` enum('Autoanamnesis','Alloanamnesis') NOT NULL,
+  `ket_informasi` varchar(30) NOT NULL,
   `diagnosis_medis` varchar(150) NOT NULL,
   `kondisi_tiba` enum('Jalan','Digendong','Kursi Roda','Tempat Tidur/Brankar','Lainnya') NOT NULL,
   `keterangan_kondisi_tiba` varchar(50) NOT NULL,
@@ -23839,11 +23838,9 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_anak` (
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   KEY `kd_dokter` (`kd_dokter`),
-  KEY `kd_kamar` (`kd_kamar`),
   CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_4` FOREIGN KEY (`kd_kamar`) REFERENCES `kamar` (`kd_kamar`) ON UPDATE CASCADE
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_anak_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -23922,12 +23919,10 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa` (
   `tanggal` datetime NOT NULL,
   `nip` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
-  `kd_kamar` varchar(15) NOT NULL,
   `cara_masuk` enum('IGD','IRJ','Lainnya') NOT NULL,
   `keterangan_cara_masuk` varchar(50) NOT NULL,
-  `informasi` enum('Pasien','Lainnya') NOT NULL,
-  `hubungan_informan` varchar(30) NOT NULL,
-  `nama_informan` varchar(50) NOT NULL,
+  `informasi` enum('Autoanamnesis','Alloanamnesis') NOT NULL,
+  `ket_informasi` varchar(30) NOT NULL,
   `diagnosis_medis` varchar(150) NOT NULL,
   `kondisi_tiba` enum('Jalan','Dipapah','Kursi Roda','Tempat Tidur','Lainnya') NOT NULL,
   `keterangan_kondisi_tiba` varchar(50) NOT NULL,
@@ -24115,26 +24110,6 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa` (
   `morse_skala6` enum('Sadar Akan Kemampuan Diri Sendiri','Sering Lupa Akan Keterbatasan Yang Dimiliki') NOT NULL,
   `morse_nilai6` tinyint(4) NOT NULL,
   `morse_total` tinyint(4) NOT NULL,
-  `mst_skala1` enum('Tidak','Tidak Yakin (Baju Lebih Longgar)','Ya, 1-5 Kg','Ya, 6-10 Kg','Ya, 11-15 Kg','Ya, > 15 Kg','Ya, Tidak Tahu Berapa Kg') NOT NULL,
-  `mst_nilai1` tinyint(4) NOT NULL,
-  `mst_skala2` enum('Tidak','Ya') NOT NULL,
-  `mst_nilai2` tinyint(4) NOT NULL,
-  `mst_total` tinyint(4) NOT NULL,
-  `diagnosis_khusus_gizi` enum('Tidak','Ya') NOT NULL,
-  `keterangan_diagnosis_khusus_gizi` varchar(100) NOT NULL,
-  `mna_skala1` enum('Penurunan Asupan Yang Besar','Penurunan Asupan Sedang','Tidak Ada Penurunan Asupan') NOT NULL,
-  `mna_nilai1` tinyint(4) NOT NULL,
-  `mna_skala2` enum('Penurunan BB > 3 Kg','Tidak Diketahui','Penurunan BB 1-3 Kg','Tidak Ada Penurunan BB') NOT NULL,
-  `mna_nilai2` tinyint(4) NOT NULL,
-  `mna_skala3` enum('Tidak Dapat Turun Dari Tempat Tidur/Kursi Roda','Dapat Turun, Tidak Dapat Berjalan Jauh','Dapat Berjalan Jauh') NOT NULL,
-  `mna_nilai3` tinyint(4) NOT NULL,
-  `mna_skala4` enum('Ya','Tidak') NOT NULL,
-  `mna_nilai4` tinyint(4) NOT NULL,
-  `mna_skala5` enum('Demensia Berat','Demensia Ringan','Tidak Ada Gangguan') NOT NULL,
-  `mna_nilai5` tinyint(4) NOT NULL,
-  `mna_skala6` enum('IMT < 19','IMT 19 - < 21','IMT 21 - < 23','IMT >= 23','Lingkar Betis < 31 Cm','Lingkar Betis >= 31 Cm') NOT NULL,
-  `mna_nilai6` tinyint(4) NOT NULL,
-  `mna_total` tinyint(4) NOT NULL,
   `diberitahukan_ke_gizi` enum('Tidak','Ya') NOT NULL,
   `jam_diberitahukan_ke_gizi` varchar(5) NOT NULL,
   `dibaca_ahli_gizi` enum('Tidak','Ya') NOT NULL,
@@ -24214,11 +24189,9 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa` (
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   KEY `kd_dokter` (`kd_dokter`),
-  KEY `kd_kamar` (`kd_kamar`),
   CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_4` FOREIGN KEY (`kd_kamar`) REFERENCES `kamar` (`kd_kamar`) ON UPDATE CASCADE
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -24256,6 +24229,74 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa_masalah` (
 LOCK TABLES `penilaian_awal_keperawatan_intensif_dewasa_masalah` WRITE;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_masalah` DISABLE KEYS */;
 /*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_masalah` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_dewasa_mna`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_dewasa_mna`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa_mna` (
+  `no_rawat` varchar(17) NOT NULL,
+  `mna_skala1` enum('Penurunan Asupan Yang Besar','Penurunan Asupan Sedang','Tidak Ada Penurunan Asupan') NOT NULL,
+  `mna_nilai1` tinyint(4) NOT NULL,
+  `mna_skala2` enum('Penurunan BB > 3 Kg','Tidak Diketahui','Penurunan BB 1-3 Kg','Tidak Ada Penurunan BB') NOT NULL,
+  `mna_nilai2` tinyint(4) NOT NULL,
+  `mna_skala3` enum('Tidak Dapat Turun Dari Tempat Tidur/Kursi Roda','Dapat Turun, Tidak Dapat Berjalan Jauh','Dapat Berjalan Jauh') NOT NULL,
+  `mna_nilai3` tinyint(4) NOT NULL,
+  `mna_skala4` enum('Ya','Tidak') NOT NULL,
+  `mna_nilai4` tinyint(4) NOT NULL,
+  `mna_skala5` enum('Demensia Berat','Demensia Ringan','Tidak Ada Gangguan') NOT NULL,
+  `mna_nilai5` tinyint(4) NOT NULL,
+  `mna_skala6` enum('IMT < 19','IMT 19 - < 21','IMT 21 - < 23','IMT >= 23','Lingkar Betis < 31 Cm','Lingkar Betis >= 31 Cm') NOT NULL,
+  `mna_nilai6` tinyint(4) NOT NULL,
+  `mna_total` tinyint(4) NOT NULL,
+  `diagnosis_khusus_gizi` enum('Tidak','Ya') NOT NULL,
+  `keterangan_diagnosis_khusus_gizi` varchar(100) NOT NULL,
+  PRIMARY KEY (`no_rawat`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_mna_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_dewasa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_dewasa_mna`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_dewasa_mna` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_mna` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_mna` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `penilaian_awal_keperawatan_intensif_dewasa_mst`
+--
+
+DROP TABLE IF EXISTS `penilaian_awal_keperawatan_intensif_dewasa_mst`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `penilaian_awal_keperawatan_intensif_dewasa_mst` (
+  `no_rawat` varchar(17) NOT NULL,
+  `mst_skala1` enum('Tidak','Tidak Yakin (Baju Lebih Longgar)','Ya, 1-5 Kg','Ya, 6-10 Kg','Ya, 11-15 Kg','Ya, > 15 Kg','Ya, Tidak Tahu Berapa Kg') NOT NULL,
+  `mst_nilai1` tinyint(4) NOT NULL,
+  `mst_skala2` enum('Tidak','Ya') NOT NULL,
+  `mst_nilai2` tinyint(4) NOT NULL,
+  `mst_total` tinyint(4) NOT NULL,
+  `diagnosis_khusus_gizi` enum('Tidak','Ya') NOT NULL,
+  `keterangan_diagnosis_khusus_gizi` varchar(100) NOT NULL,
+  PRIMARY KEY (`no_rawat`),
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_dewasa_mst_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `penilaian_awal_keperawatan_intensif_dewasa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `penilaian_awal_keperawatan_intensif_dewasa_mst`
+--
+
+LOCK TABLES `penilaian_awal_keperawatan_intensif_dewasa_mst` WRITE;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_mst` DISABLE KEYS */;
+/*!40000 ALTER TABLE `penilaian_awal_keperawatan_intensif_dewasa_mst` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -24297,13 +24338,11 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus` (
   `tanggal` datetime NOT NULL,
   `nip` varchar(20) NOT NULL,
   `kd_dokter` varchar(20) NOT NULL,
-  `kd_kamar` varchar(15) NOT NULL,
   `asal_pasien` enum('Kamar Bersalin','Kamar Operasi','IGD','Perinatologi','Rujukan Luar','Lainnya') NOT NULL,
   `keterangan_asal_pasien` varchar(50) NOT NULL,
   `cara_masuk` enum('Inkubator Transport','Baby Box','Digendong','Lainnya') NOT NULL,
   `informasi` enum('Ibu','Ayah','Keluarga Lain','Petugas/Rekam Medis Rujukan') NOT NULL,
-  `hubungan_informan` varchar(30) NOT NULL,
-  `nama_informan` varchar(50) NOT NULL,
+  `ket_informasi` varchar(30) NOT NULL,
   `diagnosis_medis` varchar(150) NOT NULL,
   `alasan_masuk` varchar(150) NOT NULL,
   `alergi` varchar(80) NOT NULL,
@@ -24558,11 +24597,9 @@ CREATE TABLE `penilaian_awal_keperawatan_intensif_neonatus` (
   PRIMARY KEY (`no_rawat`),
   KEY `nip` (`nip`),
   KEY `kd_dokter` (`kd_dokter`),
-  KEY `kd_kamar` (`kd_kamar`),
   CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE,
-  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_4` FOREIGN KEY (`kd_kamar`) REFERENCES `kamar` (`kd_kamar`) ON UPDATE CASCADE
+  CONSTRAINT `penilaian_awal_keperawatan_intensif_neonatus_ibfk_3` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -42525,7 +42562,7 @@ CREATE TABLE `skrining_pneumonia_severity_index` (
   `nilai_hematokrit` tinyint(4) DEFAULT NULL,
   `total_skor` int(4) DEFAULT NULL,
   `kelas` enum('I','II','III','IV','V') DEFAULT NULL,
-  `skor_interpretasi` enum('Ditentukan Algoritma Awal','?70','71–90','91–130','>130') DEFAULT NULL,
+  `skor_interpretasi` enum('Ditentukan Algoritma Awal','<=70','71–90','91–130','>130') DEFAULT NULL,
   `mortalitas` enum('<0.4%','~0.6%','~2.8%','~8–9%','~27–30%') DEFAULT NULL,
   `rekomendasi` enum('Rawat Jalan','Observasi/Rawat Inap Singkat','Rawat Inap','Rawat Inap, Pertimbangkan ICU') DEFAULT NULL,
   `nip` varchar(20) NOT NULL,
@@ -51135,6 +51172,29 @@ INSERT INTO `zis_keterangan_kategori_phbs_penerima_dankes` VALUES ('001','Hijau'
 UNLOCK TABLES;
 
 --
+-- Table structure for table `zis_keterangan_kepemilikan_rumah_penerima_dankes`
+--
+
+DROP TABLE IF EXISTS `zis_keterangan_kepemilikan_rumah_penerima_dankes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `zis_keterangan_kepemilikan_rumah_penerima_dankes` (
+  `kode` char(3) NOT NULL,
+  `keterangan` varchar(40) DEFAULT NULL,
+  PRIMARY KEY (`kode`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `zis_keterangan_kepemilikan_rumah_penerima_dankes`
+--
+
+LOCK TABLES `zis_keterangan_kepemilikan_rumah_penerima_dankes` WRITE;
+/*!40000 ALTER TABLE `zis_keterangan_kepemilikan_rumah_penerima_dankes` DISABLE KEYS */;
+/*!40000 ALTER TABLE `zis_keterangan_kepemilikan_rumah_penerima_dankes` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `zis_keterangan_kursi_rumah_penerima_dankes`
 --
 
@@ -51310,4 +51370,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-24  0:09:51
+-- Dump completed on 2026-12-25 23:09:27

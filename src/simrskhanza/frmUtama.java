@@ -525,6 +525,7 @@ import bridging.SmartKlaimBPJSMappingPenyakit;
 import bridging.SmartKlaimBPJSMappingProsedur;
 import dapur.DapurSuplier;
 import grafikanalisa.GrafikHemodialisaPerBulan;
+import grafikanalisa.GrafikHemodialisaPerTahun;
 import grafikanalisa.GrafikHemodialisaPerTanggal;
 import grafikanalisa.GrafikInventarisPerJenis;
 import grafikanalisa.GrafikInventarisPerKategori;
@@ -1260,6 +1261,7 @@ import ziscsr.ZISJenisSimpananPenerimaDankes;
 import ziscsr.ZISKamarMandiPenerimaDankes;
 import ziscsr.ZISKategoriAsnafPenerimaDankes;
 import ziscsr.ZISKategoriPHBSPenerimaDankes;
+import ziscsr.ZISKepemilikanRumahPenerimaDankes;
 import ziscsr.ZISKursiRumahPenerimaDankes;
 import ziscsr.ZISLantaiRumahPenerimaDankes;
 import ziscsr.ZISPatologisPenerimaDankes;
@@ -8406,7 +8408,6 @@ public class frmUtama extends javax.swing.JFrame {
                 btnToolIGD.setEnabled(false);
                 MnGantiPassword.setEnabled(false);
                 MnPengajuanCutiPegawai.setEnabled(false);        
-                akses.setpenjualan_obatfalse();
                 akses.setpenjualan_obatfalse();
                 akses.setutd_penyerahan_darahfalse();
                 akses.setresep_dokterfalse();
@@ -16859,7 +16860,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private void btnZISKepemilikanRumahPenerimaDankesActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        ZISAtapRumahPenerimaDankes form=new ZISAtapRumahPenerimaDankes(this,false);
+        ZISKepemilikanRumahPenerimaDankes form=new ZISKepemilikanRumahPenerimaDankes(this,false);
         form.isCek();
         form.emptTeks();
         form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
@@ -17146,7 +17147,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         isTutup();
         DlgHome.dispose();
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        GrafikHemodialisaPerBulan aplikasi=new GrafikHemodialisaPerBulan(this,true);
+        GrafikHemodialisaPerTahun aplikasi=new GrafikHemodialisaPerTahun(this,true);
         aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
         aplikasi.setLocationRelativeTo(PanelUtama);
         aplikasi.setVisible(true);

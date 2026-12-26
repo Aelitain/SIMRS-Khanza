@@ -1926,7 +1926,7 @@ public final class RMSkriningTOLAC extends javax.swing.JDialog {
     private void MnSkriningTOLACActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSkriningTOLACActionPerformed
         if(tbObat.getSelectedRow()>-1){
             Map<String, Object> param = new HashMap<>();
-            param.put("nm_dokterrs",akses.getnamars());
+            param.put("namars",akses.getnamars());
             param.put("alamatrs",akses.getalamatrs());
             param.put("kotars",akses.getkabupatenrs());
             param.put("propinsirs",akses.getpropinsirs());
@@ -1963,6 +1963,7 @@ public final class RMSkriningTOLAC extends javax.swing.JDialog {
         if(tbObat.getSelectedRow()>-1){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString())){
                 Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
@@ -2077,6 +2078,7 @@ public final class RMSkriningTOLAC extends javax.swing.JDialog {
         }else{
             if(tbObat.getSelectedRow()>-1){
                 Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
@@ -2545,7 +2547,7 @@ public final class RMSkriningTOLAC extends javax.swing.JDialog {
             Edukasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),24).toString());
             Keterangan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(17,19));
             Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
         }

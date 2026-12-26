@@ -601,14 +601,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                 append("<td valign='top'>").append(tbPembayaran.getValueAt(i,5).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbPembayaran.getValueAt(i,6).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbPembayaran.getValueAt(i,7).toString()).append("</td>").
-                                                append("<td valign='top' align='right'>").append(tbPembayaran.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tbPembayaran.getValueAt(i,8).toString()))).append("</td>").
                                             append("</tr>");
                             }
                             htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
-                            append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
+                                        append("</tr>");
                             LoadHTML.setText(
                                 "<html>"+
                                   "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
@@ -660,14 +660,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                 append("<td valign='top'>").append(tbPembayaran.getValueAt(i,5).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbPembayaran.getValueAt(i,6).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbPembayaran.getValueAt(i,7).toString()).append("</td>").
-                                                append("<td valign='top' align='right'>").append(tbPembayaran.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tbPembayaran.getValueAt(i,8).toString()))).append("</td>").
                                             append("</tr>");
                             }
                             htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
-                            append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
+                                        append("</tr>");
                             LoadHTML.setText(
                                 "<html>"+
                                   "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
@@ -719,14 +719,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                                 append("<td valign='top'>").append(tbPembayaran.getValueAt(i,5).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbPembayaran.getValueAt(i,6).toString()).append("</td>").
                                                 append("<td valign='top'>").append(tbPembayaran.getValueAt(i,7).toString()).append("</td>").
-                                                append("<td valign='top' align='right'>").append(tbPembayaran.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tbPembayaran.getValueAt(i,8).toString()))).append("</td>").
                                             append("</tr>");
                             }
                             htmlContent.append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
-                            append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='left' colspan='3'>Record : ").append(LTotal.getText()).append("</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right' colspan='5'>Total Pembayaran :</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='right'>").append(LTotalBayar.getText()).append("</td>").
+                                        append("</tr>");
                             LoadHTML.setText(
                                 "<html>"+
                                   "<table width='100%' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
@@ -759,7 +759,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             htmlContent = new StringBuilder();
                             htmlContent.append("\"Tanggal Bayar\";\"No.Bayar/Nota\";\"Dibayar Oleh\";\"No.Permintaan\";\"No.Pelanggan\";\"Nama Pelanggan\";\"Kode Sampel\";\"Nama Sampel\";\"Pembayaran\"\n"); 
                             for (int i = 0; i < tabModePembayaran.getRowCount(); i++) {
-                                htmlContent.append("\"").append(tbPembayaran.getValueAt(i,0).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,1).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,2).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,3).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,4).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,5).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,6).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,7).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,8).toString()).append("\"\n");
+                                htmlContent.append("\"").append(tbPembayaran.getValueAt(i,0).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,1).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,2).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,3).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,4).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,5).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,6).toString()).append("\";\"").append(tbPembayaran.getValueAt(i,7).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPembayaran.getValueAt(i,8).toString()))).append("\"\n");
                             }
                             htmlContent.append("\"\";\"\";\"Record :\";\"").append(LTotal.getText()).append("\";\"\";\"\";\"\";\"Total Pembayaran : \";\"").append(total).append("").append("\"\n"); 
                             f = new File("DataRekapPembayaranPengujianSampel.csv");            

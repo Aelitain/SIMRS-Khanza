@@ -304,7 +304,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         TCariMB.setDocument(new batasInput((byte)100).getKata(TCariMB));        
         TNoPermintaanPK.setDocument(new batasInput((byte)15).getKata(TNoPermintaanPK));
         TNoPermintaanPA.setDocument(new batasInput((int)15).getKata(TNoPermintaanPA));
-        TNoPermintaanMB.setDocument(new batasInput((int)15).getKata(TNoPermintaanPA));  
+        TNoPermintaanMB.setDocument(new batasInput((int)15).getKata(TNoPermintaanMB));
         InformasiTambahan.setDocument(new batasInput((int)60).getKata(InformasiTambahan));
         DiagnosisKlinis.setDocument(new batasInput((int)80).getKata(DiagnosisKlinis));
         DiperolehDengan.setDocument(new batasInput((int)40).getKata(DiperolehDengan));
@@ -2458,7 +2458,7 @@ private void PemeriksaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:eve
 
 private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
    try{
-       for(i=0;i<tbDetailPK.getRowCount();i++){ 
+       for(i=tbDetailPK.getRowCount()-1;i>=0;i--){
           if(tbDetailPK.getValueAt(i,0).toString().equals("true")){
               tabMode.removeRow(i);
           }
@@ -2466,7 +2466,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
    }catch(Exception ex){
    }
    try{
-       for(i=0;i<tbDetailMB.getRowCount();i++){ 
+       for(i=tbDetailMB.getRowCount()-1;i>=0;i--){
           if(tbDetailMB.getValueAt(i,0).toString().equals("true")){
               tabModeDetailMB.removeRow(i);
           }
@@ -2648,7 +2648,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             autoNomor();
         }else if(TabRawat.getSelectedIndex()==1){
             autoNomor2();
-        }else if(TabRawat.getSelectedIndex()==1){
+        }else if(TabRawat.getSelectedIndex()==2){
             autoNomor3();
         }
     }//GEN-LAST:event_TabRawatMouseClicked
