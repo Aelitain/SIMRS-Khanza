@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <!DOCTYPE html>
 <html>
 
@@ -16,7 +21,6 @@
     <link href="plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
     <link href="css/style2.css" rel="stylesheet">
     <link href="css/themes/all-themes.css" rel="stylesheet" />
-    <link rel="stylesheet" type="text/css" href="capca.css">
     <link href="css/login.css" rel="stylesheet" type="text/css" />
     <script>
         function PopupCenter(pageURL, title,w,h) {
@@ -88,11 +92,13 @@
                     <?php 
                         $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                         if (isset($BtnLogin)) {
-                            if(@$_SESSION["Capcay"]==getOne2("select aes_encrypt(".validTeks4($_POST["inputcaptcha"],10).",'windi')")){
-                                unset($_SESSION['Capcay']);
-                                $username  = validTeks4($_POST['username'],20);
-                                $password  = validTeks4($_POST['password'],40);
+                            $capcay = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
+                            unset($_SESSION["Capcay"]);
+                            if((!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
+                                $username  = validTeks4((isset($_POST['username'])?$_POST['username']:""),20);
+                                $password  = validTeks4((isset($_POST['password'])?$_POST['password']:""),40);
                                 if(getOne2("select count(*) from password_perusahaan_pasien where password_perusahaan_pasien.kode_perusahaan='$username' and password_perusahaan_pasien.password=AES_ENCRYPT('$password','windi')")>0){
+                                    session_regenerate_id(true);
                                     $_SESSION["ses_emcu"]= encrypt_decrypt($username,"e");
                                     exit(header("Location:index.php")); 
                                 }else{

@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"cari.php")){
+        exit(header("Location:index.php"));
+    }
+?>
 <div class="t">
 <div class="b">
 <div class="l">
@@ -15,7 +20,7 @@
         <?php
                 antisqlinjection("?page=ListPesan");
                 echo "";                
-                $action       = isset($_GET['action'])?$_GET['action']:NULL;
+                $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $keyword      = validTeks(isset($_GET['keyword'])?$_GET['keyword']:NULL);
                 $Thnawal      = validTeks(isset($_GET['Thnawal'])?$_GET['Thnawal']:NULL);                
                 if($Thnawal==""){
@@ -100,9 +105,9 @@
         
         $BtnCari=isset($_POST['BtnCari'])?$_POST['BtnCari']:NULL;
         if (isset($BtnCari)) {      
-              $keyword= validTeks(trim($_POST['keyword']));
-              $Thnawal= validTeks(trim($_POST['Thnawal']));
-              $Blnawal= validTeks(trim($_POST['Blnawal']));           
+              $keyword= validTeks(trim(isset($_POST['keyword'])?$_POST['keyword']:""));
+              $Thnawal= validTeks(trim(isset($_POST['Thnawal'])?$_POST['Thnawal']:""));
+              $Blnawal= validTeks(trim(isset($_POST['Blnawal'])?$_POST['Blnawal']:""));           
               
               echo "<meta http-equiv='refresh' content='1;URL=?page=Cari&Thnawal=$Thnawal&Blnawal=$Blnawal&keyword=$keyword'>";
         }

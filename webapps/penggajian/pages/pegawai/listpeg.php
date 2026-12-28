@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/pegawai/photo/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/pegawai/photo/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -17,7 +17,7 @@
    }else{
 	$bulan=$baris[1];
    }
-   $action      =$_GET['action'];
+   $action      =validTeks(isset($_GET['action'])?$_GET['action']:"");
 
     $_sqllibur = "select `tanggal`, `ktg`
                         from set_hari_libur
@@ -33,8 +33,7 @@
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $action      =$_GET['action'];
-                $keyword     =validTeks($_GET['keyword']);
+                $keyword     =validTeks(isset($_GET['keyword'])?$_GET['keyword']:"");
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
         ?>
             <table width="100%" align="center">
@@ -48,7 +47,7 @@
             <div align="center"><input name=BtnCari type=submit class="button" value="&nbsp;&nbsp;Cari&nbsp;&nbsp;"></div><br>
         <div style="width: 598px; height: 400px; overflow: auto;">
     <?php
-        $keyword=trim($_POST['keyword']);
+        $keyword=trim(isset($_POST['keyword'])?$_POST['keyword']:"");
         $keyword= validTeks($keyword);
         if (empty($awal)) $awal=0;
         $_sql = "select id,nik,nama,jk,jbtn,jnj_jabatan,departemen,bidang,stts_wp,stts_kerja,
@@ -109,10 +108,10 @@
                          <td width='100px'><div align='center'><font size='2' face='Tahoma'><strong>Mulai Kontrak</strong></font></div></td>
                          <td width='100px'><div align='center'><font size='2' face='Tahoma'><strong>Photo</strong></font></div></td>
                     </tr>";
+                    $_sql2         = "SELECT normal-$jumlahlibur,jmlhr FROM set_tahun";
+                    $hasil2        = bukaquery($_sql2);
+                    $baris2        = mysqli_fetch_row($hasil2);
                     while($baris = mysqli_fetch_array($hasil)) {
-                         $_sql2         = "SELECT normal-$jumlahlibur,jmlhr FROM set_tahun";
-			 $hasil2        = bukaquery($_sql2);
-			 $baris2        = mysqli_fetch_row($hasil2);
 			 $jmlmsk         = $baris2[0];
 			 if($baris["wajibmasuk"]==-1){
 			     $jmlmsk=0;

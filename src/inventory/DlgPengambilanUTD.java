@@ -109,6 +109,7 @@ public class DlgPengambilanUTD extends javax.swing.JDialog {
         tbDokter.setDefaultRenderer(Object.class,warna);
 
         kddari.setDocument(new batasInput((byte)10).getKata(kddari));
+        Keterangan.setDocument(new batasInput((byte)60).getKata(Keterangan));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
         try {
@@ -586,8 +587,10 @@ private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCa
 }//GEN-LAST:event_TCariKeyPressed
 
 private void BtnCari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari1ActionPerformed
-        runBackground(() ->tampil());
-        isTotal();
+        runBackground(() ->{
+            tampil();
+            isTotal();
+        });
 }//GEN-LAST:event_BtnCari1ActionPerformed
 
 private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCari1KeyPressed

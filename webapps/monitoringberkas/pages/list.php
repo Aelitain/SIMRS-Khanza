@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -27,16 +27,16 @@
             <?php        
                 $BtnCari  =isset($_POST['BtnCari'])?$_POST['BtnCari']:NULL;
                 if (isset($BtnCari)) {      
-                    $tahunawal      = validTeks4(trim($_POST['tahunawal']),4);
-                    $bulanawal      = validTeks4(trim($_POST['bulanawal']),2);
-                    $tanggalawal    = validTeks4(trim($_POST['tanggalawal']),2);
-                    $tahunakhir     = validTeks4(trim($_POST['tahunakhir']),4);
-                    $bulanakhir     = validTeks4(trim($_POST['bulanakhir']),2);
-                    $tanggalakhir   = validTeks4(trim($_POST['tanggalakhir']),2);    
-                    $dokter         = validTeks(trim($_POST['dokter']));  
-                    $statusdata     = validTeks(trim($_POST['statusdata']));
-                    $keyword        = validTeks4(trim($_POST['keyword']),25);
-                    $poli           = validTeks(trim($_POST['poli']));
+                    $tahunawal      = validTeks4(trim(isset($_POST['tahunawal'])?$_POST['tahunawal']:""),4);
+                    $bulanawal      = validTeks4(trim(isset($_POST['bulanawal'])?$_POST['bulanawal']:""),2);
+                    $tanggalawal    = validTeks4(trim(isset($_POST['tanggalawal'])?$_POST['tanggalawal']:""),2);
+                    $tahunakhir     = validTeks4(trim(isset($_POST['tahunakhir'])?$_POST['tahunakhir']:""),4);
+                    $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
+                    $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);    
+                    $dokter         = validTeks(trim(isset($_POST['dokter'])?$_POST['dokter']:""));  
+                    $statusdata     = validTeks(trim(isset($_POST['statusdata'])?$_POST['statusdata']:""));
+                    $keyword        = validTeks4(trim(isset($_POST['keyword'])?$_POST['keyword']:""),25);
+                    $poli           = validTeks(trim(isset($_POST['poli'])?$_POST['poli']:""));
                     $action         = "no";
                 }
                 if(empty($tahunawal)){
@@ -60,10 +60,11 @@
 
                 $_sql = "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,
                         reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.umur,poliklinik.nm_poli,
-                        reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.stts_daftar,penjab.png_jawab 
+                        reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.stts_daftar,penjab.png_jawab,
+                        mutasi_berkas.no_rawat as mutasi_no_rawat,mutasi_berkas.status as mutasi_status,mutasi_berkas.dikirim,mutasi_berkas.diterima,mutasi_berkas.kembali,mutasi_berkas.tidakada,mutasi_berkas.ranap 
                         from reg_periksa inner join dokter inner join pasien inner join poliklinik inner join penjab 
                         on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
-                        and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli  where  
+                        and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli left join mutasi_berkas on mutasi_berkas.no_rawat=reg_periksa.no_rawat where  
                         poliklinik.nm_poli like '%".$poli."%' and  dokter.nm_dokter like '%".$dokter."%' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  reg_periksa.no_reg like '%".$keyword."%' or 
                         poliklinik.nm_poli like '%".$poli."%' and  dokter.nm_dokter like '%".$dokter."%' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  reg_periksa.no_rawat like '%".$keyword."%' or 
                         poliklinik.nm_poli like '%".$poli."%' and  dokter.nm_dokter like '%".$dokter."%' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  reg_periksa.tgl_registrasi like '%".$keyword."%' or
@@ -73,7 +74,7 @@
                         poliklinik.nm_poli like '%".$poli."%' and  dokter.nm_dokter like '%".$dokter."%' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  reg_periksa.stts_daftar like '%".$keyword."%' or 
                         poliklinik.nm_poli like '%".$poli."%' and  dokter.nm_dokter like '%".$dokter."%' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  pasien.nm_pasien like '%".$keyword."%' or 
                         poliklinik.nm_poli like '%".$poli."%' and  dokter.nm_dokter like '%".$dokter."%' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  poliklinik.nm_poli like '%".$keyword."%' or 
-                        poliklinik.nm_poli like '%".$poli."%' and  dokter.nm_dokter like '%".$dokter."%' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  penjab.png_jawab like '%".$keyword."%' order by reg_periksa.tgl_registrasi,reg_periksa.jam_reg desc ";
+                        poliklinik.nm_poli like '%".$poli."%' and  dokter.nm_dokter like '%".$dokter."%' and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' and  penjab.png_jawab like '%".$keyword."%' order by reg_periksa.tgl_registrasi,reg_periksa.jam_reg desc,reg_periksa.no_rawat desc ";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
                 $i=0;
@@ -88,7 +89,8 @@
                             </tr>";
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $status="";
-                                if(getOne("select count(no_rawat) from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'")==0){
+                                $baris2=($baris["mutasi_no_rawat"]===null)?null:array("status"=>$baris["mutasi_status"],"dikirim"=>$baris["dikirim"],"diterima"=>$baris["diterima"],"kembali"=>$baris["kembali"],"tidakada"=>$baris["tidakada"],"ranap"=>$baris["ranap"]);
+                                if(empty($baris2)){
                                     if(($statusdata=="Permintaan")||($statusdata=="Semua")){
                                         if($baris["stts_daftar"]=="Lama"){
                                             echo "<tr class='isi7'>
@@ -103,35 +105,19 @@
                                                         <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>                                                
                                                     </td>                                
                                                  </tr>";
-                                            if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                echo "<tr class='isi8'>
-                                                        <td colspan='3'>
-                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                <tr>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                    </tr>";
-                                            }else{
-                                                echo "<tr class='isi8'>
-                                                        <td colspan='3'>
-                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                <tr>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                    </tr>";
-                                            }
+                                            echo "<tr class='isi8'>
+                                                    <td colspan='3'>
+                                                        <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                            <tr>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>";
                                         }else if($baris["stts_daftar"]=="Baru"){
                                             echo "<tr class='isi7'>
                                                     <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -145,35 +131,19 @@
                                                         <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                     </td>  
                                                 </tr>";
-                                            if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                echo "<tr class='isi8'>
-                                                        <td colspan='3'>
-                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                <tr>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                    </tr>";
-                                            }else{
-                                                echo "<tr class='isi8'>
-                                                        <td colspan='3'>
-                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                <tr>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                    </tr>";
-                                            }
+                                            echo "<tr class='isi8'>
+                                                    <td colspan='3'>
+                                                        <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                            <tr>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>";
                                         }else if($baris["stts_daftar"]=="-"){
                                             echo "<tr class='isi7'>
                                                     <td bgcolor='#FFFFA9' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -187,40 +157,24 @@
                                                         <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                     </td>                                
                                                  </tr>";
-                                            if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                echo "<tr class='isi8'>
-                                                        <td colspan='3'>
-                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                <tr>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                    </tr>";
-                                            }else{
-                                                echo "<tr class='isi8'>
-                                                        <td colspan='3'>
-                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                <tr>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                    <td bgcolor='#FFFFA9' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                    </tr>";
-                                            }
+                                            echo "<tr class='isi8'>
+                                                    <td colspan='3'>
+                                                        <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                            <tr>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
+                                                                <td bgcolor='#FFFFA9' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>";
                                         }
                                         $i++;
                                     }                                
                                 }else{
-                                    $status= getOne("select status from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'");
+                                    $status= $baris2["status"];
                                     if($status=="Sudah Dikirim"){
                                         if(($statusdata=="Sudah Dikirim")||($statusdata=="Semua")){
                                             if($baris["stts_daftar"]=="Lama"){
@@ -236,35 +190,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                         </td>  
                                                     </tr>";  
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#74DF00' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
                                                 echo "<tr class='isi7'>
                                                         <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -278,35 +216,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                         </td>  
                                                     </tr>";  
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#74DF00' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
                                                 echo "<tr class='isi7'>
                                                         <td bgcolor='#74DF00' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -320,35 +242,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                         </td>  
                                                     </tr>"; 
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#74DF00' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#74DF00' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#74DF00' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             }
                                             $i++;
                                         }                                 
@@ -367,35 +273,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#8888FF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -409,35 +299,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>   
                                                    </tr>"; 
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#8888FF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#8888FF' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -451,35 +325,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#8888FF' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#8888FF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#8888FF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             }
                                             $i++;
                                         }
@@ -499,35 +357,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -541,35 +383,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FFFFFF' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -583,35 +409,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>   
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FFFFFF' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#FFFFFF' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             }
                                             $i++;
                                         }
@@ -630,35 +440,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#FF0040' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -672,35 +466,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#FF0040' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FF0040' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -714,35 +492,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF0040' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#FF0040' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#FF0040' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } 
                                             $i++;
                                         }                                   
@@ -761,35 +523,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="Baru"){
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FACC2E' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -803,35 +549,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } else if($baris["stts_daftar"]=="-"){
                                                 echo "<tr class='isi7'>
                                                        <td bgcolor='#FF66DD' valign='center' rowspan='2'>".$baris["no_rkm_medis"]."</td>
@@ -845,35 +575,19 @@
                                                             <a href=?act=List&keyword=".str_replace(" ","_",$keyword)."&dokter=".str_replace(" ","_",$dokter)."&poli=".str_replace(" ","_",$poli)."&statusdata=".str_replace(" ","_",$statusdata)."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&action=TidakAda&no_rawat=".$baris["no_rawat"]."&no_rm=".$baris["no_rkm_medis"].">[Tidak Ada]</a>
                                                        </td>  
                                                    </tr>";
-                                                if($baris2 = mysqli_fetch_array(bukaquery("select * from mutasi_berkas where no_rawat='".$baris["no_rawat"]."'"))) {
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }else{
-                                                    echo "<tr class='isi8'>
-                                                            <td colspan='3'>
-                                                                <table border='0' width='100%' cellpadding='0' cellspacing='0'>
-                                                                    <tr>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Diterima Poli : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Kembali RM : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Tidak Ada : 0000-00-00 00:00:00</td>
-                                                                        <td bgcolor='#FF66DD' width='20%'>Ke Ranap : 0000-00-00 00:00:00</td>
-                                                                    </tr>
-                                                                </table>
-                                                            </td>
-                                                        </tr>";
-                                                }
+                                                echo "<tr class='isi8'>
+                                                        <td colspan='3'>
+                                                            <table border='0' width='100%' cellpadding='0' cellspacing='0'>
+                                                                <tr>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Ke Poli : ".$baris2["dikirim"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Diterima Poli : ".$baris2["diterima"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Kembali RM : ".$baris2["kembali"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Tidak Ada : ".$baris2["tidakada"]."</td>
+                                                                    <td bgcolor='#FF66DD' width='20%'>Ke Ranap : ".$baris2["ranap"]."</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>";
                                             } 
                                             $i++;
                                         }                                   
@@ -898,7 +612,7 @@
                     echo"<meta http-equiv='refresh' content='1;URL=?act=List&action=Keluar'>";
                 }
 
-                if($action!="no"){
+                if(in_array($action,array("Permintaan","Kirim","Kembali","TidakAda","MasukRanap","CetakBerkasRM"))){
                     if($action=="Permintaan") {
                         Hapus2("mutasi_berkas","no_rawat='$no_rawat'"); 
                     }else if($action=="Kirim") {
@@ -949,7 +663,7 @@
                         &nbsp;Periode : 
                         <select name="tanggalawal" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi3'));" id="TxtIsi3">
                              <?php
-                                if(!$tanggalawal==""){
+                                if($tanggalawal!=""){
                                     echo "<option id='TxtIsi3' value=$tanggalawal>$tanggalawal</option>";
                                 }                                    
                                 loadTglnow();
@@ -957,7 +671,7 @@
                         </select>                        
                         <select name="bulanawal" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi2'));" id="TxtIsi2">
                              <?php
-                                if(!$bulanawal==""){
+                                if($bulanawal!=""){
                                     echo "<option id='TxtIsi2' value=$bulanawal>$bulanawal</option>";
                                 }                                    
                                 loadBlnnow();
@@ -965,7 +679,7 @@
                         </select>                        
                         <select name="tahunawal" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                              <?php
-                                if(!$tahunawal==""){
+                                if($tahunawal!=""){
                                     echo "<option id='TxtIsi1' value=$tahunawal>$tahunawal</option>";
                                 }                                    
                                 loadThnnow();
@@ -974,7 +688,7 @@
                         &nbsp;s.d.&nbsp;
                         <select name="tanggalakhir" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi6'));" id="TxtIsi6">
                              <?php
-                                if(!$tanggalakhir==""){
+                                if($tanggalakhir!=""){
                                     echo "<option id='TxtIsi6' value=$tanggalakhir>$tanggalakhir</option>";
                                 }                                    
                                 loadTglnow();
@@ -982,7 +696,7 @@
                         </select>                        
                         <select name="bulanakhir" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi5'));" id="TxtIsi5">
                              <?php
-                                if(!$bulanakhir==""){
+                                if($bulanakhir!=""){
                                     echo "<option id='TxtIsi5' value=$bulanakhir>$bulanakhir</option>";
                                 }                                    
                                 loadBlnnow();
@@ -990,7 +704,7 @@
                         </select>
                         <select name="tahunakhir" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi4'));" id="TxtIsi4">
                              <?php
-                                if(!$tahunakhir==""){
+                                if($tahunakhir!=""){
                                     echo "<option id='TxtIsi4' value=$tahunakhir>$tahunakhir</option>";
                                 }                                    
                                 loadThnnow();

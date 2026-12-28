@@ -28,8 +28,8 @@
         $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
         $keyword = "";
         if (isset($cari["usere"])) {
-            if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
-                $keyword = validTeks($cari["keyword"]);
+            if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+                $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sqlthnini  = "SELECT DAY(LAST_DAY('$tahun-$bulan-01')) ";
                 $hasilthnini = bukaquery($_sqlthnini);
                 $datathnini  = mysqli_fetch_array($hasilthnini);        
@@ -61,6 +61,7 @@
                                  <td width='20%'><div align='center'>Departemen</div></td>
                                  <td width='20%'><div align='center'><font color='green'>THR</div></td>
                             </tr>";
+                    $ttlgapok=0;
                     while($data = mysqli_fetch_array($hasil6)) {   
                         $nik         = $data[0];
                         $nama        = $data[1];
@@ -72,7 +73,6 @@
 
                         $gapok=0;                        
                         $wajibmasuk=0;
-                        $ttlgapok=0;
                         if($departemen=="POM"){
                             $wajibmasuk=24; 
                         }elseif($departemen=="RNP"){
@@ -122,8 +122,7 @@
                         if(($status=="FT")||($status=="T")||($status=="CPT")||($status=="CK")||($status=="CT")){
                             $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                                         from pendidikan  where tingkat like '%".$pendidikan."%' order by gapok1 desc limit 1 ";
-                            $hasilgp   = bukaquery($_sqlgp);
-                            $barisgp   = mysqli_fetch_array($hasilgp);
+                            $barisgp = getBarisCache($_sqlgp);
                             $gapokgp    = 0;
                             @$gapok1    = $barisgp["gapok1"];
                             @$kenaikan  = $barisgp["kenaikan"];
@@ -141,8 +140,7 @@
                         }else if($status=="PT"){
                             $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                                         from pendidikan  where tingkat like '%".$pendidikan."%' order by gapok1 desc limit 1 ";
-                            $hasilgp   = bukaquery($_sqlgp);
-                            $barisgp   = mysqli_fetch_array($hasilgp);
+                            $barisgp = getBarisCache($_sqlgp);
                             $gapokgp    = 0;
                             @$gapok1    = $barisgp["gapok1"];
                             @$kenaikan  = $barisgp["kenaikan"];

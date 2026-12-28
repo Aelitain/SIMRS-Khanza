@@ -1,5 +1,7 @@
 <?php
  //fitur update kamar aplicare ini adalah penyempurnaan dari kontribusi Mas Tirta dari RSUK Ciracas Jakarta Timur
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
@@ -9,7 +11,6 @@
  header("Pragma: no-cache"); // HTTP/1.0
  date_default_timezone_set("Asia/Bangkok");
  $tanggal= mktime(date("m"),date("d"),date("Y"));
- $jam=date("H:i");
 ?>
 <!doctype html>
 <html lang="en">
@@ -186,7 +187,6 @@
   }
 </script>
 
-<script type="text/javascript" src="assets/js/jquery.js"></script> 
 <script type="text/javascript"> 
     var auto_refresh = setInterval( function() { 
         $('#data').load('data_operasi.php').fadeIn("slow"); }, 5000); 

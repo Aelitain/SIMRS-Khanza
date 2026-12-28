@@ -70,14 +70,14 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
         initComponents();
         
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","J.K.","Agama","Bahasa","Cacat Fisik","Tgl.Lahir","Tgl.Asuhan","Informasi","TD","Nadi","RR","Suhu",
-            "GCS","BB","TB","BMI","Keluhan Utama","Riwayat Penyakit Dahulu","Riwayat Penyakit Sekarang","Riwayat Penyakit Keluarga","Riwayat Pengobatan",
-            "Alergi","Alat Bantu","Ket. Alat Bantu","Prothesa","Ket. Prothesa","ADL","Stts Psikologi","Ket. Psikologi","Hubungan Keluarga","Tinggal Dengan",
-            "Ket. Tinggal","Ekonomi","Budaya","Ket. Budaya","Edukasi","Ket. Edukasi","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C",
-            "Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Ket. Lapor","Skrining Gizi 1","Nilai 1","Skrining Gizi 2","Nilai 2","Skrining Gizi 3","Nilai 3","Skrining Gizi 4","Nilai 4","Total Skor","Tingkat Nyeri","Provokes",
-            "Ket. Provokes","Kualitas","Ket. Kualitas","Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang","Ket. Hilang Nyeri","Lapor Ke Dokter",
-            "Jam Lapor","Visus Kanan","Visus Kiri","Refraksi Kanan","Refraksi Kiri","Tio Kanan","Tio Kiri","Palbera Kanan","Palbera Kiri","Konjungtiva Kanan","Konjungtiva Kiri","Sklera Kanan","Sklera Kiri",
-            "Kornea Kanan","Kornea Kiri","BMD Kanan","BMD Kiri","Iris Kanan","Iris Kiri","Pupil Kanan","Pupil Kiri","Lensa Kanan","Lensa Kiri","Oftalmoskopi Kanan","Oftalmoskopi Kiri","Rencana","NIP","Nama Petugas"
+            "No.Rawat","No.RM","Nama Pasien","J.K.","Agama","Bahasa","Cacat Fisik","Tgl.Lahir","Tgl.Asuhan","Informasi","TD","Nadi","RR","Suhu","GCS","BB","TB","BMI",
+            "Keluhan Utama","Riwayat Penyakit Dahulu","Riwayat Penyakit Sekarang","Riwayat Penyakit Keluarga","Riwayat Pengobatan","Alergi","Alat Bantu","Ket. Alat Bantu",
+            "Prothesa","Ket. Prothesa","ADL","Stts Psikologi","Ket. Psikologi","Hubungan Keluarga","Tinggal Dengan","Ket. Tinggal","Ekonomi","Budaya","Ket. Budaya","Edukasi",
+            "Ket. Edukasi","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Ket. Lapor","Skrining Gizi 1","Nilai 1",
+            "Skrining Gizi 2","Nilai 2","Skrining Gizi 3","Nilai 3","Skrining Gizi 4","Nilai 4","Total Skor","Tingkat Nyeri","Provokes","Ket. Provokes","Kualitas","Ket. Kualitas",
+            "Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang","Ket. Hilang Nyeri","Lapor Ke Dokter","Jam Lapor","Visus Kanan","Visus Kiri","Refraksi Kanan","Refraksi Kiri",
+            "Tio Kanan","Tio Kiri","Palbera Kanan","Palbera Kiri","Konjungtiva Kanan","Konjungtiva Kiri","Sklera Kanan","Sklera Kiri","Kornea Kanan","Kornea Kiri","BMD Kanan",
+            "BMD Kiri","Iris Kanan","Iris Kiri","Pupil Kanan","Pupil Kiri","Lensa Kanan","Lensa Kiri","Oftalmoskopi Kanan","Oftalmoskopi Kiri","Rencana","NIP","Nama Petugas"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -139,7 +139,7 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
                 column.setPreferredWidth(100);
             }else if(i==24){
                 column.setPreferredWidth(60);
-            }else if(i==20){
+            }else if(i==25){
                 column.setPreferredWidth(90);
             }else if(i==26){
                 column.setPreferredWidth(60);
@@ -217,7 +217,7 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
                 column.setPreferredWidth(50);
             }else if(i==63){
                 column.setPreferredWidth(90);
-            }else if(i==58){
+            }else if(i==64){
                 column.setPreferredWidth(90);
             }else if(i==65){
                 column.setPreferredWidth(90);
@@ -326,6 +326,30 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
         Rencana.setDocument(new batasInput((int)100).getKata(Rencana));
         
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        BMDKanan.setDocument(new batasInput((byte)20).getKata(BMDKanan));
+        BMDKiri.setDocument(new batasInput((byte)20).getKata(BMDKiri));
+        IrisKanan.setDocument(new batasInput((byte)20).getKata(IrisKanan));
+        IrisKiri.setDocument(new batasInput((byte)20).getKata(IrisKiri));
+        KonjungtivaKanan.setDocument(new batasInput((byte)20).getKata(KonjungtivaKanan));
+        KonjungtivaKiri.setDocument(new batasInput((byte)20).getKata(KonjungtivaKiri));
+        KorneaKanan.setDocument(new batasInput((byte)20).getKata(KorneaKanan));
+        KorneaKiri.setDocument(new batasInput((byte)20).getKata(KorneaKiri));
+        LensaKanan.setDocument(new batasInput((byte)20).getKata(LensaKanan));
+        LensaKiri.setDocument(new batasInput((byte)20).getKata(LensaKiri));
+        OftalmoskopiKanan.setDocument(new batasInput((byte)100).getKata(OftalmoskopiKanan));
+        OftalmoskopiKiri.setDocument(new batasInput((byte)100).getKata(OftalmoskopiKiri));
+        PalberaKanan.setDocument(new batasInput((byte)20).getKata(PalberaKanan));
+        PalberaKiri.setDocument(new batasInput((byte)20).getKata(PalberaKiri));
+        PupilKanan.setDocument(new batasInput((byte)20).getKata(PupilKanan));
+        PupilKiri.setDocument(new batasInput((byte)20).getKata(PupilKiri));
+        RefraksiKanan.setDocument(new batasInput((byte)20).getKata(RefraksiKanan));
+        RefraksiKiri.setDocument(new batasInput((byte)20).getKata(RefraksiKiri));
+        SkleraKanan.setDocument(new batasInput((byte)20).getKata(SkleraKanan));
+        SkleraKiri.setDocument(new batasInput((byte)20).getKata(SkleraKiri));
+        TioKanan.setDocument(new batasInput((byte)20).getKata(TioKanan));
+        TioKiri.setDocument(new batasInput((byte)20).getKata(TioKiri));
+        VisusKanan.setDocument(new batasInput((byte)20).getKata(VisusKanan));
+        VisusKiri.setDocument(new batasInput((byte)20).getKata(VisusKiri));
         
         BB.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
             @Override
@@ -2058,7 +2082,7 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
         jLabel78.setBounds(10, 1070, 380, 23);
 
         PanelWall1.setBackground(new java.awt.Color(29, 29, 29));
-        PanelWall1.setBackgroundImage(new javax.swing.ImageIcon(getClass().getResource("/picture/newmata.png"))); // NOI18N
+        PanelWall1.setBackgroundImage(new javax.swing.ImageIcon(getClass().getResource("/picture/mata.png"))); // NOI18N
         PanelWall1.setBackgroundImageType(usu.widget.constan.BackgroundConstan.BACKGROUND_IMAGE_STRECT);
         PanelWall1.setPreferredSize(new java.awt.Dimension(200, 200));
         PanelWall1.setRound(false);
@@ -2109,7 +2133,7 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
         label17.setBounds(460, 1090, 170, 23);
 
         PanelWall2.setBackground(new java.awt.Color(29, 29, 29));
-        PanelWall2.setBackgroundImage(new javax.swing.ImageIcon(getClass().getResource("/picture/newmata.png"))); // NOI18N
+        PanelWall2.setBackgroundImage(new javax.swing.ImageIcon(getClass().getResource("/picture/mata.png"))); // NOI18N
         PanelWall2.setBackgroundImageType(usu.widget.constan.BackgroundConstan.BACKGROUND_IMAGE_STRECT);
         PanelWall2.setPreferredSize(new java.awt.Dimension(200, 200));
         PanelWall2.setRound(false);
@@ -3124,7 +3148,7 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
                                                             append("<td width='32%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_bahasa")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr class='isi2'>").
-                                                            append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_cacat")).append("</td>").
+                                                            append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr class='isi2'>").
                                                             append("<td width='32%' valign='top'>Cacat Fisik</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
@@ -3510,7 +3534,7 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
                                                             append("<td width='32%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_bahasa")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr class='isi2'>").
-                                                            append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_cacat")).append("</td>").
+                                                            append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr class='isi2'>").
                                                             append("<td width='32%' valign='top'>Cacat Fisik</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
@@ -3896,7 +3920,7 @@ public final class RMPenilaianAwalKeperawatanMata extends javax.swing.JDialog {
                                                             append("<td width='32%' valign='top'>Bahasa</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_bahasa")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr class='isi2'>").
-                                                            append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("nama_cacat")).append("</td>").
+                                                            append("<td width='32%' valign='top'>Tgl.Lahir</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
                                                         append("</tr>").
                                                         append("<tr class='isi2'>").
                                                             append("<td width='32%' valign='top'>Cacat Fisik</td><td valign='top'>:&nbsp;</td><td width='67%' valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").

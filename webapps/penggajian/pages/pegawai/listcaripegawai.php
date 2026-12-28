@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/pegawai/photo/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/pegawai/photo/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -21,7 +21,7 @@
  
     $bulanindex = empty($baristhn[1])?date("m"):$baristhn[1];
 
-    $action      = isset($_GET['action'])?$_GET['action']:NULL;
+    $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
     $_sqllibur   = "select `tanggal`, `ktg` from set_hari_libur where tanggal like '%".$tahun."-".$bulan."%' ORDER BY tanggal";
     $hasillibur  = bukaquery($_sqllibur);
     $jumlahlibur = mysqli_num_rows($hasillibur);
@@ -138,10 +138,10 @@
                              <td width='100px'><div align='center'>No.KTP</div></td>
                         </tr>";
 
+                        $_sql2         = "SELECT set_tahun.normal-$jumlahlibur,set_tahun.jmlhr,set_tahun.normal FROM set_tahun";
+                        $hasil2        = bukaquery($_sql2);
+                        $baris2        = mysqli_fetch_row($hasil2);
                         while($baris = mysqli_fetch_array($hasil)) {
-                            $_sql2         = "SELECT set_tahun.normal-$jumlahlibur,set_tahun.jmlhr,set_tahun.normal FROM set_tahun";
-                             $hasil2        = bukaquery($_sql2);
-                             $baris2        = mysqli_fetch_row($hasil2);
                              $jmlmsk         = empty($baris2[0])?date("d"):$baris2[0];
                              if($baris["wajibmasuk"]==-1){
                                  $jmlmsk=0;
@@ -247,7 +247,7 @@
             $aksi=isset($_GET['action'])?$_GET['action']:NULL;
             if ($aksi=="HAPUS") {
                 try {
-                    Hapus(" pegawai "," id ='".validTeks($_GET['id'])."' ","?act=ListCariPegawai");
+                    Hapus(" pegawai "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' ","?act=ListCariPegawai");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

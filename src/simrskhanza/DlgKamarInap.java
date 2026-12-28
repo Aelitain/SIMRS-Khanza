@@ -6217,6 +6217,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             }
                         }
                         tabMode.removeRow(tbKamIn.getSelectedRow());
+                        LCount.setText(""+tabMode.getRowCount());
                         try {
                             if(cmbStatus.getSelectedItem().equals("Meninggal")){
                                 DlgPasienMati dlgPasienMati=new DlgPasienMati(null,false);
@@ -7808,6 +7809,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                 }
                             }
                             tabMode.removeRow(tbKamIn.getSelectedRow());
+                            LCount.setText(""+tabMode.getRowCount());
                         }
                     }                
                 }
@@ -8803,8 +8805,11 @@ public class DlgKamarInap extends javax.swing.JDialog {
         NoRawatGabung.setText("");
         NoRmBayi.setText("");
         NmBayi.setText("");    
-        if(tbKamIn.getSelectedRow()>-1){
-            tabMode.removeRow(tbKamIn.getSelectedRow()+1);
+        if((tbKamIn.getSelectedRow()>-1)&&((tbKamIn.getSelectedRow()+1)<tabMode.getRowCount())){
+            if(tbKamIn.getValueAt(tbKamIn.getSelectedRow()+1,0).toString().equals("")){
+                tabMode.removeRow(tbKamIn.getSelectedRow()+1);
+                LCount.setText(""+tabMode.getRowCount());
+            }
         }
     }//GEN-LAST:event_BtnHapusGabungActionPerformed
 
@@ -8855,6 +8860,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                         }
                     }
                     tabMode.removeRow(tbKamIn.getSelectedRow());
+                    LCount.setText(""+tabMode.getRowCount());
                 }
             }
         }
@@ -10998,7 +11004,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_MnPermintaanRadiologiActionPerformed
 
     private void MnResepDOkterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnResepDOkterActionPerformed
-        if(tabMode.getRowCount()==0){
+        if(tbKamIn.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }else if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else if(tbKamIn.getValueAt(tbKamIn.getSelectedRow(),0).toString().equals("")){
@@ -11858,7 +11866,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_MnHemodialisaActionPerformed
 
     private void MnPermintaanStokObatPasienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPermintaanStokObatPasienActionPerformed
-        if(tabMode.getRowCount()==0){
+        if(tbKamIn.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }else if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else if(tbKamIn.getValueAt(tbKamIn.getSelectedRow(),0).toString().equals("")){
@@ -12779,7 +12789,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_ppDataIndukKecelakaanBtnPrintActionPerformed
 
     private void MnPermintaanResepPulangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPermintaanResepPulangActionPerformed
-        if(tabMode.getRowCount()==0){
+        if(tbKamIn.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }else if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else if(tbKamIn.getValueAt(tbKamIn.getSelectedRow(),0).toString().equals("")){
@@ -20973,7 +20985,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         try {    
             ps=koneksi.prepareStatement("select kamar_inap.no_rawat,kamar_inap.kd_kamar,kamar_inap.diagnosa_awal,kamar_inap.diagnosa_akhir,"+
                     "kamar_inap.tgl_masuk,kamar_inap.jam_masuk,kamar_inap.tgl_keluar,kamar_inap.jam_keluar,kamar_inap.ttl_biaya "+
-                    "from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_masuk,kamar_inap.jam_masuk desc limit 1 ");
+                    "from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1 ");
             try {
                 ps.setString(1,norawat.getText());
                 rs=ps.executeQuery();

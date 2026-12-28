@@ -764,6 +764,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
                         "and waktu='"+WaktuDiet.getText()+"' " +
                         "and kd_kamar='"+Kamar.getText()+"'")==true){
                     tabMode.removeRow(tbDataDiet.getSelectedRow());
+                    LCount.setText(""+tabMode.getRowCount());
                     hitung();
                 }
             }
@@ -1083,8 +1084,8 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }

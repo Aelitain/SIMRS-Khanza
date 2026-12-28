@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -14,7 +14,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action             = isset($_GET['action'])?$_GET['action']:NULL;
+                $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 $thn                = $tahun;
                 $bln                = $bulan;
@@ -24,16 +24,19 @@
 	        $_sql  = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil = bukaquery($_sql);
                 $baris = mysqli_fetch_row($hasil);   
+                if(!$baris){
+                    $baris = array_fill(0,5,"");
+                }
 
                 $_sqlnext    = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext   = bukaquery($_sqlnext);
                 $barisnext   = mysqli_fetch_row($hasilnext);
-                @$next       = $barisnext[0];
+                $next       = isset($barisnext[0])?$barisnext[0]:0;
 
                 $_sqlprev    = "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
                 $hasilprev   = bukaquery($_sqlprev);
                 $barisprev   = mysqli_fetch_row($hasilprev);
-                @$prev       = $barisprev[0];
+                $prev       = isset($barisprev[0])?$barisprev[0]:0;
 
                 if(empty($next)){
                     $next=$prev;
@@ -76,11 +79,11 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(trim($_POST['id']));
+                    $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $thn                = $tahun;
                     $bln                = $bulan;
-                    $bsr_jasa           = validangka(trim($_POST['bsr_jasa']));
-                    $ktg                = validTeks(trim($_POST['ktg']));
+                    $bsr_jasa           = validangka(trim(isset($_POST['bsr_jasa'])?$_POST['bsr_jasa']:""));
+                    $ktg                = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     if ((isset($id))&&(isset($bsr_jasa))) {
                         switch($action) {
                             case "TAMBAH":
@@ -107,8 +110,6 @@
                               and jasa_lain.thn='".$tahun."' and jasa_lain.bln='".$bulan."' ORDER BY jasa_lain.bsr_jasa ASC ";
                 $hasil      = bukaquery($_sql);
                 $jumlah     = mysqli_num_rows($hasil);
-                $ttllembur  = 0;
-                $ttlhr      = 0;
                 if(mysqli_num_rows($hasil)!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
@@ -142,7 +143,7 @@
             
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" jasa_lain "," id ='". validTeks($_GET['id'])."' and thn ='".validTeks($_GET['thn'])."' and bln ='".validTeks($_GET['bln'])."' and bsr_jasa ='".validTeks($_GET['bsr_jasa'])."'","?act=InputJasLa&action=TAMBAH&id=$id");
+                    Hapus(" jasa_lain "," id ='". validTeks(isset($_GET['id'])?$_GET['id']:"")."' and thn ='".validTeks(isset($_GET['thn'])?$_GET['thn']:"")."' and bln ='".validTeks(isset($_GET['bln'])?$_GET['bln']:"")."' and bsr_jasa ='".validTeks(isset($_GET['bsr_jasa'])?$_GET['bsr_jasa']:"")."'","?act=InputJasLa&action=TAMBAH&id=$id");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

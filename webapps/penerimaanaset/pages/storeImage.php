@@ -1,21 +1,27 @@
 <?php
     require_once('../../conf/conf.php');
+    ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
     session_start();
-    
-    if(file_exists(host()."/webapps/penerimaanaset/pages/upload/".$_SESSION["nofaktur"].".jpeg")){
-        @unlink(host()."/webapps/penerimaanaset/pages/upload/".$_SESSION["nofaktur"].".jpeg");
+    if(!isset($_SESSION['ses_admin_penerimaanaset'])){
+        exit(header("Location:../index.php"));
     }
     
-    $img            = $_POST["image"];
+    $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);
-    $image_type_aux = explode("image/", $image_parts[0]);
-    $image_type     = $image_type_aux[1];
-    $image_base64   = base64_decode($image_parts[1]);
-    $fileName       = validTeks($_SESSION['nofaktur']).".jpeg";
+    $image_base64   = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gambar belum diambil atau tidak valid, silahkan ulangi ..!!</font></center>");
+    }
+    $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    file_put_contents($file, $image_base64);
-    Ubah2("inventaris_bukti_pemesanan","photo='pages/upload/$fileName' where no_faktur='".validTeks($_SESSION['nofaktur'])."'");
+    $nofaktur       = validTeks($_SESSION['nofaktur']);
+    $lama           = getOne("select inventaris_bukti_pemesanan.photo from inventaris_bukti_pemesanan where inventaris_bukti_pemesanan.no_faktur='$nofaktur'");
+    if(file_put_contents($file, $image_base64)!==false){
+        Ubah2("inventaris_bukti_pemesanan","photo='pages/upload/$fileName' where no_faktur='$nofaktur'");
+        hapusBerkasLama($folderPath,$lama,"inventaris_bukti_pemesanan","photo");
+    }
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <body>

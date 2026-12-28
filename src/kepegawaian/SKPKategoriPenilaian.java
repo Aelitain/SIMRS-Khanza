@@ -534,9 +534,6 @@ public final class SKPKategoriPenilaian extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(! TCari.getText().trim().equals("")){
-            BtnCariActionPerformed(evt);
-        }
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
@@ -819,7 +816,7 @@ public final class SKPKategoriPenilaian extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void SasaranKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SasaranKeyPressed
-        Valid.pindah(evt,Kode,Kategori);
+        Valid.pindah(evt,Kategori,BtnSimpan);
     }//GEN-LAST:event_SasaranKeyPressed
 
     /**

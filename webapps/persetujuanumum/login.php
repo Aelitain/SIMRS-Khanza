@@ -6,7 +6,9 @@
     $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
     $url     = "index.php?act=Home";
     if (isset($cari["usere"])) {
-        if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
+        if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+            ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
             session_start();
             $_SESSION['ses_admin_persetujuanumum']="admin";
             $url = "index.php?act=Kamera";

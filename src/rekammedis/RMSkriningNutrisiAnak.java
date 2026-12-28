@@ -184,6 +184,7 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
         SpO2.setDocument(new batasInput((byte)5).getKata(SpO2));
         Alergi.setDocument(new batasInput((int)100).getKata(Alergi));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        KetLapor.setDocument(new batasInput((byte)10).getKata(KetLapor));
         
         ChkInput.setSelected(false);
         isForm();
@@ -1866,8 +1867,8 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }

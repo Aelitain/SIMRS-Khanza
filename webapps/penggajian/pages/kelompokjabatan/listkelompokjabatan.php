@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -12,7 +12,7 @@
     </div>   
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-                $action  = isset($_GET['action'])?$_GET['action']:NULL;
+                $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
                 $keyword = validTeks($keyword);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -69,7 +69,7 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUS") {
             try {
-                Hapus(" kelompok_jabatan "," kode_kelompok ='".validTeks($_GET['kode_kelompok'])."' ","?act=ListKelompokJabatan");
+                Hapus(" kelompok_jabatan "," kode_kelompok ='".validTeks(isset($_GET['kode_kelompok'])?$_GET['kode_kelompok']:"")."' ","?act=ListKelompokJabatan");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -78,9 +78,10 @@
     </div>
     <?php
         if($jumlah!=0) {
+            $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/kelompokjabatan/LaporanKelompokJabatan.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">Laporan</a> | <a target=_blank href=../penggajian/pages/kelompokjabatan/LaporanKelompokJabatanExel.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">Excel</a> |</div></td>                        
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/kelompokjabatan/LaporanKelompokJabatan.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/kelompokjabatan/LaporanKelompokJabatanExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
                     </tr>     
                  </table>");
         }

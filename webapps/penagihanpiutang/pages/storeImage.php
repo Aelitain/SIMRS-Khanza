@@ -1,21 +1,27 @@
 <?php
     require_once('../../conf/conf.php');
+    ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
     session_start();
-    
-    if(file_exists(host()."/webapps/penagihanpiutang/pages/upload/".$_SESSION["notagihan"].".jpeg")){
-        @unlink(host()."/webapps/penagihanpiutang/pages/upload/".$_SESSION["notagihan"].".jpeg");
+    if(!isset($_SESSION['ses_admin_penagihanpiutang'])){
+        exit(header("Location:../index.php"));
     }
     
-    $img            = $_POST["image"];
+    $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);
-    $image_type_aux = explode("image/", $image_parts[0]);
-    $image_type     = $image_type_aux[1];
-    $image_base64   = base64_decode($image_parts[1]);
-    $fileName       = validTeks($_SESSION['notagihan']).".jpeg";
+    $image_base64   = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gambar belum diambil atau tidak valid, silahkan ulangi ..!!</font></center>");
+    }
+    $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    file_put_contents($file, $image_base64);
-    Ubah2("bukti_penagihan_piutang","photo='pages/upload/$fileName' where no_tagihan='".validTeks($_SESSION['notagihan'])."'");
+    $notagihan      = validTeks($_SESSION['notagihan']);
+    $lama           = getOne("select bukti_penagihan_piutang.photo from bukti_penagihan_piutang where bukti_penagihan_piutang.no_tagihan='$notagihan'");
+    if(file_put_contents($file, $image_base64)!==false){
+        Ubah2("bukti_penagihan_piutang","photo='pages/upload/$fileName' where no_tagihan='$notagihan'");
+        hapusBerkasLama($folderPath,$lama,"bukti_penagihan_piutang","photo");
+    }
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <body>

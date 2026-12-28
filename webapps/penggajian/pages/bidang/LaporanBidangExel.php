@@ -1,4 +1,10 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])||($_SESSION['ses_admin_kepegawaian']!="admin")){
+     exit(header("Location:../../index.php"));
+ }
     header("Content-type: application/x-msdownload");
     header("Content-Disposition: attachment; filename=LaporanBidang.xls");
     header("Pragma: no-cache");
@@ -12,7 +18,7 @@
     </head>
     <body>
    <?php
-        $keyword = validTeks($_GET['keyword']);
+        $keyword = validTeks((isset($_GET['keyword'])?$_GET['keyword']:""));
         $_sql    = "SELECT bidang.nama FROM bidang where bidang.nama like '%".$keyword."%' ORDER BY bidang.nama ASC ";
         $hasil   = bukaquery($_sql);
         $jumlah  = mysqli_num_rows($hasil);

@@ -1,4 +1,10 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])||($_SESSION['ses_admin_kepegawaian']!="admin")){
+     exit(header("Location:../../index.php"));
+ }
  include '../../../conf/conf.php';
 ?>
 <html>
@@ -7,7 +13,7 @@
     </head>
     <body>
    <?php
-        $keyword = validTeks($_GET['keyword']);
+        $keyword = validTeks((isset($_GET['keyword'])?$_GET['keyword']:""));
         $_sql    = "SELECT pendidikan.tingkat,pendidikan.indek,pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal FROM pendidikan where pendidikan.tingkat like '%".$keyword."%' ORDER BY pendidikan.indek DESC,pendidikan.tingkat ";
         $hasil   = bukaquery($_sql);
         $jumlah  = mysqli_num_rows($hasil);

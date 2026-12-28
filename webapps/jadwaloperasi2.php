@@ -1,4 +1,6 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
@@ -16,8 +18,6 @@
     <script type="text/javascript" src="conf/validator.js"></script>
     <meta http-equiv="refresh" content="100"/>
     <title>Jadwal Operasi Pasien</title>
-    <script src="Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
-    <script src="Scripts/AC_ActiveX.js" type="text/javascript"></script>
 	<style type="text/css">
 	<!--
 	body {
@@ -31,14 +31,6 @@
 <body>
 
 <div align="left">
-	<script type="text/javascript">
-		AC_AX_RunContent( 'width','32','height','32' ); //end AC code
-	</script>
-	<noscript>
-       <object width="32" height="32">
-         <embed width="32" height="32"></embed>
-       </object>
-     </noscript>
      <?php
 		$setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
 		echo "   

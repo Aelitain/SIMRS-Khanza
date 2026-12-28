@@ -11,9 +11,9 @@
         reportsqlinjection();      
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-        if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
-            $tanggal1 = validTeks4($_GET['tanggal1'],20); 
-            $tanggal2 = validTeks4($_GET['tanggal2'],20); 
+        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+            $tanggal1 = validTeks4((isset($_GET['tanggal1'])?$_GET['tanggal1']:""),20); 
+            $tanggal2 = validTeks4((isset($_GET['tanggal2'])?$_GET['tanggal2']:""),20); 
             $_sql     = "select left(reg_periksa.tgl_registrasi,7) from reg_periksa where reg_periksa.tgl_registrasi between '$tanggal1' and '$tanggal2' group by left(reg_periksa.tgl_registrasi,7) order by reg_periksa.tgl_registrasi";            
             $hasil    = bukaquery($_sql);
             if(mysqli_num_rows($hasil)!=0) { 
@@ -32,16 +32,20 @@
                      $baru=0;
                      $total=0;
                      while($baris = mysqli_fetch_array($hasil)) { 
-                                       $lama=$lama+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.stts_daftar='Lama'");
-                                       $baru=$baru+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.stts_daftar='Baru'");
-                                       $total=$total+getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%'");
+                                       $barisjumlah = mysqli_fetch_array(bukaquery("select ifnull(sum(reg_periksa.stts_daftar='Lama'),0),ifnull(sum(reg_periksa.stts_daftar='Baru'),0),count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%'"));
+                                       $jlama = $barisjumlah[0];
+                                       $lama=$lama+$jlama;
+                                       $jbaru = $barisjumlah[1];
+                                       $baru=$baru+$jbaru;
+                                       $jtotal = $barisjumlah[2];
+                                       $total=$total+$jtotal;
                        echo "<tr class='isi15'>
                                <td>$i &nbsp;</td>
                                <td>".konversiBulan(substr($baris[0],5,2))."&nbsp;</td>
                                <td>".substr($baris[0],0,4)." &nbsp;</td>
-                               <td>".getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.stts_daftar='Lama'")." &nbsp;</td>
-                               <td>".getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%' and reg_periksa.stts_daftar='Baru'")." &nbsp;</td>
-                               <td>".getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.tgl_registrasi like '%$baris[0]%'")." &nbsp;</td>
+                               <td>".$jlama." &nbsp;</td>
+                               <td>".$jbaru." &nbsp;</td>
+                               <td>".$jtotal." &nbsp;</td>
                              </tr>";$i++;
                      }    
                        echo "

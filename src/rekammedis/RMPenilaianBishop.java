@@ -1511,8 +1511,8 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -2245,7 +2245,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_bishop_scor","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",16,new String[]{
+        if(Sequel.menyimpantf("penilaian_bishop_scor","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','',?","Data",16,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),
             Pembukaan.getSelectedItem().toString(),SkorPembukaan.getText(),Pendataran.getSelectedItem().toString(),SkorPendataran.getText(),
             Station.getSelectedItem().toString(),SkorStation.getText(),Konsistensi.getSelectedItem().toString(),SkorKonsistensi.getText(),

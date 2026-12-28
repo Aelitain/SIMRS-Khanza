@@ -1,9 +1,11 @@
 <?php	
+        ini_set("session.cookie_httponly","1");
+        ini_set("session.cookie_samesite","Lax");
         session_start();
 	session_destroy();
 	require_once "conf/command.php";
 	if (cekSessiAdmin()){
-	    session_unregister("ses_admin_persetujuanpemeriksaanhiv");
+	    unset($_SESSION["ses_admin_persetujuanpemeriksaanhiv"]);
 	}
        
 	header("Location:index.php");

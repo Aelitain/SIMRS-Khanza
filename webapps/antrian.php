@@ -1,4 +1,6 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
@@ -15,8 +17,6 @@
     <link href="css/default.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="conf/validator.js"></script>
     <title>Jadwal Praktek Dokter</title>
-    <script src="Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
-    <script src="Scripts/AC_ActiveX.js" type="text/javascript"></script>
 	<style type="text/css">
 	<!--
 	body {
@@ -30,22 +30,14 @@
 <body>
 
 <div align="left">
-	<script type="text/javascript">
-		AC_AX_RunContent( 'width','32','height','32' ); //end AC code
-	</script>
-	<noscript>
-       <object width="32" height="32">
-         <embed width="32" height="32"></embed>
-       </object>
-     </noscript>
      <?php
         $token      = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
         $token      = json_decode(encrypt_decrypt($token,"d"),true);
         $kd_poli    = "";
         $kd_dokter  = "";
         if (isset($token["kd_poli"])) {
-            $kd_poli    = $token["kd_poli"];
-            $kd_dokter  = $token["kd_dokter"];
+            $kd_poli    = validTeks4($token["kd_poli"],5);
+            $kd_dokter  = validTeks4($token["kd_dokter"],20);
         }else{
             exit(header("Location: https://www.google.com"));
         }
@@ -89,10 +81,10 @@
             <td width='35%' align='center'><font size='6' color='#DD0000'><b>Panggilan Poli</b></font></td><td><font size='6' color='#DD0000'><b>:</b></font></td>
             <td width='64%' align='center'>
             <?php 
-                $_sql="select * from antripoli where antripoli.kd_poli='".$kd_poli."' and antripoli.kd_dokter='".$kd_dokter."'" ;  
+                $_sql="select antripoli.status,concat(reg_periksa.no_reg,' ',reg_periksa.no_rawat,' ',pasien.nm_pasien) as pasien from antripoli left join reg_periksa on reg_periksa.no_rawat=antripoli.no_rawat left join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where antripoli.kd_poli='".$kd_poli."' and antripoli.kd_dokter='".$kd_dokter."'" ;  
                 $hasil=bukaquery($_sql);
                 while ($data = mysqli_fetch_array ($hasil)){
-                    echo "<font size='6' color='#DD0000'><b>".getOne("select concat(reg_periksa.no_reg,' ',reg_periksa.no_rawat,' ',pasien.nm_pasien) from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where reg_periksa.no_rawat='".$data['no_rawat']."'")."</b></font>";
+                    echo "<font size='6' color='#DD0000'><b>".$data['pasien']."</b></font>";
                     if($data['status']=="1"){
                         echo "<audio autoplay='true' src='bell.wav'>";
                         bukaquery2("update antripoli set antripoli.status='0' where antripoli.kd_poli='".$kd_poli."' and antripoli.kd_dokter='".$kd_dokter."'");

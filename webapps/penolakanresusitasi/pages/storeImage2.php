@@ -1,25 +1,28 @@
 <?php
     require_once('../../conf/conf.php');
-    $nopernyataan = validTeks4($_POST["nopernyataan"],20);
-    if(file_exists(host()."/webapps/penolakanresusitasi/pages/upload/".$nopernyataan."SK.jpeg")){
-        @unlink(host()."/webapps/penolakanresusitasi/pages/upload/".$nopernyataan."SK.jpeg");
+    ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
+    session_start();
+    if(!isset($_SESSION['ses_admin_penolakanresusitasi'])){
+        exit(header("Location:../index.php"));
     }
-
-    $img            = $_POST["image"];
+    $nopernyataan = validTeks4((isset($_POST["nopernyataan"])?$_POST["nopernyataan"]:""),20);
+    $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);
-    $image_type_aux = explode("image/", $image_parts[0]);
-    $image_type     = $image_type_aux[1];
-    $image_base64   = base64_decode($image_parts[1]);
-    $fileName       = $nopernyataan."SK.jpeg";
+    $image_base64   = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gambar belum diambil atau tidak valid, silahkan ulangi ..!!</font></center>");
+    }
+    $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    file_put_contents($file, $image_base64);
 
     $urlKembali = '../login.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.PASHYBRIDWEB.'"}','e');
     $htmlHead   = "<head><title>SIMKES Khanza</title><link rel='stylesheet' href='../css/bootstrap.min.css'/><style>#results { padding:0px; background:#EEFFEE; width:490; height:390 }</style></head>";
 
     try {
         Tambah3("bukti_surat_penolakan_resusitasi_saksikeluarga","'".$nopernyataan."','pages/upload/$fileName'");
+        file_put_contents($file, $image_base64);
         echo $htmlHead."<body><center>Proses Pengambilan Persetujuan Saksi 1 Keluarga Sudah Selesai ..!! <br><a href='".$urlKembali."' class='btn btn-secondary'>Kembali</a></center></body>";
     } catch (mysqli_sql_exception $e) {
         if($e->getCode() == 1062){

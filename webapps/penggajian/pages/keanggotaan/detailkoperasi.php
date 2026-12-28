@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -14,7 +14,7 @@
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action        = isset($_GET['action'])?$_GET['action']:NULL;
+                $action        = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $stts          = validTeks(str_replace("_"," ",isset($_GET['stts']))?str_replace("_"," ",$_GET['stts']):NULL);
                 $wajib         = validangka(isset($_GET['wajib'])?$_GET['wajib']:NULL);
                 echo "<input type=hidden name=stts  value=$stts><input type=hidden name=action value=$action>";
@@ -37,8 +37,8 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $stts    = validTeks(trim($_POST['stts']));
-                    $wajib   = validangka(trim($_POST['wajib']));
+                    $stts    = validTeks(trim(isset($_POST['stts'])?$_POST['stts']:""));
+                    $wajib   = validangka(trim(isset($_POST['wajib'])?$_POST['wajib']:""));
                     if ((isset($stts))&&(isset($wajib))) {
                         switch($action) {
                             case "TAMBAH":

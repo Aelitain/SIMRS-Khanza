@@ -155,6 +155,7 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         Suhu.setDocument(new batasInput((byte)4).getKata(Suhu));
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));  
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));           
+        Keperluan.setDocument(new batasInput((byte)100).getKata(Keperluan));
         ChkInput.setSelected(false);
         isForm();
     }
@@ -1407,8 +1408,8 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }

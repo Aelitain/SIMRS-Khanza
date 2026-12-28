@@ -34,6 +34,7 @@ import java.io.FileReader;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -2661,8 +2662,8 @@ public final class DlgDataTB extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnPrint, BtnKeluar);
         }
@@ -3278,7 +3279,7 @@ public final class DlgDataTB extends javax.swing.JDialog {
     }//GEN-LAST:event_PemeriksaanLaboratAkhirNoRegKeyPressed
 
     private void PemeriksaanLaboratAkhirPengobatanMikroskopisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PemeriksaanLaboratAkhirPengobatanMikroskopisKeyPressed
-        Valid.pindah(evt,PemeriksaanLaboratAkhirPengobatanMikroskopis,PemeriksaanLaboratAkhirNoReg);
+        Valid.pindah(evt,PemeriksaanLaboratBulan5NoReg,PemeriksaanLaboratAkhirNoReg);
     }//GEN-LAST:event_PemeriksaanLaboratAkhirPengobatanMikroskopisKeyPressed
 
     private void AkhirBerobatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AkhirBerobatKeyPressed
@@ -3715,6 +3716,38 @@ public final class DlgDataTB extends javax.swing.JDialog {
         Keterangan.setText("");
         kdpenyakit.setText("");
         nmpenyakit.setText("");
+        PeriodeLaporan.setSelectedIndex(0);
+        Rujukan.setSelectedIndex(0);
+        TipeDiagnosis.setSelectedIndex(0);
+        Lokasi.setSelectedIndex(0);
+        Riwayat.setSelectedIndex(0);
+        StatusHIV.setSelectedIndex(0);
+        SkoringAnak.setSelectedIndex(0);
+        Skoring5.setSelectedIndex(0);
+        Skoring6.setSelectedIndex(0);
+        SumberObat.setSelectedIndex(0);
+        SebelumPengobatanMikroskopis.setSelectedIndex(0);
+        SebelumPengobatanTesCepat.setSelectedIndex(0);
+        SebelumPengobatanBiakan.setSelectedIndex(0);
+        PemeriksaanLaboratBulan2Mikroskopis.setSelectedIndex(0);
+        PemeriksaanLaboratBulan3Mikroskopis.setSelectedIndex(0);
+        PemeriksaanLaboratBulan5Mikroskopis.setSelectedIndex(0);
+        PemeriksaanLaboratAkhirPengobatanMikroskopis.setSelectedIndex(0);
+        HasilAkhirPengobatan.setSelectedIndex(0);
+        HasilTesHIV.setSelectedIndex(0);
+        PPK.setSelectedIndex(0);
+        ART.setSelectedIndex(0);
+        TBDM.setSelectedIndex(0);
+        TerapiDM.setSelectedIndex(0);
+        PindahRO.setSelectedIndex(0);
+        Status.setSelectedIndex(0);
+        FotoToraks.setSelectedIndex(0);
+        ToraksTidakDilakukan.setSelectedIndex(0);
+        TanggalLaporan.setDate(new Date());
+        MulaiBerobat.setDate(new Date());
+        AkhirBerobat.setDate(new Date());
+        DianjurkanTesHIV.setDate(new Date());
+        TanggalTesHIV.setDate(new Date());
         PeriodeLaporan.requestFocus();
     }
 

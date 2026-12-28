@@ -1996,7 +1996,6 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        BtnCariActionPerformed(evt);
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
@@ -2915,9 +2914,9 @@ private void MnHapusObatOperasiActionPerformed(java.awt.event.ActionEvent evt) {
         }else if(kdbidan.getText().trim().equals("")||nmbidan.getText().trim().equals("")){
             Valid.textKosong(kdbidan,"Bidan 1");
         }else if(kdbidan2.getText().trim().equals("")||nmbidan2.getText().trim().equals("")){
-            Valid.textKosong(kdbidan,"Bidan 2");
+            Valid.textKosong(kdbidan2,"Bidan 2");
         }else if(kdbidan3.getText().trim().equals("")||nmbidan3.getText().trim().equals("")){
-            Valid.textKosong(kdbidan,"Bidan 3");
+            Valid.textKosong(kdbidan3,"Bidan 3");
         }else if(kdonloop1.getText().trim().equals("")||nmonloop1.getText().trim().equals("")){
             Valid.textKosong(kdonloop1,"Onloop 1");
         }else if(kdonloop2.getText().trim().equals("")||nmonloop2.getText().trim().equals("")){

@@ -1,4 +1,6 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
@@ -16,8 +18,6 @@
     <script type="text/javascript" src="conf/validator.js"></script>
     <meta http-equiv="refresh" content="60"/>
     <title>Jadwal Praktek Dokter</title>
-    <script src="Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
-    <script src="Scripts/AC_ActiveX.js" type="text/javascript"></script>
 	<style type="text/css">
 	<!--
 	body {
@@ -31,14 +31,6 @@
 <body>
 
 <div align="left">
-	<script type="text/javascript">
-		AC_AX_RunContent( 'width','32','height','32' ); //end AC code
-	</script>
-	<noscript>
-       <object width="32" height="32">
-         <embed width="32" height="32"></embed>
-       </object>
-     </noscript>
      <?php
 		$setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
 		echo "   
@@ -99,7 +91,7 @@
 			$namahari="SABTU";
 		}
 		$_sql="Select dokter.nm_dokter,poliklinik.nm_poli,jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.kd_poli, 
-		       dokter.kd_dokter from jadwal inner join dokter inner join poliklinik on dokter.kd_dokter=jadwal.kd_dokter 
+		       dokter.kd_dokter,(select count(*) from reg_periksa where reg_periksa.kd_poli=jadwal.kd_poli and reg_periksa.kd_dokter=jadwal.kd_dokter and reg_periksa.tgl_registrasi='".date("Y-m-d", $tanggal)."') as jumlah from jadwal inner join dokter inner join poliklinik on dokter.kd_dokter=jadwal.kd_dokter 
 		       and jadwal.kd_poli=poliklinik.kd_poli where jadwal.hari_kerja='$namahari'" ;  
 		$hasil=bukaquery($_sql);
 
@@ -109,7 +101,7 @@
                                 <td align='center'><font size='5' color='gray' face='Tahoma'>".$data['nm_poli']."</font></td>
                                 <td align='center'><font color='#DDDD00' size='5'  face='Tahoma'>".$data['jam_mulai']."</font></td>
                                 <td align='center'><font color='gren' size='5'  face='Tahoma'>".$data['jam_selesai']."</font></td>
-                                <td align='center'><font color='#555555' size='5'  face='Tahoma'>". getOne("select count(*) from reg_periksa where kd_poli='".$data['kd_poli']."' and kd_dokter='".$data['kd_dokter']."' and tgl_registrasi='".date("Y-m-d", $tanggal)."'")."</font></td>
+                                <td align='center'><font color='#555555' size='5'  face='Tahoma'>".$data['jumlah']."</font></td>
 			    </tr> ";
 		}
 	?>

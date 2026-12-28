@@ -175,6 +175,8 @@ public class DlgCariPeriksaLabMB extends javax.swing.JDialog {
         NoRawat.setDocument(new batasInput((byte)17).getKata(NoRawat));
         kdmem.setDocument(new batasInput((byte)8).getKata(kdmem));
         kdptg.setDocument(new batasInput((byte)25).getKata(kdptg));
+        Kesan.setDocument(new batasInput((int)700).getKata(Kesan));
+        Saran.setDocument(new batasInput((int)700).getKata(Saran));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
         HTMLEditorKit kit = new HTMLEditorKit();
@@ -5766,8 +5768,8 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     
     public void SetNoRw(String norw){
         NoRawat.setText(norw);
-        runBackground(() ->tampil());
         Sequel.cariIsi("select reg_periksa.tgl_registrasi from reg_periksa where reg_periksa.no_rawat='"+norw+"'", Tgl1);
+        runBackground(() ->tampil());
     }
     
     private void getData() {

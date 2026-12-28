@@ -824,9 +824,9 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
         }else if(Keperluan.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Keperluan");
+            Valid.textKosong(Keperluan,"Keperluan");
         }else if(Keluhan.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Keluhan");
+            Valid.textKosong(Keluhan,"Keluhan");
         }else{
             if(Sequel.menyimpantf("surat_kewaspadaan_kesehatan","?,?,?,?,?","No.Surat",5,new String[]{
                     NoSurat.getText(),TNoRw.getText(),Valid.SetTgl(TanggalPeriksa.getSelectedItem()+""),Keluhan.getText(),Keperluan.getText()
@@ -882,9 +882,9 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
         }else if(Keperluan.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Keperluan");
+            Valid.textKosong(Keperluan,"Keperluan");
         }else if(Keluhan.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Keluhan");
+            Valid.textKosong(Keluhan,"Keluhan");
         }else{
             if(tbObat.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("surat_kewaspadaan_kesehatan","no_surat=?","no_surat=?,no_rawat=?,tanggalperiksa=?,keluhan_saat_ini=?,keperluan=?",6,new String[]{
@@ -1198,8 +1198,8 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }

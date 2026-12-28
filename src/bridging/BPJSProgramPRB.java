@@ -1104,7 +1104,6 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        BtnCariActionPerformed(evt);
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
@@ -1541,7 +1540,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }else if(KdDPJP.getText().trim().equals("")||NmDPJP.getText().trim().equals("")){
             Valid.textKosong(btnDokterDPJP,"Dokter DPJP");
         }else if(KdProgram.getText().trim().equals("")||NmProgram.getText().trim().equals("")){
-            Valid.textKosong(btnDokterDPJP,"Dokter DPJP");
+            Valid.textKosong(btnProgramPRB,"Program PRB");
         }else if(Keterangan.getText().trim().equals("")){
             Valid.textKosong(Keterangan,"Keterangan");
         }else if(Saran.getText().trim().equals("")){
@@ -1650,7 +1649,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }else if(KdDPJP.getText().trim().equals("")||NmDPJP.getText().trim().equals("")){
             Valid.textKosong(btnDokterDPJP,"Dokter DPJP");
         }else if(KdProgram.getText().trim().equals("")||NmProgram.getText().trim().equals("")){
-            Valid.textKosong(btnDokterDPJP,"Dokter DPJP");
+            Valid.textKosong(btnProgramPRB,"Program PRB");
         }else if(Keterangan.getText().trim().equals("")){
             Valid.textKosong(Keterangan,"Keterangan");
         }else if(Saran.getText().trim().equals("")){

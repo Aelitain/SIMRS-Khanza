@@ -1,4 +1,10 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])||($_SESSION['ses_admin_kepegawaian']!="admin")){
+     exit(header("Location:../../index.php"));
+ }
    include '../../../conf/conf.php';
    $_sql      = "SELECT * FROM set_tahun";
    $hasil     = bukaquery($_sql);
@@ -102,10 +108,10 @@
                          <td width='120px'><div align='center'>Photo</div></td>
                          <td width='100px'><div align='center'>No.KTP</div></td>
                     </tr>";
+                    $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
+                    $hasil2        = bukaquery($_sql2);
+                    $baris2        = mysqli_fetch_row($hasil2);
                     while($baris = mysqli_fetch_array($hasil)) {
-			                   $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
-			                   $hasil2        = bukaquery($_sql2);
-			                   $baris2        = mysqli_fetch_row($hasil2);
 			                   $jmlmsk         = empty($baris2[0])?date("d"):$baris2[0];
 			                   if($baris[23]==-1){
 			                        $jmlmsk=0;

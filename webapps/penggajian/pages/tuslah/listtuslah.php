@@ -1,4 +1,8 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);
@@ -64,7 +68,7 @@
     &nbsp;Pembagian Tuslah : 
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-            $action  = isset($_GET['action'])?$_GET['action']:NULL;
+            $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
             $keyword = validTeks($keyword);
             echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -128,14 +132,14 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUSAKTE") {
             try {
-                Hapus(" set_tuslah  "," pendapatan_tuslah ='".validangka($_GET['bagian_kry'])."' and tahun='$tahun' and bulan='$bulan' ","?act=ListTuslah");
+                Hapus(" set_tuslah  "," pendapatan_tuslah ='".validangka(isset($_GET['bagian_kry'])?$_GET['bagian_kry']:"")."' and tahun='$tahun' and bulan='$bulan' ","?act=ListTuslah");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
         if ($aksi=="HAPUSPENERIMA") {
             try {
-                Hapus(" pembagian_tuslah "," id ='".validTeks($_GET['id'])."'","?act=ListTuslah");
+                Hapus(" pembagian_tuslah "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."'","?act=ListTuslah");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

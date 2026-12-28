@@ -1,4 +1,8 @@
 <?php 
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"indexuser.php")){
+        exit(header("Location:index.php"));
+    }
+
     if(isset($_SESSION["ses_pasien"])){
         $halaman                            = isset($_GET["hal"])?$_GET["hal"]:NULL;
         $subhalaman                         = isset($_GET["act"])?$_GET["act"]:NULL;
@@ -276,7 +280,7 @@
         <aside id="leftsidebar" class="sidebar">
             <div class="user-info">
                 <div class="image">
-                    <img src="<?='data: image/jpeg;base64,'.base64_encode(file_get_contents($_SESSION["photo"]));?>" width="55" height="48" alt="Photo" />&nbsp;&nbsp;&nbsp;&nbsp;<b><font color="#DDFF55">No.RM : <?=encrypt_decrypt($_SESSION["ses_pasien"],"d");?></font></b>
+                    <img src="<?php $fotopasien=@file_get_contents($_SESSION["photo"]); if($fotopasien===false){ $fotopasien=@file_get_contents(($_SESSION["jk"]=="L")?"images/userlaki.png":"images/userperempuan.png"); } echo 'data: image/jpeg;base64,'.base64_encode((string)$fotopasien);?>" width="55" height="48" alt="Photo" />&nbsp;&nbsp;&nbsp;&nbsp;<b><font color="#DDFF55">No.RM : <?=encrypt_decrypt($_SESSION["ses_pasien"],"d");?></font></b>
                 </div>
                 <div class="info-container">
                     <div class="name" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><?=$_SESSION["nm_pasien"];?></div>

@@ -126,6 +126,7 @@ public class frmPengaduan extends javax.swing.JFrame {
         tbPengaduan.setDefaultRenderer(Object.class, new WarnaTable());
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        BalasanPesan.setDocument(new batasInput((byte)50).getKata(BalasanPesan));
         
         try {
             alarm=koneksiDB.ALARMPENGADUANPASIEN();
@@ -1244,8 +1245,9 @@ public class frmPengaduan extends javax.swing.JFrame {
 
                 detik = nol_detik + Integer.toString(nilai_detik);
                 if(detik.equals("05")){
-                    pesanbaru=0;
                     runBackground(() ->tampil());
+                }else if(detik.equals("15")){
+                    pesanbaru=0;
                     for(i=0;i<tbPengaduan.getRowCount();i++){
                         if(tbPengaduan.getValueAt(i,6).toString().equals("")){
                             pesanbaru++;

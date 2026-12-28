@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div align="center" class="link">
         <a href=?act=HomeAdmin>| Menu Utama |</a>
@@ -6,7 +11,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action    = isset($_GET['action']) ? $_GET['action']:NULL ;
+                $action    = isset($_GET['action']) ? validTeks($_GET['action']):"TAMBAH" ;
                 $tahun     = validTeks(isset($_GET['tahun']) ? $_GET['tahun']:date("y"));
                 $bulan     = validTeks(isset($_GET['bulan']) ? $_GET['bulan']:date("m"));
                 echo "<input type=hidden name=tahun value=$tahun><input type=hidden name=action value=$action>";
@@ -39,31 +44,22 @@
             <?php
                 $BtnSimpan = isset($_POST['BtnSimpan'])? $_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {                    
-                    $bulan     = validTeks(trim(isset($_POST['bulan'])) ? trim($_POST['bulan']):"01");
-                    $bln_leng  = validTeks(strlen(trim($_POST['bulan'])));
-                    if ($bln_leng==1){
-                        $bulan="0".$bulan;
+                    $bulan     = intval(isset($_POST['bulan'])?$_POST['bulan']:1);
+                    $tahun     = intval(isset($_POST['tahun'])?$_POST['tahun']:date("Y"));
+                    if(($bulan<1)||($bulan>12)||($tahun<1900)||($tahun>9999)){
+                        $bulan = date("m");
+                        $tahun = date("Y");
                     }
-                    $tahun     = validTeks(trim(isset($_POST['tahun']))?trim($_POST['tahun']):"2022");
+                    $bulan     = sprintf("%02d",$bulan);
                     $jumHari   = cal_days_in_month(CAL_GREGORIAN,$bulan,$tahun);
-                    $date1     = "01-".$bulan."-".$tahun;
-                    $date2     = $jumHari."-".$bulan."-".$tahun;
-                    $pecahTgl1 = explode("-", $date1);
-                    $tgl1      = $pecahTgl1[0];
-                    $bln1      = $pecahTgl1[1];
-                    $thn1      = $pecahTgl1[2];
-                    $i         = 0;
                     $sum       = 0;
-                    do{
-                        $tanggal = date("d-m-Y", mktime(0, 0, 0, $bln1, $tgl1+$i, $thn1));
-                        if (date("w", mktime(0, 0, 0, $bln1, $tgl1+$i, $thn1)) == 0){
+                    for($hari=1;$hari<=$jumHari;$hari++){
+                        if(date("w",mktime(0,0,0,$bulan,$hari,$tahun))==0){
                             $sum++;
                         }
-                        $i++;
-                    }while ($tanggal != $date2);
+                    }
                     $selisihhari=$jumHari-$sum;
                     if ((isset($tahun))&&(isset($bulan))) {
-                        $action      =isset($_GET['action']) ? $_GET['action']:"TAMBAH" ;
                         switch($action) {
                             case "TAMBAH":
                                     try {
@@ -156,11 +152,10 @@
                 }
 
                 if (isset($BtnSimpan2)) {                   
-                    $tanggal2    = validTeks(trim($_POST['tanggal2']));
+                    $tanggal2    = validTeks(trim(isset($_POST['tanggal2'])?$_POST['tanggal2']:""));
                     $tgl         = $tahun2."-".$bulan2."-".$tanggal2;
-                    $ktg         = ValidTeks(trim($_POST['ktg']));
+                    $ktg         = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     if ((isset($tahun2))&&(isset($bulan2))&&(isset($tanggal2))) {
-                        $action      =isset($_GET['action']) ? $_GET['action']:"TAMBAH" ;
                         switch($action) {
                             case "TAMBAH":
                                 try {
@@ -234,17 +229,16 @@
         </div>
         </form>
         <?php
-            $hapus=isset($_GET['action'])? $_GET['action']:NULL;                
-            if ($hapus=="HAPUS") {
+            if ($action=="HAPUS") {
                 try {
                     Hapus(" set_tahun "," tahun ='".$tahun."' and bulan ='".$bulan."' ","?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
             }
-            if ($hapus=="HAPUS2") {
+            if ($action=="HAPUS2") {
                 try {
-                    Hapus(" set_hari_libur "," tanggal ='".validTeks($_GET['tanggal3'])."' ","?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun");
+                    Hapus(" set_hari_libur "," tanggal ='".validTeks(isset($_GET['tanggal3'])?$_GET['tanggal3']:"")."' ","?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

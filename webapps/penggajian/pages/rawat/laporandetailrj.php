@@ -1,4 +1,10 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])){
+     exit(header("Location:../../index.php"));
+ }
    include '../../../conf/conf.php';
 ?>
 <html>
@@ -19,10 +25,13 @@
         }else{
             $bulan = $blnini;
         }
-        $id        = validTeks($_GET['id']);
+        $id        = validTeks((isset($_GET['id'])?$_GET['id']:""));
         $_sql      = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
         $hasil     = bukaquery($_sql);
         $baris     = mysqli_fetch_row($hasil); 
+        if(!$baris){
+            $baris = array_fill(0,9,"");
+        }
         $nik       = $baris[0];
         $nama      = $baris[1];
         $_sql      = "select rawatjalan.tgl,rawatjalan.id,rawatjalan.tnd,master_tindakan.nama,rawatjalan.jm,rawatjalan.nm_pasien,rawatjalan.kamar,rawatjalan.diagnosa,rawatjalan.jmlh 

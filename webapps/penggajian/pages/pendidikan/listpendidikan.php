@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div class="entry"> 
         <div align="center" class="link">
@@ -7,7 +12,7 @@
         </div>   
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                    $action  = isset($_GET['action'])?$_GET['action']:NULL;
+                    $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                     $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
                     $keyword = validTeks($keyword);
                     echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -68,9 +73,9 @@
             }
 
             $hapus=isset($_GET['action'])?$_GET['action']:NULL;
-            if ($hapus) {
+            if ($hapus=="HAPUS") {
                 try {
-                    Hapus(" pendidikan "," tingkat ='".validTeks($_GET['tingkat'])."' ","?act=ListPendidikan");
+                    Hapus(" pendidikan "," tingkat ='".validTeks(isset($_GET['tingkat'])?$_GET['tingkat']:"")."' ","?act=ListPendidikan");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
