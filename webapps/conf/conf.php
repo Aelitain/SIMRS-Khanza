@@ -36,6 +36,9 @@
         }
     }
     unset($kunciinput,$nilaiinput);
+    if(!headers_sent()&&!ini_get("zlib.output_compression")&&!ob_get_length()){
+        ob_start("ob_gzhandler",1048576);
+    }
     
     function host(){
         global $db_hostname;
@@ -44,10 +47,23 @@
 
     function  bukakoneksi(){
      	global $db_hostname, $db_username, $db_password, $db_name;
-         $konektor=mysqli_connect($db_hostname,$db_username,$db_password)
-         or die ("<font color=red><h3>Not Connected ..!!</h3></font>");
-         $db_select=mysqli_select_db($konektor, $db_name)
-         or die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+         try{
+             $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
+         }catch(mysqli_sql_exception $e){
+             $konektor=false;
+         }
+         if(!$konektor){
+             die("<font color=red><h3>Not Connected ..!!</h3></font>");
+         }
+         try{
+             $db_select=mysqli_select_db($konektor, $db_name);
+         }catch(mysqli_sql_exception $e){
+             $db_select=false;
+         }
+         if(!$db_select){
+             mysqli_close($konektor);
+             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+         }
 	return $konektor;
     }
      
@@ -787,9 +803,8 @@
         return $command;
     }
      
-    function InsertData2($tabelname,$attrib) {
-        $command = bukaquery("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
-        return $command;
+    function InsertData2($tabelname,$attrib){
+        return InsertData($tabelname,$attrib);
     }
      
     function EditData($tabelname,$attrib) {
@@ -803,9 +818,8 @@
         return $command;
     }
      
-    function Ubah2($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
-        return $command;
+    function Ubah2($tabelname,$attrib){
+        return EditData($tabelname,$attrib);
     }
 
     function Hapus($tabelname,$param,$hal) {
@@ -1059,16 +1073,7 @@
     }
 
     function loadThn4(){
-        $thnini=date('Y');
-        //echo "<option>-&nbsp</option>";
-        for($thn=$thnini; $thn>=1960; $thn--){
-            $thn_leng=strlen($thn);
-            if ($thn_leng==1)
-            $i="0".$thn;
-            else
-            $i=$thn;                        
-            echo "<option value=$i>$i</option>";
-        }
+        loadThnnow();
     }
     
     function loadThn5(){

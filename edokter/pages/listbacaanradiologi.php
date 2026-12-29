@@ -13,10 +13,10 @@
         $querydetail = bukaquery(
             "SELECT date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y') as tanggalperiksa, periksa_radiologi.jam, ".
             "periksa_radiologi.no_rawat, reg_periksa.no_rkm_medis, pasien.nm_pasien, ".
-            "dokterperujuk.nm_dokter as nm_dokter_perujuk, jns_perawatan_radiologi.nm_perawatan FROM periksa_radiologi ".
+            "dokter.nm_dokter, jns_perawatan_radiologi.nm_perawatan FROM periksa_radiologi ".
             "inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat ".
             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis ".
-            "inner join dokter as dokterperujuk on periksa_radiologi.dokter_perujuk=dokterperujuk.kd_dokter ".
+            "inner join dokter on periksa_radiologi.dokter_perujuk=dokter.kd_dokter ".
             "inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw ".
             "WHERE periksa_radiologi.no_rawat='$norawat' AND periksa_radiologi.tgl_periksa='$tglperiksa' AND periksa_radiologi.jam='$jam'"
         );
@@ -52,7 +52,7 @@
                                         </tr>
                                         <tr>
                                             <td width='30%'>Dokter Perujuk</td>
-                                            <td width='75%'>: ".$rsdetail["nm_dokter_perujuk"]."</td>
+                                            <td width='75%'>: ".$rsdetail["nm_dokter"]."</td>
                                         </tr>
                                         <tr>
                                             <td width='30%'>Jenis Pemeriksaan</td>
@@ -61,9 +61,9 @@
                                     </table>
                                     <h7>Gambar Radiologi :</h7>
                                     <table width='100%' align='center' class='table table-hover js-basic-example dataTable'>";
-                                    $lokasigambar=getOne("SELECT lokasi_gambar FROM gambar_radiologi WHERE no_rawat='$norawat' AND tgl_periksa='$tglperiksa' AND jam='$jam'");
-                                    if(!empty($lokasigambar)){
-                                        $src = 'data: image/jpeg;base64,'.base64_encode((string)@file_get_contents("http://".host()."/webapps/radiologi/".$lokasigambar));
+                                    $querygambar = bukaquery("SELECT gambar_radiologi.lokasi_gambar FROM gambar_radiologi WHERE gambar_radiologi.no_rawat='$norawat' AND gambar_radiologi.tgl_periksa='$tglperiksa' AND gambar_radiologi.jam='$jam' ORDER BY gambar_radiologi.lokasi_gambar");
+                                    while($rsgambar = mysqli_fetch_array($querygambar)){
+                                        $src = 'data: image/jpeg;base64,'.base64_encode((string)@file_get_contents("http://".host()."/webapps/radiologi/".$rsgambar["lokasi_gambar"]));
                                         echo "<tr>
                                                 <td valign='top' align='center' width='100%'><img alt='Gambar Radiologi' src='$src' style='max-width:100%; height:auto;'/></td>
                                               </tr>";

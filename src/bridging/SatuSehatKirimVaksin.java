@@ -726,7 +726,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+vaccineSystem+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
@@ -767,8 +767,23 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                             "}" +
                                         "}" +
-                                    "]" +
-                                    (validDose?",\"protocolApplied\" : [{\"doseNumberPositiveInt\" : "+doseStr+"}]":"")+
+                                    "],"+
+                                    "\"reasonCode\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.kemkes.go.id/CodeSystem/immunization-reason\"," +
+                                                    "\"code\": \"IM-Program\"," +
+                                                    "\"display\" : \"Imunisasi Program\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"protocolApplied\" : ["+
+                                        "{"+
+                                            "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("^[^0-9]*([0-9]+).*$","$1")+
+                                        "}"+
+                                    "]"+
                                 "}";
                         System.out.println("URL : "+link+"/Immunization");
                         System.out.println("Request JSON : "+json);
@@ -830,7 +845,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "{" +
                                                 "\"system\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}" +
                                         "]" +
                                     "}," +
@@ -868,8 +883,23 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                             "}" +
                                         "}" +
-                                    "]" +
-                                    ",\"protocolApplied\" : [{\"doseNumberPositiveInt\" : "+(tbObat.getValueAt(i,22).toString().equals("")?"1":tbObat.getValueAt(i,22).toString().toLowerCase().replaceAll("dosis","").replaceAll(" ",""))+"}]"+
+                                    "],"+
+                                    "\"reasonCode\": [" +
+                                        "{" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.kemkes.go.id/CodeSystem/immunization-reason\"," +
+                                                    "\"code\": \"IM-Program\"," +
+                                                    "\"display\" : \"Imunisasi Program\"" +
+                                                "}" +
+                                            "]" +
+                                        "}" +
+                                    "]," +
+                                    "\"protocolApplied\" : ["+
+                                        "{"+
+                                            "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("^[^0-9]*([0-9]+).*$","$1")+
+                                        "}"+
+                                    "]"+
                                 "}";
                         System.out.println("URL : "+link+"/Immunization/"+tbObat.getValueAt(i,27).toString());
                         System.out.println("Request JSON : "+json);

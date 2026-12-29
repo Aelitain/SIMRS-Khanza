@@ -43,10 +43,23 @@
     
     function  bukakoneksi(){
      	global $db_hostname, $db_username, $db_password, $db_name;
-         $konektor=mysqli_connect($db_hostname,$db_username,$db_password)
-         or die ("<font color=red><h3>Not Connected ..!!</h3></font>");
-         $db_select=mysqli_select_db($konektor, $db_name)
-         or die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+         try{
+             $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
+         }catch(mysqli_sql_exception $e){
+             $konektor=false;
+         }
+         if(!$konektor){
+             die("<font color=red><h3>Not Connected ..!!</h3></font>");
+         }
+         try{
+             $db_select=mysqli_select_db($konektor, $db_name);
+         }catch(mysqli_sql_exception $e){
+             $db_select=false;
+         }
+         if(!$db_select){
+             mysqli_close($konektor);
+             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+         }
 	return $konektor;
     }
      
@@ -280,10 +293,7 @@
     }
     
     function bukainput2($sql){
-        $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql);
-        mysqli_close($konektor);
-        return $result;
+        return bukaquery2($sql);
     }
 
     function hapusinput($sql){
@@ -333,7 +343,7 @@
         return $command;
     }
      
-    function InsertData2($tabelname,$attrib) {
+    function InsertData2($tabelname,$attrib){
         $command = bukaquery2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
         return $command;
     }
@@ -349,9 +359,8 @@
         return $command;
     }
      
-    function Ubah2($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
-        return $command;
+    function Ubah2($tabelname,$attrib){
+        return EditData($tabelname,$attrib);
     }
     
     function Ubah3($tabelname,$attrib) {

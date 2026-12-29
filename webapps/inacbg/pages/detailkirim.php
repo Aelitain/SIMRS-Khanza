@@ -148,12 +148,12 @@
             echo "<input type=hidden name=no_rawat value='$norawat'>
                   <input type=hidden name=tgl_registrasi value='$tgl_registrasi $jam_reg'>
                   <input type=hidden name=tgl_lahir value='$tgl_lahir'>
-                  <input type=hidden name=nm_pasien value='$nm_pasien'>
+                  <input type=hidden name=nm_pasien value='".htmlspecialchars($nm_pasien,ENT_QUOTES)."'>
                   <input type=hidden name=jnsrawat value='$jnsrawat'>
                   <input type=hidden name=jk value='$jk'>
                   <input type=hidden name=codernik value='$codernik'>";
             echo "<div align='center' class='link'>
-                      <a href='?act=KlaimBaruManual2&codernik=$codernik&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&carabayar=".str_replace(" ","_",$carabayar)."&statuskirim=".str_replace(" ","_",$statuskirim)."'>| List Data |</a>
+                      <a href='?act=KlaimBaruManual2&codernik=$codernik&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&carabayar=".urlencode(str_replace(" ","_",$carabayar))."&statuskirim=".str_replace(" ","_",$statuskirim)."'>| List Data |</a>
                   </div>";
         ?>
         <input name="carabayar" type="hidden" value="<?php echo $carabayar;?>">
@@ -673,7 +673,7 @@
                        <?php        
                             $hasildokter=bukaquery("select dokter.nm_dokter from dokter order by dokter.nm_dokter asc");
                             while($barisdokter = mysqli_fetch_array($hasildokter)) {
-                                echo "<option value=".$barisdokter["nm_dokter"].">".$barisdokter["nm_dokter"]."</option>";
+                                echo "<option value=\"".htmlspecialchars($barisdokter["nm_dokter"],ENT_QUOTES)."\">".$barisdokter["nm_dokter"]."</option>";
                             }
                        ?>
                     </select> 
@@ -927,7 +927,7 @@
                             $obat_kronis,$obat_kemoterapi,$alkes,$bmhp,$sewa_alat,$pemulasaraan_jenazah,$kantong_jenazah, 
                             $peti_jenazah,$plastik_erat,$desinfektan_jenazah,$mobil_jenazah,$desinfektan_mobil_jenazah,
                             $covid19_status_cd,$nomor_kartu_t,$episodes,$covid19_cc_ind,$sistole,$diastole,$cara_masuk);
-                        echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&carabayar=".str_replace(" ","_",$carabayar)."&statuskirim=".str_replace(" ","_",$statuskirim)."'>";
+                        echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&carabayar=".urlencode(str_replace(" ","_",$carabayar))."&statuskirim=".str_replace(" ","_",$statuskirim)."'>";
                     }else if ((empty($norawat))||(empty($nosep))||(empty($nokartu))||(empty($nomor_kartu_t))){
                         echo 'Semua field harus isi..!!!';
                     }
@@ -944,7 +944,7 @@
                                 $radiologi,$laboratorium,$pelayanan_darah,$rehabilitasi,$kamar,$rawat_intensif,$obat,
                                 $obat_kronis,$obat_kemoterapi,$alkes,$bmhp,$sewa_alat,$sistole,$diastole,$cara_masuk
                             )=="Berhasil"){
-                            echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&carabayar=".str_replace(" ","_",$carabayar)."&statuskirim=".str_replace(" ","_",$statuskirim)."'>";
+                            echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual2&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&carabayar=".urlencode(str_replace(" ","_",$carabayar))."&statuskirim=".str_replace(" ","_",$statuskirim)."'>";
                         }   
                     }else if ((empty($norawat))||(empty($nosep))||(empty($nokartu))){
                         echo 'Semua field harus isi..!!!';

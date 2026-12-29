@@ -94,6 +94,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private JsonNode response;
     private String[] arrSplit;
     private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
+    private SatuSehatKirimCompositionRMENeonatus neonatus;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
 
@@ -584,6 +585,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         siapkanTabelPenilaianAwalFungsiKognitifMoCAINA();
         siapkanTabelAwalKeperawatanIntensifDewasa();
         siapkanTabelAwalKeperawatanIntensifAnak();
+        neonatus=new SatuSehatKirimCompositionRMENeonatus(tbAwalKeperawatanIntensifNeonatus,LoadHTMLAwalKeperawatanIntensifNeonatus,tbAwalKeperawatanRanapNeonatus,LoadHTMLAwalKeperawatanRanapNeonatus,DTPCari1,DTPCari2,TCari,LCount);
+        neonatus.siapkanTabelAwalKeperawatanIntensifNeonatus();
+        neonatus.siapkanTabelAwalKeperawatanRanapNeonatus();
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -620,6 +624,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         LoadHTMLAwalKeperawatanGeriatri.setEditorKit(kit);
         LoadHTMLAwalKeperawatanRanapBayi.setEditable(true);
         LoadHTMLAwalKeperawatanRanapBayi.setEditorKit(kit);
+        LoadHTMLAwalKeperawatanRanapNeonatus.setEditable(true);
+        LoadHTMLAwalKeperawatanRanapNeonatus.setEditorKit(kit);
+        LoadHTMLAwalKeperawatanIntensifNeonatus.setEditable(true);
+        LoadHTMLAwalKeperawatanIntensifNeonatus.setEditorKit(kit);
         LoadHTMLAwalKeperawatanIntensifAnak.setEditable(true);
         LoadHTMLAwalKeperawatanIntensifAnak.setEditorKit(kit);
         LoadHTMLAwalKeperawatanIntensifDewasa.setEditable(true);
@@ -655,6 +663,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         LoadHTMLAwalKeperawatanPsikiatri.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanGeriatri.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanRanapBayi.setDocument(kit.createDefaultDocument());
+        LoadHTMLAwalKeperawatanRanapNeonatus.setDocument(kit.createDefaultDocument());
+        LoadHTMLAwalKeperawatanIntensifNeonatus.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanIntensifAnak.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanIntensifDewasa.setDocument(kit.createDefaultDocument());
         LoadHTMLAwalKeperawatanRanap.setDocument(kit.createDefaultDocument());
@@ -685,6 +695,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         isMenuAwalKeperawatanGeriatri();
         ChkAccorAwalKeperawatanRanapBayi.setSelected(false);
         isMenuAwalKeperawatanRanapBayi();
+        ChkAccorAwalKeperawatanRanapNeonatus.setSelected(false);
+        isMenuAwalKeperawatanRanapNeonatus();
+        ChkAccorAwalKeperawatanIntensifNeonatus.setSelected(false);
+        isMenuAwalKeperawatanIntensifNeonatus();
         ChkAccorAwalKeperawatanIntensifAnak.setSelected(false);
         isMenuAwalKeperawatanIntensifAnak();
         ChkAccorAwalKeperawatanIntensifDewasa.setSelected(false);
@@ -34685,6 +34699,20 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         internalAwalKeperawatanIntensifAnak = new widget.InternalFrame();
         ScrollAwalKeperawatanIntensifAnak = new widget.ScrollPane();
         tbAwalKeperawatanIntensifAnak = new widget.Table();
+        internalAwalKeperawatanIntensifNeonatus = new widget.InternalFrame();
+        ScrollAwalKeperawatanIntensifNeonatus = new widget.ScrollPane();
+        tbAwalKeperawatanIntensifNeonatus = new widget.Table();
+        PanelAccorAwalKeperawatanIntensifNeonatus = new widget.PanelBiasa();
+        ChkAccorAwalKeperawatanIntensifNeonatus = new widget.CekBox();
+        ScrollHTMLAwalKeperawatanIntensifNeonatus = new widget.ScrollPane();
+        LoadHTMLAwalKeperawatanIntensifNeonatus = new widget.editorpane();
+        internalAwalKeperawatanRanapNeonatus = new widget.InternalFrame();
+        ScrollAwalKeperawatanRanapNeonatus = new widget.ScrollPane();
+        tbAwalKeperawatanRanapNeonatus = new widget.Table();
+        PanelAccorAwalKeperawatanRanapNeonatus = new widget.PanelBiasa();
+        ChkAccorAwalKeperawatanRanapNeonatus = new widget.CekBox();
+        ScrollHTMLAwalKeperawatanRanapNeonatus = new widget.ScrollPane();
+        LoadHTMLAwalKeperawatanRanapNeonatus = new widget.editorpane();
         PanelAccorAwalKeperawatanIntensifAnak = new widget.PanelBiasa();
         ChkAccorAwalKeperawatanIntensifAnak = new widget.CekBox();
         ScrollHTMLAwalKeperawatanIntensifAnak = new widget.ScrollPane();
@@ -39012,6 +39040,130 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Pengkajian Awal Keperawatan Intensif Anak", internalAwalKeperawatanIntensifAnak);
 
+        internalAwalKeperawatanIntensifNeonatus.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalAwalKeperawatanIntensifNeonatus.setName("internalAwalKeperawatanIntensifNeonatus"); // NOI18N
+        internalAwalKeperawatanIntensifNeonatus.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollAwalKeperawatanIntensifNeonatus.setComponentPopupMenu(jPopupMenu1);
+        ScrollAwalKeperawatanIntensifNeonatus.setName("ScrollAwalKeperawatanIntensifNeonatus"); // NOI18N
+        ScrollAwalKeperawatanIntensifNeonatus.setOpaque(true);
+
+        tbAwalKeperawatanIntensifNeonatus.setComponentPopupMenu(jPopupMenu1);
+        tbAwalKeperawatanIntensifNeonatus.setName("tbAwalKeperawatanIntensifNeonatus"); // NOI18N
+        tbAwalKeperawatanIntensifNeonatus.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbAwalKeperawatanIntensifNeonatusMouseClicked(evt);
+            }
+        });
+        tbAwalKeperawatanIntensifNeonatus.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tbAwalKeperawatanIntensifNeonatusKeyPressed(evt);
+            }
+        });
+        ScrollAwalKeperawatanIntensifNeonatus.setViewportView(tbAwalKeperawatanIntensifNeonatus);
+
+        internalAwalKeperawatanIntensifNeonatus.add(ScrollAwalKeperawatanIntensifNeonatus, java.awt.BorderLayout.CENTER);
+
+        PanelAccorAwalKeperawatanIntensifNeonatus.setBackground(new java.awt.Color(255, 255, 255));
+        PanelAccorAwalKeperawatanIntensifNeonatus.setName("PanelAccorAwalKeperawatanIntensifNeonatus"); // NOI18N
+        PanelAccorAwalKeperawatanIntensifNeonatus.setPreferredSize(new java.awt.Dimension(470, 43));
+        PanelAccorAwalKeperawatanIntensifNeonatus.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ChkAccorAwalKeperawatanIntensifNeonatus.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanIntensifNeonatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccorAwalKeperawatanIntensifNeonatus.setSelected(true);
+        ChkAccorAwalKeperawatanIntensifNeonatus.setFocusable(false);
+        ChkAccorAwalKeperawatanIntensifNeonatus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ChkAccorAwalKeperawatanIntensifNeonatus.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        ChkAccorAwalKeperawatanIntensifNeonatus.setName("ChkAccorAwalKeperawatanIntensifNeonatus"); // NOI18N
+        ChkAccorAwalKeperawatanIntensifNeonatus.setPreferredSize(new java.awt.Dimension(15, 20));
+        ChkAccorAwalKeperawatanIntensifNeonatus.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccorAwalKeperawatanIntensifNeonatus.setRolloverSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccorAwalKeperawatanIntensifNeonatus.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccorAwalKeperawatanIntensifNeonatus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkAccorAwalKeperawatanIntensifNeonatusActionPerformed(evt);
+            }
+        });
+        PanelAccorAwalKeperawatanIntensifNeonatus.add(ChkAccorAwalKeperawatanIntensifNeonatus, java.awt.BorderLayout.WEST);
+
+        ScrollHTMLAwalKeperawatanIntensifNeonatus.setBorder(null);
+        ScrollHTMLAwalKeperawatanIntensifNeonatus.setName("ScrollHTMLAwalKeperawatanIntensifNeonatus"); // NOI18N
+        ScrollHTMLAwalKeperawatanIntensifNeonatus.setOpaque(true);
+        ScrollHTMLAwalKeperawatanIntensifNeonatus.setPreferredSize(new java.awt.Dimension(470, 16));
+
+        LoadHTMLAwalKeperawatanIntensifNeonatus.setBorder(null);
+        LoadHTMLAwalKeperawatanIntensifNeonatus.setName("LoadHTMLAwalKeperawatanIntensifNeonatus"); // NOI18N
+        ScrollHTMLAwalKeperawatanIntensifNeonatus.setViewportView(LoadHTMLAwalKeperawatanIntensifNeonatus);
+
+        PanelAccorAwalKeperawatanIntensifNeonatus.add(ScrollHTMLAwalKeperawatanIntensifNeonatus, java.awt.BorderLayout.CENTER);
+
+        internalAwalKeperawatanIntensifNeonatus.add(PanelAccorAwalKeperawatanIntensifNeonatus, java.awt.BorderLayout.EAST);
+
+        TabRawat.addTab("Pengkajian Awal Keperawatan Intensif Neonatus", internalAwalKeperawatanIntensifNeonatus);
+
+        internalAwalKeperawatanRanapNeonatus.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalAwalKeperawatanRanapNeonatus.setName("internalAwalKeperawatanRanapNeonatus"); // NOI18N
+        internalAwalKeperawatanRanapNeonatus.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ScrollAwalKeperawatanRanapNeonatus.setComponentPopupMenu(jPopupMenu1);
+        ScrollAwalKeperawatanRanapNeonatus.setName("ScrollAwalKeperawatanRanapNeonatus"); // NOI18N
+        ScrollAwalKeperawatanRanapNeonatus.setOpaque(true);
+
+        tbAwalKeperawatanRanapNeonatus.setComponentPopupMenu(jPopupMenu1);
+        tbAwalKeperawatanRanapNeonatus.setName("tbAwalKeperawatanRanapNeonatus"); // NOI18N
+        tbAwalKeperawatanRanapNeonatus.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbAwalKeperawatanRanapNeonatusMouseClicked(evt);
+            }
+        });
+        tbAwalKeperawatanRanapNeonatus.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tbAwalKeperawatanRanapNeonatusKeyPressed(evt);
+            }
+        });
+        ScrollAwalKeperawatanRanapNeonatus.setViewportView(tbAwalKeperawatanRanapNeonatus);
+
+        internalAwalKeperawatanRanapNeonatus.add(ScrollAwalKeperawatanRanapNeonatus, java.awt.BorderLayout.CENTER);
+
+        PanelAccorAwalKeperawatanRanapNeonatus.setBackground(new java.awt.Color(255, 255, 255));
+        PanelAccorAwalKeperawatanRanapNeonatus.setName("PanelAccorAwalKeperawatanRanapNeonatus"); // NOI18N
+        PanelAccorAwalKeperawatanRanapNeonatus.setPreferredSize(new java.awt.Dimension(470, 43));
+        PanelAccorAwalKeperawatanRanapNeonatus.setLayout(new java.awt.BorderLayout(1, 1));
+
+        ChkAccorAwalKeperawatanRanapNeonatus.setBackground(new java.awt.Color(255, 250, 250));
+        ChkAccorAwalKeperawatanRanapNeonatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccorAwalKeperawatanRanapNeonatus.setSelected(true);
+        ChkAccorAwalKeperawatanRanapNeonatus.setFocusable(false);
+        ChkAccorAwalKeperawatanRanapNeonatus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ChkAccorAwalKeperawatanRanapNeonatus.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        ChkAccorAwalKeperawatanRanapNeonatus.setName("ChkAccorAwalKeperawatanRanapNeonatus"); // NOI18N
+        ChkAccorAwalKeperawatanRanapNeonatus.setPreferredSize(new java.awt.Dimension(15, 20));
+        ChkAccorAwalKeperawatanRanapNeonatus.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
+        ChkAccorAwalKeperawatanRanapNeonatus.setRolloverSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccorAwalKeperawatanRanapNeonatus.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        ChkAccorAwalKeperawatanRanapNeonatus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkAccorAwalKeperawatanRanapNeonatusActionPerformed(evt);
+            }
+        });
+        PanelAccorAwalKeperawatanRanapNeonatus.add(ChkAccorAwalKeperawatanRanapNeonatus, java.awt.BorderLayout.WEST);
+
+        ScrollHTMLAwalKeperawatanRanapNeonatus.setBorder(null);
+        ScrollHTMLAwalKeperawatanRanapNeonatus.setName("ScrollHTMLAwalKeperawatanRanapNeonatus"); // NOI18N
+        ScrollHTMLAwalKeperawatanRanapNeonatus.setOpaque(true);
+        ScrollHTMLAwalKeperawatanRanapNeonatus.setPreferredSize(new java.awt.Dimension(470, 16));
+
+        LoadHTMLAwalKeperawatanRanapNeonatus.setBorder(null);
+        LoadHTMLAwalKeperawatanRanapNeonatus.setName("LoadHTMLAwalKeperawatanRanapNeonatus"); // NOI18N
+        ScrollHTMLAwalKeperawatanRanapNeonatus.setViewportView(LoadHTMLAwalKeperawatanRanapNeonatus);
+
+        PanelAccorAwalKeperawatanRanapNeonatus.add(ScrollHTMLAwalKeperawatanRanapNeonatus, java.awt.BorderLayout.CENTER);
+
+        internalAwalKeperawatanRanapNeonatus.add(PanelAccorAwalKeperawatanRanapNeonatus, java.awt.BorderLayout.EAST);
+
+        TabRawat.addTab("Pengkajian Awal Keperawatan Rawat Inap Neonatus", internalAwalKeperawatanRanapNeonatus);
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -40069,6 +40221,16 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 judul="PENGKAJIAN AWAL KEPERAWATAN INTENSIF ANAK";
                 namaFile="DataSatuSehatCompositionRMEPengkajianAwalKeperawatanIntensifAnak";
                 break;
+            case 207:
+                tabel=tbAwalKeperawatanIntensifNeonatus;
+                judul="PENGKAJIAN AWAL KEPERAWATAN INTENSIF NEONATUS";
+                namaFile="DataSatuSehatCompositionRMEPengkajianAwalKeperawatanIntensifNeonatus";
+                break;
+            case 208:
+                tabel=tbAwalKeperawatanRanapNeonatus;
+                judul="PENGKAJIAN AWAL KEPERAWATAN RAWAT INAP NEONATUS";
+                namaFile="DataSatuSehatCompositionRMEPengkajianAwalKeperawatanRawatInapNeonatus";
+                break;
             default:
                 break;
         }
@@ -40645,6 +40807,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             KirimAwalKeperawatanIntensifDewasa();
         }else if(TabRawat.getSelectedIndex()==206){
             KirimAwalKeperawatanIntensifAnak();
+        }else if(TabRawat.getSelectedIndex()==207){
+            neonatus.KirimAwalKeperawatanIntensifNeonatus();
+        }else if(TabRawat.getSelectedIndex()==208){
+            neonatus.KirimAwalKeperawatanRanapNeonatus();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -41477,6 +41643,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             case 206:
                 for(i=0;i<tbAwalKeperawatanIntensifAnak.getRowCount();i++){
                     tbAwalKeperawatanIntensifAnak.setValueAt(true,i,0);
+                }   break;
+            case 207:
+                for(i=0;i<tbAwalKeperawatanIntensifNeonatus.getRowCount();i++){
+                    tbAwalKeperawatanIntensifNeonatus.setValueAt(true,i,0);
+                }   break;
+            case 208:
+                for(i=0;i<tbAwalKeperawatanRanapNeonatus.getRowCount();i++){
+                    tbAwalKeperawatanRanapNeonatus.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -42313,6 +42487,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 for(i=0;i<tbAwalKeperawatanIntensifAnak.getRowCount();i++){
                     tbAwalKeperawatanIntensifAnak.setValueAt(false,i,0);
                 }   break;
+            case 207:
+                for(i=0;i<tbAwalKeperawatanIntensifNeonatus.getRowCount();i++){
+                    tbAwalKeperawatanIntensifNeonatus.setValueAt(false,i,0);
+                }   break;
+            case 208:
+                for(i=0;i<tbAwalKeperawatanRanapNeonatus.getRowCount();i++){
+                    tbAwalKeperawatanRanapNeonatus.setValueAt(false,i,0);
+                }   break;
             default:
                 break;
         }
@@ -42958,6 +43140,14 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 ChkAccorAwalKeperawatanIntensifAnak.setSelected(false);
                 runBackground(() ->tampilAwalKeperawatanIntensifAnak());
                 break;
+            case 207:
+                ChkAccorAwalKeperawatanIntensifNeonatus.setSelected(false);
+                runBackground(() ->neonatus.tampilAwalKeperawatanIntensifNeonatus());
+                break;
+            case 208:
+                ChkAccorAwalKeperawatanRanapNeonatus.setSelected(false);
+                runBackground(() ->neonatus.tampilAwalKeperawatanRanapNeonatus());
+                break;
             default:
                 break;
         }
@@ -43473,6 +43663,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             UpdateAwalKeperawatanIntensifDewasa();
         }else if(TabRawat.getSelectedIndex()==206){
             UpdateAwalKeperawatanIntensifAnak();
+        }else if(TabRawat.getSelectedIndex()==207){
+            neonatus.UpdateAwalKeperawatanIntensifNeonatus();
+        }else if(TabRawat.getSelectedIndex()==208){
+            neonatus.UpdateAwalKeperawatanRanapNeonatus();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -43700,6 +43894,62 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_tbAwalKeperawatanRanapBayiKeyPressed
 
+    private void ChkAccorAwalKeperawatanRanapNeonatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorAwalKeperawatanRanapNeonatusActionPerformed
+        if(tbAwalKeperawatanRanapNeonatus.getSelectedRow()!= -1){
+            isMenuAwalKeperawatanRanapNeonatus();
+            neonatus.getDataAwalKeperawatanRanapNeonatus();
+        }else{
+            ChkAccorAwalKeperawatanRanapNeonatus.setSelected(false);
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+        }
+    }//GEN-LAST:event_ChkAccorAwalKeperawatanRanapNeonatusActionPerformed
+
+    private void tbAwalKeperawatanRanapNeonatusMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbAwalKeperawatanRanapNeonatusMouseClicked
+        if(ChkAccorAwalKeperawatanRanapNeonatus.isSelected()==true){
+            if(tbAwalKeperawatanRanapNeonatus.getSelectedRow()!= -1){
+                neonatus.getDataAwalKeperawatanRanapNeonatus();
+            }
+        }
+    }//GEN-LAST:event_tbAwalKeperawatanRanapNeonatusMouseClicked
+
+    private void tbAwalKeperawatanRanapNeonatusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbAwalKeperawatanRanapNeonatusKeyPressed
+        if(tbAwalKeperawatanRanapNeonatus.getRowCount()!=0){
+            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
+                if(tbAwalKeperawatanRanapNeonatus.getSelectedRow()!= -1){
+                    neonatus.getDataAwalKeperawatanRanapNeonatus();
+                }
+            }
+        }
+    }//GEN-LAST:event_tbAwalKeperawatanRanapNeonatusKeyPressed
+
+    private void ChkAccorAwalKeperawatanIntensifNeonatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorAwalKeperawatanIntensifNeonatusActionPerformed
+        if(tbAwalKeperawatanIntensifNeonatus.getSelectedRow()!= -1){
+            isMenuAwalKeperawatanIntensifNeonatus();
+            neonatus.getDataAwalKeperawatanIntensifNeonatus();
+        }else{
+            ChkAccorAwalKeperawatanIntensifNeonatus.setSelected(false);
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+        }
+    }//GEN-LAST:event_ChkAccorAwalKeperawatanIntensifNeonatusActionPerformed
+
+    private void tbAwalKeperawatanIntensifNeonatusMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbAwalKeperawatanIntensifNeonatusMouseClicked
+        if(ChkAccorAwalKeperawatanIntensifNeonatus.isSelected()==true){
+            if(tbAwalKeperawatanIntensifNeonatus.getSelectedRow()!= -1){
+                neonatus.getDataAwalKeperawatanIntensifNeonatus();
+            }
+        }
+    }//GEN-LAST:event_tbAwalKeperawatanIntensifNeonatusMouseClicked
+
+    private void tbAwalKeperawatanIntensifNeonatusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbAwalKeperawatanIntensifNeonatusKeyPressed
+        if(tbAwalKeperawatanIntensifNeonatus.getRowCount()!=0){
+            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
+                if(tbAwalKeperawatanIntensifNeonatus.getSelectedRow()!= -1){
+                    neonatus.getDataAwalKeperawatanIntensifNeonatus();
+                }
+            }
+        }
+    }//GEN-LAST:event_tbAwalKeperawatanIntensifNeonatusKeyPressed
+
     private void ChkAccorAwalKeperawatanIntensifAnakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorAwalKeperawatanIntensifAnakActionPerformed
         if(tbAwalKeperawatanIntensifAnak.getSelectedRow()!= -1){
             isMenuAwalKeperawatanIntensifAnak();
@@ -43812,7 +44062,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_tbAwalKeperawatanKandunganRanapKeyPressed
 
-
     /**
     * @param args the command line arguments
     */
@@ -43846,6 +44095,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.CekBox ChkAccorAwalKeperawatanRalan;
     private widget.CekBox ChkAccorAwalKeperawatanRanap;
     private widget.CekBox ChkAccorAwalKeperawatanRanapBayi;
+    private widget.CekBox ChkAccorAwalKeperawatanRanapNeonatus;
+    private widget.CekBox ChkAccorAwalKeperawatanIntensifNeonatus;
     private widget.CekBox ChkAccorAwalKeperawatanIntensifAnak;
     private widget.CekBox ChkAccorAwalKeperawatanIntensifDewasa;
     private widget.CekBox ChkAccorIGDPrimer;
@@ -43865,6 +44116,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.editorpane LoadHTMLAwalKeperawatanRalan;
     private widget.editorpane LoadHTMLAwalKeperawatanRanap;
     private widget.editorpane LoadHTMLAwalKeperawatanRanapBayi;
+    private widget.editorpane LoadHTMLAwalKeperawatanRanapNeonatus;
+    private widget.editorpane LoadHTMLAwalKeperawatanIntensifNeonatus;
     private widget.editorpane LoadHTMLAwalKeperawatanIntensifAnak;
     private widget.editorpane LoadHTMLAwalKeperawatanIntensifDewasa;
     private widget.editorpane LoadHTMLIGDPrimer;
@@ -43880,6 +44133,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.PanelBiasa PanelAccorAwalKeperawatanRalan;
     private widget.PanelBiasa PanelAccorAwalKeperawatanRanap;
     private widget.PanelBiasa PanelAccorAwalKeperawatanRanapBayi;
+    private widget.PanelBiasa PanelAccorAwalKeperawatanRanapNeonatus;
+    private widget.PanelBiasa PanelAccorAwalKeperawatanIntensifNeonatus;
     private widget.PanelBiasa PanelAccorAwalKeperawatanIntensifAnak;
     private widget.PanelBiasa PanelAccorAwalKeperawatanIntensifDewasa;
     private widget.PanelBiasa PanelAccorIGDPrimer;
@@ -43943,6 +44198,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollHTMLAwalKeperawatanRalan;
     private widget.ScrollPane ScrollHTMLAwalKeperawatanRanap;
     private widget.ScrollPane ScrollHTMLAwalKeperawatanRanapBayi;
+    private widget.ScrollPane ScrollHTMLAwalKeperawatanRanapNeonatus;
+    private widget.ScrollPane ScrollHTMLAwalKeperawatanIntensifNeonatus;
     private widget.ScrollPane ScrollHTMLAwalKeperawatanIntensifAnak;
     private widget.ScrollPane ScrollHTMLAwalKeperawatanIntensifDewasa;
     private widget.ScrollPane ScrollHTMLIGDPrimer;
@@ -44086,6 +44343,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.ScrollPane ScrollPenilaianAwalFungsiKognitifMoCAINA;
     private widget.ScrollPane ScrollAwalKeperawatanIntensifDewasa;
     private widget.ScrollPane ScrollAwalKeperawatanIntensifAnak;
+    private widget.ScrollPane ScrollAwalKeperawatanIntensifNeonatus;
+    private widget.ScrollPane ScrollAwalKeperawatanRanapNeonatus;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhAnak;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhDewasa;
     private widget.ScrollPane ScrollPenilaianLanjutanResikoJatuhGeriatri;
@@ -44295,6 +44554,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.InternalFrame internalPenilaianAwalFungsiKognitifMoCAINA;
     private widget.InternalFrame internalAwalKeperawatanIntensifDewasa;
     private widget.InternalFrame internalAwalKeperawatanIntensifAnak;
+    private widget.InternalFrame internalAwalKeperawatanIntensifNeonatus;
+    private widget.InternalFrame internalAwalKeperawatanRanapNeonatus;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhAnak;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhDewasa;
     private widget.InternalFrame internalPenilaianLanjutanResikoJatuhGeriatri;
@@ -44514,6 +44775,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private widget.Table tbPenilaianAwalFungsiKognitifMoCAINA;
     private widget.Table tbAwalKeperawatanIntensifDewasa;
     private widget.Table tbAwalKeperawatanIntensifAnak;
+    private widget.Table tbAwalKeperawatanIntensifNeonatus;
+    private widget.Table tbAwalKeperawatanRanapNeonatus;
     private widget.Table tbPenilaianLanjutanResikoJatuhAnak;
     private widget.Table tbPenilaianLanjutanResikoJatuhDewasa;
     private widget.Table tbPenilaianLanjutanResikoJatuhGeriatri;
@@ -44783,7 +45046,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
     }
 
-
     private void isMenuAwalKeperawatanGigi(){
         if(ChkAccorAwalKeperawatanGigi.isSelected()==true){
             ChkAccorAwalKeperawatanGigi.setVisible(false);
@@ -44797,7 +45059,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             ChkAccorAwalKeperawatanGigi.setVisible(true);
         }
     }
-
 
     private void isMenuAwalKeperawatanBayi(){
         if(ChkAccorAwalKeperawatanBayi.isSelected()==true){
@@ -44813,7 +45074,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
     }
 
-
     private void isMenuAwalKeperawatanKandungan(){
         if(ChkAccorAwalKeperawatanKandungan.isSelected()==true){
             ChkAccorAwalKeperawatanKandungan.setVisible(false);
@@ -44828,7 +45088,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
     }
 
-
     private void isMenuAwalKeperawatanPsikiatri(){
         if(ChkAccorAwalKeperawatanPsikiatri.isSelected()==true){
             ChkAccorAwalKeperawatanPsikiatri.setVisible(false);
@@ -44842,7 +45101,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             ChkAccorAwalKeperawatanPsikiatri.setVisible(true);
         }
     }
-
 
     private void isMenuAwalKeperawatanGeriatri(){
         if(ChkAccorAwalKeperawatanGeriatri.isSelected()==true){
@@ -44869,6 +45127,34 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             PanelAccorAwalKeperawatanRanapBayi.setPreferredSize(new Dimension(15,HEIGHT));
             ScrollHTMLAwalKeperawatanRanapBayi.setVisible(false);
             ChkAccorAwalKeperawatanRanapBayi.setVisible(true);
+        }
+    }
+
+    private void isMenuAwalKeperawatanRanapNeonatus(){
+        if(ChkAccorAwalKeperawatanRanapNeonatus.isSelected()==true){
+            ChkAccorAwalKeperawatanRanapNeonatus.setVisible(false);
+            PanelAccorAwalKeperawatanRanapNeonatus.setPreferredSize(new Dimension(520,HEIGHT));
+            ScrollHTMLAwalKeperawatanRanapNeonatus.setVisible(true);
+            ChkAccorAwalKeperawatanRanapNeonatus.setVisible(true);
+        }else if(ChkAccorAwalKeperawatanRanapNeonatus.isSelected()==false){
+            ChkAccorAwalKeperawatanRanapNeonatus.setVisible(false);
+            PanelAccorAwalKeperawatanRanapNeonatus.setPreferredSize(new Dimension(15,HEIGHT));
+            ScrollHTMLAwalKeperawatanRanapNeonatus.setVisible(false);
+            ChkAccorAwalKeperawatanRanapNeonatus.setVisible(true);
+        }
+    }
+
+    private void isMenuAwalKeperawatanIntensifNeonatus(){
+        if(ChkAccorAwalKeperawatanIntensifNeonatus.isSelected()==true){
+            ChkAccorAwalKeperawatanIntensifNeonatus.setVisible(false);
+            PanelAccorAwalKeperawatanIntensifNeonatus.setPreferredSize(new Dimension(520,HEIGHT));
+            ScrollHTMLAwalKeperawatanIntensifNeonatus.setVisible(true);
+            ChkAccorAwalKeperawatanIntensifNeonatus.setVisible(true);
+        }else if(ChkAccorAwalKeperawatanIntensifNeonatus.isSelected()==false){
+            ChkAccorAwalKeperawatanIntensifNeonatus.setVisible(false);
+            PanelAccorAwalKeperawatanIntensifNeonatus.setPreferredSize(new Dimension(15,HEIGHT));
+            ScrollHTMLAwalKeperawatanIntensifNeonatus.setVisible(false);
+            ChkAccorAwalKeperawatanIntensifNeonatus.setVisible(true);
         }
     }
 
@@ -44927,7 +45213,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             ChkAccorAwalKeperawatanKandunganRanap.setVisible(true);
         }
     }
-
 
     private void getDataIGDPrimer() {
         try {
@@ -46362,7 +46647,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         }
         LCount.setText(""+tabModeAwalFisioterapi.getRowCount());
     }
-
 
     private void tampilTerapiWicara() {
         Valid.tabelKosong(tabModeTerapiWicara);
@@ -49128,7 +49412,6 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             System.out.println("Notif : "+e);
         }
     }
-
 
     private void tampilMedisRanapUmum() {
         Valid.tabelKosong(tabModeMedisRanapUmum);
@@ -60683,7 +60966,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbIGDPrimer.getValueAt(i, 28).toString().replaceAll("[^0-9]", "") +
+                                        nilaiNyeri(tbIGDPrimer.getValueAt(i, 28).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -62172,7 +62455,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbIGDSekunder.getValueAt(i, 28).toString().replaceAll("[^0-9]", "") +
+                                        nilaiNyeri(tbIGDSekunder.getValueAt(i, 28).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -66113,7 +66396,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbIGDPrimer.getValueAt(i, 28).toString().replaceAll("[^0-9]", "") +
+                                        nilaiNyeri(tbIGDPrimer.getValueAt(i, 28).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -67458,7 +67741,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbIGDSekunder.getValueAt(i, 28).toString().replaceAll("[^0-9]", "") +
+                                        nilaiNyeri(tbIGDSekunder.getValueAt(i, 28).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbIGDSekunder.getValueAt(i,29).toString());
                             System.out.println("Request JSON : "+json);
@@ -70806,7 +71089,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanRalan.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanRalan.getValueAt(i,19).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanRalan.getValueAt(i,20).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanRalan.getValueAt(i,19).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -70848,7 +71131,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRalan.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRalan.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -72936,7 +73219,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRalan.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRalan.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanRalan.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -78830,7 +79113,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanBayi.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanBayi.getValueAt(i,19).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanBayi.getValueAt(i,20).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanBayi.getValueAt(i,19).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -78872,7 +79155,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanBayi.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanBayi.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -81304,7 +81587,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanBayi.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanBayi.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanBayi.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -83492,7 +83775,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanKandungan.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanKandungan.getValueAt(i,19).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanKandungan.getValueAt(i,20).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanKandungan.getValueAt(i,19).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -83534,7 +83817,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanKandungan.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanKandungan.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -83716,9 +83999,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"56072-2\"," +
-                                                    "\"display\": \"Circumference Mid upper arm - right\"" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"284473002\"," +
+                                                    "\"display\": \"Mid upper arm circumference\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Lingkar Lengan Atas (LILA)\"" +
@@ -86714,7 +86997,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanKandungan.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanKandungan.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -86872,9 +87155,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"56072-2\"," +
-                                                    "\"display\": \"Circumference Mid upper arm - right\"" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"284473002\"," +
+                                                    "\"display\": \"Mid upper arm circumference\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Lingkar Lengan Atas (LILA)\"" +
@@ -90056,7 +90339,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanPsikiatri.getValueAt(i,70).toString().equals("")&&!tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanPsikiatri.getValueAt(i,70).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -90098,7 +90381,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -92322,7 +92605,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanPsikiatri.getValueAt(i,69).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanPsikiatri.getValueAt(i,70).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -93944,7 +94227,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanGeriatri.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanGeriatri.getValueAt(i,19).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanGeriatri.getValueAt(i,20).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanGeriatri.getValueAt(i,19).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -93986,7 +94269,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanGeriatri.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanGeriatri.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -96214,7 +96497,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanGeriatri.getValueAt(i,19).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanGeriatri.getValueAt(i,19).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanGeriatri.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -108968,8 +109251,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"code\": \"89269-5\"," +
+                                                    "\"display\": \"Body height Measured --at birth\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Panjang Badan\"" +
@@ -110507,8 +110790,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"code\": \"89269-5\"," +
+                                                    "\"display\": \"Body height Measured --at birth\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Panjang Badan\"" +
@@ -191267,7 +191550,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanRanap.getValueAt(i,50).toString().equals("")&&!tbAwalKeperawatanRanap.getValueAt(i,49).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanRanap.getValueAt(i,50).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanRanap.getValueAt(i,49).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -191309,7 +191592,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRanap.getValueAt(i,49).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRanap.getValueAt(i,49).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -195199,7 +195482,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRanap.getValueAt(i,49).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRanap.getValueAt(i,49).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanRanap.getValueAt(i,50).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -199149,7 +199432,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanKandunganRanap.getValueAt(i,84).toString().equals("")&&!tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanKandunganRanap.getValueAt(i,84).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -199191,7 +199474,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandunganRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandunganRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -199765,9 +200048,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"56072-2\"," +
-                                                    "\"display\": \"Circumference Mid upper arm - right\"" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"284473002\"," +
+                                                    "\"display\": \"Mid upper arm circumference\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"LILA\"" +
@@ -203613,7 +203896,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandunganRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandunganRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanKandunganRanap.getValueAt(i,83).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandunganRanap.getValueAt(i,84).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -204123,9 +204406,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"56072-2\"," +
-                                                    "\"display\": \"Circumference Mid upper arm - right\"" +
+                                                    "\"system\": \"http://snomed.info/sct\"," +
+                                                    "\"code\": \"284473002\"," +
+                                                    "\"display\": \"Mid upper arm circumference\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"LILA\"" +
@@ -218651,8 +218934,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"code\": \"89269-5\"," +
+                                                    "\"display\": \"Body height Measured --at birth\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Panjang Badan Lahir\"" +
@@ -218761,7 +219044,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //GCS
-                    if(tbAwalKeperawatanRanapBayi.getValueAt(i,51).toString().equals("")&&!tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString().replaceAll("[^0-9]","").equals("")){
+                    if(tbAwalKeperawatanRanapBayi.getValueAt(i,51).toString().equals("")&&!nilaiGCS(tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -218803,7 +219086,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -222289,8 +222572,8 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                             "\"coding\": [" +
                                                 "{" +
                                                     "\"system\": \"http://loinc.org\"," +
-                                                    "\"code\": \"8302-2\"," +
-                                                    "\"display\": \"Body height\"" +
+                                                    "\"code\": \"89269-5\"," +
+                                                    "\"display\": \"Body height Measured --at birth\"" +
                                                 "}" +
                                             "]," +
                                             "\"text\": \"Panjang Badan Lahir\"" +
@@ -222425,7 +222708,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanapBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanapBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueInteger\": " + tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString().replaceAll("[^0-9]","") +
+                                        "\"valueInteger\": " + nilaiGCS(tbAwalKeperawatanRanapBayi.getValueAt(i,50).toString()) +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanRanapBayi.getValueAt(i,51).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -540925,5 +541208,28 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     public void dispose() {
         executor.shutdownNow();
         super.dispose();
+    }
+
+    private String nilaiGCS(String gcs) {
+        String angka=gcs.replaceAll("[^0-9]","");
+        if(angka.matches("[1-4][1-5][1-6]")){
+            return ""+((angka.charAt(0)-'0')+(angka.charAt(1)-'0')+(angka.charAt(2)-'0'));
+        }
+        if(gcs.trim().matches("0?[3-9]|1[0-5]")){
+            return ""+Integer.parseInt(gcs.trim());
+        }
+        for(String bagian:gcs.split("[^0-9]+")){
+            if(bagian.matches("1[0-5]")){
+                return bagian;
+            }
+        }
+        return "";
+    }
+
+    private String nilaiNyeri(String nyeri) {
+        if(nyeri.matches("[^0-9]*0*(10|[0-9])\\s*(/\\s*10)?[^0-9]*")){
+            return "\"valueInteger\": "+Integer.parseInt(nyeri.replaceAll("/\\s*10","").replaceAll("[^0-9]",""));
+        }
+        return "\"valueString\": \""+(nyeri.trim().equals("")?"-":nyeri).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"";
     }
 }

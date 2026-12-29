@@ -10,8 +10,8 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action =isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $max    = getOne("select ifnull(MAX(CONVERT(RIGHT(surat_keluar.no_urut,3),signed)),0)+1 from surat_keluar where surat_keluar.tgl_kirim=current_date()");
-                $no_urut= "SK".str_replace("-","",(string)getOne("select current_date()")).sprintf("%03s", $max);
+                $max    = mysqli_fetch_array(bukaquery("select ifnull(MAX(CONVERT(RIGHT(surat_keluar.no_urut,3),signed)),0)+1,date_format(current_date(),'%Y%m%d') from surat_keluar where surat_keluar.tgl_kirim=current_date()"));
+                $no_urut= "SK".$max[1].sprintf("%03s", $max[0]);
                 echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 90%; overflow: auto;">
@@ -273,7 +273,10 @@
                                         case "TAMBAH":
                                             try {
                                                 if(Tambah(" surat_keluar "," '$no_urut','$no_surat','$tujuan','$tgl_surat','$perihal','$tgl_kirim','$kd_lemari','$kd_rak','$kd_map','$kd_ruang','$kd_sifat','$lampiran','$tembusan','$tgl_deadline_balas','$kd_balas','$keterangan','$kd_status','$kd_klasifikasi','$dokumen' "," Surat Masuk ")){
-                                                    move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                    if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                        Hapus2(" surat_keluar ","file_url='$dokumen'");
+                                                        echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                    }
                                                 }
                                                 echo"<meta http-equiv='refresh' content='1;URL=?act=Input&action=TAMBAH'>";
                                             } catch(mysqli_sql_exception $e) {

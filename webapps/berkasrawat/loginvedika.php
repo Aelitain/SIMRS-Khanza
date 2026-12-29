@@ -1,13 +1,17 @@
 <?php
     ini_set("session.cookie_httponly","1");
     ini_set("session.cookie_samesite","Lax");
+    ini_set("session.use_strict_mode","1");
+    if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+        ini_set("session.cookie_secure","1");
+    }
     session_start();
     include_once "../conf/conf.php";
     include_once "conf/command.php";
     $act=isset($_GET['act'])?$_GET['act']:NULL;
     if ($act=="login"){
-        $capcay = isset($_SESSION["Capcay"])?$_SESSION["Capcay"]:NULL;
-        unset($_SESSION["Capcay"]);
+        $capcay = isset($_SESSION["Capcay_berkasrawat"])?$_SESSION["Capcay_berkasrawat"]:NULL;
+        unset($_SESSION["Capcay_berkasrawat"]);
         if(empty($capcay)||($capcay!==preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
             exit(header("Location:index.php"));
         }

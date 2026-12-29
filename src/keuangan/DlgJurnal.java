@@ -665,7 +665,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             nmrek.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),2).toString());
                             tipe.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),3).toString());
                             balance.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),4).toString());
-                            saldoawal.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),5).toString());
+                            saldoawal.setText(Valid.SetAngka(Double.parseDouble(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),5).toString())));
                             kdrek.requestFocus();
                         }
                     }
@@ -714,7 +714,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             kdrek.requestFocus();
-        }else if(ttldebet!=ttlkredit){
+        }else if(Math.round(ttldebet*100)!=Math.round(ttlkredit*100)){
             JOptionPane.showMessageDialog(null,"Maaf, Antara total debet dan total kredit harus balance...!!!!");
             kdrek.requestFocus();
         }else{
