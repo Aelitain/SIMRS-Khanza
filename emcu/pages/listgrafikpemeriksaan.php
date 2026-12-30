@@ -17,12 +17,12 @@
     $perusahaan = validTeks4(encrypt_decrypt($_SESSION["ses_emcu"], "d"), 20);
 
     if (isset($_POST["BtnCari"])) {
-        $thncarimcu  = validTeks(trim(isset($_POST['tgl_cari_mcu'])) ? substr($_POST['tgl_cari_mcu'], 6, 4) : $thnsekarang);
-        $blncarimcu  = validTeks(trim(isset($_POST['tgl_cari_mcu'])) ? substr($_POST['tgl_cari_mcu'], 3, 2) : $blnsekarang);
-        $tglcarimcu  = validTeks(trim(isset($_POST['tgl_cari_mcu'])) ? substr($_POST['tgl_cari_mcu'], 0, 2) : $tglsekarang);
-        $thncarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2'])) ? substr($_POST['tgl_cari_mcu2'], 6, 4) : $thnsekarang);
-        $blncarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2'])) ? substr($_POST['tgl_cari_mcu2'], 3, 2) : $blnsekarang);
-        $tglcarimcu2 = validTeks(trim(isset($_POST['tgl_cari_mcu2'])) ? substr($_POST['tgl_cari_mcu2'], 0, 2) : $tglsekarang);
+        $thncarimcu  = validTeks(isset($_POST['tgl_cari_mcu']) ? substr($_POST['tgl_cari_mcu'], 6, 4) : $thnsekarang);
+        $blncarimcu  = validTeks(isset($_POST['tgl_cari_mcu']) ? substr($_POST['tgl_cari_mcu'], 3, 2) : $blnsekarang);
+        $tglcarimcu  = validTeks(isset($_POST['tgl_cari_mcu']) ? substr($_POST['tgl_cari_mcu'], 0, 2) : $tglsekarang);
+        $thncarimcu2 = validTeks(isset($_POST['tgl_cari_mcu2']) ? substr($_POST['tgl_cari_mcu2'], 6, 4) : $thnsekarang);
+        $blncarimcu2 = validTeks(isset($_POST['tgl_cari_mcu2']) ? substr($_POST['tgl_cari_mcu2'], 3, 2) : $blnsekarang);
+        $tglcarimcu2 = validTeks(isset($_POST['tgl_cari_mcu2']) ? substr($_POST['tgl_cari_mcu2'], 0, 2) : $tglsekarang);
     }
 
     $grafikmcu  = array();
@@ -1352,7 +1352,6 @@
 </div>
 
 <!-- JS -->
-<script src="plugins/jquery/jquery.min.js"></script>
 <script src="plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
 
 <script>

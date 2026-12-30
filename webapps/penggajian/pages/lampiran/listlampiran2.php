@@ -40,7 +40,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+                $keyword = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
                 $keyword = validTeks($keyword);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=CARI>";
         ?>
@@ -756,7 +756,7 @@
             </form>
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
+                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
                 echo("Data : $jumlah <a target=_blank href=../lampiran/LaporanLampiran.php?iyem=".$iyemlaporan.">| Laporan1 </a>
                       <a target=_blank href=../lampiran/LaporanLampiran2.php?iyem=".$iyemlaporan.">| Laporan2 </a>
                       <a target=_blank href=../lampiran/LaporanLampiran3.php?iyem=".$iyemlaporan.">| Laporan3 </a>

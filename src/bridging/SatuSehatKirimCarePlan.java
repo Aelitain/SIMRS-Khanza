@@ -611,10 +611,12 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                         headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                         json = "{" +
                                     "\"resourceType\" : \"CarePlan\"," +
-                                    "\"identifier\" : {" +
-                                        "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                        "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
-                                    "}," +
+                                    "\"identifier\" : [" +
+                                        "{" +
+                                            "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                            "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
+                                        "}" +
+                                    "]," +
                                     "\"title\" : \"Instruksi Medik dan Keperawatan Pasien\"," +
                                     "\"status\" : \"active\"," +
                                     (tbObat.getValueAt(i,12).toString().equals("Ralan")?
@@ -645,16 +647,16 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                                     "\"description\" : \""+tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"," +
                                     "\"subject\" : {" +
                                         "\"reference\" : \"Patient/"+idpasien+"\"," +
-                                        "\"display\" : \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                        "\"display\" : \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"encounter\" : {" +
                                         "\"reference\" : \"Encounter/"+tbObat.getValueAt(i,6).toString()+"\","+
-                                        "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString()+" pada tanggal "+tbObat.getValueAt(i,1).toString()+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString()+"\""+
+                                        "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" pada tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                     "}," +
                                     "\"created\" : \""+tbObat.getValueAt(i,10).toString().replaceAll(" ","T")+"+07:00\"," +
                                     "\"author\" : {" +
                                         "\"reference\" : \"Practitioner/"+idpraktisi+"\"," +
-                                        "\"display\" : \""+tbObat.getValueAt(i,8).toString()+"\"" +
+                                        "\"display\" : \""+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}" +
                                 "}";
                         System.out.println("URL : "+link+"/CarePlan");
@@ -707,10 +709,12 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                         json = "{" +
                                     "\"resourceType\" : \"CarePlan\"," +
                                     "\"id\": \""+tbObat.getValueAt(i,11).toString()+"\"," +
-                                    "\"identifier\" : {" +
-                                        "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                        "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
-                                    "}," +
+                                    "\"identifier\" : [" +
+                                        "{" +
+                                            "\"system\" : \"http://sys-ids.kemkes.go.id/careplan/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                            "\"value\" : \""+tbObat.getValueAt(i,2).toString()+"\"" +
+                                        "}" +
+                                    "]," +
                                     "\"title\" : \"Instruksi Medik dan Keperawatan Pasien\"," +
                                     "\"status\" : \"active\"," +
                                     (tbObat.getValueAt(i,12).toString().equals("Ralan")?
@@ -741,16 +745,16 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                                     "\"description\" : \""+tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"," +
                                     "\"subject\" : {" +
                                         "\"reference\" : \"Patient/"+idpasien+"\"," +
-                                        "\"display\" : \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                        "\"display\" : \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"encounter\" : {" +
                                         "\"reference\" : \"Encounter/"+tbObat.getValueAt(i,6).toString()+"\","+
-                                        "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString()+" pada tanggal "+tbObat.getValueAt(i,1).toString()+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString()+"\""+
+                                        "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" pada tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                     "}," +
                                     "\"created\" : \""+tbObat.getValueAt(i,10).toString().replaceAll(" ","T")+"+07:00\"," +
                                     "\"author\" : {" +
                                         "\"reference\" : \"Practitioner/"+idpraktisi+"\"," +
-                                        "\"display\" : \""+tbObat.getValueAt(i,8).toString()+"\"" +
+                                        "\"display\" : \""+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}" +
                                 "}";
                         System.out.println("URL : "+link+"/CarePlan/"+tbObat.getValueAt(i,11).toString());
@@ -864,7 +868,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                    "inner join pemeriksaan_ralan on pemeriksaan_ralan.no_rawat=reg_periksa.no_rawat "+
                    "inner join pegawai on pemeriksaan_ralan.nip=pegawai.nik "+
                    "left join satu_sehat_careplan on satu_sehat_careplan.no_rawat=pemeriksaan_ralan.no_rawat "+
-                   "and satu_sehat_careplan.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan and satu_sehat_careplan.jam_rawat=pemeriksaan_ralan.jam_rawat "+
+                   "and satu_sehat_careplan.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan and satu_sehat_careplan.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_careplan.status='Ralan' "+
                    "where pemeriksaan_ralan.rtl<>'' and reg_periksa.tgl_registrasi between ? and ? "+
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                    "pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?) "));
@@ -908,7 +912,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                    "inner join pemeriksaan_ranap on pemeriksaan_ranap.no_rawat=reg_periksa.no_rawat "+
                    "inner join pegawai on pemeriksaan_ranap.nip=pegawai.nik "+
                    "left join satu_sehat_careplan on satu_sehat_careplan.no_rawat=pemeriksaan_ranap.no_rawat "+
-                   "and satu_sehat_careplan.tgl_perawatan=pemeriksaan_ranap.tgl_perawatan and satu_sehat_careplan.jam_rawat=pemeriksaan_ranap.jam_rawat "+
+                   "and satu_sehat_careplan.tgl_perawatan=pemeriksaan_ranap.tgl_perawatan and satu_sehat_careplan.jam_rawat=pemeriksaan_ranap.jam_rawat and satu_sehat_careplan.status='Ranap' "+
                    "where pemeriksaan_ranap.rtl<>'' and reg_periksa.tgl_registrasi between ? and ? "+
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                    "pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?) "));

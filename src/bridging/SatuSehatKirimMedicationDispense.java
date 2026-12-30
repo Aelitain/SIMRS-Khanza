@@ -732,7 +732,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                                     "}," +
                                     "\"subject\": {" +
                                         "\"reference\": \"Patient/"+idpasien+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"context\": {" +
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
@@ -741,13 +741,13 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                                         "{" +
                                             "\"actor\": {" +
                                                 "\"reference\": \"Practitioner/"+iddokter+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,6).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "}" +
                                     "],"+
                                     "\"location\": {" +
                                         "\"reference\": \"Location/"+tbObat.getValueAt(i,31).toString()+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,32).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,32).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "},"+
                                     (idrequest.equals("")?"":
                                         "\"authorizingPrescription\": [{" +
@@ -777,7 +777,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                                                     "{" +
                                                         "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
                                                         "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
-                                                        "\"display\": \""+tbObat.getValueAt(i,18).toString()+"\"" +
+                                                        "\"display\": \""+tbObat.getValueAt(i,18).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -841,6 +841,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                     bacaSigna(tbObat.getValueAt(i,24).toString());
                     
                     try{
+                        idrequest=Sequel.cariIsi("select satu_sehat_medicationrequest.id_medicationrequest from satu_sehat_medicationrequest where satu_sehat_medicationrequest.no_resep='"+tbObat.getValueAt(i,25).toString()+"' and satu_sehat_medicationrequest.kode_brng='"+tbObat.getValueAt(i,11).toString()+"'");
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
                         headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
@@ -875,7 +876,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                                     "}," +
                                     "\"subject\": {" +
                                         "\"reference\": \"Patient/"+idpasien+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"context\": {" +
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
@@ -884,14 +885,19 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                                         "{" +
                                             "\"actor\": {" +
                                                 "\"reference\": \"Practitioner/"+iddokter+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,6).toString()+"\"" +
+                                                "\"display\": \""+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                             "}" +
                                         "}" +
                                     "],"+
                                     "\"location\": {" +
                                         "\"reference\": \"Location/"+tbObat.getValueAt(i,31).toString()+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,32).toString()+"\"" +
+                                        "\"display\": \""+tbObat.getValueAt(i,32).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "},"+
+                                    (idrequest.equals("")?"":
+                                        "\"authorizingPrescription\": [{" +
+                                            "\"reference\": \"MedicationRequest/"+idrequest+"\"" +
+                                        "}],"
+                                    )+
                                     "\"quantity\": {" +
                                         "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                         "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
@@ -915,7 +921,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                                                     "{" +
                                                         "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
                                                         "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
-                                                        "\"display\": \""+tbObat.getValueAt(i,18).toString()+"\"" +
+                                                        "\"display\": \""+tbObat.getValueAt(i,18).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +

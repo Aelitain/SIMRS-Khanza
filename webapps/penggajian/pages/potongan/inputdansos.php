@@ -35,7 +35,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" dansos "," '$dana ' "," Set/Pengaturan dana sosial ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputDansos&action=TAMBAH&dana='$dana'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputDansos&action=TAMBAH&dana=$dana'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data dana sosial sudah ada..!!!</b>";
@@ -55,7 +55,7 @@
                 $_sql   = "SELECT dansos.dana from dansos ORDER BY dansos.dana desc ";
                 $hasil  = bukaquery($_sql);
                 $jumlah = mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='12%'><div align='center'>Proses</div></td>

@@ -1,4 +1,5 @@
 <?php
+    header_remove("X-Powered-By");
 
     $db_hostname    = "localhost";
     $db_username    = "root";
@@ -436,12 +437,6 @@
 
     function Zet($url){
          echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=$url'></head><body></body></html>";
-    }
-
-    function JurusKibasNaga(){
-        $id	= $_SERVER['REMOTE_ADDR'];
-        $sql = bukaquery("DELETE FROM tmp WHERE ID='$id'");
-        return $sql;
     }
 
 

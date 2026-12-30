@@ -10678,7 +10678,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                     TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(),ProviderPeserta.getText(),
                     NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Keluhan.getText(),JenisKunjungan.getSelectedItem().toString(),
                     Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),LingkarPerut.getText(),
-                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),response.asText()
+                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),""
                 })==true){  
                     if(Perawatan.getSelectedIndex()==0){
                         if(!kdptg.equals("")){
@@ -10710,7 +10710,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                     TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(),ProviderPeserta.getText(),
                     NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Keluhan.getText(),JenisKunjungan.getSelectedItem().toString(),
                     Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),LingkarPerut.getText(),
-                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),response.asText()
+                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),""
                 })==true){  
                     if(Perawatan.getSelectedIndex()==0){
                         if(!kdptg.equals("")){
@@ -10744,7 +10744,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                     TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(),ProviderPeserta.getText(),
                     NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Keluhan.getText(),JenisKunjungan.getSelectedItem().toString(),
                     Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),LingkarPerut.getText(),
-                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),response.asText()
+                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),""
                 })==true){  
                     if(Perawatan.getSelectedIndex()==0){
                         if(!kdptg.equals("")){
@@ -10791,6 +10791,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                 ps.setString(1,TNoRw.getText());
                 rs=ps.executeQuery();
                 while(rs.next()){
+                    cal=Calendar.getInstance();
                     day=cal.get(Calendar.DAY_OF_WEEK);
                     switch (day) {
                         case 1:

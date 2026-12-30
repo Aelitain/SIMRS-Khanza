@@ -2,11 +2,11 @@
     include_once "conf/command.php";
     require_once('../conf/conf.php');
     
-    $cari    = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+    $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
     $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
     $url     = "index.php?act=Home";
     if (isset($cari["usere"])) {
-        if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+        if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
             ini_set("session.cookie_httponly","1");
             ini_set("session.cookie_samesite","Lax");
             ini_set("session.use_strict_mode","1");
@@ -14,6 +14,7 @@
                 ini_set("session.cookie_secure","1");
             }
             session_start();
+            if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin_persetujuantindakan']="admin";
             $url = "index.php?act=Kamera";
         }

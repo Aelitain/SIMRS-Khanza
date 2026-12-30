@@ -603,20 +603,20 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,11).toString().equals("")){
                 FileReader myObj=null;
                 try {
-                    String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", ""),
-                           category="",coding_system="",coding_code="",coding_display="",text="";
+                    String dicari=" "+tbObat.getValueAt(i,7).toString().toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",
+                           kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
                     myObj = new FileReader("./cache/alergisatusehat.iyem");
                     root = mapper.readTree(myObj);
                     response = root.path("alergi");
-                    if(response.isArray()){
+                    if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
                         for(JsonNode list:response){
-                            if(dicari.contains(list.path("keyword").asText())){
+                            if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
+                                kunci=list.path("keyword").asText();
                                 category=list.path("category").asText();
                                 coding_system=list.path("coding_system").asText();
                                 coding_code=list.path("coding_code").asText();
                                 coding_display=list.path("coding_display").asText();
                                 text=list.path("text").asText();
-                                break;
                             }
                         }
                     }
@@ -668,16 +668,16 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                                         "},"+
                                         "\"patient\": {" +
                                             "\"reference\" : \"Patient/"+idpasien+"\"," +
-                                            "\"display\" : \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\" : \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"encounter\" : {" +
                                             "\"reference\" : \"Encounter/"+tbObat.getValueAt(i,6).toString()+"\","+
-                                            "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString()+" pada tanggal "+tbObat.getValueAt(i,1).toString()+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString()+"\""+
+                                            "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" pada tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                         "}," +
                                         "\"recordedDate\": \""+tbObat.getValueAt(i,10).toString().replaceAll(" ","T")+"+07:00\"," +
                                         "\"recorder\": {" +
                                             "\"reference\" : \"Practitioner/"+idpraktisi+"\"," +
-                                            "\"display\" : \""+tbObat.getValueAt(i,8).toString()+"\"" +
+                                            "\"display\" : \""+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}" +
                                     "}";
                             System.out.println("URL : "+link+"/AllergyIntolerance");
@@ -728,20 +728,20 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,11).toString().equals(""))){
                 FileReader myObj=null;
                 try {
-                    String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", ""),
-                           category="",coding_system="",coding_code="",coding_display="",text="";
+                    String dicari=" "+tbObat.getValueAt(i,7).toString().toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",
+                           kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
                     myObj = new FileReader("./cache/alergisatusehat.iyem");
                     root = mapper.readTree(myObj);
                     response = root.path("alergi");
-                    if(response.isArray()){
+                    if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
                         for(JsonNode list:response){
-                            if(dicari.contains(list.path("keyword").asText())){
+                            if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
+                                kunci=list.path("keyword").asText();
                                 category=list.path("category").asText();
                                 coding_system=list.path("coding_system").asText();
                                 coding_code=list.path("coding_code").asText();
                                 coding_display=list.path("coding_display").asText();
                                 text=list.path("text").asText();
-                                break;
                             }
                         }
                     }
@@ -794,16 +794,16 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                                         "},"+
                                         "\"patient\": {" +
                                             "\"reference\" : \"Patient/"+idpasien+"\"," +
-                                            "\"display\" : \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\" : \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"encounter\" : {" +
                                             "\"reference\" : \"Encounter/"+tbObat.getValueAt(i,6).toString()+"\","+
-                                            "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString()+" pada tanggal "+tbObat.getValueAt(i,1).toString()+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString()+"\""+
+                                            "\"display\" : \"Kunjungan "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" pada tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" dengan nomor kunjungan "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+"\""+
                                         "}," +
                                         "\"recordedDate\": \""+tbObat.getValueAt(i,10).toString().replaceAll(" ","T")+"+07:00\"," +
                                         "\"recorder\": {" +
                                             "\"reference\" : \"Practitioner/"+idpraktisi+"\"," +
-                                            "\"display\" : \""+tbObat.getValueAt(i,8).toString()+"\"" +
+                                            "\"display\" : \""+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}" +
                                     "}";
                             System.out.println("URL : "+link+"/AllergyIntolerance/"+tbObat.getValueAt(i,11).toString());
@@ -923,7 +923,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                    "inner join pemeriksaan_ralan on pemeriksaan_ralan.no_rawat=reg_periksa.no_rawat "+
                    "inner join pegawai on pemeriksaan_ralan.nip=pegawai.nik "+
                    "left join satu_sehat_allergy_intolerance on satu_sehat_allergy_intolerance.no_rawat=pemeriksaan_ralan.no_rawat "+
-                   "and satu_sehat_allergy_intolerance.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan and satu_sehat_allergy_intolerance.jam_rawat=pemeriksaan_ralan.jam_rawat "+
+                   "and satu_sehat_allergy_intolerance.tgl_perawatan=pemeriksaan_ralan.tgl_perawatan and satu_sehat_allergy_intolerance.jam_rawat=pemeriksaan_ralan.jam_rawat and satu_sehat_allergy_intolerance.status='Ralan' "+
                    "where pemeriksaan_ralan.alergi<>'' and reg_periksa.tgl_registrasi between ? and ? "+
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                    "pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?) "));
@@ -967,7 +967,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                    "inner join pemeriksaan_ranap on pemeriksaan_ranap.no_rawat=reg_periksa.no_rawat "+
                    "inner join pegawai on pemeriksaan_ranap.nip=pegawai.nik "+
                    "left join satu_sehat_allergy_intolerance on satu_sehat_allergy_intolerance.no_rawat=pemeriksaan_ranap.no_rawat "+
-                   "and satu_sehat_allergy_intolerance.tgl_perawatan=pemeriksaan_ranap.tgl_perawatan and satu_sehat_allergy_intolerance.jam_rawat=pemeriksaan_ranap.jam_rawat "+
+                   "and satu_sehat_allergy_intolerance.tgl_perawatan=pemeriksaan_ranap.tgl_perawatan and satu_sehat_allergy_intolerance.jam_rawat=pemeriksaan_ranap.jam_rawat and satu_sehat_allergy_intolerance.status='Ranap' "+
                    "where pemeriksaan_ranap.alergi<>'' and reg_periksa.tgl_registrasi between ? and ? "+
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                    "pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?) "));

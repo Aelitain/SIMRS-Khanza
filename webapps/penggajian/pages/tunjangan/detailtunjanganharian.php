@@ -16,7 +16,7 @@
             <?php
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
 		$id       = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-		$nama     = validTeks(str_replace("_"," ",isset($_GET['nama']))?str_replace("_"," ",$_GET['nama']):NULL);
+		$nama     = validTeks(isset($_GET['nama'])?str_replace("_"," ",$_GET['nama']):NULL);
                 $tnj      = validangka(isset($_GET['tnj'])?$_GET['tnj']:NULL);
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
             ?>
@@ -48,7 +48,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" master_tunjangan_harian ","'0','$nama','$tnj' "," Master Tunjangan Harian ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTunjanganHarian&action=TAMBAH&nama='$nama'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTunjanganHarian&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tunjangan sudah ada..!!!</b>";
@@ -60,7 +60,7 @@
                             case "UBAH":
                                 try {
                                     Ubah(" master_tunjangan_harian ","tnj='$tnj',nama='$nama' WHERE id='$id'  "," Master Tunjangan Harian ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTunjanganHarian&action=TAMBAH&nama='$nama'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTunjanganHarian&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -77,7 +77,7 @@
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
 
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='12%'><div align='center'>Proses</div></td>

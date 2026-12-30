@@ -1,4 +1,10 @@
 <?php
+    header_remove("X-Powered-By");
+    if(!headers_sent()){
+        header("Cache-Control: no-store, no-cache, must-revalidate");
+        header("X-Content-Type-Options: nosniff");
+        header("X-Frame-Options: SAMEORIGIN");
+    }
     $db_hostname            = "localhost";
     $db_username            = "root";
     $db_password            = "";
@@ -25,6 +31,25 @@
         }
     }
     unset($kunciinput,$nilaiinput);
+
+    if(isset($_SERVER["HTTP_SEC_FETCH_SITE"])){
+        $lintassitus=(($_SERVER["HTTP_SEC_FETCH_SITE"]==="cross-site")&&((isset($_SERVER["HTTP_SEC_FETCH_MODE"])?$_SERVER["HTTP_SEC_FETCH_MODE"]:"")==="navigate"));
+    }else if(!empty($_SERVER["HTTP_REFERER"])){
+        $lintassitus=(strcasecmp((string)parse_url($_SERVER["HTTP_REFERER"],PHP_URL_HOST),(string)parse_url("http://".(isset($_SERVER["HTTP_HOST"])?$_SERVER["HTTP_HOST"]:""),PHP_URL_HOST))!==0);
+    }else{
+        $lintassitus=false;
+    }
+    if($lintassitus){
+        if($_SERVER["REQUEST_METHOD"]!=="GET"){
+            http_response_code(403);
+            exit("Permintaan dari situs lain ditolak");
+        }
+        if(count(array_diff(array_keys($_GET),array("act")))>0){
+            header("Content-Type: text/html; charset=UTF-8");
+            exit("<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='robots' content='noindex'><title>Konfirmasi</title></head><body style='font-family:sans-serif;text-align:center;margin-top:60px'>Tautan ini dibuka dari situs lain.<br/><br/><a href='".htmlspecialchars($_SERVER["REQUEST_URI"],ENT_QUOTES)."'>Lanjutkan</a></body></html>");
+        }
+    }
+    unset($lintassitus);
     
     function host(){
         global $db_hostname;
@@ -128,6 +153,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -188,6 +214,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -424,7 +451,7 @@
         switch($hari) {
             case "Sunday"       : $namahari="Akhad"; break;
             case "Monday"       : $namahari="Senin"; break;
-            case "Tuesday"      : $namahari="Salasa"; break;
+            case "Tuesday"      : $namahari="Selasa"; break;
             case "Wednesday"    : $namahari="Rabu"; break;
             case "Thursday"     : $namahari="Kamis"; break;
             case "Friday"       : $namahari="Jumat"; break;

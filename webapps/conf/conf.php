@@ -1,4 +1,10 @@
 <?php
+    header_remove("X-Powered-By");
+    if(!headers_sent()){
+        header("Cache-Control: no-store, no-cache, must-revalidate");
+        header("X-Content-Type-Options: nosniff");
+        header("X-Frame-Options: SAMEORIGIN");
+    }
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }
@@ -36,6 +42,42 @@
         }
     }
     unset($kunciinput,$nilaiinput);
+
+    if(isset($_SERVER["HTTP_SEC_FETCH_SITE"])){
+        $lintassitus=(($_SERVER["HTTP_SEC_FETCH_SITE"]==="cross-site")&&((isset($_SERVER["HTTP_SEC_FETCH_MODE"])?$_SERVER["HTTP_SEC_FETCH_MODE"]:"")==="navigate"));
+    }else if(!empty($_SERVER["HTTP_REFERER"])){
+        $lintassitus=(strcasecmp((string)parse_url($_SERVER["HTTP_REFERER"],PHP_URL_HOST),(string)parse_url("http://".(isset($_SERVER["HTTP_HOST"])?$_SERVER["HTTP_HOST"]:""),PHP_URL_HOST))!==0);
+    }else{
+        $lintassitus=false;
+    }
+    if($lintassitus){
+        if($_SERVER["REQUEST_METHOD"]!=="GET"){
+            http_response_code(403);
+            exit("Permintaan dari situs lain ditolak");
+        }
+        if(count(array_diff(array_keys($_GET),array("act")))>0){
+            header("Content-Type: text/html; charset=UTF-8");
+            exit("<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='robots' content='noindex'><title>Konfirmasi</title></head><body style='font-family:sans-serif;text-align:center;margin-top:60px'>Tautan ini dibuka dari situs lain.<br/><br/><a href='".htmlspecialchars($_SERVER["REQUEST_URI"],ENT_QUOTES)."'>Lanjutkan</a></body></html>");
+        }
+    }
+    unset($lintassitus);
+    $GLOBALS["hybridsah"]=false;
+    if(isset($_GET["iyemhybrid"])){
+        $isiiyemhybrid=bukaIyemHybrid((string)$_GET["iyemhybrid"]);
+        unset($_GET["iyemhybrid"],$_REQUEST["iyemhybrid"]);
+        if(is_array($isiiyemhybrid)){
+            foreach($isiiyemhybrid as $kunciinput=>$nilaiinput){
+                if(is_scalar($nilaiinput)){
+                    $_GET[$kunciinput]=(string)$nilaiinput;
+                    $_REQUEST[$kunciinput]=(string)$nilaiinput;
+                }
+            }
+            $_GET["usere"]=$_REQUEST["usere"]=USERHYBRIDWEB;
+            $_GET["passwordte"]=$_REQUEST["passwordte"]=PASHYBRIDWEB;
+            $GLOBALS["hybridsah"]=true;
+        }
+        unset($isiiyemhybrid,$kunciinput,$nilaiinput);
+    }
     if(!headers_sent()&&!ini_get("zlib.output_compression")&&!ob_get_length()){
         ob_start("ob_gzhandler",1048576);
     }
@@ -242,6 +284,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -302,6 +345,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -361,6 +405,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -417,6 +462,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -531,6 +577,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -586,6 +633,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -1148,6 +1196,81 @@
         }
         
         return $output;
+    }
+    
+    function kunciHybridWeb($jenis){
+        return hash("sha256",hash("sha256",USERHYBRIDWEB."|".PASHYBRIDWEB."|SIMRSKhanzaHybrid",true).$jenis,true);
+    }
+    
+    function waktuHybridWeb(){
+        static $waktu=null;
+        if($waktu===null){
+            $waktu=0;
+            $konektor=bukakoneksi();
+            try{
+                $hasil=mysqli_query($konektor,"select unix_timestamp()");
+                $baris=$hasil?mysqli_fetch_row($hasil):null;
+                if($baris){
+                    $waktu=(int)$baris[0];
+                }
+            }catch(mysqli_sql_exception $e){
+            }
+            mysqli_close($konektor);
+        }
+        return $waktu;
+    }
+    
+    function berlakuHybridWeb($berlaku){
+        $sekarang=waktuHybridWeb();
+        return ($sekarang>0)&&ctype_digit((string)$berlaku)&&(intval($berlaku)>=$sekarang)&&(intval($berlaku)<=($sekarang+86400));
+    }
+    
+    function bukaIyemHybrid($iyem){
+        $titik=strrpos($iyem,".");
+        if($titik===false){
+            return false;
+        }
+        $data =substr($iyem,0,$titik);
+        $tanda=strtolower(substr($iyem,$titik+1));
+        if((strlen($tanda)!==64)||(!hash_equals(hash_hmac("sha256","iyem|".$data,kunciHybridWeb("tanda")),$tanda))){
+            return false;
+        }
+        $biner=base64_decode(strtr($data,"-_","+/"),true);
+        if(($biner===false)||(strlen($biner)<32)){
+            return false;
+        }
+        $isi=json_decode((string)openssl_decrypt(substr($biner,16),"AES-256-CBC",kunciHybridWeb("enkripsi"),OPENSSL_RAW_DATA,substr($biner,0,16)),true);
+        if((!is_array($isi))||(!isset($isi["waktu"]))||(!berlakuHybridWeb($isi["waktu"]))){
+            return false;
+        }
+        unset($isi["waktu"]);
+        return $isi;
+    }
+    
+    function buatPassHybrid($lama=43200){
+        $sekarang=waktuHybridWeb();
+        if($sekarang<=0){
+            return "";
+        }
+        $berlaku=$sekarang+$lama;
+        return $berlaku.".".hash_hmac("sha256","token|".$berlaku,kunciHybridWeb("tanda"));
+    }
+    
+    function cekPassHybrid($nilai){
+        $nilai=(string)$nilai;
+        if((!empty($GLOBALS["hybridsah"]))&&hash_equals(PASHYBRIDWEB,$nilai)){
+            return true;
+        }
+        $titik=strpos($nilai,".");
+        if($titik===false){
+            return false;
+        }
+        $berlaku=substr($nilai,0,$titik);
+        $tanda  =strtolower(substr($nilai,$titik+1));
+        if((strlen($tanda)!==64)||(!berlakuHybridWeb($berlaku))){
+            return false;
+        }
+        return hash_equals(hash_hmac("sha256","token|".$berlaku,kunciHybridWeb("tanda")),$tanda);
     }
     
     function decrypt($input){

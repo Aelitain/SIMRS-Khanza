@@ -15,7 +15,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-		$stts       = validTeks(str_replace("_"," ",isset($_GET['stts']))?str_replace("_"," ",$_GET['stts']):NULL);
+		$stts       = validTeks(isset($_GET['stts'])?str_replace("_"," ",$_GET['stts']):NULL);
                 $biaya      = validangka(isset($_GET['biaya'])?$_GET['biaya']:NULL);
                 echo "<input type=hidden name=stts  value=$stts><input type=hidden name=action value=$action>";
             ?>
@@ -44,7 +44,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" jamsostek "," '$stts','$biaya' "," Status Keanggotaan Jamsostek ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailJamsostek&action=TAMBAH&stts='$stts'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailJamsostek&action=TAMBAH&stts=".str_replace(" ","_",$stts)."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Status keanggotaan sudah ada..!!!</b>";
@@ -56,7 +56,7 @@
 			    case "UBAH":
                                 try {
                                     Ubah(" jamsostek ","biaya='$biaya' WHERE stts='$stts'  "," Status Keanggotaan Jamsostek ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailJamsostek&action=TAMBAH&stts='$stts'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailJamsostek&action=TAMBAH&stts=".str_replace(" ","_",$stts)."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
@@ -72,7 +72,7 @@
                 $_sql = "SELECT jamsostek.stts,jamsostek.biaya from jamsostek ORDER BY jamsostek.stts ASC ";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='12%'><div align='center'>Proses</div></td>

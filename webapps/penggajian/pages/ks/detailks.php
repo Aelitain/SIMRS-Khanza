@@ -58,7 +58,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" kasift "," '$id','$jmlks','$bsr' "," Daftar Kasift ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=ListKS&action=TAMBAH&id='$id'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=ListKS&action=TAMBAH&id=$id'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data kasift sudah ada..!!!</b>";
@@ -80,7 +80,7 @@
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
 
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='7%'><div align='center'>Proses</div></td>

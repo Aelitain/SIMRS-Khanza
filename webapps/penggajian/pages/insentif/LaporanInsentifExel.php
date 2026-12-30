@@ -16,11 +16,11 @@
     </head>
     <body>
         <?php
-            $cari    = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+            $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
             $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
             $keyword = "";
             if (isset($cari["usere"])) {
-                if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+                if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
                     echo "<center><h1><font color='999999'>Laporan Data Insentif</font></h1></center>
                         &nbsp;Pendapatan :";
                     $_sql 		= "SELECT set_insentif.pendapatan,set_insentif.persen,set_insentif.total_insentif FROM set_insentif WHERE set_insentif.tahun='$tahun' and set_insentif.bulan='$bulan' ORDER BY set_insentif.pendapatan";
@@ -28,7 +28,7 @@
                     $jumlah		= mysqli_num_rows($hasil);
                     $total_insentif = "0";
                     $no		= 1;
-                    if(mysqli_num_rows($hasil)!=0) {
+                    if($jumlah!=0) {
                         echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                                 <tr class='head'>
                                     <td width='10%'><div align='center'>No.</strong></div></td>
@@ -58,7 +58,7 @@
                     } 
 
                     echo "<br>&nbsp;Insentif :";
-                    $keyword 	= validTeks(trim(isset($cari["keyword"]))?trim($cari["keyword"]):NULL);
+                    $keyword 	= validTeks(isset($cari["keyword"])?trim($cari["keyword"]):NULL);
                     $_sql 	= "SELECT indexins.dep_id,indexins.persen FROM indexins where indexins.dep_id like '%".$keyword."%'ORDER BY indexins.persen desc";
                     $hasil	= bukaquery($_sql);
                     $jumlah	= mysqli_num_rows($hasil);

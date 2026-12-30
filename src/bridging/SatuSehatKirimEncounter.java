@@ -635,7 +635,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"participant\": [" +
                                             "{" +
@@ -652,7 +652,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "]," +
                                                 "\"individual\": {" +
                                                     "\"reference\": \"Practitioner/"+iddokter+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]," +
@@ -663,7 +663,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "{" +
                                                 "\"location\": {" +
                                                     "\"reference\": \"Location/"+tbObat.getValueAt(i,11).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]," +
@@ -719,7 +719,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"participant\": [" +
                                             "{" +
@@ -736,7 +736,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "]," +
                                                 "\"individual\": {" +
                                                     "\"reference\": \"Practitioner/"+iddokter+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]," +
@@ -747,7 +747,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "{" +
                                                 "\"location\": {" +
                                                     "\"reference\": \"Location/"+tbObat.getValueAt(i,11).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]," +
@@ -831,7 +831,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "\"value\": \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                             "}" +
                                         "]," +
-                                        "\"status\": \"arrived\"," +
+                                        "\"status\": \"finished\"," +
                                         "\"class\": {" +
                                             "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
                                             "\"code\": \"EMER\"," +
@@ -839,7 +839,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"participant\": [" +
                                             "{" +
@@ -856,7 +856,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "]," +
                                                 "\"individual\": {" +
                                                     "\"reference\": \"Practitioner/"+iddokter+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]," +
@@ -867,7 +867,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "{" +
                                                 "\"location\": {" +
                                                     "\"reference\": \"Location/"+tbObat.getValueAt(i,11).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]," +
@@ -909,7 +909,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "}" +
                                             (idepisode.equals("")?"":",{\"system\": \"http://terminology.kemkes.go.id/CodeSystem/episodeofcare/ANC\",\"value\": \"K1A\"}") +
                                         "]," +
-                                        "\"status\": \"arrived\"," +
+                                        "\"status\": \"finished\"," +
                                         "\"class\": {" +
                                             "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
                                             "\"code\": \""+(tbObat.getValueAt(i,13).toString().equals("Ralan")?"AMB":"IMP")+"\"," +
@@ -917,7 +917,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"participant\": [" +
                                             "{" +
@@ -934,7 +934,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "]," +
                                                 "\"individual\": {" +
                                                     "\"reference\": \"Practitioner/"+iddokter+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]," +
@@ -945,7 +945,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "{" +
                                                 "\"location\": {" +
                                                     "\"reference\": \"Location/"+tbObat.getValueAt(i,11).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]," +

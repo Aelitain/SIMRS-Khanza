@@ -70,7 +70,7 @@
         $barisbar       = mysqli_fetch_array($hasilbar);  
         $tgl          = $barisbar[0];
         
-        $keyword=trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+        $keyword=isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
         $keyword= validTeks($keyword);
         $_sql = "SELECT pegawai.id, pegawai.nik, pegawai.nama, rekap_presensi.shift,
                 rekap_presensi.jam_datang, rekap_presensi.jam_pulang, rekap_presensi.status, 
@@ -89,7 +89,7 @@
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);
         
-        if(mysqli_num_rows($hasil)!=0) { 
+        if($jumlah!=0) { 
             $i=1;
             
             echo "<table width='1600px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
@@ -123,8 +123,8 @@
                                 <td valign='Top'>$baris[6]</td>         
                                 <td valign='Top'>$baris[7]</td>         
                                 <td valign='Top'>$baris[8]</td>        
-                                <td valign='Top'>$baris[9]<br/>
-                                    <a href=?page=GantiKeterangan&action=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4]).">[Ubah]</a>
+                                <td valign='Top'>$baris[9]".(cekSessiPresensi()?"<br/>
+                                    <a href=?page=GantiKeterangan&action=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4]).">[Ubah]</a>":"")."
                                 </td>       
                                 <td valign='Top' align='center'>$gb</td>                          
                              </tr>";$i++;

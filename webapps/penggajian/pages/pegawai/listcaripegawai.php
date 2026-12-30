@@ -37,9 +37,9 @@
     </div>
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-              $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+              $keyword = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
               $keyword = validTeks($keyword);
-              $status  = validTeks(trim(isset($_POST['status']))?trim($_POST['status']):"AKTIF");
+              $status  = validTeks(isset($_POST['status'])?trim($_POST['status']):"AKTIF");
               echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=status value=$status><input type=hidden name=action value=$action>";
         ?>
             <table width="100%" align="center">
@@ -104,7 +104,7 @@
             $hasil=bukaquery($_sql);
             $jumlah=mysqli_num_rows($hasil);
 
-            if(mysqli_num_rows($hasil)!=0) {
+            if($jumlah!=0) {
                 echo "<table width='2820px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
                              <td width='100px'><div align='center'>Proses</div></td>
@@ -244,7 +244,18 @@
             $aksi=isset($_GET['action'])?$_GET['action']:NULL;
             if ($aksi=="HAPUS") {
                 try {
-                    Hapus(" pegawai "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' ","?act=ListCariPegawai");
+                    $idhapus     = validTeks(isset($_GET['id'])?$_GET['id']:"");
+                    $photohapus  = getOne("select pegawai.photo from pegawai where pegawai.id='$idhapus'");
+                    $berkashapus = array();
+                    $hasilberkas = bukaquery("select berkas_pegawai.berkas from berkas_pegawai inner join pegawai on berkas_pegawai.nik=pegawai.nik where pegawai.id='$idhapus'");
+                    while($barisberkas = mysqli_fetch_array($hasilberkas)){
+                        $berkashapus[] = $barisberkas[0];
+                    }
+                    Hapus(" pegawai "," id ='$idhapus' ","?act=ListCariPegawai");
+                    hapusBerkasLama("pages/pegawai/photo/",$photohapus,"pegawai","photo");
+                    foreach($berkashapus as $berkas){
+                        hapusBerkasLama("pages/berkaspegawai/berkas/",$berkas,"berkas_pegawai","berkas");
+                    }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
