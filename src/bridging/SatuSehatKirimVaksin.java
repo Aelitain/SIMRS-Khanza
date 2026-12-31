@@ -720,7 +720,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                     "\"vaccineCode\": {" +
                                         "\"coding\": [" +
                                             "{" +
-                                                "\"system\": \""+vaccineSystem+"\"," +
+                                                "\"system\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
                                                 "\"code\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                 "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                             "}" +
@@ -736,13 +736,11 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                     (kadaluarsa.equals("")?"":"\"expirationDate\": \""+kadaluarsa+"\",") +
                                     "\"recorded\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                     "\"primarySource\": true," +
-                                    "\"reasonCode\": [{\"coding\": [{\"system\": \"http://snomed.info/sct\",\"code\": \"281657000\",\"display\": \"Vaccination needed\"}]}]," +
                                     "\"location\": {" +
                                         "\"reference\": \"Location/"+tbObat.getValueAt(i,23).toString()+"\"," +
                                         "\"display\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                     "}," +
                                     "\"lotNumber\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
-                                    "\"expirationDate\": \""+tbObat.getValueAt(i,29).toString()+"\"," +
                                     "\"route\": {" +
                                         "\"coding\": [" +
                                             "{" +
@@ -760,7 +758,15 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                     "}," +
                                     "\"performer\": [" +
                                         "{" +
-                                            "\"function\": {\"coding\": [{\"system\": \"http://terminology.hl7.org/CodeSystem/v2-0443\",\"code\": \"AP\",\"display\": \"Administering Provider\"}]}," +
+                                            "\"function\": {" +
+                                                "\"coding\": [" +
+                                                    "{" +
+                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/v2-0443\"," +
+                                                        "\"code\": \"AP\"," +
+                                                        "\"display\": \"Administering Provider\"" +
+                                                    "}" +
+                                                "]" +
+                                            "},"+
                                             "\"actor\": {" +
                                                 "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                             "}" +
@@ -799,9 +805,6 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                 tbObat.setValueAt(false,i,0);
                             }
                         }
-                    }catch(org.springframework.web.client.HttpClientErrorException e){
-                        System.out.println("Notifikasi Bridging : "+e);
-                        System.out.println("Response Body : "+e.getResponseBodyAsString());
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
                     }
