@@ -108,9 +108,14 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     /** Creates new form DlgLhtBiaya
      * @param parent
      * @param modal */
+    private String hosthybridweb="",portweb="",hybridweb="";
+
     public RMRiwayatPerawatan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        hosthybridweb=koneksiDB.HOSTHYBRIDWEB();
+        portweb=koneksiDB.PORTWEB();
+        hybridweb=koneksiDB.HYBRIDWEB();
         this.setLocation(8,1);
         setSize(885,674);
         WindowPhrase.setSize(320,100);
@@ -3157,15 +3162,20 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                     Valid.panggilUrl2(f.toString());
                                     break;
                                 case "Laporan 5 (Jasper)":
-                                    Sequel.queryu("delete from temporary_resume");
+                                    StringBuilder iyemcetak = new StringBuilder();
 
                                     for(int i=0;i<tabModeRegistrasi.getRowCount();i++){
-                                        Sequel.menyimpan("temporary_resume","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                            "0",tabModeRegistrasi.getValueAt(i,0).toString(),tabModeRegistrasi.getValueAt(i,1).toString(),tabModeRegistrasi.getValueAt(i,2).toString(),
-                                            tabModeRegistrasi.getValueAt(i,3).toString(),tabModeRegistrasi.getValueAt(i,4).toString(),tabModeRegistrasi.getValueAt(i,5).toString(),
-                                            tabModeRegistrasi.getValueAt(i,6).toString(),tabModeRegistrasi.getValueAt(i,7).toString(),tabModeRegistrasi.getValueAt(i,8).toString(),
-                                            "","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                                        });
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(tabModeRegistrasi.getValueAt(i,0).toString())).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(tabModeRegistrasi.getValueAt(i,1).toString())).append("\",").
+                                                        append("\"temp3\":\"").append(Valid.teksJson(tabModeRegistrasi.getValueAt(i,2).toString())).append("\",").
+                                                        append("\"temp4\":\"").append(Valid.teksJson(tabModeRegistrasi.getValueAt(i,3).toString())).append("\",").
+                                                        append("\"temp5\":\"").append(Valid.teksJson(tabModeRegistrasi.getValueAt(i,4).toString())).append("\",").
+                                                        append("\"temp6\":\"").append(Valid.teksJson(tabModeRegistrasi.getValueAt(i,5).toString())).append("\",").
+                                                        append("\"temp7\":\"").append(Valid.teksJson(tabModeRegistrasi.getValueAt(i,6).toString())).append("\",").
+                                                        append("\"temp8\":\"").append(Valid.teksJson(tabModeRegistrasi.getValueAt(i,7).toString())).append("\",").
+                                                        append("\"temp9\":\"").append(Valid.teksJson(tabModeRegistrasi.getValueAt(i,8).toString())).append("\"").
+                                                    append("},");
                                     }
 
                                     Map<String, Object> param = new HashMap<>();
@@ -3176,7 +3186,8 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
                                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                    Valid.MyReport2("rptRiwayatRegistrasi.jasper","report","::[ Riwayat Registrasi ]::",param);
+                                    Valid.MyReportjson("rptRiwayatRegistrasi.jasper","report","::[ Riwayat Registrasi ]::",iyemcetak,param);
+                                    iyemcetak=null;
                                     break;
                             }
                         }catch(Exception e){
@@ -5656,7 +5667,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                     "laporan_operasi.nomor_implan from laporan_operasi where no_rawat='"+rs.getString("no_rawat")+"' group by no_rawat,tanggal order by tanggal").executeQuery();
                             if(rs2.next()){
                                 if(!rs2.getString("nomor_implan").equals("")){
-                                    get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/generateqrcode2.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&barcode="+rs2.getString("nomor_implan").replaceAll(" ","_").replaceAll("/","garing").replaceAll("#","cross")));
+                                    get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/penggajian/generateqrcode2.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&barcode="+rs2.getString("nomor_implan").replaceAll(" ","_").replaceAll("/","garing").replaceAll("#","cross")));
                                     http.executeMethod(get);
                                 }
 
@@ -5668,7 +5679,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("<td valign='top' width='4%' align='center'>").append(w).append("</td>").
                                                     append("<td valign='top' width='21%'>Mulai Operasi</td>").
                                                     append("<td valign='top' width='60%'>:&nbsp;").append(rs2.getString("tanggal")).append("</td>").
-                                                    append("<td valign='top' width='15%' rowspan='6' align='center'>Nomor Implan<br>").append((rs2.getString("nomor_implan").equals("")?"":"<img width='70' height='70' src='http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/temp/"+rs2.getString("nomor_implan").replaceAll(" ","_").replaceAll("/","garing").replaceAll("#","cross")+".png'/><br>"+rs2.getString("nomor_implan"))).append("</td>").
+                                                    append("<td valign='top' width='15%' rowspan='6' align='center'>Nomor Implan<br>").append((rs2.getString("nomor_implan").equals("")?"":"<img width='70' height='70' src='http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/penggajian/temp/"+rs2.getString("nomor_implan").replaceAll(" ","_").replaceAll("/","garing").replaceAll("#","cross")+".png'/><br>"+rs2.getString("nomor_implan"))).append("</td>").
                                                 append("</tr>").
                                                 append("<tr>").
                                                     append("<td valign='top' width='4%' align='center'></td>").
@@ -5815,7 +5826,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                     htmlContent.append("<tr height='").append(internalFrame2.getHeight()).append("px'>").
                                                     append("<td valign='top' align='center'>").append(w).append("</td>").
                                                     append("<td valign='top'>").append(rs2.getString("tgl_periksa")).append(" ").append(rs2.getString("jam")).append("</td>").
-                                                    append("<td valign='top' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/radiologi/").append(rs2.getString("lokasi_gambar")).append("'><img alt='Gambar Radiologi' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/radiologi/").append(rs2.getString("lokasi_gambar")).append("' width='450' height='450'/></a></td>").
+                                                    append("<td valign='top' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/radiologi/").append(rs2.getString("lokasi_gambar")).append("'><img alt='Gambar Radiologi' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/radiologi/").append(rs2.getString("lokasi_gambar")).append("' width='450' height='450'/></a></td>").
                                                 append("</tr>");
                                     w++;
                                 }while(rs2.next());
@@ -6077,7 +6088,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 htmlContent.append("<tr>").
                                                                 append("<td valign='top' align='center'></td>").
                                                                 append("<td valign='top'></td>").
-                                                                append("<td valign='top' colspan='5' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/labpa/").append(file).append("'><img alt='Gambar PA' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/labpa/").append(file).append("' width='450' height='450'/></a></td>").
+                                                                append("<td valign='top' colspan='5' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/labpa/").append(file).append("'><img alt='Gambar PA' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/labpa/").append(file).append("' width='450' height='450'/></a></td>").
                                                             append("</tr>");
                                             }
                                         }
@@ -6583,14 +6594,14 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                     if(R4.isSelected()==true){
                         if((esign==false)&&(sertisign==false)){
                             if(rs.getString("status_lanjut").equals("Ralan")){
-                                get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs.getString("kd_dokter").replace(" ","_")));
+                                get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs.getString("kd_dokter").replace(" ","_")));
                                 http.executeMethod(get);
 
                                 htmlContent.append("<tr class='isi'>").
                                                 append("<td valign='top' width='2%'></td>").
                                                 append("<td valign='middle' width='18%'>Tanda Tangan/Verifikasi</td>").
                                                 append("<td valign='middle' width='1%' align='center'>:</td>").
-                                                append("<td valign='middle' width='79%' align='center'>Dokter Poli<br><img width='90' height='90' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/temp/").append(rs.getString("kd_dokter")).append(".png'/><br>").append(rs.getString("nm_dokter")).append("</td>").
+                                                append("<td valign='middle' width='79%' align='center'>Dokter Poli<br><img width='90' height='90' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/temp/").append(rs.getString("kd_dokter")).append(".png'/><br>").append(rs.getString("nm_dokter")).append("</td>").
                                             append("</tr>");
                             }else if(rs.getString("status_lanjut").equals("Ranap")){
                                 try{
@@ -6606,9 +6617,9 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                                 append("<tr class='isi'>");
                                         urutdpjp=1;
                                         do{
-                                            get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs3.getString("kd_dokter").replace(" ","_")));
+                                            get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs3.getString("kd_dokter").replace(" ","_")));
                                             http.executeMethod(get);
-                                            htmlContent.append("<td border='0' align='center'>Dokter DPJP ").append(urutdpjp).append("<br><img width='90' height='90' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/temp/").append(rs3.getString("kd_dokter")).append(".png'/><br>").append(rs3.getString("nm_dokter")).append("</td>");
+                                            htmlContent.append("<td border='0' align='center'>Dokter DPJP ").append(urutdpjp).append("<br><img width='90' height='90' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/temp/").append(rs3.getString("kd_dokter")).append(".png'/><br>").append(rs3.getString("nm_dokter")).append("</td>");
                                             urutdpjp++;
                                         }while(rs3.next());
                                         htmlContent.append("</tr>").
@@ -6616,14 +6627,14 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                         append("</td>").
                                                     append("</tr>");
                                     }else{
-                                        get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs.getString("kd_dokter").replace(" ","_")));
+                                        get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs.getString("kd_dokter").replace(" ","_")));
                                         http.executeMethod(get);
 
                                         htmlContent.append("<tr class='isi'>").
                                                         append("<td valign='top' width='2%'></td>").
                                                         append("<td valign='middle' width='18%'>Tanda Tangan/Verifikasi</td>").
                                                         append("<td valign='middle' width='1%' align='center'>:</td>").
-                                                        append("<td valign='middle' width='79%' align='center'>Dokter DPJP<br><img width='90' height='90' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/temp/").append(rs.getString("kd_dokter")).append(".png'/><br>").append(rs.getString("nm_dokter")).append("</td>").
+                                                        append("<td valign='middle' width='79%' align='center'>Dokter DPJP<br><img width='90' height='90' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/temp/").append(rs.getString("kd_dokter")).append(".png'/><br>").append(rs.getString("nm_dokter")).append("</td>").
                                                     append("</tr>");
                                     }
                                 } catch (Exception e) {
@@ -6672,9 +6683,9 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 htmlContent.append("<td border='0' align='center'>Dokter DPJP ").append(urutdpjp).append("<br><br><br><br><br><br>#<br><br><br><br><br><br>").append(rs3.getString("nm_dokter")).append("</td>");
                                                 esign=true;
                                             }else{
-                                                get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs3.getString("kd_dokter").replace(" ","_")));
+                                                get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs3.getString("kd_dokter").replace(" ","_")));
                                                 http.executeMethod(get);
-                                                htmlContent.append("<td border='0' align='center'>Dokter DPJP ").append(urutdpjp).append("<br><img width='90' height='90' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/temp/").append(rs3.getString("kd_dokter")).append(".png'/><br>").append(rs3.getString("nm_dokter")).append("</td>");
+                                                htmlContent.append("<td border='0' align='center'>Dokter DPJP ").append(urutdpjp).append("<br><img width='90' height='90' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/temp/").append(rs3.getString("kd_dokter")).append(".png'/><br>").append(rs3.getString("nm_dokter")).append("</td>");
                                             }
 
                                             urutdpjp++;
@@ -6744,9 +6755,9 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                 htmlContent.append("<td border='0' align='center'>Dokter DPJP ").append(urutdpjp).append("<br><br><br><br><br><br>#1A<br><br><br><br><br><br>").append(rs3.getString("nm_dokter")).append("</td>");
                                                 sertisign=true;
                                             }else{
-                                                get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs3.getString("kd_dokter").replace(" ","_")));
+                                                get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/penggajian/generateqrcode.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&kodedokter="+rs3.getString("kd_dokter").replace(" ","_")));
                                                 http.executeMethod(get);
-                                                htmlContent.append("<td border='0' align='center'>Dokter DPJP ").append(urutdpjp).append("<br><img width='90' height='90' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/temp/").append(rs3.getString("kd_dokter")).append(".png'/><br>").append(rs3.getString("nm_dokter")).append("</td>");
+                                                htmlContent.append("<td border='0' align='center'>Dokter DPJP ").append(urutdpjp).append("<br><img width='90' height='90' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/penggajian/temp/").append(rs3.getString("kd_dokter")).append(".png'/><br>").append(rs3.getString("nm_dokter")).append("</td>");
                                             }
 
                                             urutdpjp++;
@@ -7476,7 +7487,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                         htmlContent.append("<tr class='isi'>").
                                         append("<td valign='top' align='center'>").append(w).append("</td>").
                                         append("<td valign='top'>").append(rs3.getString("tgl_retensi")).append("</td>").
-                                        append("<td valign='top' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/medrec/").append(rs3.getString("lokasi_pdf")).append("'><img alt='Gambar Retensi' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/medrec/").append(rs3.getString("lokasi_pdf")).append("' width='").append((TabRawat.getWidth()-550)).append("' height='").append((TabRawat.getWidth()-550)).append("'/></a></td>").
+                                        append("<td valign='top' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/medrec/").append(rs3.getString("lokasi_pdf")).append("'><img alt='Gambar Retensi' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/medrec/").append(rs3.getString("lokasi_pdf")).append("' width='").append((TabRawat.getWidth()-550)).append("' height='").append((TabRawat.getWidth()-550)).append("'/></a></td>").
                                     append("</tr>");
                         w++;
                     }while(rs3.next());
@@ -15190,7 +15201,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO USG").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusg/").append(file).append("'><img alt='Gambar USG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusg/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusg/").append(file).append("'><img alt='Gambar USG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusg/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -16074,7 +16085,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                         w=1;
                         do{
                             if(!rs2.getString("barcode_hf").equals("")){
-                                get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/generateqrcode2.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&barcode="+rs2.getString("barcode_hf").replaceAll(" ","_").replaceAll("/","garing").replaceAll("#","cross")));
+                                get = new GetMethod(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/penggajian/generateqrcode2.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&barcode="+rs2.getString("barcode_hf").replaceAll(" ","_").replaceAll("/","garing").replaceAll("#","cross")));
                                 http.executeMethod(get);
                             }
                             htmlContent.append("<tr>").
@@ -16092,7 +16103,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                             append("<td valign='top' align='center'>").append(rs2.getString("suhu")).append("</td>").
                                             append("<td valign='top' align='center'>").append(rs2.getString("spo2")).append("</td>").
                                             append("<td valign='top'>").append(rs2.getString("tindakan")).append("</td>").
-                                            append("<td valign='top' align='center'>").append((rs2.getString("barcode_hf").equals("")?"":"<img width='70' height='70' src='http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/temp/"+rs2.getString("barcode_hf").replaceAll(" ","_").replaceAll("/","garing").replaceAll("#","cross")+".png'/><br>"+rs2.getString("barcode_hf"))).append("</td>").
+                                            append("<td valign='top' align='center'>").append((rs2.getString("barcode_hf").equals("")?"":"<img width='70' height='70' src='http://"+hosthybridweb+":"+portweb+"/"+hybridweb+"/penggajian/temp/"+rs2.getString("barcode_hf").replaceAll(" ","_").replaceAll("/","garing").replaceAll("#","cross")+".png'/><br>"+rs2.getString("barcode_hf"))).append("</td>").
                                             append("<td valign='top'>").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
                                         append("</tr>");
                             w++;
@@ -17882,12 +17893,12 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                             if(rs2.getString("lokasi_file").toLowerCase().contains(".jpg")||rs2.getString("lokasi_file").toLowerCase().contains(".jpeg")){
                                 htmlContent.append("<tr>").
                                                 append("<td valign='top' align='center'>").append(w).append("</td>").
-                                                append("<td valign='top' align='center'>").append(rs2.getString("nama")).append("<br><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("'><img alt='Berkas Digital' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("' width='450' height='450'/></a></td>").
+                                                append("<td valign='top' align='center'>").append(rs2.getString("nama")).append("<br><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("'><img alt='Berkas Digital' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("' width='450' height='450'/></a></td>").
                                             append("</tr>");
                             }else{
                                 htmlContent.append("<tr>").
                                                 append("<td valign='top' align='center'>").append(w).append("</td>").
-                                                append("<td valign='top'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("'>").append(rs2.getString("nama")).append("_").append(rs2.getString("lokasi_file").replaceAll("pages/upload/","")).append("</a></td>").
+                                                append("<td valign='top'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/berkasrawat/").append(rs2.getString("lokasi_file")).append("'>").append(rs2.getString("nama")).append("_").append(rs2.getString("lokasi_file").replaceAll("pages/upload/","")).append("</a></td>").
                                             append("</tr>");
                             }
                             w++;
@@ -25396,7 +25407,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO USG").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgurologi/").append(file).append("'><img alt='Gambar USG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgurologi/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgurologi/").append(file).append("'><img alt='Gambar USG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgurologi/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -25482,7 +25493,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO USG").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusggynecologi/").append(file).append("'><img alt='Gambar USG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusggynecologi/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusggynecologi/").append(file).append("'><img alt='Gambar USG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusggynecologi/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -25571,7 +25582,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO USG").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgabdomen/").append(file).append("'><img alt='Gambar USG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgabdomen/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgabdomen/").append(file).append("'><img alt='Gambar USG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgabdomen/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -25673,7 +25684,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO EKG").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanekg/").append(file).append("'><img alt='Gambar EKG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanekg/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanekg/").append(file).append("'><img alt='Gambar EKG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanekg/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -25873,7 +25884,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO USG").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgneonatus/").append(file).append("'><img alt='Gambar USG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgneonatus/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgneonatus/").append(file).append("'><img alt='Gambar USG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgneonatus/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -25963,7 +25974,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO ENDOSKOPI").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanendoskopifaringlaring/").append(file).append("'><img alt='Gambar Endoskopi' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanendoskopifaringlaring/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanendoskopifaringlaring/").append(file).append("'><img alt='Gambar Endoskopi' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanendoskopifaringlaring/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -26104,7 +26115,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO ENDOSKOPI").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanendoskopihidung/").append(file).append("'><img alt='Gambar Endoskopi' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanendoskopihidung/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanendoskopihidung/").append(file).append("'><img alt='Gambar Endoskopi' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanendoskopihidung/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -26237,7 +26248,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO ENDOSKOPI").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanendoskopitelinga/").append(file).append("'><img alt='Gambar Endoskopi' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanendoskopitelinga/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanendoskopitelinga/").append(file).append("'><img alt='Gambar Endoskopi' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanendoskopitelinga/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -31287,7 +31298,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO ECHO").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanecho/").append(file).append("'><img alt='Gambar EKG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanecho/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanecho/").append(file).append("'><img alt='Gambar EKG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanecho/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -32301,7 +32312,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO BUKTI PELAYANANAN").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/layanankedokteranfisikrehabilitasi/").append(file).append("'><img alt='Gambar EKG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/layanankedokteranfisikrehabilitasi/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/layanankedokteranfisikrehabilitasi/").append(file).append("'><img alt='Gambar EKG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/layanankedokteranfisikrehabilitasi/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -32683,7 +32694,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO BUKTI PELAYANANAN").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/layananprogramkfr/").append(file).append("'><img alt='Gambar EKG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/layananprogramkfr/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/layananprogramkfr/").append(file).append("'><img alt='Gambar EKG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/layananprogramkfr/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -33819,7 +33830,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO SLIT LAMP").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanslitlamp/").append(file).append("'><img alt='Gambar Slit Lamp' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanslitlamp/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanslitlamp/").append(file).append("'><img alt='Gambar Slit Lamp' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanslitlamp/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -33891,7 +33902,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO OCT").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanoct/").append(file).append("'><img alt='Gambar OCT' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanoct/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanoct/").append(file).append("'><img alt='Gambar OCT' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanoct/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -35894,7 +35905,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO TREADMILL").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaantreadmill/").append(file).append("'><img alt='Gambar EKG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaantreadmill/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaantreadmill/").append(file).append("'><img alt='Gambar EKG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaantreadmill/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -36025,7 +36036,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO ECHO").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanechopediatrik/").append(file).append("'><img alt='Gambar EKG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanechopediatrik/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanechopediatrik/").append(file).append("'><img alt='Gambar EKG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanechopediatrik/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -37858,7 +37869,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO USG").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgtestis/").append(file).append("'><img alt='Gambar USG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgtestis/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgtestis/").append(file).append("'><img alt='Gambar USG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgtestis/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -37957,7 +37968,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO USG").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgmammae/").append(file).append("'><img alt='Gambar USG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgmammae/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgmammae/").append(file).append("'><img alt='Gambar USG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgmammae/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -38058,7 +38069,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("PHOTO USG").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgkepala/").append(file).append("'><img alt='Gambar USG' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanusgkepala/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgkepala/").append(file).append("'><img alt='Gambar USG' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanusgkepala/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
@@ -41320,7 +41331,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                                                     append("KURVA / GAMBAR SPIROMETRI").
                                                     append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
                                                         append("<tr>").
-                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanspirometri/").append(file).append("'><img alt='Gambar Spirometri' src='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/hasilpemeriksaanspirometri/").append(file).append("' width='450' height='450'/></a></td>").
+                                                            append("<td valign='top' border='0' width='100%' align='center'><a href='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanspirometri/").append(file).append("'><img alt='Gambar Spirometri' src='http://").append(hosthybridweb).append(":").append(portweb).append("/").append(hybridweb).append("/hasilpemeriksaanspirometri/").append(file).append("' width='450' height='450'/></a></td>").
                                                         append("</tr>").
                                                     append("</table>").
                                                 append("</td>").
