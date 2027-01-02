@@ -368,7 +368,7 @@
                         <StringItem index="6" value="[G] Aset, Inventaris Barang &amp; Instalasi Kesehatan Lingkungan"/>
                         <StringItem index="7" value="[H] Menejemen Parkir Kendaraan Pasien &amp; Karyawan"/>
                         <StringItem index="8" value="[I] Olah Data Tagihan Rawat Inap &amp; Rawat Jalan"/>
-                        <StringItem index="9" value="[J] Olah Data Penyakit, Laporan DKK, Laporal RL &amp; Laporan Internal"/>
+                        <StringItem index="9" value="[J] Olah Data Penyakit, Laporan DKK, Laporan RL &amp; Laporan Internal"/>
                         <StringItem index="10" value="[K] Tarif Pelayanan, Menejemen Keuangan &amp; Akuntansi"/>
                         <StringItem index="11" value="[L] Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes &amp; Pihak Ke 3"/>
                         <StringItem index="12" value="[M] Olah Data Rekam Medis Pasien"/>
@@ -7184,84 +7184,20 @@
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnDisplayApotekActionPerformed"/>
       </Events>
     </Component>
-    <Component class="widget.ButtonBig" name="btnCekSisruteFaskes">
-      <Properties>
-        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-          <Image iconType="3" name="/48x48/industry.png"/>
-        </Property>
-        <Property name="text" type="java.lang.String" value="Referensi Faskes Sisrute"/>
-        <Property name="iconTextGap" type="int" value="0"/>
-        <Property name="name" type="java.lang.String" value="btnCekSisruteFaskes" noResource="true"/>
-        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-          <Dimension value="[200, 90]"/>
-        </Property>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCekSisruteFaskesActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="widget.ButtonBig" name="btnCekSisruteAlasanRujuk">
-      <Properties>
-        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-          <Image iconType="3" name="/48x48/if_todo_list_add_17451.png"/>
-        </Property>
-        <Property name="text" type="java.lang.String" value="Referensi Alasan Rujuk Sisrute"/>
-        <Property name="iconTextGap" type="int" value="0"/>
-        <Property name="name" type="java.lang.String" value="btnCekSisruteAlasanRujuk" noResource="true"/>
-        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-          <Dimension value="[200, 90]"/>
-        </Property>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCekSisruteAlasanRujukActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="widget.ButtonBig" name="btnCekSisruteDiagnosa">
-      <Properties>
-        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-          <Image iconType="3" name="/48x48/Gnome-X-Office-Address-Book-48.png"/>
-        </Property>
-        <Property name="text" type="java.lang.String" value="Referensi Diagnosa Sisrute"/>
-        <Property name="iconTextGap" type="int" value="0"/>
-        <Property name="name" type="java.lang.String" value="btnCekSisruteDiagnosa" noResource="true"/>
-        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-          <Dimension value="[200, 90]"/>
-        </Property>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCekSisruteDiagnosaActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="widget.ButtonBig" name="btnRujukanMasukSisrute">
-      <Properties>
-        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-          <Image iconType="3" name="/48x48/iconfinder_analysis_60159.png"/>
-        </Property>
-        <Property name="text" type="java.lang.String" value="Rujukan Masuk Sisrute"/>
-        <Property name="iconTextGap" type="int" value="0"/>
-        <Property name="name" type="java.lang.String" value="btnRujukanMasukSisrute" noResource="true"/>
-        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-          <Dimension value="[200, 90]"/>
-        </Property>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRujukanMasukSisruteActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="widget.ButtonBig" name="btnRujukanKeluarSisrute">
+    <Component class="widget.ButtonBig" name="btnRujukanKompetensi">
       <Properties>
         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
           <Image iconType="3" name="/48x48/1485357758_Doctor.png"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Rujukan Keluar Sisrute"/>
+        <Property name="text" type="java.lang.String" value="Rujukan Berbasis Kompetensi"/>
         <Property name="iconTextGap" type="int" value="0"/>
-        <Property name="name" type="java.lang.String" value="btnRujukanKeluarSisrute" noResource="true"/>
+        <Property name="name" type="java.lang.String" value="btnRujukanKompetensi" noResource="true"/>
         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
           <Dimension value="[200, 90]"/>
         </Property>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRujukanKeluarSisruteActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRujukanKompetensiActionPerformed"/>
       </Events>
     </Component>
     <Component class="widget.ButtonBig" name="btnCekBPJSSKDP">

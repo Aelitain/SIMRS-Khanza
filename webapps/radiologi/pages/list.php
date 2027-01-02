@@ -4,6 +4,8 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">        
@@ -11,15 +13,13 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $no_rawat           = validTeks(isset($_GET['no_rawat'])?$_GET['no_rawat']:NULL);
-                $tanggal            = validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:NULL);
-                $jam                = validTeks3(isset($_GET['jam'])?$_GET['jam']:NULL);
-                $no_rm              = getOne("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat='$no_rawat'");
-                $nama_pasien        = getOne("select pasien.nm_pasien from pasien where pasien.no_rkm_medis='$no_rm'");
-                echo "<input type=hidden name=no_rawat value=$no_rawat>
-                      <input type=hidden name=tanggal value=$tanggal>
-                      <input type=hidden name=jam  value=$jam>
-                      <input type=hidden name=action value=$action>";
+                $no_rawat           = validTeks(isset($iyem['no_rawat'])?$iyem['no_rawat']:NULL);
+                $tanggal            = validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:NULL);
+                $jam                = validTeks3(isset($iyem['jam'])?$iyem['jam']:NULL);
+                $datapasien         = mysqli_fetch_row(bukaquery("select reg_periksa.no_rkm_medis,pasien.nm_pasien from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where reg_periksa.no_rawat='$no_rawat'"));
+                $no_rm              = isset($datapasien[0])?$datapasien[0]:"";
+                $nama_pasien        = isset($datapasien[1])?$datapasien[1]:"";
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 17%; overflow: auto;">
             <table width="100%" align="center">
@@ -48,13 +48,10 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_rawat    = validTeks(trim(isset($_POST['no_rawat'])?$_POST['no_rawat']:""));
-                    $tanggal     = validTeks(trim(isset($_POST['tanggal'])?$_POST['tanggal']:""));
-                    $jam         = validTeks(trim(isset($_POST['jam'])?$_POST['jam']:""));
                     $gambar     = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
-                            if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
+                            if(in_array(@mime_content_type($_FILES['gambar']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['gambar']['tmp_name'])){
                                 if ((!empty($no_rawat))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" gambar_radiologi "," '$no_rawat','$tanggal','$jam','$gambar' "," Gambar Radiologi ")){
@@ -63,7 +60,7 @@
                                                 echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                             }
                                         }
-                                        echo"<meta http-equiv='refresh' content='1;URL=?act=List&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam'>";
+                                        echo"<meta http-equiv='refresh' content='1;URL=?act=List&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>$no_rawat,"tanggal"=>$tanggal,"jam"=>$jam)),"e")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){
                                             echo "<b style='color:red'>Data gambar sudah ada..!!!</b>";
@@ -101,7 +98,7 @@
                       echo "<tr class='isi'>
                                 <td valign='Top' align='center'>
                                     <center>"; ?>
-                                    <a href="?act=List&action=HAPUS&no_rawat=<?php print $baris[0] ?>&tanggal=<?php print $baris[1] ?>&jam=<?php print $baris[2] ?>&gambar=<?php print $baris[3] ?>" >[hapus]</a>
+                                    <a href="?act=List&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("no_rawat"=>$baris[0],"tanggal"=>$baris[1],"jam"=>$baris[2],"gambar"=>$baris[3])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -125,9 +122,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rawat ='".validTeks(isset($_GET['no_rawat'])?$_GET['no_rawat']:"")."' and tgl_periksa ='".validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:"")."' and jam ='".validTeks(isset($_GET['jam'])?$_GET['jam']:"")."' and lokasi_gambar ='".validTeks(isset($_GET['gambar'])?$_GET['gambar']:"")."'";
+                    $kondisihapus = "no_rawat ='".validTeks(isset($iyem['no_rawat'])?$iyem['no_rawat']:"")."' and tgl_periksa ='".validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:"")."' and jam ='".validTeks(isset($iyem['jam'])?$iyem['jam']:"")."' and lokasi_gambar ='".validTeks(isset($iyem['gambar'])?$iyem['gambar']:"")."'";
                     $filehapus    = getOne("select gambar_radiologi.lokasi_gambar from gambar_radiologi where $kondisihapus");
-                    Hapus(" gambar_radiologi ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam");
+                    Hapus(" gambar_radiologi ",$kondisihapus,"?act=List&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>$no_rawat,"tanggal"=>$tanggal,"jam"=>$jam)),"e"));
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

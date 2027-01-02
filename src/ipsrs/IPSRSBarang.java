@@ -16,6 +16,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import inventory.DlgCariSatuan;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
@@ -747,7 +748,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LOUNDRY, ATK, IPSRS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LAUNDRY, ATK, IPSRS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -793,7 +794,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LOUNDRY, ATK, IPSRS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LAUNDRY, ATK, IPSRS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -839,7 +840,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LOUNDRY, ATK, IPSRS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA BARANG NON MEDIS, RADIOLOGI, LAUNDRY, ATK, IPSRS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -901,15 +902,15 @@ public final class IPSRSBarang extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                            Valid.MyReportqry("rptBarangIpsrs.jasper","report","::[ Data Barang Non Medis, Radiologi, Loundry, ATK, IPSRS ]::",
+                            param.put("logo",cachelogo.getLogo()); 
+                            Valid.MyReportqry("rptBarangIpsrs.jasper","report","::[ Data Barang Non Medis, Radiologi, Laundry, ATK, IPSRS ]::",
                                 "select ipsrsbarang.kode_brng, ipsrsbarang.nama_brng, kodesatuan.satuan, ipsrsjenisbarang.nm_jenis, "+
                                 "ipsrsbarang.stok,ipsrsbarang.harga from ipsrsbarang inner join kodesatuan inner join ipsrsjenisbarang "+
                                 "on ipsrsbarang.kode_sat=kodesatuan.kode_sat and ipsrsbarang.jenis=ipsrsjenisbarang.kd_jenis "+
-                                "where ipsrsbarang.status='1' and ipsrsbarang.kode_brng like '%"+TCari.getText().trim()+"%' "+
-                                "or ipsrsbarang.status='1' and ipsrsbarang.nama_brng like '%"+TCari.getText().trim()+"%' "+
-                                "or ipsrsbarang.status='1' and kodesatuan.satuan like '%"+TCari.getText().trim()+"%' "+
-                                "or ipsrsbarang.status='1' and ipsrsjenisbarang.nm_jenis like '%"+TCari.getText().trim()+"%' order by ipsrsbarang.kode_brng",param);
+                                "where ipsrsbarang.status='1' and ipsrsbarang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or ipsrsbarang.status='1' and ipsrsbarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or ipsrsbarang.status='1' and kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or ipsrsbarang.status='1' and ipsrsjenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by ipsrsbarang.kode_brng",param);
                         break;
                 }
             }catch(Exception e){
@@ -1251,8 +1252,9 @@ private void btnSatuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             nmjenis.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString());
             stok.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),4).toString());
             harga.setText(Valid.SetAngka6(Double.parseDouble(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),5).toString())));
-            kode_sat.setText(Sequel.cariIsi("select ipsrsbarang.kode_sat from ipsrsbarang where ipsrsbarang.kode_brng=?",kode_brng.getText()));
-            kdjenis.setText(Sequel.cariIsi("select ipsrsbarang.jenis from ipsrsbarang where ipsrsbarang.kode_brng=?",kode_brng.getText()));
+            String[] dataipsrsbarang=Sequel.cariIsiArray("select ipsrsbarang.kode_sat,ipsrsbarang.jenis from ipsrsbarang where ipsrsbarang.kode_brng=?",2,kode_brng.getText());
+            kode_sat.setText(dataipsrsbarang[0]);
+            kdjenis.setText(dataipsrsbarang[1]);
         }
     }
 

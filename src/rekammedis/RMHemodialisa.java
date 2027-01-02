@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1221,7 +1222,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA HEMODIALIS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA HEMODIALISA<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1303,7 +1304,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA HEMODIALIS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA HEMODIALISA<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1385,7 +1386,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA HEMODIALIS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA HEMODIALISA<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1483,9 +1484,9 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(TCari.getText().equals("")){
-                            Valid.MyReportqry("rptDataHemodialisa.jasper","report","::[ Data Hemodialis ]::",
+                            Valid.MyReportqry("rptDataHemodialisa.jasper","report","::[ Data Hemodialisa ]::",
                                 "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
                                 "pasien.jk,hemodialisa.tanggal,hemodialisa.lama,hemodialisa.akses,hemodialisa.dialist,hemodialisa.transfusi,hemodialisa.penarikan, "+
                                 "hemodialisa.qb,hemodialisa.qd,hemodialisa.ureum,hemodialisa.hb,hemodialisa.hbsag,creatinin,hemodialisa.hiv,hemodialisa.hcv,hemodialisa.lain, "+
@@ -1496,7 +1497,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                                 "inner join penyakit on hemodialisa.kd_penyakit=penyakit.kd_penyakit where "+
                                 "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by hemodialisa.tanggal ",param);
                         }else{
-                            Valid.MyReportqry("rptDataHemodialisa.jasper","report","::[ Data Hemodialis ]::",
+                            Valid.MyReportqry("rptDataHemodialisa.jasper","report","::[ Data Hemodialisa ]::",
                                 "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
                                 "pasien.jk,hemodialisa.tanggal,hemodialisa.lama,hemodialisa.akses,hemodialisa.dialist,hemodialisa.transfusi,hemodialisa.penarikan, "+
                                 "hemodialisa.qb,hemodialisa.qd,hemodialisa.ureum,hemodialisa.hb,hemodialisa.hbsag,creatinin,hemodialisa.hiv,hemodialisa.hcv,hemodialisa.lain, "+
@@ -1505,13 +1506,13 @@ public final class RMHemodialisa extends javax.swing.JDialog {
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join dokter on hemodialisa.kd_dokter=dokter.kd_dokter "+
                                 "inner join penyakit on hemodialisa.kd_penyakit=penyakit.kd_penyakit where "+
-                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and hemodialisa.akses like '%"+TCari.getText().trim()+"%' or "+
-                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and hemodialisa.dialist like '%"+TCari.getText().trim()+"%' or "+
-                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and hemodialisa.lain like '%"+TCari.getText().trim()+"%' or "+
-                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and dokter.nm_dokter like '%"+TCari.getText().trim()+"%' "+
+                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and hemodialisa.akses like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and hemodialisa.dialist like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and hemodialisa.lain like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "hemodialisa.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by hemodialisa.tanggal ",param);
                         }
                         break;

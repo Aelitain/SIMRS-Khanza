@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1059,7 +1060,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));  
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));  
                         param.put("parameter","%"+TCari.getText().trim()+"%");   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptRingkasanPengadaanDapur.jasper","report","::[ Laporan Ringkasan Pengadaan Barang Dapur ]::",
                                 "select dapurdetailbeli.kode_brng,dapurbarang.nama_brng,dapurbarang.jenis as namajenis, "+
                                 "dapurdetailbeli.kode_sat,kodesatuan.satuan,sum(dapurdetailbeli.jumlah) as jumlah,sum(dapurdetailbeli.total) as total "+
@@ -1068,8 +1069,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "inner join dapurdetailbeli on dapurpembelian.no_faktur=dapurdetailbeli.no_faktur "+
                                 "inner join dapurbarang on dapurdetailbeli.kode_brng=dapurbarang.kode_brng "+
                                 "inner join kodesatuan on dapurbarang.kode_sat=kodesatuan.kode_sat "+
-                                "where dapurpembelian.tgl_beli between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' and dapurpembelian.no_faktur like '%"+NoFaktur.getText()+"%' and dapursuplier.nama_suplier like '%"+nmsup.getText()+"%' and petugas.nama like '%"+nmptg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and "+
-                                "(dapurpembelian.no_faktur like '%"+TCari.getText()+"%' or dapurpembelian.kode_suplier like '%"+TCari.getText()+"%' or dapursuplier.nama_suplier like '%"+TCari.getText()+"%' or dapurpembelian.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or dapurbarang.jenis like '%"+TCari.getText()+"%' or dapurdetailbeli.kode_brng like '%"+TCari.getText()+"%' or dapurbarang.nama_brng like '%"+TCari.getText()+"%' or kodesatuan.satuan like '%"+TCari.getText()+"%') "+
+                                "where dapurpembelian.tgl_beli between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' and dapurpembelian.no_faktur like '%"+Valid.SetCari(NoFaktur.getText())+"%' and dapursuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText())+"%' and petugas.nama like '%"+Valid.SetCari(nmptg.getText())+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and "+
+                                "(dapurpembelian.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or dapurpembelian.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or dapursuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or dapurpembelian.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or dapurbarang.jenis like '%"+Valid.SetCari(TCari.getText())+"%' or dapurdetailbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or dapurbarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 " group by dapurdetailbeli.kode_brng "+order,param); 
             
                         this.setCursor(Cursor.getDefaultCursor());

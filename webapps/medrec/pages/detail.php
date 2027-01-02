@@ -4,6 +4,8 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">        
@@ -11,8 +13,8 @@
             <?php
                 echo "";
                 $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id      = validTeks4((isset($_GET['id'])?$_GET['id']:NULL),15);
-                echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                $id      = validTeks4((isset($iyem['id'])?$iyem['id']:NULL),15);
+                echo "<input type=hidden name=action value=$action>";
                 $datapasien = mysqli_fetch_array(bukaquery("select pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.nm_ibu from pasien where pasien.no_rkm_medis='$id'"));
                 echo "<div align='center' class='link'>
                           <a href=?act=List>| List Retensi |</a>
@@ -94,13 +96,12 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks4(trim(isset($_POST['id'])?$_POST['id']:""),15);
                     $terakhir_daftar    = validTeks4(trim(isset($_POST['ThnTerakhir'])?$_POST['ThnTerakhir']:"")."-".trim(isset($_POST['BlnTerakhir'])?$_POST['BlnTerakhir']:"")."-".trim(isset($_POST['TglTerakhir'])?$_POST['TglTerakhir']:""),20);
                     $tgl_retensi        = validTeks4(trim(isset($_POST['ThnRetensi'])?$_POST['ThnRetensi']:"")."-".trim(isset($_POST['BlnRetensi'])?$_POST['BlnRetensi']:"")."-".trim(isset($_POST['TglRetensi'])?$_POST['TglRetensi']:""),20);
                     $dokumen            = "pages/upload/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
-                    if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-4))==".pdf")||(strtolower(substr($dokumen,-5))==".jpeg")){
+                    if(in_array(strtolower(substr($dokumen,-4)),array(".jpg",".pdf"),true)||(strtolower(substr($dokumen,-5))==".jpeg")){
                         if(($_FILES['dokumen']['type'] == 'application/pdf')||($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                            if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'application/pdf')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
+                            if(in_array(@mime_content_type($_FILES['dokumen']['tmp_name']),array('application/pdf','image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                 if ((!empty($id))&&(!empty($dokumen))) {
                                     switch($action) {
                                         case "TAMBAH":
@@ -111,7 +112,7 @@
                                                         echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                     }
                                                 }
-                                                echo"<meta http-equiv='refresh' content='1;URL=?act=Detail&action=TAMBAH&id=$id'>";
+                                                echo"<meta http-equiv='refresh' content='1;URL=?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                             } catch(mysqli_sql_exception $e) {
                                                 if($e->getCode()==1062){
                                                     echo "<b style='color:red'>Data retensi sudah ada..!!!</b>";
@@ -153,7 +154,7 @@
                       echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>"; ?>
-                                    <a href="?act=Detail&action=HAPUS&tgl_retensi=<?php print $baris[2] ?>&id=<?php echo $id ?>" >[hapus]</a>
+                                    <a href="?act=Detail&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("tgl_retensi"=>$baris[2],"id"=>$id)),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -178,9 +179,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_rkm_medis ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl_retensi ='".validTeks(isset($_GET['tgl_retensi'])?$_GET['tgl_retensi']:"")."'";
+                    $kondisihapus = "no_rkm_medis ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and tgl_retensi ='".validTeks(isset($iyem['tgl_retensi'])?$iyem['tgl_retensi']:"")."'";
                     $filehapus    = getOne("select retensi_pasien.lokasi_pdf from retensi_pasien where $kondisihapus");
-                    Hapus(" retensi_pasien ",$kondisihapus,"?act=Detail&action=TAMBAH&id=$id");
+                    Hapus(" retensi_pasien ",$kondisihapus,"?act=Detail&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

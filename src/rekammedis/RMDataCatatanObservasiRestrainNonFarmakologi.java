@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -671,7 +672,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel12.setText("Observasi Lokasi Pemasangan Restarin :");
+        jLabel12.setText("Observasi Lokasi Pemasangan Restrain :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(15, 150, 230, 23);
@@ -763,7 +764,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         Badan.setBounds(699, 90, 90, 23);
 
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel22.setText("Lokasi Pemasangan Restarin :");
+        jLabel22.setText("Lokasi Pemasangan Restrain :");
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(15, 70, 170, 23);
@@ -1254,7 +1255,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
 
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptDataCatatanObservasiRestrainNonFarmakologi.jasper","report","::[ Data Catatan Observasi Rawat Inap ]::",
@@ -1280,8 +1281,8 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join petugas on catatan_observasi_restrain_nonfarma.nip=petugas.nip where "+
                                 "catatan_observasi_restrain_nonfarma.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and "+
-                                "(reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or catatan_observasi_restrain_nonfarma.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                                "(reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or catatan_observasi_restrain_nonfarma.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                 "order by catatan_observasi_restrain_nonfarma.tgl_perawatan,catatan_observasi_restrain_nonfarma.jam_rawat ",param);
                         }
                         break;
@@ -1443,7 +1444,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
                 dpjp=Sequel.cariIsi("select dokter.nm_dokter from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             }
             param.put("dpjp",dpjp);   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             Valid.MyReportqry("rptFormulirCatatanObservasiRanapRestrainNonFarmakologi.jasper","report","::[ Formulir Catatan Observasi Restrain Farmakologi ]::",
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,pasien.jk,pasien.tgl_lahir,"+
                     "catatan_observasi_restrain_nonfarma.tgl_perawatan,catatan_observasi_restrain_nonfarma.jam_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+

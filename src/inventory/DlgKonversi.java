@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -746,10 +747,10 @@ public final class DlgKonversi extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptKonversi.jasper","report","::[ Konversi Satuan ]::","select nilai, kode_sat, nilai_konversi, sat_konversi  "+
-                            " from konver_sat where  kode_sat like '%"+TCari.getText().trim()+"%' or "+
-                            " sat_konversi like '%"+TCari.getText().trim()+"%' order by kode_sat",param);
+                            " from konver_sat where  kode_sat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " sat_konversi like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kode_sat",param);
                         break;
                 }
             }catch(Exception e){
@@ -928,8 +929,8 @@ public final class DlgKonversi extends javax.swing.JDialog {
                    "from konver_sat "+order;
         }else if(!TCari.getText().equals("")){
             sql="select nilai, kode_sat, nilai_konversi, sat_konversi  "+
-                " from konver_sat where  kode_sat like '%"+TCari.getText().trim()+"%' or "+
-                " sat_konversi like '%"+TCari.getText().trim()+"%' "+order;
+                " from konver_sat where  kode_sat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                " sat_konversi like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+order;
         } 
         prosesCari(sql);
     }

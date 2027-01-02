@@ -5,6 +5,7 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -760,7 +761,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportjson("rptPenggunaObat.jasper","report","[ Data Pengguna Obat Resep ]",iyemcetak,param);
                             iyemcetak=null;
                         }else{
@@ -1188,7 +1189,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         "inner join bangsal on detail_pemberian_obat.kd_bangsal=bangsal.kd_bangsal "+
                         "inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                         "where detail_pemberian_obat.tgl_perawatan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and detail_pemberian_obat.kode_brng=? "+
-                        "and concat(reg_periksa.kd_pj,penjab.png_jawab) like '%"+kdpenjab.getText()+nmpenjab.getText()+"%' and concat(detail_pemberian_obat.kd_bangsal,bangsal.nm_bangsal) like '%"+kdasal.getText()+nmasal.getText()+"%' "+
+                        "and concat(reg_periksa.kd_pj,penjab.png_jawab) like '%"+Valid.SetCari(kdpenjab.getText()+nmpenjab.getText())+"%' and concat(detail_pemberian_obat.kd_bangsal,bangsal.nm_bangsal) like '%"+Valid.SetCari(kdasal.getText()+nmasal.getText())+"%' "+
                         "and detail_pemberian_obat.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' order by detail_pemberian_obat.tgl_perawatan,detail_pemberian_obat.jam";
             }
             

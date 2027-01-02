@@ -16,6 +16,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1202,7 +1203,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         }else if(TAlat.getText().trim().equals("")){
             Valid.textKosong(TAlat,"Alat OK");
         }else if(TAnastesi.getText().trim().equals("")){
-            Valid.textKosong(TAnastesi,"Dokter Anetesi");
+            Valid.textKosong(TAnastesi,"Dokter Anestesi");
         }else if(TAsisAnastesi.getText().trim().equals("")){
             Valid.textKosong(TAsisAnastesi,"Asisten Anestesi 1");
         }else if(TAsisAnastesi1.getText().trim().equals("")){
@@ -1316,7 +1317,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         }else if(TAlat.getText().trim().equals("")){
             Valid.textKosong(TAlat,"Alat OK");
         }else if(TAnastesi.getText().trim().equals("")){
-            Valid.textKosong(TAnastesi,"Dokter Anetesi");
+            Valid.textKosong(TAnastesi,"Dokter Anestesi");
         }else if(TAsisAnastesi.getText().trim().equals("")){
             Valid.textKosong(TAsisAnastesi,"Asisten Anestesi 1");
         }else if(TAsisAnastesi1.getText().trim().equals("")){
@@ -1753,7 +1754,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPaketOperasi.jasper","report","::[ Data Paket Operasi ]::",
                                "select paket_operasi.kode_paket, paket_operasi.nm_perawatan,(paket_operasi.operator1+paket_operasi.operator2+paket_operasi.operator3+"+
                                    "paket_operasi.asisten_operator1+paket_operasi.asisten_operator2+paket_operasi.asisten_operator3+paket_operasi.instrumen+"+
@@ -1764,10 +1765,10 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                                    "paket_operasi.omloop+paket_operasi.omloop2+paket_operasi.omloop3+paket_operasi.omloop4+paket_operasi.omloop5+"+
                                    "paket_operasi.sarpras+paket_operasi.dokter_pjanak+paket_operasi.dokter_umum) as jumlah "+
                                "from paket_operasi inner join penjab on penjab.kd_pj=paket_operasi.kd_pj "+
-                               "where paket_operasi.status='1' and paket_operasi.kode_paket like '%"+TCari.getText()+"%' or "+
-                               "paket_operasi.status='1' and paket_operasi.nm_perawatan like '%"+TCari.getText()+"%' or "+
-                               "paket_operasi.status='1' and paket_operasi.kelas like '%"+TCari.getText()+"%' or "+
-                               "paket_operasi.status='1' and penjab.png_jawab like '%"+TCari.getText()+"%' order by paket_operasi.kode_paket ",param);
+                               "where paket_operasi.status='1' and paket_operasi.kode_paket like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                               "paket_operasi.status='1' and paket_operasi.nm_perawatan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                               "paket_operasi.status='1' and paket_operasi.kelas like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                               "paket_operasi.status='1' and penjab.png_jawab like '%"+Valid.SetCari(TCari.getText())+"%' order by paket_operasi.kode_paket ",param);
                         break;
                 }
             }catch(Exception e){

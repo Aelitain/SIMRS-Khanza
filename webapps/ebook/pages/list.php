@@ -4,13 +4,15 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">        
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype="multipart/form-data">
         <?php
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $keyword            = validTeks(isset($_GET['keyword'])?str_replace("_"," ",$_GET['keyword']):NULL);
-            $kode_ebook         = validTeks4((isset($_GET['kode_ebook'])?str_replace("_"," ",$_GET['kode_ebook']):NULL),10);
+            $kode_ebook         = validTeks4((isset($iyem['kode_ebook'])?$iyem['kode_ebook']:NULL),10);
             $kode_ebook2        = "";
             $judul_ebook        = "";
             $jml_halaman        = "";
@@ -49,7 +51,7 @@
                 }
                     
             }
-            echo "<input type=hidden name=action value=$action><input type=hidden name=kode_ebook2 value=$kode_ebook2>";
+            echo "<input type=hidden name=action value=$action>";
         ?>
         
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
@@ -166,7 +168,6 @@
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
                 $kode_ebook         = validTeks4(trim(isset($_POST['kode_ebook'])?$_POST['kode_ebook']:""),10);
-                $kode_ebook2        = validTeks4(trim(isset($_POST['kode_ebook2'])?$_POST['kode_ebook2']:""),10);
                 $judul_ebook        = validTeks4(trim(isset($_POST['judul_ebook'])?$_POST['judul_ebook']:""),200);
                 $jml_halaman        = validTeks4(trim(isset($_POST['jml_halaman'])?$_POST['jml_halaman']:""),5);
                 $kode_penerbit      = validTeks4(trim(isset($_POST['kode_penerbit'])?$_POST['kode_penerbit']:""),10);
@@ -285,11 +286,12 @@
                         <td width='11%'><div align='center'>Jenis</div></td>
                     </tr>";
             while($baris = mysqli_fetch_array($hasil)) {                        
+              $iyemlink = encrypt_decrypt(json_encode(array("kode_ebook"=>$baris[0])),"e");
               echo "<tr class='isi'>
                         <td valign='top'>
                             <center>
-                            <a href='?act=List&action=UBAH&kode_ebook=".str_replace(" ","_",$baris[0])."'>[edit]</a>
-                            <a href='?act=List&action=HAPUS&kode_ebook=".str_replace(" ","_",$baris[0])."'>[hapus]</a>
+                            <a href='?act=List&action=UBAH&iyem=".$iyemlink."'>[edit]</a>
+                            <a href='?act=List&action=HAPUS&iyem=".$iyemlink."'>[hapus]</a>
                             <a target=_blank href=../ebook/pages/upload/".$baris["berkas"].">[File]</a>
                             </center>
                         </td>
@@ -324,7 +326,7 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "kode_ebook='".validTeks4((isset($_GET['kode_ebook'])?$_GET['kode_ebook']:""),10)."'";
+                $kondisihapus = "kode_ebook='".validTeks4((isset($iyem['kode_ebook'])?$iyem['kode_ebook']:""),10)."'";
                 $filehapus    = getOne("select perpustakaan_ebook.berkas from perpustakaan_ebook where $kondisihapus");
                 Hapus(" perpustakaan_ebook ",$kondisihapus,"?act=List&action=TAMBAH");
                 if((!empty($filehapus))&&is_file($filehapus)){

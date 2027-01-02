@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -841,15 +842,15 @@ public class InventarisSuplier extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptSuplier.jasper","report","::[ Data Suplier ]::","select inventaris_suplier.kode_suplier, inventaris_suplier.nama_suplier, "+
                                 " inventaris_suplier.alamat,inventaris_suplier.kota, inventaris_suplier.no_telp,inventaris_suplier.nama_bank,inventaris_suplier.rekening from inventaris_suplier "+
-                                " where inventaris_suplier.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " inventaris_suplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " inventaris_suplier.alamat like '%"+TCari.getText().trim()+"%' or "+
-                                " inventaris_suplier.kota like '%"+TCari.getText().trim()+"%' or "+
-                                " inventaris_suplier.nama_bank like '%"+TCari.getText().trim()+"%' or "+
-                                " inventaris_suplier.no_telp like '%"+TCari.getText().trim()+"%' order by inventaris_suplier.kode_suplier",param);            
+                                " where inventaris_suplier.kode_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " inventaris_suplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " inventaris_suplier.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " inventaris_suplier.kota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " inventaris_suplier.nama_bank like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " inventaris_suplier.no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by inventaris_suplier.kode_suplier",param);            
                         break;
                 }
             }catch(Exception e){

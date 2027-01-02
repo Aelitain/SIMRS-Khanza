@@ -1,5 +1,6 @@
 <?php
  include '../../../conf/conf.php';
+ amankanHalaman();
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baristahun   = mysqli_fetch_row($hasil);
@@ -24,6 +25,7 @@
 ?>
 <html>
     <head>
+        <link rel="icon" href="../../../favicon.ico" type="image/x-icon"/>
         <link href="../../css/default.css" rel="stylesheet" type="text/css" />
     </head>
     <body>
@@ -78,7 +80,6 @@
                         or pegawai.stts_aktif='AKTIF' and pegawai.jbtn like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and pegawai.pendidikan like '%".$keyword."%' 
                         or pegawai.stts_aktif='AKTIF' and jnj_jabatan.nama like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and departemen.nama like '%".$keyword."%' order by pegawai.id ASC ";
                 $hasil=bukaquery($_sql);
-                $jumlah=mysqli_num_rows($hasil);
 
                         $ttlgapok=0;
                         $ttltnjjbtn=0;
@@ -109,7 +110,7 @@
                         $ttljasalain=0;
                 if(mysqli_num_rows($hasil)!=0) {
                     echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
-                            <caption><h3><font color='999999'>Laporan Tansfer Gaji Karyawan Tahun ".$tahun." Bulan ".$bulan."</font></h3></caption>
+                            <caption><h3><font color='999999'>Laporan Transfer Gaji Karyawan Tahun ".$tahun." Bulan ".$bulan."</font></h3></caption>
                             <tr class='head'>
                                  <td width='20%'><div align='center'>NIP</div></td>
                                  <td width='30%'><div align='center'>Nama</div></td>
@@ -190,21 +191,22 @@
                                   }
 
                                   $masa_kerja=0;
-                                    if(validangka($baris["masker"])<1){
+                                  $masker    =validangka($baris["masker"]);
+                                    if($masker<1){
                                         $masa_kerja=0;
-                                    }else if((validangka($baris["masker"])>=1)&&(validangka($baris["masker"])<2)){
+                                    }else if(($masker>=1)&&($masker<2)){
                                         $masa_kerja=2;
-                                    }else if((validangka($baris["masker"])>=2)&&(validangka($baris["masker"])<3)){
+                                    }else if(($masker>=2)&&($masker<3)){
                                         $masa_kerja=4;
-                                    }else if((validangka($baris["masker"])>=3)&&(validangka($baris["masker"])<4)){
+                                    }else if(($masker>=3)&&($masker<4)){
                                         $masa_kerja=6;
-                                    }else if((validangka($baris["masker"])>=4)&&(validangka($baris["masker"])<5)){
+                                    }else if(($masker>=4)&&($masker<5)){
                                         $masa_kerja=8;
-                                    }else if((validangka($baris["masker"])>=5)&&(validangka($baris["masker"])<6)){
+                                    }else if(($masker>=5)&&($masker<6)){
                                         $masa_kerja=10;
-                                    }else if((validangka($baris["masker"])>=6)&&(validangka($baris["masker"])<7)){
+                                    }else if(($masker>=6)&&($masker<7)){
                                         $masa_kerja=12;
-                                    }else if(validangka($baris["masker"])>=7){
+                                    }else if($masker>=7){
                                         $masa_kerja=14;
                                     }
 

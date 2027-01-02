@@ -20,6 +20,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import javax.swing.text.Document;
@@ -687,7 +688,7 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
         FormInput.add(btnPetugas);
         btnPetugas.setBounds(409, 42, 28, 23);
 
-        jLabel14.setText("Ketegori :");
+        jLabel14.setText("Kategori :");
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 12, 80, 23);
@@ -1218,14 +1219,14 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPengeluaranHarian.jasper","report","::[ Data Pengeluaran Harian ]::",
                             "select pengeluaran_harian.no_keluar,pengeluaran_harian.tanggal, pengeluaran_harian.keterangan, pengeluaran_harian.biaya, pengeluaran_harian.nip, "+
                             "petugas.nama,pengeluaran_harian.kode_kategori,kategori_pengeluaran_harian.nama_kategori "+
                             "from pengeluaran_harian inner join petugas inner join kategori_pengeluaran_harian on pengeluaran_harian.nip=petugas.nip "+
                             "and pengeluaran_harian.kode_kategori=kategori_pengeluaran_harian.kode_kategori where pengeluaran_harian.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                            (TCari.getText().trim().equals("")?"":"and (pengeluaran_harian.keterangan like '%"+TCari.getText().trim()+"%' or pengeluaran_harian.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%' or "+
-                            "pengeluaran_harian.kode_kategori like '%"+TCari.getText().trim()+"%' or kategori_pengeluaran_harian.nama_kategori like '%"+TCari.getText().trim()+"%' or pengeluaran_harian.no_keluar like '%"+TCari.getText().trim()+"%') ")+
+                            (TCari.getText().trim().equals("")?"":"and (pengeluaran_harian.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengeluaran_harian.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            "pengeluaran_harian.kode_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kategori_pengeluaran_harian.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengeluaran_harian.no_keluar like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                             "order by pengeluaran_harian.tanggal",param);
                         break;
                 }

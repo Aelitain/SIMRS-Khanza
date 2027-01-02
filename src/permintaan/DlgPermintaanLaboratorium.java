@@ -18,6 +18,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -1575,12 +1576,13 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoPermintaanPK.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                    String[] datapasien=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                    param.put("pekerjaan",datapasien[0]);
+                    param.put("noktp",datapasien[1]);
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                    param.put("lahir",datapasien[2]);
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("alamat",Alamat.getText());
@@ -1595,7 +1597,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodePerujuk.getText());
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPerujuk.getText()+"\nID "+(finger.equals("")?KodePerujuk.getText():finger)+"\n"+Tanggal.getSelectedItem());
 
@@ -1616,12 +1618,13 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoPermintaanPA.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                    String[] datapasien2=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                    param.put("pekerjaan",datapasien2[0]);
+                    param.put("noktp",datapasien2[1]);
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                    param.put("lahir",datapasien2[2]);
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("tanggalbahan",TanggalBahan.getSelectedItem());
@@ -1644,7 +1647,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodePerujuk.getText());
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPerujuk.getText()+"\nID "+(finger.equals("")?KodePerujuk.getText():finger)+"\n"+Tanggal.getSelectedItem());
 
@@ -1667,12 +1670,13 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("noperiksa",TNoPermintaanMB.getText());
                     param.put("norm",TNoRM.getText());
-                    param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                    param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                    String[] datapasien3=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                    param.put("pekerjaan",datapasien3[0]);
+                    param.put("noktp",datapasien3[1]);
                     param.put("namapasien",TPasien.getText());
                     param.put("jkel",Jk.getText());
                     param.put("umur",Umur.getText());
-                    param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                    param.put("lahir",datapasien3[2]);
                     param.put("pengirim",NmPerujuk.getText());
                     param.put("tanggal",Tanggal.getSelectedItem());
                     param.put("alamat",Alamat.getText());
@@ -1687,7 +1691,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodePerujuk.getText());
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPerujuk.getText()+"\nID "+(finger.equals("")?KodePerujuk.getText():finger)+"\n"+Tanggal.getSelectedItem());
 
@@ -1820,7 +1824,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("finger","#1A");
 
                         if(Valid.MyReportjsonPDF2("rptPermintaanLabTTE.jasper","report","::[ Permintaan Laboratorium ]::",iyemcetak,param)){
@@ -1909,7 +1913,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("finger","#1A");
 
                         if(Valid.MyReportjsonPDF2("rptPermintaanLabPATTE.jasper","report","::[ Permintaan Laboratorium PA ]::",iyemcetak,param)){
@@ -1992,7 +1996,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("finger","#1A");
 
                         if(Valid.MyReportjsonPDF2("rptPermintaanLabMBTTE.jasper","report","::[ Permintaan Laboratorium ]::",iyemcetak,param)){
@@ -2169,7 +2173,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("finger","#");
 
                         if(Valid.MyReportjsonPDF2("rptPermintaanLabTTE.jasper","report","::[ Permintaan Laboratorium ]::",iyemcetak,param)){
@@ -2271,7 +2275,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("finger","#");
 
                         if(Valid.MyReportjsonPDF2("rptPermintaanLabPATTE.jasper","report","::[ Permintaan Laboratorium PA ]::",iyemcetak,param)){
@@ -2367,7 +2371,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("finger","#");
 
                         if(Valid.MyReportjsonPDF2("rptPermintaanLabMBTTE.jasper","report","::[ Permintaan Laboratorium ]::",iyemcetak,param)){

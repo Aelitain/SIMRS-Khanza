@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
    $_sql      = "SELECT * FROM set_tahun";
    $hasil     = bukaquery($_sql);
@@ -18,7 +20,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id       = validTeks(str_replace("_"," ",isset($_GET['id'])?str_replace("_"," ",$_GET['id']):""));
+                $id       = validTeks(isset($iyem['id'])?$iyem['id']:"");
                 if($action != "UBAH"){
                     $persen      = "";
                 }else{
@@ -31,7 +33,7 @@
                     $id          = $baris[0];
                     $persen      = $baris[1];
                 }
-                echo"<input type=hidden name=id value=$id><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -72,7 +74,7 @@
                 if (isset($BtnSimpan)) {
                     $id          = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $persen      = validangka(trim(isset($_POST['persen'])?$_POST['persen']:""));
-                    if ((isset($id))&&(isset($persen))) {
+                    if (($id!=="")&&($persen!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

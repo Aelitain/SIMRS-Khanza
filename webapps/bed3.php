@@ -8,9 +8,9 @@
  }
  session_start();
  require_once('conf/conf.php');
+ amankanHalaman();
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
  header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT"); 
- header("Cache-Control: no-store, no-cache, must-revalidate"); 
  header("Cache-Control: post-check=0, pre-check=0", false);
  header("Pragma: no-cache"); // HTTP/1.0
  date_default_timezone_set("Asia/Jakarta");
@@ -18,6 +18,7 @@
  $jam=date("H:i");
 ?>
 <head>
+    <link rel="icon" href="favicon.ico" type="image/x-icon"/>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link href="css/default.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="conf/validator.js"></script>
@@ -77,7 +78,7 @@
          </tr>
 
 	<?php  
-		$_sql="Select bangsal.*,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal) as jumlah,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal and kamar.status='ISI') as isi,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal and kamar.status='KOSONG') as kosong From bangsal where status='1' and kd_bangsal in(select kd_bangsal from kamar)" ;  
+		$_sql="select bangsal.nm_bangsal,sum(kamar.statusdata='1') as jumlah,sum(kamar.statusdata='1' and kamar.status='ISI') as isi,sum(kamar.statusdata='1' and kamar.status='KOSONG') as kosong from bangsal inner join kamar on kamar.kd_bangsal=bangsal.kd_bangsal where bangsal.status='1' group by bangsal.kd_bangsal" ;  
 		$hasil=bukaquery($_sql);
 
 		while ($data = mysqli_fetch_array ($hasil)){

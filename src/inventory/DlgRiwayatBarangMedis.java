@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -624,7 +625,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         if(nmbar.getText().trim().equals("")&&NmGudang.getText().trim().equals("")&&TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptRiwayatBarangMedis.jasper","report","::[ Riwayat Obat, Alkes & BHP ]::",
                                 "select riwayat_barang_medis.kode_brng,databarang.nama_brng,"+
@@ -652,10 +653,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     "inner join bangsal inner join databarang on "+
                                     "riwayat_barang_medis.kode_brng=databarang.kode_brng and "+
                                     "riwayat_barang_medis.kd_bangsal=bangsal.kd_bangsal where "+
-                                    "riwayat_barang_medis.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and databarang.nama_brng like '%"+nmbar.getText()+"%' and bangsal.nm_bangsal like '%"+NmGudang.getText()+"%' and "+
-                                    "(riwayat_barang_medis.kode_brng like '%"+TCari.getText().trim()+"%' or databarang.nama_brng like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.petugas like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.no_batch like '%"+TCari.getText().trim()+"%' or "+
-                                    "riwayat_barang_medis.no_faktur like '%"+TCari.getText().trim()+"%' or bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.kd_bangsal like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.status like '%"+TCari.getText().trim()+"%' or "+
-                                    "riwayat_barang_medis.keterangan like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.posisi like '%"+TCari.getText().trim()+"%') order by riwayat_barang_medis.tanggal,riwayat_barang_medis.jam ",param);
+                                    "riwayat_barang_medis.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and databarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and bangsal.nm_bangsal like '%"+Valid.SetCari(NmGudang.getText())+"%' and "+
+                                    "(riwayat_barang_medis.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or riwayat_barang_medis.petugas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or riwayat_barang_medis.no_batch like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                    "riwayat_barang_medis.no_faktur like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or riwayat_barang_medis.kd_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or riwayat_barang_medis.status like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                    "riwayat_barang_medis.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or riwayat_barang_medis.posisi like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by riwayat_barang_medis.tanggal,riwayat_barang_medis.jam ",param);
                         }
                 
                         this.setCursor(Cursor.getDefaultCursor());

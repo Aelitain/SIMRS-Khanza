@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -14,7 +16,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode        = validTeks(isset($_GET['kode'])?str_replace("_"," ",$_GET['kode']):NULL);
+                $kode        = validTeks(isset($iyem['kode'])?$iyem['kode']:NULL);
                 if($action != "UBAH"){
                     $nama      = "";
                     $tnj       = "";
@@ -31,7 +33,7 @@
                     $tnj       = $baris[2];
                     $indek     = $baris[3];
                 }
-                echo"<input type=hidden name=kode value=$kode><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -67,7 +69,7 @@
                     $nama    = validTeks(trim(isset($_POST['nama'])?$_POST['nama']:""));
                     $tnj     = validangka(trim(isset($_POST['tnj'])?$_POST['tnj']:""));
                     $indek   = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
-                    if ((isset($kode))&&(isset($nama))&&(isset($tnj))&&(isset($indek))) {
+                    if (($kode!=="")&&($nama!=="")&&($tnj!=="")&&($indek!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -13,7 +15,7 @@
         <form name="frm_pendidikan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $tingkat     = validTeks(isset($_GET['tingkat'])?str_replace("_"," ",$_GET['tingkat']):NULL);
+                $tingkat     = validTeks(isset($iyem['tingkat'])?$iyem['tingkat']:NULL);
                 $tingkatx    = "";
                 if($action == "TAMBAH"){
                     $indek        = "";
@@ -75,7 +77,7 @@
                     $gapok1         = validangka(trim(isset($_POST['gapok1'])?$_POST['gapok1']:""));
                     $kenaikan       = validangka(trim(isset($_POST['kenaikan'])?$_POST['kenaikan']:""));
                     $maksimal       = validangka(trim(isset($_POST['maksimal'])?$_POST['maksimal']:""));
-                    if (isset($tingkat)&&isset($indek)&&isset($gapok1)&&isset($kenaikan)&&isset($maksimal)) {
+                    if (($tingkat!=="")&&($indek!=="")&&($gapok1!=="")&&($kenaikan!=="")&&($maksimal!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

@@ -10,9 +10,13 @@
      exit(header("Location:../../index.php"));
  }
  include '../../../conf/conf.php';
+ amankanHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
+        <link rel="icon" href="../../../favicon.ico" type="image/x-icon"/>
         <link href="../../css/default.css" rel="stylesheet" type="text/css" />
     </head>
     <body>
@@ -29,7 +33,7 @@
         }else{
             $bulan= $blnini;
         }
-	$id        = validTeks((isset($_GET['id'])?$_GET['id']:""));
+	$id        = validTeks(isset($iyem['id'])?$iyem['id']:"");
         $_sql 	   = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
         $hasil	   = bukaquery($_sql);
         $baris 	   = mysqli_fetch_row($hasil); 
@@ -46,9 +50,9 @@
             echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <caption><h1 class=title><font color='999999'>Laporan Detail Tindakan Paramedis ".$nik." ".$nama." Tahun ".$tahun." Bulan ".$bulan."</font></h1><br></caption>
                     <tr class='head'>
-                        <td width='200px'><div align='center'>Nama Tindakan</strong></td>
-                        <td width='150px'><div align='center'>JM Tindakan</strong></td>
-                        <td width='100px'><div align='center'>Jml.Tindakan</strong></td>
+                        <td width='200px'><div align='center'>Nama Tindakan</div></td>
+                        <td width='150px'><div align='center'>JM Tindakan</div></td>
+                        <td width='100px'><div align='center'>Jml.Tindakan</div></td>
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
 			$ttljm=$ttljm+$baris[4];

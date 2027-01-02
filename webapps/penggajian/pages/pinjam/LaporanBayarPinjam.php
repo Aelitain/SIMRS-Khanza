@@ -10,15 +10,19 @@
      exit(header("Location:../../index.php"));
  }
  include '../../../conf/conf.php';
+ amankanHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
+        <link rel="icon" href="../../../favicon.ico" type="image/x-icon"/>
         <link href="../../css/default.css" rel="stylesheet" type="text/css" />
     </head>
     <body>
         <?php
-            $tanggal         = validTeks((isset($_GET['tanggal'])?$_GET['tanggal']:""));
-            $id              = validTeks((isset($_GET['id'])?$_GET['id']:""));
+            $tanggal         = validTeks(isset($iyem['tanggal'])?$iyem['tanggal']:"");
+            $id              = validTeks(isset($iyem['id'])?$iyem['id']:"");
             $_sql2           = "SELECT peminjaman_koperasi.id,peminjaman_koperasi.banyak_angsur,peminjaman_koperasi.pinjaman,peminjaman_koperasi.pokok,peminjaman_koperasi.jasa,peminjaman_koperasi.tanggal,peminjaman_koperasi.status FROM peminjaman_koperasi where peminjaman_koperasi.id='$id' and peminjaman_koperasi.tanggal='$tanggal'";
             $hasil2          = bukaquery($_sql2);
             $baris2          = mysqli_fetch_row($hasil2);
@@ -93,7 +97,6 @@
                 <td width="67%"><?php echo formatDuit($sisa_pinjam);?></td>
             </tr>
         </table>     
-        </div>      
         <?php
             $_sql   = "select angsuran_koperasi.id,angsuran_koperasi.tanggal_pinjam,angsuran_koperasi.tanggal_angsur,angsuran_koperasi.pokok,angsuran_koperasi.jasa from angsuran_koperasi where angsuran_koperasi.id='$id' and angsuran_koperasi.tanggal_pinjam='$tanggal'";
             $hasil  = bukaquery($_sql);

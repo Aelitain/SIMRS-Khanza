@@ -12,6 +12,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1129,7 +1130,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         tgl=" surat_keterangan_berobat.tanggal_surat between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptDataSuratBerobat.jasper","report","::[ Data Surat Keterangan Berobat ]::",
@@ -1146,9 +1147,9 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
                                  "from surat_keterangan_berobat inner join reg_periksa on surat_keterangan_berobat.no_rawat=reg_periksa.no_rawat "+
                                  "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on dokter.kd_dokter=reg_periksa.kd_dokter "+
                                  "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
-                                 "where "+tgl+"and (no_surat like '%"+TCari.getText().trim()+"%' or surat_keterangan_berobat.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or  pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                 "surat_keterangan_berobat.tanggal_surat like '%"+TCari.getText().trim()+"%') "+                    
+                                 "where "+tgl+"and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_keterangan_berobat.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or  pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "surat_keterangan_berobat.tanggal_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+                    
                                  "order by surat_keterangan_berobat.no_surat",param);
                         }
                         break;
@@ -1247,7 +1248,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
                 param.put("emailrs",akses.getemailrs());    
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),7).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString()));
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
                 Valid.MyReportqry("rptSuratBerobat.jasper","report","::[ Surat Keterangan Berobat]::",
                         "select surat_keterangan_berobat.no_surat,surat_keterangan_berobat.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,date_format(reg_periksa.tgl_registrasi,'%d-%m-%Y') as tgl_registrasi,"+
                         "reg_periksa.jam_reg,pasien.alamat,kelurahan.nm_kel,kecamatan.nm_kec,kabupaten.nm_kab,propinsi.nm_prop,pasien.jk,pasien.pekerjaan,reg_periksa.umurdaftar,"+
@@ -1293,7 +1294,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("finger","#1A");
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 if(Valid.MyReportqryPDF2("rptSuratBerobatTTE.jasper","report","::[ Surat Keterangan Berobat]::",
                         "select surat_keterangan_berobat.no_surat,surat_keterangan_berobat.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,date_format(reg_periksa.tgl_registrasi,'%d-%m-%Y') as tgl_registrasi,"+
                         "reg_periksa.jam_reg,pasien.alamat,kelurahan.nm_kel,kecamatan.nm_kec,kabupaten.nm_kab,propinsi.nm_prop,pasien.jk,pasien.pekerjaan,reg_periksa.umurdaftar,"+
@@ -1414,7 +1415,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("finger","#");
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 if(Valid.MyReportqryPDF2("rptSuratBerobatTTE.jasper","report","::[ Surat Keterangan Berobat]::",
                         "select surat_keterangan_berobat.no_surat,surat_keterangan_berobat.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,date_format(reg_periksa.tgl_registrasi,'%d-%m-%Y') as tgl_registrasi,"+
                         "reg_periksa.jam_reg,pasien.alamat,kelurahan.nm_kel,kecamatan.nm_kec,kabupaten.nm_kab,propinsi.nm_prop,pasien.jk,pasien.pekerjaan,reg_periksa.umurdaftar,"+
@@ -1632,9 +1633,9 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
                      "surat_keterangan_berobat.tanggal_surat,poliklinik.nm_poli,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.kd_dokter,dokter.nm_dokter "+                  
                      "from surat_keterangan_berobat inner join reg_periksa on surat_keterangan_berobat.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on dokter.kd_dokter=reg_periksa.kd_dokter "+
-                     "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli where "+tgl+"and (no_surat like '%"+TCari.getText().trim()+"%' or "+
-                     "surat_keterangan_berobat.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                     "pasien.nm_pasien like '%"+TCari.getText().trim()+"%') order by surat_keterangan_berobat.no_surat");
+                     "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli where "+tgl+"and (no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "surat_keterangan_berobat.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by surat_keterangan_berobat.no_surat");
             }
                 
             try {

@@ -12,6 +12,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.cachelogo;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Desktop;
@@ -1629,7 +1630,7 @@ public final class RMSkriningAnemia extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING ANEMIA<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING ANEMIA<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1721,7 +1722,7 @@ public final class RMSkriningAnemia extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING ANEMIA<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING ANEMIA<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1813,7 +1814,7 @@ public final class RMSkriningAnemia extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING ANEMIA<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING ANEMIA<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -2052,7 +2053,7 @@ public final class RMSkriningAnemia extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Tanggal.getSelectedItem()); 
             Valid.MyReportqry("rptFormulirSkriningAnemia.jasper","report","::[ Formulir Skrining Anemia ]::",
@@ -2088,7 +2089,7 @@ public final class RMSkriningAnemia extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptFormulirSkriningAnemiaTTE.jasper","report","::[ Formulir Skrining Anemia ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_anemia.nip,petugas.nama,skrining_anemia.tanggal,"+
@@ -2202,7 +2203,7 @@ public final class RMSkriningAnemia extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptFormulirSkriningAnemiaTTE.jasper","report","::[ Formulir Skrining Anemia ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_anemia.nip,petugas.nama,skrining_anemia.tanggal,"+

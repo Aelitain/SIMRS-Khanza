@@ -13,6 +13,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -4848,8 +4849,8 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
+                param.put("logo",cachelogo.getLogo());
+                param.put("nyeri",cachelogo.getGambarNyeri());
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),86).toString());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),87).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),86).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()));
                 try {
@@ -4941,8 +4942,8 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                    param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
+                    param.put("logo",cachelogo.getLogo());
+                    param.put("nyeri",cachelogo.getGambarNyeri());
                     param.put("finger","#1A");
                     try {
                         masalahkeperawatangeriatri="";
@@ -5123,8 +5124,8 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
+                param.put("logo",cachelogo.getLogo());
+                param.put("nyeri",cachelogo.getGambarNyeri());
                 param.put("finger","#");
                 try {
                     masalahkeperawatangeriatri="";

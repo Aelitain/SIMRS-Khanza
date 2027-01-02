@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -95,7 +96,7 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Kode Dokter","Nama Dokter","Tanggal","Anamnesis","Hubungan","Keluhan Utama","Riwayat Penyakit Sekarang","Riwayat Penyakit Dahulu",
             "Riwayat Penggunakan Obat","Riwayat Alergi","Kondisi Umum","TD(mmHg)","Nadi(x/menit)","Suhu","RR(x/menit)","Tulang Belakang","Kepala","Keterangan Kepala","Thoraks","Keterangan Thoraks",
             "Abdomen","Keterangan Abdomen","Ekstremitas","Keterangan Ekstremitas","In.Kebersihan","In.Warna","In.Kelembaban","In.Gangguan","Lainnya","Kondisi Sosial","Status Psikologis (GDS)",
-            "Status Kognitif (MMSE)","Status Nutrisi (MNA)","Skrinning Risiko Jatuh (OMS)","Status Fungsional (ADL: BARTHEL INDEX)","Laboratorium","Radiologi","Penunjang Lainnya","Diagnosis",
+            "Status Kognitif (MMSE)","Status Nutrisi (MNA)","Skrining Risiko Jatuh (OMS)","Status Fungsional (ADL: BARTHEL INDEX)","Laboratorium","Radiologi","Penunjang Lainnya","Diagnosis",
             "Diagnosis Banding","Permasalahan","Terapi","Tindakan","Edukasi"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
@@ -1458,7 +1459,7 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
         FormInput.add(Fungsional);
         Fungsional.setBounds(624, 580, 230, 23);
 
-        jLabel60.setText("Skrinning Risiko Jatuh (OMS) :");
+        jLabel60.setText("Skrining Risiko Jatuh (OMS) :");
         jLabel60.setName("jLabel60"); // NOI18N
         FormInput.add(jLabel60);
         jLabel60.setBounds(470, 550, 200, 23);
@@ -2072,7 +2073,7 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Psikologis (GDS)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Kognitif (MMSE)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Nutrisi (MNA)</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skrinning Risiko Jatuh (OMS)</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skrining Risiko Jatuh (OMS)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Fungsional (ADL: BARTHEL INDEX)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Laboratorium</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi</b></td>").
@@ -2204,7 +2205,7 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Psikologis (GDS)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Kognitif (MMSE)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Nutrisi (MNA)</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skrinning Risiko Jatuh (OMS)</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skrining Risiko Jatuh (OMS)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Fungsional (ADL: BARTHEL INDEX)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Laboratorium</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi</b></td>").
@@ -2336,7 +2337,7 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Psikologis (GDS)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Kognitif (MMSE)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Nutrisi (MNA)</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skrinning Risiko Jatuh (OMS)</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skrining Risiko Jatuh (OMS)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Fungsional (ADL: BARTHEL INDEX)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Laboratorium</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi</b></td>").
@@ -2422,7 +2423,7 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Dokter\";\"Nama Dokter\";\"Tanggal\";\"Anamnesis\";\"Hubungan\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu\";\"Riwayat Penggunakan Obat\";\"Riwayat Alergi\";\"Kondisi Umum\";\"TD(mmHg)\";\"Nadi(x/menit)\";\"Suhu\";\"RR(x/menit)\";\"Tulang Belakang\";\"Kepala\";\"Keterangan Kepala\";\"Thoraks\";\"Keterangan Thoraks\";\"Abdomen\";\"Keterangan Abdomen\";\"Ekstremitas\";\"Keterangan Ekstremitas\";\"In.Kebersihan\";\"In.Warna\";\"In.Kelembaban\";\"In.Gangguan\";\"Lainnya\";\"Kondisi Sosial\";\"Status Psikologis (GDS)\";\"Status Kognitif (MMSE)\";\"Status Nutrisi (MNA)\";\"Skrinning Risiko Jatuh (OMS)\";\"Status Fungsional (ADL: BARTHEL INDEX)\";\"Laboratorium\";\"Radiologi\";\"Pemeriksaan\";\"Diagnosis\";\"Diagnosis Banding\";\"Permasalahan\";\"Terapi\";\"Tindakan\";\"Edukasi\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Dokter\";\"Nama Dokter\";\"Tanggal\";\"Anamnesis\";\"Hubungan\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu\";\"Riwayat Penggunakan Obat\";\"Riwayat Alergi\";\"Kondisi Umum\";\"TD(mmHg)\";\"Nadi(x/menit)\";\"Suhu\";\"RR(x/menit)\";\"Tulang Belakang\";\"Kepala\";\"Keterangan Kepala\";\"Thoraks\";\"Keterangan Thoraks\";\"Abdomen\";\"Keterangan Abdomen\";\"Ekstremitas\";\"Keterangan Ekstremitas\";\"In.Kebersihan\";\"In.Warna\";\"In.Kelembaban\";\"In.Gangguan\";\"Lainnya\";\"Kondisi Sosial\";\"Status Psikologis (GDS)\";\"Status Kognitif (MMSE)\";\"Status Nutrisi (MNA)\";\"Skrining Risiko Jatuh (OMS)\";\"Status Fungsional (ADL: BARTHEL INDEX)\";\"Laboratorium\";\"Radiologi\";\"Pemeriksaan\";\"Diagnosis\";\"Diagnosis Banding\";\"Permasalahan\";\"Terapi\";\"Tindakan\";\"Edukasi\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\";\"").append(tbObat.getValueAt(i,30).toString()).append("\";\"").append(tbObat.getValueAt(i,31).toString()).append("\";\"").append(tbObat.getValueAt(i,32).toString()).append("\";\"").append(tbObat.getValueAt(i,33).toString()).append("\";\"").append(tbObat.getValueAt(i,34).toString()).append("\";\"").append(tbObat.getValueAt(i,35).toString()).append("\";\"").append(tbObat.getValueAt(i,36).toString()).append("\";\"").append(tbObat.getValueAt(i,37).toString()).append("\";\"").append(tbObat.getValueAt(i,38).toString()).append("\";\"").append(tbObat.getValueAt(i,39).toString()).append("\";\"").append(tbObat.getValueAt(i,40).toString()).append("\";\"").append(tbObat.getValueAt(i,41).toString()).append("\";\"").append(tbObat.getValueAt(i,42).toString()).append("\";\"").append(tbObat.getValueAt(i,43).toString()).append("\";\"").append(tbObat.getValueAt(i,44).toString()).append("\";\"").append(tbObat.getValueAt(i,45).toString()).append("\";\"").append(tbObat.getValueAt(i,46).toString()).append("\";\"").append(tbObat.getValueAt(i,47).toString()).append("\";\"").append(tbObat.getValueAt(i,48).toString()).append("\"\n");
@@ -2588,7 +2589,7 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());          
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString())); 
             
@@ -2632,7 +2633,7 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRalanGeriatriTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Geriatri ]::",
@@ -2754,7 +2755,7 @@ public final class RMPenilaianAwalMedisRalanGeriatri extends javax.swing.JDialog
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianAwalMedisRalanGeriatriTTE.jasper","report","::[ Laporan Pengkajian Awal Medis Rawat Jalan Geriatri ]::",

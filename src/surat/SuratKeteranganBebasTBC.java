@@ -15,6 +15,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1157,7 +1158,7 @@ public final class SuratKeteranganBebasTBC extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                         tgl=" surat_bebas_tbc.tanggalsurat between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptDataSuratBebasTBC.jasper","report","::[ Data Surat Bebas TBC ]::",
@@ -1174,11 +1175,11 @@ public final class SuratKeteranganBebasTBC extends javax.swing.JDialog {
                                  "from surat_bebas_tbc inner join reg_periksa on surat_bebas_tbc.no_rawat=reg_periksa.no_rawat "+
                                  "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                  "inner join dokter on surat_bebas_tbc.kd_dokter=dokter.kd_dokter "+
-                                 "where "+tgl+"and no_surat like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and surat_bebas_tbc.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and surat_bebas_tbc.tanggalsurat like '%"+TCari.getText().trim()+"%' "+
+                                 "where "+tgl+"and no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and surat_bebas_tbc.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and surat_bebas_tbc.tanggalsurat like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                  "order by surat_bebas_tbc.no_surat",param);
                         }
             
@@ -1272,7 +1273,7 @@ public final class SuratKeteranganBebasTBC extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());  
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdDokter.getText());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmDokter.getText()+"\nID "+(finger.equals("")?KdDokter.getText():finger)+"\n"+TanggalSurat.getSelectedItem());  
                 Valid.MyReportqry("rptSuratKeteranganBebasTBC.jasper","report","::[ Surat Keterangan Bebas TBC ]::",
@@ -1314,7 +1315,7 @@ public final class SuratKeteranganBebasTBC extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptSuratKeteranganBebasTBCTTE.jasper","report","::[ Surat Keterangan Bebas TBC ]::",
                               " select surat_bebas_tbc.no_surat,DATE_FORMAT(surat_bebas_tbc.tanggalsurat,'%d-%m-%Y')as tanggalsurat,surat_bebas_tbc.keperluan,dokter.nm_dokter,pasien.jk," +
@@ -1432,7 +1433,7 @@ public final class SuratKeteranganBebasTBC extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptSuratKeteranganBebasTBCTTE.jasper","report","::[ Surat Keterangan Bebas TBC ]::",
                               " select surat_bebas_tbc.no_surat,DATE_FORMAT(surat_bebas_tbc.tanggalsurat,'%d-%m-%Y')as tanggalsurat,surat_bebas_tbc.keperluan,dokter.nm_dokter,pasien.jk," +
@@ -1681,11 +1682,11 @@ public final class SuratKeteranganBebasTBC extends javax.swing.JDialog {
                      "from surat_bebas_tbc inner join reg_periksa on surat_bebas_tbc.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                      "inner join dokter on surat_bebas_tbc.kd_dokter=dokter.kd_dokter "+
-                     "where "+tgl+"and no_surat like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and surat_bebas_tbc.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and surat_bebas_tbc.tanggalsurat like '%"+TCari.getText().trim()+"%' "+
+                     "where "+tgl+"and no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and surat_bebas_tbc.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and surat_bebas_tbc.tanggalsurat like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                      "order by surat_bebas_tbc.no_surat");
             }
                 

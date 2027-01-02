@@ -13,7 +13,7 @@
             $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $keyword = isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
             $keyword = validTeks($keyword);
-            echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
+            echo "<input type=hidden name=action value=$action>";
         ?>
         <table width="100%" align="center">
             <tr class="head">
@@ -48,7 +48,7 @@
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
-                                            <a href=?act=DetailPinjam&action=TAMBAH&id=$baris[0]>[Detail]</a>&nbsp;
+                                            <a href=?act=DetailPinjam&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e").">[Detail]</a>&nbsp;
                                         </center>
                                     </td>
                                     <td>$baris[1]</td>
@@ -73,7 +73,7 @@
     <?php
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/pinjam/LaporanPinjam.php?&keyword=".urlencode($keyword).">| Laporan |</a></div></td>                        
+                    <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/pinjam/LaporanPinjam.php?iyem=".encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e").">| Laporan |</a></div></td>                        
                 </tr>     
              </table>");
     ?>

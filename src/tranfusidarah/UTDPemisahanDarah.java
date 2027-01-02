@@ -6,6 +6,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1309,8 +1310,7 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                                             append("\"temp9\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,8),""))).append("\",").
                                             append("\"temp10\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,9),""))).append("\",").
                                             append("\"temp11\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,10),""))).append("\",").
-                                            append("\"temp12\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,11),""))).append("\",").
-                                            append("\"temp13\":\"\"").
+                                            append("\"temp12\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,11),""))).append("\"").
                                         append("},");
                         }           
             
@@ -1321,7 +1321,7 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportjson("rptUTDPemisahanKomponen.jasper","report","::[ Data Pemisahan Komponen Darah ]::",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());

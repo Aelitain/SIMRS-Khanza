@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1001,7 +1002,7 @@ public class InventoryRingkasanReturSuplierBarangMedis extends javax.swing.JDial
                         param.put("tanggal1",Valid.SetTgl(TglRetur1.getSelectedItem()+""));  
                         param.put("tanggal2",Valid.SetTgl(TglRetur2.getSelectedItem()+""));  
                         param.put("parameter","%"+TCari.getText().trim()+"%");   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         sat="";bar="";nofak="";ptg="";
                         tanggal=" returbeli.tgl_retur between '"+Valid.SetTgl(TglRetur1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglRetur2.getSelectedItem()+"")+"' ";
                         if(!NoRetur.getText().equals("")){
@@ -1035,18 +1036,18 @@ public class InventoryRingkasanReturSuplierBarangMedis extends javax.swing.JDial
                                 " and returbeli.kode_suplier=datasuplier.kode_suplier "+
                                 " and returbeli.no_retur_beli=detreturbeli.no_retur_beli "+
                                 " and returbeli.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
-                                " where "+tanggal+noret+ptg+sat+bar+nofak+" and returbeli.no_retur_beli like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and returbeli.nip like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and petugas.nama like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and detreturbeli.kode_brng like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and returbeli.kode_suplier like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and datasuplier.nama_suplier like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and detreturbeli.no_faktur like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and detreturbeli.no_batch like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and jenis.nama like '%"+TCari.getText()+"%' or "+
-                                tanggal+noret+ptg+sat+bar+nofak+" and detreturbeli.kode_sat like '%"+TCari.getText()+"%' "+
+                                " where "+tanggal+noret+ptg+sat+bar+nofak+" and returbeli.no_retur_beli like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and returbeli.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and detreturbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and returbeli.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and detreturbeli.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and detreturbeli.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+noret+ptg+sat+bar+nofak+" and detreturbeli.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' "+
                                 " group by detreturbeli.kode_brng "+order,param); 
                         break;
                 }
@@ -1344,11 +1345,11 @@ public class InventoryRingkasanReturSuplierBarangMedis extends javax.swing.JDial
                 "from returbeli inner join petugas on returbeli.nip=petugas.nip inner join bangsal on returbeli.kd_bangsal=bangsal.kd_bangsal inner join detreturbeli on returbeli.no_retur_beli=detreturbeli.no_retur_beli "+
                 "inner join databarang on detreturbeli.kode_brng=databarang.kode_brng inner join jenis on databarang.kdjns=jenis.kdjns inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat  "+
                 "inner join datasuplier on returbeli.kode_suplier=datasuplier.kode_suplier "+
-                "where "+tanggal+noret+ptg+sat+bar+nofak+(TCari.getText().trim().equals("")?"":"and (returbeli.no_retur_beli like '%"+TCari.getText()+"%' or returbeli.nip like '%"+TCari.getText()+"%' or "+
-                "petugas.nama like '%"+TCari.getText()+"%' or detreturbeli.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                "returbeli.kode_suplier like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or datasuplier.nama_suplier like '%"+TCari.getText()+"%' or "+
-                "detreturbeli.no_faktur like '%"+TCari.getText()+"%' or detreturbeli.no_batch like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%' or "+
-                "detreturbeli.kode_sat like '%"+TCari.getText()+"%') ")+"group by detreturbeli.kode_brng "+order);
+                "where "+tanggal+noret+ptg+sat+bar+nofak+(TCari.getText().trim().equals("")?"":"and (returbeli.no_retur_beli like '%"+Valid.SetCari(TCari.getText())+"%' or returbeli.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or detreturbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "returbeli.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "detreturbeli.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or detreturbeli.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "detreturbeli.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%') ")+"group by detreturbeli.kode_brng "+order);
             try {
                 rs=ps.executeQuery();
                 ttlretur=0;

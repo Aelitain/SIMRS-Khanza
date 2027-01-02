@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.sql.Connection;
@@ -571,7 +572,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
                 param.put("propinsirs",var.getpropinsirs());
                 param.put("kontakrs",var.getkontakrs());
                 param.put("emailrs",var.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 Valid.MyReport("rptDokter.jasper","report","::[ Data Dokter ]::","select kd_dokter,nm_dokter,jk,tmp_lahir, "+
                     "tgl_lahir,gol_drh,agama,almt_tgl,no_telp, "+
                     "stts_nikah,nm_sps,alumni,no_ijn_praktek "+
@@ -586,26 +587,26 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
                 param.put("propinsirs",var.getpropinsirs());
                 param.put("kontakrs",var.getkontakrs());
                 param.put("emailrs",var.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 String sql=" dokter.kd_sps=spesialis.kd_sps ";
                 Valid.MyReport("rptDokter.jasper","report","::[ Data Dokter ]::","select kd_dokter,nm_dokter,jk,tmp_lahir, "+
                     "tgl_lahir,gol_drh,agama,almt_tgl,no_telp, "+
                     "stts_nikah,nm_sps,alumni,no_ijn_praktek "+
                     "from dokter,spesialis "+
                     "where "+
-                    sql+"and kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and jk like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and tmp_lahir like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and tgl_lahir like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and gol_drh like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and agama like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and almt_tgl like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and no_telp like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and stts_nikah like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and nm_sps like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and alumni like '%"+TCari.getText().trim()+"%' or "+
-                    sql+"and no_ijn_praktek like '%"+TCari.getText().trim()+"%' "+
+                    sql+"and kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and jk like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and tmp_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and tgl_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and gol_drh like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and agama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and almt_tgl like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and stts_nikah like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and nm_sps like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and alumni like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    sql+"and no_ijn_praktek like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                     " order by kd_dokter",param);
             }else if(TCari.getText().trim().equals("")&&(! CmbCrGd.getSelectedItem().equals("SHOW ALL")|| !CmbCrStts.getSelectedItem().equals("SHOW ALL")|| !cmbCrJk.getSelectedItem().equals("SHOW ALL"))){
                 if((CmbCrGd.getItemCount()>0)&&(CmbCrStts.getItemCount()>0)&&(cmbCrJk.getItemCount()>0)){
@@ -639,7 +640,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
                     param.put("propinsirs",var.getpropinsirs());
                     param.put("kontakrs",var.getkontakrs());
                     param.put("emailrs",var.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReport("rptDokter.jasper","report","::[ Data Dokter ]::","select kd_dokter,nm_dokter,jk,tmp_lahir, "+
                         "tgl_lahir,gol_drh,agama,almt_tgl,no_telp, "+
                         "stts_nikah,nm_sps,alumni,no_ijn_praktek "+

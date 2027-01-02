@@ -1,85 +1,115 @@
 <?php
-    header_remove("X-Powered-By");
-    if(!headers_sent()){
-        header("Cache-Control: no-store, no-cache, must-revalidate");
-        header("X-Content-Type-Options: nosniff");
-        header("X-Frame-Options: SAMEORIGIN");
-    }
     $db_hostname            = "localhost";
     $db_username            = "root";
     $db_password            = "";
     $db_name                = "sik";
-    foreach($_GET as $kunciinput=>$nilaiinput){
-        if(is_array($nilaiinput)){
-            $_GET[$kunciinput]="";
-        }
-    }
-    foreach($_POST as $kunciinput=>$nilaiinput){
-        if(is_array($nilaiinput)){
-            $_POST[$kunciinput]="";
-        }
-    }
-    foreach($_REQUEST as $kunciinput=>$nilaiinput){
-        if(is_array($nilaiinput)){
-            $_REQUEST[$kunciinput]="";
-        }
-    }
-    foreach($_COOKIE as $kunciinput=>$nilaiinput){
-        if(is_array($nilaiinput)){
-            $_COOKIE[$kunciinput]="";
-        }
-    }
-    foreach($_FILES as $kunciinput=>$nilaiinput){
-        if(!is_array($nilaiinput)||is_array(isset($nilaiinput["name"])?$nilaiinput["name"]:"")){
-            unset($_FILES[$kunciinput]);
-        }
-    }
-    unset($kunciinput,$nilaiinput);
+    define('AKTIFKANBATCHOBAT', 'no'); // yes / no, samakan dengan AKTIFKANBATCHOBAT di setting/database.xml aplikasi desktop
+    define('HPPFARMASI', 'dasar'); // dasar / h_beli, samakan dengan HPPFARMASI di setting/database.xml aplikasi desktop
 
-    if(isset($_SERVER["HTTP_SEC_FETCH_SITE"])){
-        $lintassitus=(($_SERVER["HTTP_SEC_FETCH_SITE"]==="cross-site")&&((isset($_SERVER["HTTP_SEC_FETCH_MODE"])?$_SERVER["HTTP_SEC_FETCH_MODE"]:"")==="navigate"));
-    }else if(!empty($_SERVER["HTTP_REFERER"])){
-        $lintassitus=(strcasecmp((string)parse_url($_SERVER["HTTP_REFERER"],PHP_URL_HOST),(string)parse_url("http://".(isset($_SERVER["HTTP_HOST"])?$_SERVER["HTTP_HOST"]:""),PHP_URL_HOST))!==0);
-    }else{
-        $lintassitus=false;
-    }
-    if($lintassitus){
-        if($_SERVER["REQUEST_METHOD"]!=="GET"){
-            http_response_code(403);
-            exit("Permintaan dari situs lain ditolak");
+    //dipanggil di awal setiap halaman
+    function amankanHalaman(){
+        static $sudah=false;
+        if($sudah){
+            return;
         }
-        if(count(array_diff(array_keys($_GET),array("act")))>0){
-            header("Content-Type: text/html; charset=UTF-8");
-            exit("<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='robots' content='noindex'><title>Konfirmasi</title></head><body style='font-family:sans-serif;text-align:center;margin-top:60px'>Tautan ini dibuka dari situs lain.<br/><br/><a href='".htmlspecialchars($_SERVER["REQUEST_URI"],ENT_QUOTES)."'>Lanjutkan</a></body></html>");
+        $sudah=true;
+        if(!headers_sent()){
+            header_remove("X-Powered-By");
+            header("Cache-Control: no-store, no-cache, must-revalidate");
+            header("X-Content-Type-Options: nosniff");
+            header("X-Frame-Options: SAMEORIGIN");
+        }
+        amankanInput();
+        cekLintasSitus();
+    }
+
+    //isian berupa array dikosongkan agar tidak menimbulkan error fatal dan tidak lolos validTeks
+    function amankanInput(){
+        foreach($_GET as $kunciinput=>$nilaiinput){
+            if(is_array($nilaiinput)){
+                $_GET[$kunciinput]="";
+            }
+        }
+        foreach($_POST as $kunciinput=>$nilaiinput){
+            if(is_array($nilaiinput)){
+                $_POST[$kunciinput]="";
+            }
+        }
+        foreach($_REQUEST as $kunciinput=>$nilaiinput){
+            if(is_array($nilaiinput)){
+                $_REQUEST[$kunciinput]="";
+            }
+        }
+        foreach($_COOKIE as $kunciinput=>$nilaiinput){
+            if(is_array($nilaiinput)){
+                $_COOKIE[$kunciinput]="";
+            }
+        }
+        foreach($_FILES as $kunciinput=>$nilaiinput){
+            if(!is_array($nilaiinput)||is_array(isset($nilaiinput["name"])?$nilaiinput["name"]:"")){
+                unset($_FILES[$kunciinput]);
+            }
         }
     }
-    unset($lintassitus);
-    
+
+    //permintaan dari situs lain: POST ditolak, link berparameter ditahan di halaman konfirmasi
+    function cekLintasSitus(){
+        if(isset($_SERVER["HTTP_SEC_FETCH_SITE"])){
+            $lintassitus=(($_SERVER["HTTP_SEC_FETCH_SITE"]==="cross-site")&&((isset($_SERVER["HTTP_SEC_FETCH_MODE"])?$_SERVER["HTTP_SEC_FETCH_MODE"]:"")==="navigate"));
+        }else if(!empty($_SERVER["HTTP_REFERER"])){
+            $lintassitus=(strcasecmp((string)parse_url($_SERVER["HTTP_REFERER"],PHP_URL_HOST),(string)parse_url("http://".(isset($_SERVER["HTTP_HOST"])?$_SERVER["HTTP_HOST"]:""),PHP_URL_HOST))!==0);
+        }else{
+            $lintassitus=false;
+        }
+        if($lintassitus){
+            if($_SERVER["REQUEST_METHOD"]!=="GET"){
+                http_response_code(403);
+                exit("Permintaan dari situs lain ditolak");
+            }
+            if(count(array_diff(array_keys($_GET),array("act")))>0){
+                header("Content-Type: text/html; charset=UTF-8");
+                exit("<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='robots' content='noindex'><title>Konfirmasi</title></head><body style='font-family:sans-serif;text-align:center;margin-top:60px'>Tautan ini dibuka dari situs lain.<br/><br/><a href='".htmlspecialchars($_SERVER["REQUEST_URI"],ENT_QUOTES)."'>Lanjutkan</a></body></html>");
+            }
+        }
+    }
+
     function host(){
         global $db_hostname;
         return $db_hostname;
     }
     
-    function  bukakoneksi(){
-     	global $db_hostname, $db_username, $db_password, $db_name;
-         try{
-             $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
-         }catch(mysqli_sql_exception $e){
-             $konektor=false;
-         }
-         if(!$konektor){
-             die("<font color=red><h3>Not Connected ..!!</h3></font>");
-         }
-         try{
-             $db_select=mysqli_select_db($konektor, $db_name);
-         }catch(mysqli_sql_exception $e){
-             $db_select=false;
-         }
-         if(!$db_select){
-             mysqli_close($konektor);
-             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
-         }
-	return $konektor;
+    function bukakoneksi(){
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            return $konektorkhanza;
+        }
+
+        global $db_hostname, $db_username, $db_password, $db_name;
+
+        try{
+            $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
+        }catch(mysqli_sql_exception $e){
+            $konektor=false;
+        }
+
+        if(!$konektor){
+            die("<font color=red><h3>Not Connected ..!!</h3></font>");
+        }
+
+        try{
+            $db_select=mysqli_select_db($konektor, $db_name);
+        }catch(mysqli_sql_exception $e){
+            $db_select=false;
+        }
+
+        if(!$db_select){
+            mysqli_close($konektor);
+            die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+        }
+
+        $konektorkhanza=$konektor;
+        return $konektor;
     }
      
     function validUrl($url){
@@ -89,60 +119,17 @@
     }
     
     function validTeks($data){
-        $save=str_replace("'","",$data??"");
-        $save=str_replace("\\","",$save);
-        $save=str_replace(";","",$save);
-        $save=str_replace("`","",$save);
-        $save=str_replace("--","",$save);
-        $save=str_replace("/*","",$save);
-        $save=str_replace("*/","",$save);
-        $save=str_replace("text/html","",$save);
-        $save=str_replace("<script>","",$save);
-        $save=str_replace("</script>","",$save);
-        $save=str_replace("<noscript>","",$save);
-        $save=str_replace("</noscript>","",$save);
-        $save=str_replace("<img","",$save);
-        $save=str_replace("document","",$save);
-        $save=str_replace(" from ","",$save);
-        $save=str_replace("concat","",$save);
-        $save=str_replace("union","",$save);
-        $save=str_replace("base64","",$save);
-        $save=str_replace("//","",$save);
-        $save=str_replace("*","",$save);
-        $save=str_replace("}","",$save);
-        $save=str_replace("$","",$save);
-        $save=str_replace("{","",$save);
-        $save=str_replace("@","",$save);
-        $save=str_replace("[","",$save);
-        $save=str_replace("]","",$save);
-        $save=str_replace("(","",$save);
-        $save=str_replace(")","",$save);
-        $save=str_replace("|","",$save);
-        $save=str_replace(",","",$save);
-        $save=str_replace("<","",$save);
-        $save=str_replace(">","",$save);
-        $save=str_replace(":","",$save);
-        $save=str_replace("+","",$save);
-        $save=str_replace("^","",$save);
-        $save=str_replace("#","",$save);
-        $save=str_replace("!","",$save);
-        $save=str_replace("='","",$save);
-        $save=str_replace("=/","",$save);
-        $save=str_replace("=","",$save);
-        $save=str_replace("//","",$save);
-        $save=str_replace("password","",$save);
-        $save=str_replace("submit","",$save);
-        $save=str_replace("input","",$save);
-        $save=str_replace("meta","",$save);
-        $save=str_replace("md5","",$save);
-        $save=str_replace("pass","",$save);
-        $save=str_replace("SESSION","",$save);
-        $save=str_replace("login_shell","",$save);
-        $save=str_replace("value","",$save);
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">",":","+","^","#","!",
+                            "='","=/","=","//","password","submit","input","meta","md5","pass","SESSION","login_shell","value");
+        $save=str_replace($buang,"",$data??"");
         return $save;
     }
     
     function validTeks3($data,$panjang){
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">",":","+","^","#","!",
+                            "='","=/","=","password","submit","input","meta","md5","pass","SESSION","login_shell","value");
         $save="";
         if(strlen($data??"")>$panjang){
             if(!headers_sent()){
@@ -150,60 +137,15 @@
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
-            $save=str_replace("\\","",$save);
-            $save=str_replace(";","",$save);
-            $save=str_replace("`","",$save);
-            $save=str_replace("--","",$save);
-            $save=str_replace("/*","",$save);
-            $save=str_replace("*/","",$save);
-            $save=str_replace("text/html","",$save);
-            $save=str_replace("<script>","",$save);
-            $save=str_replace("</script>","",$save);
-            $save=str_replace("<noscript>","",$save);
-            $save=str_replace("</noscript>","",$save);
-            $save=str_replace("<img","",$save);
-            $save=str_replace("document","",$save);
-            $save=str_replace(" from ","",$save);
-            $save=str_replace("concat","",$save);
-            $save=str_replace("union","",$save);
-            $save=str_replace("base64","",$save);
-            $save=str_replace("//","",$save);
-            $save=str_replace("*","",$save);
-            $save=str_replace("}","",$save);
-            $save=str_replace("$","",$save);
-            $save=str_replace("{","",$save);
-            $save=str_replace("@","",$save);
-            $save=str_replace("[","",$save);
-            $save=str_replace("]","",$save);
-            $save=str_replace("(","",$save);
-            $save=str_replace(")","",$save);
-            $save=str_replace("|","",$save);
-            $save=str_replace(",","",$save);
-            $save=str_replace("<","",$save);
-            $save=str_replace(">","",$save);
-            $save=str_replace(":","",$save);
-            $save=str_replace("+","",$save);
-            $save=str_replace("^","",$save);
-            $save=str_replace("#","",$save);
-            $save=str_replace("!","",$save);
-            $save=str_replace("='","",$save);
-            $save=str_replace("=/","",$save);
-            $save=str_replace("=","",$save);
-            $save=str_replace("password","",$save);
-            $save=str_replace("submit","",$save);
-            $save=str_replace("input","",$save);
-            $save=str_replace("meta","",$save);
-            $save=str_replace("md5","",$save);
-            $save=str_replace("pass","",$save);
-            $save=str_replace("SESSION","",$save);
-            $save=str_replace("login_shell","",$save);
-            $save=str_replace("value","",$save);
+            $save=str_replace($buang,"",$data??"");
         }
         return $save;
     }
     
     function validTeks4($data,$panjang){
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">","+","^","#","!",
+                            "='","=/","=","password","submit","input","meta","md5","pass","SESSION","login_shell","value");
         $save="";
         if(strlen($data??"")>$panjang){
             if(!headers_sent()){
@@ -211,54 +153,7 @@
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
-            $save=str_replace("\\","",$save);
-            $save=str_replace(";","",$save);
-            $save=str_replace("`","",$save);
-            $save=str_replace("--","",$save);
-            $save=str_replace("/*","",$save);
-            $save=str_replace("*/","",$save);
-            $save=str_replace("text/html","",$save);
-            $save=str_replace("<script>","",$save);
-            $save=str_replace("</script>","",$save);
-            $save=str_replace("<noscript>","",$save);
-            $save=str_replace("</noscript>","",$save);
-            $save=str_replace("<img","",$save);
-            $save=str_replace("document","",$save);
-            $save=str_replace(" from ","",$save);
-            $save=str_replace("concat","",$save);
-            $save=str_replace("union","",$save);
-            $save=str_replace("base64","",$save);
-            $save=str_replace("//","",$save);
-            $save=str_replace("*","",$save);
-            $save=str_replace("}","",$save);
-            $save=str_replace("$","",$save);
-            $save=str_replace("{","",$save);
-            $save=str_replace("@","",$save);
-            $save=str_replace("[","",$save);
-            $save=str_replace("]","",$save);
-            $save=str_replace("(","",$save);
-            $save=str_replace(")","",$save);
-            $save=str_replace("|","",$save);
-            $save=str_replace(",","",$save);
-            $save=str_replace("<","",$save);
-            $save=str_replace(">","",$save);
-            $save=str_replace("+","",$save);
-            $save=str_replace("^","",$save);
-            $save=str_replace("#","",$save);
-            $save=str_replace("!","",$save);
-            $save=str_replace("='","",$save);
-            $save=str_replace("=/","",$save);
-            $save=str_replace("=","",$save);
-            $save=str_replace("password","",$save);
-            $save=str_replace("submit","",$save);
-            $save=str_replace("input","",$save);
-            $save=str_replace("meta","",$save);
-            $save=str_replace("md5","",$save);
-            $save=str_replace("pass","",$save);
-            $save=str_replace("SESSION","",$save);
-            $save=str_replace("login_shell","",$save);
-            $save=str_replace("value","",$save);
+            $save=str_replace($buang,"",$data??"");
         }
         return $save;
     }
@@ -271,24 +166,26 @@
         }
     }
 
-
     function tutupkoneksi(){
-       global  $konektor;
-       mysqli_close($konektor);
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            mysqli_close($konektorkhanza);
+        }
+
+        $konektorkhanza=null;
     }
 
     function bukaquery($sql){    
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor, $sql)
         or die (/*mysqli_error($konektor)*/"<br/><font color=red><b>Terjadi Kesalahan</b></font>".JSRedirect2("index.php?act=Home",4));
-        mysqli_close($konektor);
         return $result;
     }
      
     function bukaquery2($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql);
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -296,22 +193,13 @@
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
         or die(/*mysqli_error().*/"<br/><font color=red><b>Gagal</b>");
-        mysqli_close($konektor);
         return $result;
     }
     
-    function bukainput2($sql){
-        $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql);
-        mysqli_close($konektor);
-        return $result;
-    }
-
     function hapusinput($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
         or die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
-        mysqli_close($konektor);
         return $result;
     }
     
@@ -345,7 +233,7 @@
     }
     
     function Tambah4($tabelname,$attrib) {
-        $command = bukainput2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
+        $command = bukaquery2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
         return $command;
     }
 
@@ -359,11 +247,6 @@
         return $command;
     }
      
-    function EditData($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
-        return $command;
-    }
-
     function Ubah($tabelname,$attrib,$pesan) {
         $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
         echo  "<img src='images/simpan.gif' />&nbsp;&nbsp; Data $pesan berhasil diubah";
@@ -418,8 +301,6 @@
     function Zet($url){
         echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=$url'></head><body></body></html>";
     }
-
-
 
     function konversiTgl($tanggal){
         list($thn,$bln,$tgl)    = explode('-',$tanggal);
@@ -529,7 +410,6 @@
         }
     }
 
-
     function loadTgl2(){
         for($tgl=1; $tgl<=31; $tgl++){
             $tgl_leng=strlen($tgl);
@@ -589,7 +469,6 @@
             echo "<option value=$i>$i</option>";
         }
     }
-
 
     function loadThnnow(){
         $thnini=date('Y');

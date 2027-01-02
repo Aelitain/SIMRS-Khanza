@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -93,7 +94,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","J.K.","Tgl.Lahir","Tanggal","Informasi","Keluhan Utama","Riwayat Penyakit Sekarang","Riwayat Penyakit Dahulu & Penyerta",
             "TD(mmHg)","HR(x/menit)","RR(x/menit)","Suhu(°C)","Nyeri Tekan","Nyeri Gerak","Nyeri Diam","Palpasi","Luas Gerak Sendi","Kekuatan Otot","Statis","Dinamis","Kognitif",
-            "Auskultasi","Alat Bantu","Ket Alat Bantu","Prothesa","Keteranga Prothesa","Deformitas","Keterangan Deformitas","Resiko Jatuh","Keterangan Resiko Jatuh","ADL","Fungsional Lain",
+            "Auskultasi","Alat Bantu","Ket Alat Bantu","Prothesa","Keterangan Prothesa","Deformitas","Keterangan Deformitas","Resiko Jatuh","Keterangan Resiko Jatuh","ADL","Fungsional Lain",
             "Keterangan Fisik","Pemeriksaan Musculoskeletal","Pemeriksaan Neuromuscular","Pemeriksaan Cardiopulmonal","Pemeriksaan Integument","Pengukuran Musculoskeletal", 
             "Pengukuran Neuromuscular","Pengukuran Cardiopulmonal","Pengukuran Integument","Pemeriksaan Penunjang", "Diagnosis Fisio", "Rencana Intervensi Fisioterapi",
             "NIP","Nama Petugas"
@@ -163,7 +164,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
             }else if(i==26){
                 column.setPreferredWidth(53);
             }else if(i==27){
-                column.setPreferredWidth(105);
+                column.setPreferredWidth(110);
             }else if(i==28){
                 column.setPreferredWidth(62);
             }else if(i==29){
@@ -2047,7 +2048,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='60px'><b>Alat Bantu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='100px'><b>Ket Alat Bantu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='53px'><b>Prothesa</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>Keteranga Prothesa</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>Keterangan Prothesa</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='62px'><b>Deformitas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Keterangan Deformitas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'><b>Resiko Jatuh</b></td>").
@@ -2178,7 +2179,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='60px'><b>Alat Bantu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='100px'><b>Ket Alat Bantu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='53px'><b>Prothesa</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>Keteranga Prothesa</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>Keterangan Prothesa</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='62px'><b>Deformitas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Keterangan Deformitas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'><b>Resiko Jatuh</b></td>").
@@ -2309,7 +2310,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='60px'><b>Alat Bantu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='100px'><b>Ket Alat Bantu</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='53px'><b>Prothesa</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>Keteranga Prothesa</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='105px'><b>Keterangan Prothesa</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='62px'><b>Deformitas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='120px'><b>Keterangan Deformitas</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='70px'><b>Resiko Jatuh</b></td>").
@@ -2405,7 +2406,7 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Tanggal\";\"Informasi\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu & Penyerta\";\"TD\";\"HR\";\"RR\";\"Suhu\";\"Nyeri Tekan\";\"Nyeri Gerak\";\"Nyeri Diam\";\"Palpasi\";\"Luas Gerak Sendi\";\"Kekuatan Otot\";\"Statis\";\"Dinamis\";\"Kognitif\";\"Auskultasi\";\"Alat Bantu\";\"Ket Alat Bantu\";\"Prothesa\";\"Keteranga Prothesa\";\"Deformitas\";\"Keterangan Deformitas\";\"Resiko Jatuh\";\"Keterangan Resiko Jatuh\";\"ADL\";\"Fungsional Lain\";\"Keterangan Fisik\";\"Pemeriksaan Musculoskeletal\";\"Pemeriksaan Neuromuscular\";\"Pemeriksaan Cardiopulmonal\";\"Pemeriksaan Integument\";\"Pengukuran Musculoskeletal\";\"Pengukuran Neuromuscular\";\"Pengukuran Cardiopulmonal\";\"Pengukuran Integument\";\"Pemeriksaan Penunjang\";\"Diagnosis Fisio\";\"Rencana Intervensi Fisioterapi\";\"NIP\";\"Nama Petugas\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Tgl.Lahir\";\"Tanggal\";\"Informasi\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu & Penyerta\";\"TD\";\"HR\";\"RR\";\"Suhu\";\"Nyeri Tekan\";\"Nyeri Gerak\";\"Nyeri Diam\";\"Palpasi\";\"Luas Gerak Sendi\";\"Kekuatan Otot\";\"Statis\";\"Dinamis\";\"Kognitif\";\"Auskultasi\";\"Alat Bantu\";\"Ket Alat Bantu\";\"Prothesa\";\"Keterangan Prothesa\";\"Deformitas\";\"Keterangan Deformitas\";\"Resiko Jatuh\";\"Keterangan Resiko Jatuh\";\"ADL\";\"Fungsional Lain\";\"Keterangan Fisik\";\"Pemeriksaan Musculoskeletal\";\"Pemeriksaan Neuromuscular\";\"Pemeriksaan Cardiopulmonal\";\"Pemeriksaan Integument\";\"Pengukuran Musculoskeletal\";\"Pengukuran Neuromuscular\";\"Pengukuran Cardiopulmonal\";\"Pengukuran Integument\";\"Pemeriksaan Penunjang\";\"Diagnosis Fisio\";\"Rencana Intervensi Fisioterapi\";\"NIP\";\"Nama Petugas\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\";\"").append(tbObat.getValueAt(i,30).toString()).append("\";\"").append(tbObat.getValueAt(i,31).toString()).append("\";\"").append(tbObat.getValueAt(i,32).toString()).append("\";\"").append(tbObat.getValueAt(i,33).toString()).append("\";\"").append(tbObat.getValueAt(i,34).toString()).append("\";\"").append(tbObat.getValueAt(i,35).toString()).append("\";\"").append(tbObat.getValueAt(i,36).toString()).append("\";\"").append(tbObat.getValueAt(i,37).toString()).append("\";\"").append(tbObat.getValueAt(i,38).toString()).append("\";\"").append(tbObat.getValueAt(i,39).toString()).append("\";\"").append(tbObat.getValueAt(i,40).toString()).append("\";\"").append(tbObat.getValueAt(i,41).toString()).append("\";\"").append(tbObat.getValueAt(i,42).toString()).append("\";\"").append(tbObat.getValueAt(i,43).toString()).append("\";\"").append(tbObat.getValueAt(i,44).toString()).append("\";\"").append(tbObat.getValueAt(i,45).toString()).append("\";\"").append(tbObat.getValueAt(i,46).toString()).append("\";\"").append(tbObat.getValueAt(i,47).toString()).append("\"\n");
@@ -2729,8 +2730,8 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
+            param.put("logo",cachelogo.getLogo());
+            param.put("nyeri",cachelogo.getGambarNyeri());
             try {
                 param.put("lokalis",getClass().getResource("/picture/fisiobody.png").openStream());
             } catch (Exception e) {
@@ -2774,8 +2775,8 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
+                param.put("logo",cachelogo.getLogo());
+                param.put("nyeri",cachelogo.getGambarNyeri());
                 try {
                     param.put("lokalis",getClass().getResource("/picture/fisiobody.png").openStream());
                 } catch (Exception e) {
@@ -2897,8 +2898,8 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
+                param.put("logo",cachelogo.getLogo());
+                param.put("nyeri",cachelogo.getGambarNyeri());
                 try {
                     param.put("lokalis",getClass().getResource("/picture/fisiobody.png").openStream());
                 } catch (Exception e) {

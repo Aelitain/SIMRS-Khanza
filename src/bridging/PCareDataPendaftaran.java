@@ -21,6 +21,7 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.lokasidepoutama;
+import fungsi.cachelogo;
 import inventory.DlgCariObat;
 import inventory.DlgCariObat2;
 import java.awt.Desktop;
@@ -526,6 +527,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         ppFilterGagal = new widget.MenuItem();
         ppSinkronGagal = new widget.MenuItem();
         ppJadikanKunjungan = new widget.MenuItem();
+        ppRujukanKompetensi = new widget.MenuItem();
         jPopupMenu3 = new widget.PopupMenu();
         ppRujukanPCare = new widget.MenuItem();
         StatusDiagnosa1 = new widget.TextBox();
@@ -1137,6 +1139,22 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             }
         });
         jPopupMenu2.add(ppJadikanKunjungan);
+
+        ppRujukanKompetensi.setBackground(new java.awt.Color(255, 255, 254));
+        ppRujukanKompetensi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppRujukanKompetensi.setForeground(new java.awt.Color(50, 50, 50));
+        ppRujukanKompetensi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppRujukanKompetensi.setText("Rujukan Berbasis Kompetensi");
+        ppRujukanKompetensi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppRujukanKompetensi.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppRujukanKompetensi.setName("ppRujukanKompetensi"); // NOI18N
+        ppRujukanKompetensi.setPreferredSize(new java.awt.Dimension(190, 26));
+        ppRujukanKompetensi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppRujukanKompetensiBtnPrintActionPerformed(evt);
+            }
+        });
+        jPopupMenu2.add(ppRujukanKompetensi);
 
         jPopupMenu3.setName("jPopupMenu3"); // NOI18N
 
@@ -3018,7 +3036,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                                         Sequel.menyimpan2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",21,new String[]{
                                             TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                             TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                            BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                            BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
                                             LingkarPerut.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),
                                             NmPrognosa.getText(),"","",kdptg
                                         });
@@ -3028,8 +3046,8 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                                         Sequel.menyimpan2("pemeriksaan_ranap","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",20,new String[]{
                                             TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                             TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                            BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
-                                            NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),200),"","",kdptg
+                                            BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                            NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),"","",kdptg
                                         });  
                                     }  
                                 }
@@ -3147,7 +3165,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             Sequel.mengedit("pcare_kunjungan_umum",
                                 "no_rawat=?","no_rawat=?,noKunjungan=?,tglDaftar=?,no_rkm_medis=?,nm_pasien=?,noKartu=?,kdPoli=?,nmPoli=?,keluhan=?,kdSadar=?,nmSadar=?,sistole=?,diastole=?,beratBadan=?,tinggiBadan=?,respRate=?,heartRate=?,terapi=?,kdStatusPulang=?,nmStatusPulang=?,"+
                                 "tglPulang=?,kdDokter=?,nmDokter=?,kdDiag1=?,nmDiag1=?,kdDiag2=?,nmDiag2=?,kdDiag3=?,nmDiag3=?,lingkarPerut=?,KdAlergiMakanan=?,NmAlergiMakanan=?,KdAlergiUdara=?,NmAlergiUdara=?,KdAlergiObat=?,NmAlergiObat=?,KdPrognosa=?,NmPrognosa=?,terapi_non_obat=?,bmhp=?",41,new String[]{
-                                TNoRw.getText(),response.asText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(),NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Valid.MaxTeks(Keluhan.getText(),400),KdSadar.getText(),NmSadar.getText(),
+                                TNoRw.getText(),tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),1).toString(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(),NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Valid.MaxTeks(Keluhan.getText(),400),KdSadar.getText(),NmSadar.getText(),
                                 Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),Heartrate.getText(),Valid.MaxTeks(TerapiObat.getText(),2000),"3","Berobat Jalan",Valid.SetTgl(TanggalPulang.getSelectedItem()+""),KdTenagaMedis.getText(),
                                 Valid.MaxTeks(NmTenagaMedis.getText(),50),KdDiagnosa1.getText(),Valid.MaxTeks(NmDiagnosa1.getText(),400),KdDiagnosa2.getText(),Valid.MaxTeks(NmDiagnosa2.getText(),400),KdDiagnosa3.getText(),Valid.MaxTeks(NmDiagnosa3.getText(),400),LingkarPerut.getText(),
                                 KdAlergiMakanan.getText(),NmAlergiMakanan.getText(),KdAlergiUdara.getText(),NmAlergiUdara.getText(),KdAlergiObat.getText(),NmAlergiObat.getText(),KdPrognosa.getText(),NmPrognosa.getText(),Valid.MaxTeks(TerapiNonObat.getText(),2000),Valid.MaxTeks(BMHP.getText(),2000),
@@ -3235,7 +3253,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                         }
                         
                         requestJson ="{" +
-                                        "\"noKunjungan\": \""+tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),1).toString()+"\",," +
+                                        "\"noKunjungan\": \""+tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),1).toString()+"\"," +
                                         "\"noKartu\": \""+NoKartu.getText()+"\"," +
                                         "\"keluhan\": \""+(Keluhan.getText().equals("")?"Tidak Ada":Keluhan.getText())+"\"," +
                                         "\"kdSadar\": \""+KdSadar.getText()+"\"," +
@@ -3289,10 +3307,10 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                                 "kdDokter=?,nmDokter=?,kdDiag1=?,nmDiag1=?,kdDiag2=?,nmDiag2=?,kdDiag3=?,nmDiag3=?,tglEstRujuk=?,kdPPK=?,nmPPK=?,kdSubSpesialis=?,nmSubSpesialis=?,"+
                                 "kdSarana=?,nmSarana=?,kdTACC=?,nmTACC=?,alasanTACC=?,KdAlergiMakanan=?,NmAlergiMakanan=?,KdAlergiUdara=?,NmAlergiUdara=?,KdAlergiObat=?,"+
                                 "NmAlergiObat=?,KdPrognosa=?,NmPrognosa=?,terapi_non_obat=?,bmhp=?",51,new String[]{
-                                TNoRw.getText(),response.asText(),Valid.SetTgl(TanggalKunjungan.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(), 
+                                TNoRw.getText(),tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),1).toString(),Valid.SetTgl(TanggalKunjungan.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(), 
                                 NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Valid.MaxTeks(Keluhan.getText(),400),KdSadar.getText(),NmSadar.getText(),
                                 Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),Heartrate.getText(), 
-                                LingkarPerut.getText(),Valid.MaxTeks(TerapiObat.getText(),400),"4","Rujuk Lanjut",Valid.SetTgl(TanggalPulang.getSelectedItem()+""), 
+                                LingkarPerut.getText(),Valid.MaxTeks(TerapiObat.getText(),2000),"4","Rujuk Lanjut",Valid.SetTgl(TanggalPulang.getSelectedItem()+""), 
                                 KdTenagaMedis.getText(),Valid.MaxTeks(NmTenagaMedis.getText(),50),KdDiagnosa1.getText(),Valid.MaxTeks(NmDiagnosa1.getText(),400),KdDiagnosa2.getText(), 
                                 Valid.MaxTeks(NmDiagnosa2.getText(),400),KdDiagnosa3.getText(),Valid.MaxTeks(NmDiagnosa3.getText(),400),Valid.SetTgl(TanggalEstRujuk.getSelectedItem()+""), 
                                 KdPPKRujukan.getText(),NmPPKRujukan.getText(),KdSubSpesialis.getText(),NmSubSpesialis.getText(), KdSarana.getText(),NmSarana.getText(), 
@@ -3635,7 +3653,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     param.put("tanggal1",Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                                     param.put("tanggal2",Valid.SetTgl(DTPCari2.getSelectedItem()+""));
                                     param.put("parameter","%"+TCari.getText()+"%");
@@ -4053,7 +4071,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     param.put("tanggal1",Valid.SetTgl(DTPCari3.getSelectedItem()+""));
                                     param.put("tanggal2",Valid.SetTgl(DTPCari4.getSelectedItem()+""));
                                     param.put("parameter","%"+TCari1.getText()+"%");
@@ -4525,7 +4543,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     param.put("tanggal1",Valid.SetTgl(DTPCari5.getSelectedItem()+""));
                                     param.put("tanggal2",Valid.SetTgl(DTPCari6.getSelectedItem()+""));
                                     param.put("parameter","%"+TCari2.getText()+"%");
@@ -5742,7 +5760,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("parameter",TNoRM.getText()); 
             Valid.MyReport("rptBarcodeRM18.jasper","report","::[ Label Rekam Medis ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -5801,7 +5819,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("no_rawat",TNoRw.getText());
             Valid.MyReport("rptLabelTracker4.jasper","report","::[ Label Tracker ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -5820,7 +5838,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("no_rawat",TNoRw.getText());
             Valid.MyReport("rptLabelTracker3.jasper","report","::[ Label Tracker ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -5840,7 +5858,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("no_rawat",TNoRw.getText());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             Valid.MyReport("rptLabelTracker2.jasper",param,"::[ Label Tracker ]::");
             this.setCursor(Cursor.getDefaultCursor());
         }
@@ -5859,7 +5877,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("no_rawat",TNoRw.getText());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             Valid.MyReport("rptLabelTracker.jasper",param,"::[ Label Tracker ]::");
             this.setCursor(Cursor.getDefaultCursor());
         }
@@ -5882,7 +5900,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("tanggal",TanggalDaftar.getSelectedItem().toString());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("parameter",TNoRM.getText()); 
             Valid.MyReport("rptBarcodeRM16.jasper","report","::[ Gelang Pasien ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -5906,7 +5924,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("tanggal",TanggalDaftar.getSelectedItem().toString());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("parameter",TNoRM.getText()); 
             Valid.MyReport("rptBarcodeRM14.jasper","report","::[ Gelang Pasien ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -5930,7 +5948,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("tanggal",TanggalDaftar.getSelectedItem().toString());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("parameter",TNoRM.getText()); 
             Valid.MyReport("rptBarcodeRM10.jasper","report","::[ Gelang Pasien ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -5954,7 +5972,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("tanggal",TanggalDaftar.getSelectedItem().toString());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("parameter",TNoRM.getText()); 
             Valid.MyReport("rptBarcodeRM8.jasper","report","::[ Gelang Pasien ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -5978,7 +5996,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("tanggal",TanggalDaftar.getSelectedItem().toString());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("parameter",TNoRM.getText()); 
             Valid.MyReport("rptBarcodeRM7.jasper","report","::[ Gelang Pasien ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -6002,7 +6020,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("tanggal",TanggalDaftar.getSelectedItem().toString());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             param.put("parameter",TNoRM.getText()); 
             Valid.MyReport("rptBarcodeRM6.jasper","report","::[ Gelang Pasien ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -6171,7 +6189,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("jk",Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis='"+tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),3).toString()+"'"));
             param.put("umur",Sequel.cariIsi("select concat(umurdaftar,' ',sttsumur) from reg_periksa where no_rawat='"+TNoRw.getText()+"'").replaceAll("Th","Tahun").replaceAll("Bl","Bulan").replaceAll("Hr","Hari"));
             param.put("tanggal",TanggalDaftar.getSelectedItem().toString());
-            param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+            param.put("logo",cachelogo.getLogoBPJS()); 
             param.put("no_rawat",TNoRw.getText()); 
             Valid.MyReport("rptBuktiKunjunganPCare.jasper","report","::[ Bukti Kunjungan PCare ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -6278,6 +6296,38 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             }
         }
     }//GEN-LAST:event_ppJadikanKunjunganBtnPrintActionPerformed
+
+    private void ppRujukanKompetensiBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppRujukanKompetensiBtnPrintActionPerformed
+        if(tbPendaftaran.getSelectedRow()!= -1){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            i=tbPendaftaran.getSelectedRow();
+            emptTeks();
+            NoKartu.setText(tbPendaftaran.getValueAt(i,5).toString());
+            TPasien.setText(tbPendaftaran.getValueAt(i,3).toString());
+            setNoRm2(tbPendaftaran.getValueAt(i,0).toString());
+            PCareRujukanKompetensi form=new PCareRujukanKompetensi(null,false);
+            form.isCek();
+            form.setPasien(
+                tbPendaftaran.getValueAt(i,0).toString(),tbPendaftaran.getValueAt(i,2).toString(),tbPendaftaran.getValueAt(i,3).toString(),tbPendaftaran.getValueAt(i,5).toString(),
+                Valid.SetTgl3(tbPendaftaran.getValueAt(i,1).toString()),tbPendaftaran.getValueAt(i,6).toString(),tbPendaftaran.getValueAt(i,7).toString()
+            );
+            form.setPemeriksaan(
+                Keluhan.getText(),Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),LingkarPerut.getText(),Respiratory.getText(),Heartrate.getText(),TSuhu.getText(),
+                KdSadar.getText(),NmSadar.getText(),KdPrognosa.getText(),NmPrognosa.getText(),KdAlergiMakanan.getText(),NmAlergiMakanan.getText(),KdAlergiUdara.getText(),NmAlergiUdara.getText(),
+                KdAlergiObat.getText(),NmAlergiObat.getText()
+            );
+            form.setDiagnosa(
+                KdTenagaMedis.getText(),NmTenagaMedis.getText(),KdDiagnosa1.getText(),NmDiagnosa1.getText(),KdDiagnosa2.getText(),NmDiagnosa2.getText(),KdDiagnosa3.getText(),NmDiagnosa3.getText(),
+                TerapiObat.getText(),TerapiNonObat.getText(),BMHP.getText(),TanggalPulang.getDate()
+            );
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            this.setCursor(Cursor.getDefaultCursor());
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih dulu data pendaftaran yang mau dirujuk...!!!!");
+        }
+    }//GEN-LAST:event_ppRujukanKompetensiBtnPrintActionPerformed
 
     private void ppKirimTindakanObatBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppKirimTindakanObatBtnPrintActionPerformed
         for(i=0;i<tbKunjungan.getRowCount();i++){
@@ -6987,7 +7037,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             param.put("jk",Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis='"+tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),3).toString()+"'"));
             param.put("umur",Sequel.cariIsi("select concat(umurdaftar,' ',sttsumur) from reg_periksa where no_rawat='"+TNoRw.getText()+"'").replaceAll("Th","Tahun").replaceAll("Bl","Bulan").replaceAll("Hr","Hari"));
             param.put("tanggal",TanggalDaftar.getSelectedItem().toString());
-            param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar")); 
+            param.put("logo",cachelogo.getLogoBPJS()); 
             param.put("no_rawat",tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),0).toString()); 
             Valid.MyReport("rptRujukanPCare.jasper","report","::[ Cetak Rujukan PCare ]::",param);
             this.setCursor(Cursor.getDefaultCursor());
@@ -7463,6 +7513,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
     private widget.MenuItem ppJadikanKunjungan;
     private widget.MenuItem ppKirimTindakanObat;
     private widget.MenuItem ppRiwayat;
+    private widget.MenuItem ppRujukanKompetensi;
     private widget.MenuItem ppRujukanPCare;
     private widget.MenuItem ppSinkronGagal;
     private widget.Tanggal tanggal;
@@ -7875,7 +7926,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                 bmhp="";
                 while(rs.next()){
                     if(rs.getString("nama").toLowerCase().contains("obat")){
-                        terapiobat=rs.getString("jml")+" "+rs.getString("nama_brng")+" "+Sequel.cariIsi("select aturan_pakai.aturan from aturan_pakai where aturan_pakai.tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and aturan_pakai.jam='"+rscari.getString("jam")+"' and aturan_pakai.no_rawat='"+norwt+"' and aturan_pakai.kode_brng='"+rscari.getString("kode_brng")+"'").toLowerCase()+", "+terapiobat;
+                        terapiobat=rs.getString("jml")+" "+rs.getString("nama_brng")+" "+Sequel.cariIsi("select aturan_pakai.aturan from aturan_pakai where aturan_pakai.tgl_perawatan='"+rs.getString("tgl_perawatan")+"' and aturan_pakai.jam='"+rs.getString("jam")+"' and aturan_pakai.no_rawat='"+norwt+"' and aturan_pakai.kode_brng='"+rs.getString("kode_brng")+"'").toLowerCase()+", "+terapiobat;
                     }else if(rs.getString("nama").toLowerCase().contains("bmhp")||rs.getString("nama").toLowerCase().contains("bhp")){
                         bmhp=rs.getString("jml")+" "+rs.getString("nama_brng")+", "+bmhp;
                     }
@@ -8380,7 +8431,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                 bmhp="";
                 while(rs.next()){
                     if(rs.getString("nama").toLowerCase().contains("obat")){
-                        terapiobat=rs.getString("jml")+" "+rs.getString("nama_brng")+" "+Sequel.cariIsi("select aturan_pakai.aturan from aturan_pakai where aturan_pakai.tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and aturan_pakai.jam='"+rscari.getString("jam")+"' and aturan_pakai.no_rawat='"+norwt+"' and aturan_pakai.kode_brng='"+rscari.getString("kode_brng")+"'").toLowerCase()+", "+terapiobat;
+                        terapiobat=rs.getString("jml")+" "+rs.getString("nama_brng")+" "+Sequel.cariIsi("select aturan_pakai.aturan from aturan_pakai where aturan_pakai.tgl_perawatan='"+rs.getString("tgl_perawatan")+"' and aturan_pakai.jam='"+rs.getString("jam")+"' and aturan_pakai.no_rawat='"+norwt+"' and aturan_pakai.kode_brng='"+rs.getString("kode_brng")+"'").toLowerCase()+", "+terapiobat;
                     }else if(rs.getString("nama").toLowerCase().contains("bmhp")||rs.getString("nama").toLowerCase().contains("bhp")){
                         bmhp=rs.getString("jml")+" "+rs.getString("nama_brng")+", "+bmhp;
                     }
@@ -8759,6 +8810,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         MnPemberianObat.setEnabled(akses.getpcare_pemberian_obat());
         MnTIndakan.setEnabled(akses.getpcare_pemberian_tindakan());
         MnTIndakan1.setEnabled(akses.getpcare_pemberian_tindakan());
+        ppRujukanKompetensi.setEnabled(akses.getbridging_pcare_daftar());
         ppRiwayat.setEnabled(akses.getresume_pasien());            
     }
     
@@ -8771,9 +8823,10 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             TNoRw.setText(tbPendaftaran.getValueAt(tbPendaftaran.getSelectedRow(),0).toString());
             TNoRM.setText(tbPendaftaran.getValueAt(tbPendaftaran.getSelectedRow(),2).toString());
             TPasien.setText(tbPendaftaran.getValueAt(tbPendaftaran.getSelectedRow(),3).toString());
-            TglLahir.setText(Sequel.cariIsi("select pasien.tgl_lahir from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-            JK.setText(Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=?",TNoRM.getText()).replaceAll("L","Laki-Laki").replaceAll("P","Perempuan"));
-            JenisPeserta.setText(Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+            String[] datapasien=Sequel.cariIsiArray("select pasien.tgl_lahir,pasien.jk,pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+            TglLahir.setText(datapasien[0]);
+            JK.setText(datapasien[1].replaceAll("L","Laki-Laki").replaceAll("P","Perempuan"));
+            JenisPeserta.setText(datapasien[2]);
             ProviderPeserta.setText(tbPendaftaran.getValueAt(tbPendaftaran.getSelectedRow(),4).toString());
             NoKartu.setText(tbPendaftaran.getValueAt(tbPendaftaran.getSelectedRow(),5).toString());
             KdPoliTujuan.setText(tbPendaftaran.getValueAt(tbPendaftaran.getSelectedRow(),6).toString());
@@ -8798,8 +8851,9 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             Valid.SetTgl(TanggalDaftar,tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),2).toString());
             TNoRM.setText(tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),3).toString());
             TPasien.setText(tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),4).toString());
-            JK.setText(Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=?",TNoRM.getText()).replaceAll("L","Laki-Laki").replaceAll("P","Perempuan"));
-            JenisPeserta.setText(Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+            String[] datapasien2=Sequel.cariIsiArray("select pasien.jk,pasien.pekerjaan,pasien.tgl_lahir from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+            JK.setText(datapasien2[0].replaceAll("L","Laki-Laki").replaceAll("P","Perempuan"));
+            JenisPeserta.setText(datapasien2[1]);
             NoKartu.setText(tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),5).toString());
             KdPoliTujuan.setText(tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),6).toString());
             NmPoliTujuan.setText(tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),7).toString());
@@ -8836,7 +8890,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             TerapiNonObat.setText(tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),39).toString());
             BMHP.setText(tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),40).toString());
             Valid.SetTgl(TanggalPulang,tbKunjungan.getValueAt(tbKunjungan.getSelectedRow(),21).toString());
-            TglLahir.setText(Sequel.cariIsi("select pasien.tgl_lahir from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+            TglLahir.setText(datapasien2[2]);
         }
     }
     
@@ -8846,8 +8900,9 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             Valid.SetTgl(TanggalDaftar,tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),2).toString());
             TNoRM.setText(tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),3).toString());
             TPasien.setText(tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),4).toString());
-            JK.setText(Sequel.cariIsi("select pasien.jk from pasien where pasien.no_rkm_medis=?",TNoRM.getText()).replaceAll("L","Laki-Laki").replaceAll("P","Perempuan"));
-            JenisPeserta.setText(Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+            String[] datapasien3=Sequel.cariIsiArray("select pasien.jk,pasien.pekerjaan,pasien.tgl_lahir from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+            JK.setText(datapasien3[0].replaceAll("L","Laki-Laki").replaceAll("P","Perempuan"));
+            JenisPeserta.setText(datapasien3[1]);
             NoKartu.setText(tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),5).toString());
             KdPoliTujuan.setText(tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),6).toString());
             NmPoliTujuan.setText(tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),7).toString());
@@ -8893,7 +8948,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
             BMHP.setText(tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),49).toString());
             Valid.SetTgl(TanggalPulang,tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),21).toString());
             Valid.SetTgl(TanggalEstRujuk,tbSpesialis.getValueAt(tbSpesialis.getSelectedRow(),30).toString());
-            TglLahir.setText(Sequel.cariIsi("select pasien.tgl_lahir from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+            TglLahir.setText(datapasien3[2]);
         }
     }
 
@@ -9977,7 +10032,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                                                                     TNoRw.getText(),response.asText(),Valid.SetTgl(TanggalKunjungan.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(),
                                                                     NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Valid.MaxTeks(Keluhan.getText(),400),KdSadar.getText(),NmSadar.getText(),
                                                                     Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),Heartrate.getText(),
-                                                                    LingkarPerut.getText(),Valid.MaxTeks(TerapiObat.getText(),400),"3","Berobat Jalan",Valid.SetTgl(TanggalPulang.getSelectedItem()+""),
+                                                                    LingkarPerut.getText(),Valid.MaxTeks(TerapiObat.getText(),2000),"3","Berobat Jalan",Valid.SetTgl(TanggalPulang.getSelectedItem()+""),
                                                                     KdTenagaMedis.getText(),Valid.MaxTeks(NmTenagaMedis.getText(),50),KdDiagnosa1.getText(),Valid.MaxTeks(NmDiagnosa1.getText(),400),KdDiagnosa2.getText(),
                                                                     Valid.MaxTeks(NmDiagnosa2.getText(),400),KdDiagnosa3.getText(),Valid.MaxTeks(NmDiagnosa3.getText(),400),KdAlergiMakanan.getText(),NmAlergiMakanan.getText(),
                                                                     KdAlergiUdara.getText(),NmAlergiUdara.getText(),KdAlergiObat.getText(),NmAlergiObat.getText(),KdPrognosa.getText(),NmPrognosa.getText(),
@@ -10655,7 +10710,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             Sequel.menyimpan2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",21,new String[]{
                                 TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                 TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
                                 LingkarPerut.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),
                                 NmPrognosa.getText(),"","",kdptg
                             });
@@ -10665,8 +10720,8 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             Sequel.menyimpan2("pemeriksaan_ranap","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",20,new String[]{
                                 TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                 TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
-                                NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),200),"","",kdptg
+                                BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),"","",kdptg
                             });  
                         }  
                     }
@@ -10689,7 +10744,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             Sequel.menyimpan2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",21,new String[]{
                                 TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                 TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
                                 LingkarPerut.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),
                                 NmPrognosa.getText(),"","",kdptg
                             });
@@ -10699,8 +10754,8 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             Sequel.menyimpan2("pemeriksaan_ranap","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",20,new String[]{
                                 TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                 TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
-                                NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),200),"","",kdptg
+                                BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),"","",kdptg
                             });  
                         }  
                     }
@@ -10721,7 +10776,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             Sequel.menyimpan2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",21,new String[]{
                                 TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                 TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
                                 LingkarPerut.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),
                                 NmPrognosa.getText(),"","",kdptg
                             });
@@ -10731,8 +10786,8 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             Sequel.menyimpan2("pemeriksaan_ranap","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",20,new String[]{
                                 TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                 TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
-                                NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),200),"","",kdptg
+                                BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),"","",kdptg
                             });  
                         }  
                     }
@@ -10755,7 +10810,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             Sequel.menyimpan2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",21,new String[]{
                                 TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                 TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
                                 LingkarPerut.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),
                                 NmPrognosa.getText(),"","",kdptg
                             });
@@ -10765,8 +10820,8 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                             Sequel.menyimpan2("pemeriksaan_ranap","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''",20,new String[]{
                                 TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),Sequel.cariIsi("select current_time()"),
                                 TSuhu.getText(),Sistole.getText()+"/"+Diastole.getText(),Heartrate.getText(),Respiratory.getText(),TinggiBadan.getText(), 
-                                BeratBadan.getText(),"","","Compos Mentis", Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
-                                NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),200),"","",kdptg
+                                BeratBadan.getText(),"","",(KdSadar.getText().equals("02")?"Somnolence":(KdSadar.getText().equals("03")?"Sopor":(KdSadar.getText().equals("04")?"Coma":"Compos Mentis"))),Keluhan.getText(),"",Valid.MaxTeks("Makanan : "+NmAlergiMakanan.getText()+", Udara : "+NmAlergiUdara.getText()+", Obat : "+NmAlergiObat.getText(),80),
+                                NmPrognosa.getText(),Valid.MaxTeks("Terapi Obat : "+TerapiObat.getText()+", Terapi Non Obat : "+TerapiNonObat.getText()+", BMHP : "+BMHP.getText(),2000),"","",kdptg
                             });  
                         }  
                     }

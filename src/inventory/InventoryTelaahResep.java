@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -32,6 +33,7 @@ import java.sql.ResultSet;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -1567,7 +1569,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
 
                             Valid.MyReportqry("rptDataTelaahResep.jasper","report","::[ Data Pengkajian Resep ]::",
                                 "select telaah_farmasi.no_resep,resep_obat.tgl_perawatan,resep_obat.jam,resep_obat.no_rawat,reg_periksa.no_rkm_medis,"+
@@ -1586,10 +1588,10 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
                                 "inner join dokter on resep_obat.kd_dokter=dokter.kd_dokter "+
                                 "inner join petugas on telaah_farmasi.nip=petugas.nip "+
                                 "where resep_obat.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().equals("")?"":"and (telaah_farmasi.no_resep like '%"+TCari.getText().trim()+"%' or resep_obat.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or resep_obat.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or resep_obat.status like '%"+TCari.getText().trim()+"%' or telaah_farmasi.nip like '%"+TCari.getText().trim()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText().trim()+"%') ")+"order by resep_obat.tgl_perawatan",param);
+                                (TCari.getText().equals("")?"":"and (telaah_farmasi.no_resep like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resep_obat.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resep_obat.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resep_obat.status like '%"+Valid.SetCari(TCari.getText().trim())+"%' or telaah_farmasi.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by resep_obat.tgl_perawatan",param);
                             break;
                     }
                 }catch(Exception e){
@@ -2082,7 +2084,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
-                        rs.getString("no_resep"),rs.getString("tgl_perawatan"),rs.getString("jam"),rs.getString("no_rawat"),rs.getString("no_rkm_medis"),
+                        rs.getString("no_resep"),Objects.toString(rs.getString("tgl_perawatan"),""),rs.getString("jam"),rs.getString("no_rawat"),rs.getString("no_rkm_medis"),
                         rs.getString("nm_pasien"),rs.getString("umur"),rs.getString("jk"),rs.getDate("tgl_lahir"),rs.getString("kd_dokter"),
                         rs.getString("nm_dokter"),rs.getString("status").replace("r","R"),rs.getString("resep_identifikasi_pasien"),rs.getString("resep_ket_identifikasi_pasien"),
                         rs.getString("resep_tepat_obat"),rs.getString("resep_ket_tepat_obat"),rs.getString("resep_tepat_dosis"),rs.getString("resep_ket_tepat_dosis"),

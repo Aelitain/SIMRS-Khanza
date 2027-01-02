@@ -10,6 +10,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1046,7 +1047,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
             
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditBundleVAP.jasper","report","::[ Data Audit Bundle VAP ]::",
@@ -1062,7 +1063,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
                                 "audit_bundle_vap.profilaksis_peptic_ulcer,audit_bundle_vap.dvt_profiklasisi,audit_bundle_vap.penggunaan_apd_sesuai from audit_bundle_vap "+
                                 "inner join ruang_audit_kepatuhan on audit_bundle_vap.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_bundle_vap.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_bundle_vap.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_bundle_vap.tanggal",param);
+                                "and (audit_bundle_vap.id_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_bundle_vap.tanggal",param);
                         }  
                         break;
                 }

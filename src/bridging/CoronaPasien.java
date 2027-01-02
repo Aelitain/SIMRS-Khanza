@@ -8,6 +8,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1841,19 +1842,19 @@ public class CoronaPasien extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPasienCorona.jasper","report","::[ Data Bridging Pasien Corona Kemenkes ]::",
                                 "select no_pengenal,no_rkm_medis,inisial,nama_lengkap,tgl_masuk,kode_jk,nama_jk,tgl_lahir,kode_kewarganegaraan,"+
                                 "nama_kewarganegaraan,kode_penularan,sumber_penularan,kd_kelurahan,nm_kelurahan,kd_kecamatan,nm_kecamatan,kd_kabupaten,"+
                                 "nm_kabupaten,kd_propinsi,nm_propinsi,tgl_keluar,kode_statuskeluar,nama_statuskeluar,tgl_lapor,kode_statusrawat,"+
                                 "nama_statusrawat,kode_statusisolasi,nama_statusisolasi,email,notelp,sebab_kematian,kode_jenis_pasien,nama_jenis_pasien from pasien_corona "+
                                 "where tgl_masuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":"and (no_pengenal like '%"+TCari.getText().trim()+"%' or no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "nama_kewarganegaraan like '%"+TCari.getText().trim()+"%' or sumber_penularan like '%"+TCari.getText().trim()+"%' or "+
-                                "nm_kelurahan like '%"+TCari.getText().trim()+"%' or nm_kecamatan like '%"+TCari.getText().trim()+"%' or nm_kabupaten like '%"+TCari.getText().trim()+"%' or "+
-                                "nm_propinsi like '%"+TCari.getText().trim()+"%' or nama_statuskeluar like '%"+TCari.getText().trim()+"%' or "+
-                                "nama_statusrawat like '%"+TCari.getText().trim()+"%' or nama_statusisolasi like '%"+TCari.getText().trim()+"%' or "+
-                                "sebab_kematian like '%"+TCari.getText().trim()+"%' or nama_jenis_pasien like '%"+TCari.getText().trim()+"%') ")+
+                                (TCari.getText().trim().equals("")?"":"and (no_pengenal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "nama_kewarganegaraan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or sumber_penularan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "nm_kelurahan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or nm_kecamatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or nm_kabupaten like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "nm_propinsi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or nama_statuskeluar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "nama_statusrawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or nama_statusisolasi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "sebab_kematian like '%"+Valid.SetCari(TCari.getText().trim())+"%' or nama_jenis_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                                 "order by tgl_masuk",param);
                         break;
                 }

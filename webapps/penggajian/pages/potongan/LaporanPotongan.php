@@ -10,14 +10,18 @@
      exit(header("Location:../../index.php"));
  }
  include '../../../conf/conf.php';
+ amankanHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
+        <link rel="icon" href="../../../favicon.ico" type="image/x-icon"/>
         <link href="../../css/default.css" rel="stylesheet" type="text/css" />
     </head>
     <body>
    <?php
-        $keyword      = isset($_GET['keyword'])?$_GET['keyword']:NULL;
+        $keyword      = isset($iyem['keyword'])?$iyem['keyword']:NULL;
         $keyword      = validTeks($keyword);
         $_sql         = "SELECT * FROM set_tahun";
         $hasil        = bukaquery($_sql);
@@ -32,7 +36,6 @@
                         like '%".$keyword."%' or keanggotaan.koperasi like '%".$keyword."%' or keanggotaan.bpjs like '%".$keyword."%' or 
                         keanggotaan.jamsostek like '%".$keyword."%') order by pegawai.id ASC ";
         $hasil        = bukaquery($_sql);
-        $jumlah       = mysqli_num_rows($hasil);
         $bpjs         = 0;
         $jamsos       = 0;
         $dansos       = 0;

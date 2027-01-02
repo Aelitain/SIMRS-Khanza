@@ -19,6 +19,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import javax.swing.text.Document;
@@ -1225,12 +1226,12 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptBayar.jasper","report","::[ Bayar Piutang ]::","select bayar_piutang.tgl_bayar, bayar_piutang.no_rkm_medis,pasien.nm_pasien, bayar_piutang.besar_cicilan,"+
                             "bayar_piutang.catatan, bayar_piutang.no_rawat,bayar_piutang.diskon_piutang,bayar_piutang.tidak_terbayar "+
                             "from bayar_piutang inner join pasien on bayar_piutang.no_rkm_medis=pasien.no_rkm_medis where "+
                             "bayar_piutang.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and "+
-                            "(bayar_piutang.no_rawat like '%"+TCari.getText()+"%' or bayar_piutang.no_rkm_medis like '%"+TCari.getText()+"%' or pasien.nm_pasien like '%"+TCari.getText()+"%') "+
+                            "(bayar_piutang.no_rawat like '%"+Valid.SetCari(TCari.getText())+"%' or bayar_piutang.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%') "+
                             "order by bayar_piutang.tgl_bayar,bayar_piutang.no_rkm_medis,bayar_piutang.no_rawat ",param);
                         break;
                 }
@@ -1477,29 +1478,48 @@ private void BtnSeekActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             Valid.textKosong(NoRawat,"No.Tagihan/No.Rawat");
         }else{
             kontraakun="";
-            if(Sequel.cariInteger("select count(piutang.nota_piutang) from piutang where piutang.nota_piutang=?",NoRawat.getText())>0){
-                kontraakun=Sequel.cariIsi("select set_akun.Piutang_Obat from set_akun");
-                AkunPiutang.removeAllItems();
-                AkunPiutang.addItem(Sequel.cariIsi("select rekening.nm_rek from rekening where rekening.kd_rek=?",kontraakun));
-                Kdmem.setText(Sequel.cariIsi("select piutang.no_rkm_medis from piutang where piutang.nota_piutang=?",NoRawat.getText()));
-                Nmmem.setText(Sequel.cariIsi("select piutang.nm_pasien from piutang where piutang.nota_piutang=?",NoRawat.getText()));
-                sisapiutang=Sequel.cariIsiAngka("SELECT ifnull(SUM(piutang.sisapiutang),0) FROM piutang where piutang.nota_piutang=?",NoRawat.getText())
-                            -Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.besar_cicilan)+SUM(bayar_piutang.diskon_piutang)+SUM(bayar_piutang.tidak_terbayar),0) FROM bayar_piutang where bayar_piutang.no_rawat=?",NoRawat.getText());
-                Sisa.setText(Valid.SetAngka(sisapiutang));
-                status="obat";
-            }else{
-                Valid.loadCombo(AkunPiutang,"select detail_piutang_pasien.nama_bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat='"+NoRawat.getText()+"'");
-                if(AkunPiutang.getSelectedItem()==null){
-                    JOptionPane.showMessageDialog(null,"Nomor tagihan tidak ditemukan...!!");
-                    NoRawat.requestFocus();
-                }else{
-                    Kdmem.setText(Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",NoRawat.getText()));
-                    Nmmem.setText(Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",Kdmem.getText()));
-                    kontraakun=Sequel.cariIsi("select akun_piutang.kd_rek from akun_piutang where akun_piutang.nama_bayar=?",AkunPiutang.getSelectedItem().toString());
-                    sisapiutang=Sequel.cariIsiAngka("select detail_piutang_pasien.sisapiutang from detail_piutang_pasien where detail_piutang_pasien.no_rawat='"+NoRawat.getText()+"' and detail_piutang_pasien.nama_bayar='"+AkunPiutang.getSelectedItem().toString()+"'");
-                    Sisa.setText(Valid.SetAngka(sisapiutang));
-                    status="pasien";
-                }   
+            try {
+                ps=koneksi.prepareStatement("select piutang.no_rkm_medis,piutang.nm_pasien,piutang.sisapiutang from piutang where piutang.nota_piutang=?");
+                try {
+                    ps.setString(1,NoRawat.getText());
+                    rs=ps.executeQuery();
+                    if(rs.next()){
+                        String[] dataakun=Sequel.cariIsiArray("select set_akun.Piutang_Obat,rekening.nm_rek from set_akun inner join rekening on rekening.kd_rek=set_akun.Piutang_Obat",2);
+                        kontraakun=dataakun[0];
+                        AkunPiutang.removeAllItems();
+                        AkunPiutang.addItem(dataakun[1]);
+                        Kdmem.setText(rs.getString("no_rkm_medis"));
+                        Nmmem.setText(rs.getString("nm_pasien"));
+                        sisapiutang=rs.getDouble("sisapiutang")-Sequel.cariIsiAngka("SELECT ifnull(SUM(bayar_piutang.besar_cicilan)+SUM(bayar_piutang.diskon_piutang)+SUM(bayar_piutang.tidak_terbayar),0) FROM bayar_piutang where bayar_piutang.no_rawat=?",NoRawat.getText());
+                        Sisa.setText(Valid.SetAngka(sisapiutang));
+                        status="obat";
+                    }else{
+                        Valid.loadCombo(AkunPiutang,"select detail_piutang_pasien.nama_bayar from detail_piutang_pasien where detail_piutang_pasien.no_rawat='"+NoRawat.getText()+"'");
+                        if(AkunPiutang.getSelectedItem()==null){
+                            JOptionPane.showMessageDialog(null,"Nomor tagihan tidak ditemukan...!!");
+                            NoRawat.requestFocus();
+                        }else{
+                            String[] datapasien=Sequel.cariIsiArray("select reg_periksa.no_rkm_medis,pasien.nm_pasien from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where reg_periksa.no_rawat=?",2,NoRawat.getText());
+                            Kdmem.setText(datapasien[0]);
+                            Nmmem.setText(datapasien[1]);
+                            kontraakun=Sequel.cariIsi("select akun_piutang.kd_rek from akun_piutang where akun_piutang.nama_bayar=?",AkunPiutang.getSelectedItem().toString());
+                            sisapiutang=Sequel.cariIsiAngka("select detail_piutang_pasien.sisapiutang from detail_piutang_pasien where detail_piutang_pasien.no_rawat='"+NoRawat.getText()+"' and detail_piutang_pasien.nama_bayar='"+AkunPiutang.getSelectedItem().toString()+"'");
+                            Sisa.setText(Valid.SetAngka(sisapiutang));
+                            status="pasien";
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
             }
         }
     }//GEN-LAST:event_BtnCari1ActionPerformed

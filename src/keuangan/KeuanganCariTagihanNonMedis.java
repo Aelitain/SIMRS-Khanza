@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -830,7 +831,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptTagihanNonMedis.jasper","report","::[ Data Titip Faktur/Tagihan Barang Non Medis dan Penunjang ( Lab & RO ) ]::",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
@@ -1019,7 +1020,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
          try{
              notagihan="";status="";petugas="";cari="";
              if(!NoTagihan.getText().trim().equals("")){
-                 notagihan=" and ipsrs_titip_faktur.no_tagihan like '%"+NoTagihan.getText()+"%' ";
+                 notagihan=" and ipsrs_titip_faktur.no_tagihan like '%"+Valid.SetCari(NoTagihan.getText())+"%' ";
              }
              
              tanggal=" ipsrs_titip_faktur.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' ";
@@ -1029,11 +1030,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
              }
              
              if(!NmPeg.getText().trim().equals("")){
-                 petugas=" and concat(ipsrs_titip_faktur.nip,petugas.nama) like '%"+KdPeg.getText()+NmPeg.getText()+"%' ";
+                 petugas=" and concat(ipsrs_titip_faktur.nip,petugas.nama) like '%"+Valid.SetCari(KdPeg.getText()+NmPeg.getText())+"%' ";
              }
              
              if(!TCari.getText().trim().equals("")){
-                 cari=" and (ipsrs_titip_faktur.no_tagihan like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or ipsrs_titip_faktur.keterangan like '%"+TCari.getText()+"%' or ipsrs_detail_titip_faktur.no_faktur like '%"+TCari.getText()+"%' or ipsrssuplier.nama_suplier like '%"+TCari.getText()+"%' ) ";
+                 cari=" and (ipsrs_titip_faktur.no_tagihan like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrs_titip_faktur.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrs_detail_titip_faktur.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrssuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' ) ";
              }
              
              ps=koneksi.prepareStatement(

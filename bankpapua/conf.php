@@ -14,26 +14,38 @@
     }
     
 
-    function  bukakoneksi(){
-     	global $db_hostname, $db_username, $db_password, $db_name;
-         try{
-             $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
-         }catch(mysqli_sql_exception $e){
-             $konektor=false;
-         }
-         if(!$konektor){
-             die("<font color=red><h3>Not Connected ..!!</h3></font>");
-         }
-         try{
-             $db_select=mysqli_select_db($konektor, $db_name);
-         }catch(mysqli_sql_exception $e){
-             $db_select=false;
-         }
-         if(!$db_select){
-             mysqli_close($konektor);
-             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
-         }
-	return $konektor;
+    function bukakoneksi(){
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            return $konektorkhanza;
+        }
+
+        global $db_hostname, $db_username, $db_password, $db_name;
+
+        try{
+            $konektor=mysqli_connect($db_hostname,$db_username,$db_password);
+        }catch(mysqli_sql_exception $e){
+            $konektor=false;
+        }
+
+        if(!$konektor){
+            die("<font color=red><h3>Not Connected ..!!</h3></font>");
+        }
+
+        try{
+            $db_select=mysqli_select_db($konektor, $db_name);
+        }catch(mysqli_sql_exception $e){
+            $db_select=false;
+        }
+
+        if(!$db_select){
+            mysqli_close($konektor);
+            die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+        }
+
+        $konektorkhanza=$konektor;
+        return $konektor;
     }
      
     $sqlinjectionchars = array("=","-","'","\"","+"); //tambah sendiri
@@ -41,7 +53,6 @@
     function cleankar($dirty){
 	$konektor=bukakoneksi();
 	$clean = mysqli_real_escape_string($konektor,$dirty);	
-	mysqli_close($konektor);
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
     
@@ -52,142 +63,35 @@
     }
     
     function validTeks($data){
-        $save=str_replace("'","",$data);
-        $save=str_replace("\\","",$save);
-        $save=str_replace(";","",$save);
-        $save=str_replace("`","",$save);
-        $save=str_replace("--","",$save);
-        $save=str_replace("/*","",$save);
-        $save=str_replace("*/","",$save);
-        $save=str_replace("text/html","",$save);
-        $save=str_replace("<script>","",$save);
-        $save=str_replace("</script>","",$save);
-        $save=str_replace("<noscript>","",$save);
-        $save=str_replace("</noscript>","",$save);
-        $save=str_replace("<img","",$save);
-        $save=str_replace("document","",$save);
-        $save=str_replace(" from ","",$save);
-        $save=str_replace("concat","",$save);
-        $save=str_replace("union","",$save);
-        $save=str_replace("base64","",$save);
-        $save=str_replace("//","",$save);
-        $save=str_replace("*","",$save);
-        $save=str_replace("}","",$save);
-        $save=str_replace("$","",$save);
-        $save=str_replace("{","",$save);
-        $save=str_replace("@","",$save);
-        $save=str_replace("[","",$save);
-        $save=str_replace("]","",$save);
-        $save=str_replace("(","",$save);
-        $save=str_replace(")","",$save);
-        $save=str_replace("|","",$save);
-        $save=str_replace(",","",$save);
-        $save=str_replace("<","",$save);
-        $save=str_replace(">","",$save);
-        $save=str_replace(":","",$save);
-        $save=str_replace("+","",$save);
-        $save=str_replace("^","",$save);
-        $save=str_replace("#","",$save);
-        $save=str_replace("!","",$save);
-        $save=str_replace("='","",$save);
-        $save=str_replace("=/","",$save);
-        $save=str_replace("=","",$save);
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">",":","+","^","#","!",
+                            "='","=/","=");
+        $save=str_replace($buang,"",$data);
         return $save;
     }
     
     function validTeks3($data,$panjang){
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">",":","+","^","#","!",
+                            "='","=/","=");
         $save="";
         if(strlen($data)>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
-            $save=str_replace("\\","",$save);
-            $save=str_replace(";","",$save);
-            $save=str_replace("`","",$save);
-            $save=str_replace("--","",$save);
-            $save=str_replace("/*","",$save);
-            $save=str_replace("*/","",$save);
-            $save=str_replace("text/html","",$save);
-            $save=str_replace("<script>","",$save);
-            $save=str_replace("</script>","",$save);
-            $save=str_replace("<noscript>","",$save);
-            $save=str_replace("</noscript>","",$save);
-            $save=str_replace("<img","",$save);
-            $save=str_replace("document","",$save);
-            $save=str_replace(" from ","",$save);
-            $save=str_replace("concat","",$save);
-            $save=str_replace("union","",$save);
-            $save=str_replace("base64","",$save);
-            $save=str_replace("//","",$save);
-            $save=str_replace("*","",$save);
-            $save=str_replace("}","",$save);
-            $save=str_replace("$","",$save);
-            $save=str_replace("{","",$save);
-            $save=str_replace("@","",$save);
-            $save=str_replace("[","",$save);
-            $save=str_replace("]","",$save);
-            $save=str_replace("(","",$save);
-            $save=str_replace(")","",$save);
-            $save=str_replace("|","",$save);
-            $save=str_replace(",","",$save);
-            $save=str_replace("<","",$save);
-            $save=str_replace(">","",$save);
-            $save=str_replace(":","",$save);
-            $save=str_replace("+","",$save);
-            $save=str_replace("^","",$save);
-            $save=str_replace("#","",$save);
-            $save=str_replace("!","",$save);
-            $save=str_replace("='","",$save);
-            $save=str_replace("=/","",$save);
-            $save=str_replace("=","",$save);
+            $save=str_replace($buang,"",$data);
         }
         return $save;
     }
     
     function validTeks4($data,$panjang){
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">","+","^","#","!",
+                            "='","=/","=");
         $save="";
         if(strlen($data)>$panjang){
             header('Location: https://www.google.com');
         }else{
-            $save=str_replace("'","",$data);
-            $save=str_replace("\\","",$save);
-            $save=str_replace(";","",$save);
-            $save=str_replace("`","",$save);
-            $save=str_replace("--","",$save);
-            $save=str_replace("/*","",$save);
-            $save=str_replace("*/","",$save);
-            $save=str_replace("text/html","",$save);
-            $save=str_replace("<script>","",$save);
-            $save=str_replace("</script>","",$save);
-            $save=str_replace("<noscript>","",$save);
-            $save=str_replace("</noscript>","",$save);
-            $save=str_replace("<img","",$save);
-            $save=str_replace("document","",$save);
-            $save=str_replace(" from ","",$save);
-            $save=str_replace("concat","",$save);
-            $save=str_replace("union","",$save);
-            $save=str_replace("base64","",$save);
-            $save=str_replace("//","",$save);
-            $save=str_replace("*","",$save);
-            $save=str_replace("}","",$save);
-            $save=str_replace("$","",$save);
-            $save=str_replace("{","",$save);
-            $save=str_replace("@","",$save);
-            $save=str_replace("[","",$save);
-            $save=str_replace("]","",$save);
-            $save=str_replace("(","",$save);
-            $save=str_replace(")","",$save);
-            $save=str_replace("|","",$save);
-            $save=str_replace(",","",$save);
-            $save=str_replace("<","",$save);
-            $save=str_replace(">","",$save);
-            $save=str_replace("+","",$save);
-            $save=str_replace("^","",$save);
-            $save=str_replace("#","",$save);
-            $save=str_replace("!","",$save);
-            $save=str_replace("='","",$save);
-            $save=str_replace("=/","",$save);
-            $save=str_replace("=","",$save);
+            $save=str_replace($buang,"",$data);
         }
         return $save;
     }
@@ -299,8 +203,13 @@
     }
     
     function tutupkoneksi(){
-       global  $konektor;
-       mysqli_close($konektor);
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            mysqli_close($konektorkhanza);
+        }
+
+        $konektorkhanza=null;
     }
 
     function bukaquery($sql){    
@@ -313,7 +222,6 @@
         if(!$result){
             die(/*mysqli_error($konektor).*/"hmmmmmmm.....??????????");
         }
-        mysqli_close($konektor);
         return $result;
     }
     
@@ -329,7 +237,6 @@
         }catch(mysqli_sql_exception $e){
             $result=false;
         }
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -343,7 +250,6 @@
         if(!$result){
             die(/*mysqli_error().*/"<br/><font color=red><b>Gagal..!!</b>");
         }
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -357,7 +263,6 @@
         if(!$result){
             die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
         }
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -388,11 +293,6 @@
         return $command;
     }
      
-    function EditData($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
-        return $command;
-    }
-
     function Ubah($tabelname,$attrib,$pesan) {
         $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
         echo  "<img src='images/simpan.gif' />&nbsp;&nbsp; Data $pesan berhasil diubah";
@@ -639,19 +539,6 @@
                 else
                 $i=$thn;
                 echo "<option value=$i>$i</option>";
-        }
-    }
-
-    function loadThn4(){
-        $thnini=date('Y');
-        //echo "<option>-&nbsp</option>";
-        for($thn=$thnini; $thn>=1960; $thn--){
-            $thn_leng=strlen($thn);
-            if ($thn_leng==1)
-            $i="0".$thn;
-            else
-            $i=$thn;                        
-            echo "<option value=$i>$i</option>";
         }
     }
 

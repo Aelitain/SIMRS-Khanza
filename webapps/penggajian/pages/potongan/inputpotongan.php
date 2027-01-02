@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
@@ -13,7 +15,7 @@
     <div class="entry">
         <form name="frm_lokasi" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $id          = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                $id          = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL; 
                 $_sql        = "SELECT potongan.id,potongan.bpjs,potongan.jamsostek,potongan.dansos,potongan.simwajib,potongan.angkop,potongan.angla,potongan.telpri,potongan.pajak,
                                 potongan.pribadi,potongan.lain,potongan.ktg FROM potongan WHERE potongan.id='$id' AND potongan.tahun='$tahun' and potongan.bulan='$bulan'";
@@ -116,7 +118,7 @@
                     $baris2 = array_fill(0,5,"");
                 }
 				
-                echo"<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
                 $_sqlnext   = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext  = bukaquery($_sqlnext);
                 $barisnext  = mysqli_fetch_row($hasilnext);
@@ -132,10 +134,10 @@
                     $next=$prev;
                 }
                 echo "<div align='center' class='link'>
-                          <a href=?act=InputPotongan&action=$action&id=$prev><<--</a>
+                          <a href=?act=InputPotongan&action=$action&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                           <a href=?act=ListPotongan>| List Potongan |</a>
                           <a href=?act=HomeAdmin>| Menu Utama |</a>
-                          <a href=?act=InputPotongan&action=$action&id=$next>-->></a>
+                          <a href=?act=InputPotongan&action=$action&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                       </div>";
             ?>
             <div style="width: 100%; height: 75%; overflow: auto;"> 
@@ -224,7 +226,6 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id        = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $bpjs      = validangka(trim(isset($_POST['bpjs'])?$_POST['bpjs']:""));
                     $jamsostek = validangka(trim(isset($_POST['jamsostek'])?$_POST['jamsostek']:""));
                     $dansos    = validangka(trim(isset($_POST['dansos'])?$_POST['dansos']:""));
@@ -236,7 +237,7 @@
                     $pribadi   = validangka(trim(isset($_POST['pribadi'])?$_POST['pribadi']:""));
                     $lain      = validangka(trim(isset($_POST['lain'])?$_POST['lain']:""));
                     $ktg       = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
-                    if ((isset($id))&&(isset($bpjs))&&(isset($simwajib))&&(isset($jamsostek))&&
+                    if (($id!=="")&&(isset($bpjs))&&(isset($simwajib))&&(isset($jamsostek))&&
                            (isset($dansos))&&(isset($angkop))&&(isset($angla))&&
                            (isset($telpri))&&(isset($pajak))&&(isset($pribadi))&&(isset($lain))) {
                         switch($action) {
@@ -253,12 +254,12 @@
                                             EditData(" peminjaman_koperasi "," status='Belum Lunas' WHERE id='$id' and tanggal='$tanggal_pinjam' ");
                                         }
                                     }
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPotongan&id=$id'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPotongan&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data potongan sudah ada..!!!</b>";
                                     }else{
-                                        echo "<b style='color:red'>Gagal menyimpan: ".$e->getMessage()."</b>";
+                                        echo "<b style='color:red'>Gagal menyimpan</b>";
                                     }
                                 }
                                 break;
@@ -279,9 +280,9 @@
                                             EditData(" peminjaman_koperasi "," status='Belum Lunas' WHERE id='$id' and tanggal='$tanggal_pinjam' ");
                                         }
                                     }
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=InputPotongan&id=$id'></head><body></body></html>";
+                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=InputPotongan&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
-                                    echo "<b style='color:red'>Gagal mengubah: ".$e->getMessage()."</b>";
+                                    echo "<b style='color:red'>Gagal mengubah</b>";
                                 }
                                 break;
                         }

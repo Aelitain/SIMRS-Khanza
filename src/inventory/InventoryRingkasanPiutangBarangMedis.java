@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1215,7 +1216,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("tanggal1",Valid.SetTgl(Tgl1.getSelectedItem()+""));  
                         param.put("tanggal2",Valid.SetTgl(Tgl2.getSelectedItem()+""));  
                         param.put("parameter","%"+TCari.getText().trim()+"%");   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         tanggal="  piutang.tgl_piutang between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ";
                         nofak="";mem="";ptg="";sat="";bar="";
                         if(!NoNota.getText().equals("")){
@@ -1244,12 +1245,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 " and piutang.nota_piutang=detailpiutang.nota_piutang "+
                                 " and piutang.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
                                 " where "+tanggal+nofak+mem+ptg+sat+bar+" and "+
-                                "(piutang.nota_piutang like '%"+TCari.getText()+"%' or piutang.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                                "piutang.nm_pasien like '%"+TCari.getText()+"%' or  piutang.nip like '%"+TCari.getText()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText()+"%' or piutang.catatan like '%"+TCari.getText()+"%' or "+
-                                "piutang.jns_jual like '%"+TCari.getText()+"%' or detailpiutang.kode_brng like '%"+TCari.getText()+"%' or "+
-                                "bangsal.nm_bangsal like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                "databarang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                                "(piutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "piutang.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or  piutang.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.catatan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "piutang.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or detailpiutang.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 " group by detailpiutang.kode_brng "+order,param); 
                         break;
                 }
@@ -1458,10 +1459,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 "select detailpiutang.kode_brng,databarang.nama_brng, detailpiutang.kode_sat,kodesatuan.satuan,jenis.nama as namajenis,sum(detailpiutang.jumlah) as jumlah,sum(detailpiutang.total) as total "+
                 "from piutang inner join petugas on piutang.nip=petugas.nip inner join bangsal on piutang.kd_bangsal=bangsal.kd_bangsal inner join detailpiutang on piutang.nota_piutang=detailpiutang.nota_piutang "+
                 "inner join databarang on detailpiutang.kode_brng=databarang.kode_brng inner join jenis on databarang.kdjns=jenis.kdjns inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
-                "where "+tanggal+nofak+mem+ptg+sat+bar+(TCari.getText().trim().equals("")?"":" and (piutang.nota_piutang like '%"+TCari.getText()+"%' or piutang.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                "piutang.nm_pasien like '%"+TCari.getText()+"%' or  piutang.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or piutang.catatan like '%"+TCari.getText()+"%' or "+
-                "piutang.jns_jual like '%"+TCari.getText()+"%' or detailpiutang.kode_brng like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                "databarang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') ")+"group by detailpiutang.kode_brng "+order
+                "where "+tanggal+nofak+mem+ptg+sat+bar+(TCari.getText().trim().equals("")?"":" and (piutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "piutang.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or  piutang.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.catatan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "piutang.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or detailpiutang.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+"group by detailpiutang.kode_brng "+order
             );
             try {
                 rs=ps.executeQuery();

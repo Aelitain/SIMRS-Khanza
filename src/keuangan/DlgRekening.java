@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -985,7 +986,7 @@ public final class DlgRekening extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(TCari.getText().trim().equals("")){
 
                             StringBuilder iyemcetak = new StringBuilder();
@@ -1003,10 +1004,10 @@ public final class DlgRekening extends javax.swing.JDialog {
                             iyemcetak=null;
                         }else{
                             Valid.MyReportqry("rptRekening.jasper","report","::[ Data Rekening ]::","select kd_rek, nm_rek, tipe, balance "+
-                                " from rekening where kd_rek like '%"+TCari.getText().trim()+"%' or "+
-                                " nm_rek like '%"+TCari.getText().trim()+"%' or "+
-                                " tipe like '%"+TCari.getText().trim()+"%' or "+
-                                " balance like '%"+TCari.getText().trim()+"%' order by kd_rek",param);
+                                " from rekening where kd_rek like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " nm_rek like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " tipe like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " balance like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kd_rek",param);
                         }
                         this.setCursor(Cursor.getDefaultCursor());
                         break;

@@ -9,6 +9,7 @@ import fungsi.akuntindakanralan;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.akuntindakanranap;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -546,11 +547,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        widget.Table tbCetak=TabRawat.getSelectedIndex()==1?tbDokter2:tbDokter;
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(tabMode.getRowCount()==0){
+        if(tbCetak.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
-        }else if(tabMode.getRowCount()!=0){
+        }else if(tbCetak.getRowCount()!=0){
             try{
                 File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
@@ -595,15 +597,15 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>").
                                     append("</tr>");
-                        for(i=0;i<tabMode.getRowCount();i++){
+                        for(i=0;i<tbCetak.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,8).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -643,15 +645,15 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>").
                                     append("</tr>");
-                        for(i=0;i<tabMode.getRowCount();i++){
+                        for(i=0;i<tbCetak.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,8).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -691,15 +693,15 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Tindakan</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Tindakan</b></td>").
                                     append("</tr>");
-                        for(i=0;i<tabMode.getRowCount();i++){
+                        for(i=0;i<tbCetak.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbCetak.getValueAt(i,8).toString()).append("</td>").
                                         append("</tr>");
                         }
                         LoadHTML.setText(
@@ -725,8 +727,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         htmlContent.append(
                             "\"Tanggal\";\"Jam\";\"No.Kunjungan\";\"No.R.M.\";\"Nama Pasien\";\"Kode Tindakan\";\"Nama Tindakan\"\n"
                         );
-                        for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbDokter.getValueAt(i,0).toString()).append("\";\"").append(tbDokter.getValueAt(i,1).toString()).append("\";\"").append(tbDokter.getValueAt(i,2).toString()).append("\";\"").append(tbDokter.getValueAt(i,4).toString()).append("\";\"").append(tbDokter.getValueAt(i,5).toString()).append("\";\"").append(tbDokter.getValueAt(i,7).toString()).append("\";\"").append(tbDokter.getValueAt(i,8).toString()).append("\"\n");
+                        for(i=0;i<tbCetak.getRowCount();i++){
+                            htmlContent.append("\"").append(tbCetak.getValueAt(i,0).toString()).append("\";\"").append(tbCetak.getValueAt(i,1).toString()).append("\";\"").append(tbCetak.getValueAt(i,2).toString()).append("\";\"").append(tbCetak.getValueAt(i,4).toString()).append("\";\"").append(tbCetak.getValueAt(i,5).toString()).append("\";\"").append(tbCetak.getValueAt(i,7).toString()).append("\";\"").append(tbCetak.getValueAt(i,8).toString()).append("\"\n");
                         }
                         f = new File("DataPemberianTindakanPCare.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -743,8 +745,15 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                            Valid.MyReport("rptPCarePemberianObat.jasper","report","::[ Data Pemberian Obat PCare ]::",param);
+                            param.put("logo",cachelogo.getLogo());
+                            param.put("tanggal1",Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+                            param.put("tanggal2",Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                            param.put("parameter","%"+TCari.getText()+"%");
+                            if(TabRawat.getSelectedIndex()==1){
+                                Valid.MyReport("rptPCarePemberianTindakanRanap.jasper","report","::[ Data Pemberian Tindakan Rawat Inap PCare ]::",param);
+                            }else{
+                                Valid.MyReport("rptPCarePemberianTindakan.jasper","report","::[ Data Pemberian Tindakan PCare ]::",param);
+                            }
                         break;
                 }
             }catch(Exception e){
@@ -847,7 +856,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     }                              
                 }
                 if(sukses==true){
-                    sukses=jur.simpanJurnal(tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString(),"U","PEMBATALAN PEMBERIAN TINDAKAN RAWAT INAP PASIEN, OLEH "+akses.getkode());
+                    sukses=jur.simpanJurnal(tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString(),"U","PEMBATALAN PEMBERIAN TINDAKAN RAWAT JALAN PASIEN, OLEH "+akses.getkode());
                 }
                 
                 if(sukses==true){

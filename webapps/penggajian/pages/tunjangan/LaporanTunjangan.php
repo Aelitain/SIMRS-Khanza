@@ -10,14 +10,18 @@
      exit(header("Location:../../index.php"));
  }
    include '../../../conf/conf.php';
+   amankanHalaman();
+   $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+   $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
+        <link rel="icon" href="../../../favicon.ico" type="image/x-icon"/>
         <link href="../../css/default.css" rel="stylesheet" type="text/css" />
     </head>
     <body>
    <?php
-        $keyword = isset($_GET['keyword'])?$_GET['keyword']:"";
+        $keyword = isset($iyem['keyword'])?$iyem['keyword']:"";
         $keyword = validTeks($keyword);
         $_sql    = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.departemen from pegawai where pegawai.stts_aktif='AKTIF' and (pegawai.nik like '%".$keyword."%' or pegawai.nama like '%".$keyword."%' or pegawai.departemen like '%".$keyword."%') order by pegawai.id ASC ";
         $hasil   = bukaquery($_sql);

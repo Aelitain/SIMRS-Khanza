@@ -8,6 +8,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -628,7 +629,7 @@ public final class KeuanganValidasiPenagihanPiutang extends javax.swing.JDialog 
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRValidasiPiutang.jasper","report","::[ Data Tagihan Piutang ]::",
                             "select penagihan_piutang.no_tagihan,penagihan_piutang.tanggal,penagihan_piutang.tanggaltempo,bagianpenagihan.nama,"+
                              "penjab.nama_perusahaan,akun_penagihan_piutang.nama_bank,sum(detail_penagihan_piutang.sisapiutang) as total "+
@@ -636,9 +637,9 @@ public final class KeuanganValidasiPenagihanPiutang extends javax.swing.JDialog 
                              "inner join penjab on penagihan_piutang.kd_pj=penjab.kd_pj "+
                              "inner join akun_penagihan_piutang on akun_penagihan_piutang.kd_rek=penagihan_piutang.kd_rek "+
                              "inner join detail_penagihan_piutang on detail_penagihan_piutang.no_tagihan=penagihan_piutang.no_tagihan "+
-                             "where penagihan_piutang.status='Proses Penagihan' and penjab.nama_perusahaan like '%"+nmpenjab.getText()+"%' and "+
-                             "(penagihan_piutang.no_tagihan like '%"+TCari.getText()+"%' or bagianpenagihan.nama like '%"+TCari.getText()+"%' or "+
-                             "penjab.nama_perusahaan like '%"+TCari.getText()+"%' or akun_penagihan_piutang.nama_bank like '%"+TCari.getText()+"%')"+
+                             "where penagihan_piutang.status='Proses Penagihan' and penjab.nama_perusahaan like '%"+Valid.SetCari(nmpenjab.getText())+"%' and "+
+                             "(penagihan_piutang.no_tagihan like '%"+Valid.SetCari(TCari.getText())+"%' or bagianpenagihan.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                             "penjab.nama_perusahaan like '%"+Valid.SetCari(TCari.getText())+"%' or akun_penagihan_piutang.nama_bank like '%"+Valid.SetCari(TCari.getText())+"%')"+
                              "group by penagihan_piutang.no_tagihan order by penagihan_piutang.tanggal",param);
 
                         break;

@@ -31,7 +31,7 @@
     <link href="plugins/animate-css/animate.min.css" rel="stylesheet" />
     <link href="plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
     <link href="css/style2.css" rel="stylesheet">
-    <link href="css/themes/all-themes.css" rel="stylesheet" />
+    <link href="css/themes/theme-pink.min.css" rel="stylesheet" />
     <script src="plugins/jquery/jquery.min.js"></script>
 </head>
 <body class="theme-pink">
@@ -120,7 +120,7 @@
             <!-- Footer -->
             <div class="legal">
                 <div class="copyright">
-                    &copy; 2010 - 2023 <a href="javascript:void(0);"><?=$_SESSION["nama_instansi"];?></a>.
+                    &copy; 2010 - <?=date("Y");?> <a href="javascript:void(0);"><?=$_SESSION["nama_instansi"];?></a>.
                 </div>
             </div>
             <!-- #Footer -->

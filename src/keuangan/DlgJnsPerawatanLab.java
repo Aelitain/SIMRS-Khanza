@@ -6,6 +6,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1110,18 +1111,18 @@ public final class DlgJnsPerawatanLab extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptTarifLab.jasper","report","::[ Data Tarif Laboratorium ]::",
                                 "select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,jns_perawatan_lab.bagian_rs,"+
                                 "jns_perawatan_lab.bhp,jns_perawatan_lab.tarif_perujuk,jns_perawatan_lab.tarif_tindakan_dokter,"+
                                 "jns_perawatan_lab.tarif_tindakan_petugas,jns_perawatan_lab.kso,jns_perawatan_lab.menejemen,"+
                                 "jns_perawatan_lab.total_byr,penjab.png_jawab "+
                                 "from jns_perawatan_lab inner join penjab on penjab.kd_pj=jns_perawatan_lab.kd_pj where "+
-                                " jns_perawatan_lab.status='1' and (jns_perawatan_lab.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_lab.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_lab.kelas like '%"+TCari.getText().trim()+"%' or "+
-                                " penjab.png_jawab like '%"+TCari.getText().trim()+"%' or "+
-                                " jns_perawatan_lab.kategori like '%"+TCari.getText().trim()+"%') "+
+                                " jns_perawatan_lab.status='1' and (jns_perawatan_lab.kd_jenis_prw like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_lab.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_lab.kelas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " jns_perawatan_lab.kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                 "order by jns_perawatan_lab.kd_jenis_prw",param);
                         break;
                 }

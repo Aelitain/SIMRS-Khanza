@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
     
     $_sql         = "SELECT * FROM set_tahun";
     $hasil        = bukaquery($_sql);
@@ -20,7 +22,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $dep_id      = validTeks(isset($_GET['dep_id'])?str_replace("_"," ",$_GET['dep_id']):NULL);
+                $dep_id      = validTeks(isset($iyem['dep_id'])?$iyem['dep_id']:NULL);
                 if($action != "UBAH"){
                     $persen       = "";
                 }else{
@@ -33,7 +35,7 @@
                     $dep_id       = $baris[0];
                     $persen       = $baris[1];
                 }
-                echo"<input type=hidden name=dep_id value=$dep_id><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -74,7 +76,7 @@
                     $dep_id    = validTeks(trim(isset($_POST['dep_id'])?$_POST['dep_id']:""));
                     $persen    = trim(isset($_POST['persen'])?$_POST['persen']:"");
                     $persen    = validangka($persen);
-                    if ((isset($dep_id))&&(isset($persen))) {
+                    if (($dep_id!=="")&&($persen!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

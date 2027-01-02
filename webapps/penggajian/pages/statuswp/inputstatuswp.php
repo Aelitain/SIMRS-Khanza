@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -13,7 +15,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $stts       = validTeks(isset($_GET['stts'])?str_replace("_"," ",$_GET['stts']):NULL);
+                $stts       = validTeks(isset($iyem['stts'])?$iyem['stts']:NULL);
                 if($action != "UBAH"){
                     $ktg    = "";
                 }else{
@@ -26,7 +28,7 @@
                     $stts   = $baris[0];
                     $ktg    = $baris[1];
                 }
-                echo"<input type=hidden name=stts value=$stts><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -50,7 +52,7 @@
                 if (isset($BtnSimpan)) {
                     $stts   = validTeks(trim(isset($_POST['stts'])?$_POST['stts']:""));
                     $ktg    = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
-                    if ((isset($stts))&&(isset($ktg))) {
+                    if (($stts!=="")&&($ktg!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

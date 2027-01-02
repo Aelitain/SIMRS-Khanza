@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -14,7 +16,7 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_emergency     = validTeks(str_replace("_"," ",isset($_GET['kode_emergency'])?$_GET['kode_emergency']:""));
+                $kode_emergency     = validTeks(isset($iyem['kode_emergency'])?$iyem['kode_emergency']:"");
                 if($action != "UBAH"){
                     $nama_emergency = "";
                     $indek          = "";
@@ -29,7 +31,7 @@
                     $nama_emergency = $baris[1];
                     $indek          = $baris[2];
                 }
-                echo"<input type=hidden name=kode_emergency value=$kode_emergency><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -60,7 +62,7 @@
                     $nama_emergency    = trim(isset($_POST['nama_emergency'])?$_POST['nama_emergency']:"");
                     $nama_emergency    = validTeks6($nama_emergency,100);
                     $indek             = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
-                    if ((isset($kode_emergency))&&(isset($nama_emergency))&&(isset($indek))) {
+                    if (($kode_emergency!=="")&&($nama_emergency!=="")&&($indek!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

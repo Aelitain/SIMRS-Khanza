@@ -1465,12 +1465,17 @@ public final class validasi {
     }
     
     public String MaxTeks(String original,int max){
-        if(original.length()>=max){
-            s=original.substring(0,(max-1));
+        if(original.length()>max){
+            s=original.substring(0,max);
         }else{
             s=original;
         }
-        return original;
+        return s;
+    }
+    
+    //kata kunci pencarian untuk like '%...%', backslash dan tanda petik di-escape supaya query tidak error dan tidak bisa disusupi
+    public String SetCari(String original){
+        return original.replace("\\","\\\\\\\\").replace("'","''");
     }
     
     public void SetTgl(JDateTimePicker dtp,String tgl){            

@@ -1,8 +1,10 @@
 <?php
    include '../conf/conf.php';
+   amankanHalaman();
 ?>
 <html>
     <head>
+        <link rel="icon" href="../favicon.ico" type="image/x-icon"/>
         <link href="style.css" rel="stylesheet" type="text/css" media="screen" />
     </head>
     <body>
@@ -18,8 +20,9 @@
             $pjlab      = validTeks4((isset($_GET['pjlab'])?$_GET['pjlab']:""),70);
             $petugas    = validTeks4((isset($_GET['petugas'])?$_GET['petugas']:""),70);
             $kasir      = validTeks4((isset($_GET['kasir'])?$_GET['kasir']:""),70);
+            $alamatip   = validTeks4(str_replace("_"," ",(isset($_GET['alamatip'])?$_GET['alamatip']:"")),20);
 
-            $_sql = "select temp1, temp2, temp3, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, temp13, temp14 from temporary_radiologi order by no asc";   
+            $_sql = "select temp1, temp2, temp3, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, temp13, temp14 from temporary_radiologi where temp37='$alamatip' order by no asc";   
             $hasil=bukaquery($_sql);
 
             if(mysqli_num_rows($hasil)!=0) { 

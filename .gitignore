@@ -1,2 +1,9 @@
-/build/
 /dist/
+/build/
+.DS_Store
+/log
+/setting
+/KhanzaHMSServiceMandiri/dist/
+/KhanzaHMSServiceMobileJKNFKTP/dist/
+/KhanzaHMSServiceSatuSehat/dist/
+/KhanzaHMSServiceSPDGT/dist/

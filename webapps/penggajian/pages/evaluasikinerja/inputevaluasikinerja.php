@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 
 <div id="post">
@@ -15,7 +17,7 @@
             <?php
                 echo "";
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_evaluasi      = validTeks(str_replace("_"," ",isset($_GET['kode_evaluasi'])?$_GET['kode_evaluasi']:""));
+                $kode_evaluasi      = validTeks(isset($iyem['kode_evaluasi'])?$iyem['kode_evaluasi']:"");
                 if($action != "UBAH"){
                     $nama_evaluasi  = "";
                     $indek          = "";
@@ -30,7 +32,7 @@
                     $nama_evaluasi  = $baris[1];
                     $indek          = $baris[2];
                 }
-                echo"<input type=hidden name=kode_evaluasi value=$kode_evaluasi><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -61,7 +63,7 @@
                     $nama_evaluasi    = trim(isset($_POST['nama_evaluasi'])?$_POST['nama_evaluasi']:"");
                     $nama_evaluasi    = validTeks($nama_evaluasi);
                     $indek            = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
-                    if ((isset($kode_evaluasi))&&(isset($nama_evaluasi))&&(isset($indek))) {
+                    if (($kode_evaluasi!=="")&&($nama_evaluasi!=="")&&($indek!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

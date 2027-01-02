@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -534,7 +535,7 @@ public final class TokoPiutangHarian extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptPiutangHarianToko.jasper","report","::[ Data Piutang Harian Toko ]::",
                                 "select tokopiutang.nota_piutang,tokopiutang.tgl_piutang,tokopiutang.nip,petugas.nama,"+
                                 "tokopiutang.ongkir,(tokopiutang.ongkir+tokopiutang.uangmuka+tokopiutang.sisapiutang) as total, "+
@@ -542,9 +543,9 @@ public final class TokoPiutangHarian extends javax.swing.JDialog {
                                 "tokopiutang.jns_jual,tokopiutang.uangmuka,tokopiutang.sisapiutang "+
                                 "from tokopiutang inner join petugas on tokopiutang.nip=petugas.nip "+
                                 "where tokopiutang.tgl_piutang between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().equals("")?"":"and (tokopiutang.nota_piutang like '%"+TCari.getText()+"%' or tokopiutang.nip like '%"+TCari.getText()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText()+"%' or tokopiutang.no_member like '%"+TCari.getText()+"%' or tokopiutang.nm_member like '%"+TCari.getText()+"%' or "+
-                                "tokopiutang.catatan like '%"+TCari.getText()+"%' or tokopiutang.jns_jual like '%"+TCari.getText()+"%')")+
+                                (TCari.getText().equals("")?"":"and (tokopiutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or tokopiutang.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or tokopiutang.no_member like '%"+Valid.SetCari(TCari.getText())+"%' or tokopiutang.nm_member like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "tokopiutang.catatan like '%"+Valid.SetCari(TCari.getText())+"%' or tokopiutang.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%')")+
                                 "order by tokopiutang.tgl_piutang",param);
                         break;
                 }

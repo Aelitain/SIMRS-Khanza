@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1328,7 +1329,7 @@ private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));      
+                            param.put("logo",cachelogo.getLogo());      
                             if(TCari.getText().trim().equals("")&&nmjns.getText().trim().equals("")&&nmkategori.getText().trim().equals("")&&nmgolongan.getText().trim().equals("")){
                                 sql="select mutasibarang.kd_bangsaldari,bangsaldari.nm_bangsal as dari,"+
                                     "mutasibarang.kd_bangsalke,bangsalke.nm_bangsal as ke, "+
@@ -1353,14 +1354,14 @@ private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                                     "inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "+
                                     "inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode where "+
                                     "mutasibarang.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                    (nmjns.getText().trim().equals("")?"":"and concat(databarang.kdjns,jenis.nama) like '%"+kdjenis.getText()+nmjns.getText().trim()+"%' ")+
-                                    (nmkategori.getText().trim().equals("")?"":"and concat(databarang.kode_kategori,kategori_barang.nama) like '%"+kdkategori.getText()+nmkategori.getText().trim()+"%' ")+
-                                    (nmgolongan.getText().trim().equals("")?"":"and concat(databarang.kode_golongan,golongan_barang.nama) like '%"+kdgolongan.getText()+nmgolongan.getText().trim()+"%' ")+
-                                    (TCari.getText().trim().equals("")?"":"and (mutasibarang.kd_bangsaldari like '%"+TCari.getText().trim()+"%' or bangsaldari.nm_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                                    "mutasibarang.kd_bangsalke like '%"+TCari.getText().trim()+"%' or bangsalke.nm_bangsal like '%"+TCari.getText().trim()+"%' or "+ 
-                                    "mutasibarang.kode_brng like '%"+TCari.getText().trim()+"%' or databarang.nama_brng like '%"+TCari.getText().trim()+"%' or "+ 
-                                    "mutasibarang.no_batch like '%"+TCari.getText().trim()+"%' or mutasibarang.no_faktur like '%"+TCari.getText().trim()+"%' or "+ 
-                                    "mutasibarang.tanggal like '%"+TCari.getText().trim()+"%' or mutasibarang.keterangan like '%"+TCari.getText().trim()+"%') ");
+                                    (nmjns.getText().trim().equals("")?"":"and concat(databarang.kdjns,jenis.nama) like '%"+Valid.SetCari(kdjenis.getText()+nmjns.getText().trim())+"%' ")+
+                                    (nmkategori.getText().trim().equals("")?"":"and concat(databarang.kode_kategori,kategori_barang.nama) like '%"+Valid.SetCari(kdkategori.getText()+nmkategori.getText().trim())+"%' ")+
+                                    (nmgolongan.getText().trim().equals("")?"":"and concat(databarang.kode_golongan,golongan_barang.nama) like '%"+Valid.SetCari(kdgolongan.getText()+nmgolongan.getText().trim())+"%' ")+
+                                    (TCari.getText().trim().equals("")?"":"and (mutasibarang.kd_bangsaldari like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bangsaldari.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                    "mutasibarang.kd_bangsalke like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bangsalke.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+ 
+                                    "mutasibarang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+ 
+                                    "mutasibarang.no_batch like '%"+Valid.SetCari(TCari.getText().trim())+"%' or mutasibarang.no_faktur like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+ 
+                                    "mutasibarang.tanggal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or mutasibarang.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%') ");
                             }
 
                             Valid.MyReportqry("rptMutasiObat.jasper","report","::[ Transaksi Mutasi Obat/Alkes/BHP ]::", sql,param);
@@ -1736,14 +1737,14 @@ private void BtnCetakKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                     "inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "+
                     "inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode where "+
                     "mutasibarang.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                    (nmjns.getText().trim().equals("")?"":"and concat(databarang.kdjns,jenis.nama) like '%"+kdjenis.getText()+nmjns.getText().trim()+"%' ")+
-                    (nmkategori.getText().trim().equals("")?"":"and concat(databarang.kode_kategori,kategori_barang.nama) like '%"+kdkategori.getText()+nmkategori.getText().trim()+"%' ")+
-                    (nmgolongan.getText().trim().equals("")?"":"and concat(databarang.kode_golongan,golongan_barang.nama) like '%"+kdgolongan.getText()+nmgolongan.getText().trim()+"%' ")+
-                    (TCari.getText().trim().equals("")?"":"and (mutasibarang.kd_bangsaldari like '%"+TCari.getText().trim()+"%' or bangsaldari.nm_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                    "mutasibarang.kd_bangsalke like '%"+TCari.getText().trim()+"%' or bangsalke.nm_bangsal like '%"+TCari.getText().trim()+"%' or "+ 
-                    "mutasibarang.kode_brng like '%"+TCari.getText().trim()+"%' or databarang.nama_brng like '%"+TCari.getText().trim()+"%' or "+ 
-                    "mutasibarang.no_batch like '%"+TCari.getText().trim()+"%' or mutasibarang.no_faktur like '%"+TCari.getText().trim()+"%' or "+ 
-                    "mutasibarang.tanggal like '%"+TCari.getText().trim()+"%' or mutasibarang.keterangan like '%"+TCari.getText().trim()+"%') ")+order);
+                    (nmjns.getText().trim().equals("")?"":"and concat(databarang.kdjns,jenis.nama) like '%"+Valid.SetCari(kdjenis.getText()+nmjns.getText().trim())+"%' ")+
+                    (nmkategori.getText().trim().equals("")?"":"and concat(databarang.kode_kategori,kategori_barang.nama) like '%"+Valid.SetCari(kdkategori.getText()+nmkategori.getText().trim())+"%' ")+
+                    (nmgolongan.getText().trim().equals("")?"":"and concat(databarang.kode_golongan,golongan_barang.nama) like '%"+Valid.SetCari(kdgolongan.getText()+nmgolongan.getText().trim())+"%' ")+
+                    (TCari.getText().trim().equals("")?"":"and (mutasibarang.kd_bangsaldari like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bangsaldari.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    "mutasibarang.kd_bangsalke like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bangsalke.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+ 
+                    "mutasibarang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+ 
+                    "mutasibarang.no_batch like '%"+Valid.SetCari(TCari.getText().trim())+"%' or mutasibarang.no_faktur like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+ 
+                    "mutasibarang.tanggal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or mutasibarang.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+order);
             }
                 
             try {

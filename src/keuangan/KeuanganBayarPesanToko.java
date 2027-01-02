@@ -20,6 +20,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import javax.swing.text.Document;
@@ -1348,7 +1349,7 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptBayarPemesananToko.jasper","report","::[ Bayar Pemesanan ]::",
                                 "select toko_bayar_pemesanan.tgl_bayar,tokopemesanan.tgl_faktur,tokopemesanan.tgl_pesan,"+
                                 "tokopemesanan.tgl_tempo, toko_bayar_pemesanan.no_faktur,"+
@@ -1358,12 +1359,12 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                                 "inner join tokopemesanan inner join tokosuplier on toko_bayar_pemesanan.nip=petugas.nip "+
                                 "and toko_bayar_pemesanan.no_faktur=tokopemesanan.no_faktur "+
                                 "and tokopemesanan.kode_suplier=tokosuplier.kode_suplier where "+
-                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and toko_bayar_pemesanan.no_faktur like '%"+TCari.getText().trim()+"%' or "+
-                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and tokosuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and toko_bayar_pemesanan.nama_bayar like '%"+TCari.getText().trim()+"%' or "+
-                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and toko_bayar_pemesanan.no_bukti like '%"+TCari.getText().trim()+"%' or "+
-                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and toko_bayar_pemesanan.keterangan like '%"+TCari.getText().trim()+"%' or "+
-                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and petugas.nama like '%"+TCari.getText().trim()+"%' "+
+                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText().trim())+"%' and toko_bayar_pemesanan.no_faktur like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText().trim())+"%' and tokosuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText().trim())+"%' and toko_bayar_pemesanan.nama_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText().trim())+"%' and toko_bayar_pemesanan.no_bukti like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText().trim())+"%' and toko_bayar_pemesanan.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText().trim())+"%' and petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 " order by toko_bayar_pemesanan.tgl_bayar",param);
                         break;
                 }

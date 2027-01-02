@@ -20,6 +20,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import ipsrs.IPSRSCariSuplier;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
@@ -1352,7 +1353,7 @@ public final class KeuanganBayarPemesananNonMedis extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptBayarPemesananNonMedis.jasper","report","::[ Bayar Pemesanan ]::",
                                 "select bayar_pemesanan_non_medis.tgl_bayar,ipsrspemesanan.tgl_faktur,ipsrspemesanan.tgl_pesan,ipsrspemesanan.tgl_tempo,"+
                                 "bayar_pemesanan_non_medis.no_faktur,ipsrssuplier.nama_suplier,bayar_pemesanan_non_medis.nama_bayar,bayar_pemesanan_non_medis.no_bukti,"+
@@ -1360,9 +1361,9 @@ public final class KeuanganBayarPemesananNonMedis extends javax.swing.JDialog {
                                 "from bayar_pemesanan_non_medis inner join petugas on bayar_pemesanan_non_medis.nip=petugas.nip "+
                                 "inner join ipsrspemesanan on bayar_pemesanan_non_medis.no_faktur=ipsrspemesanan.no_faktur "+
                                 "inner join ipsrssuplier on ipsrspemesanan.kode_suplier=ipsrssuplier.kode_suplier where "+
-                                "bayar_pemesanan_non_medis.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and ipsrssuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' "+
-                                (TCari.getText().trim().equals("")?"":" and (bayar_pemesanan_non_medis.no_faktur like '%"+TCari.getText().trim()+"%' or ipsrssuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or bayar_pemesanan_non_medis.nama_bayar like '%"+TCari.getText().trim()+"%' or "+
-                                "bayar_pemesanan_non_medis.no_bukti like '%"+TCari.getText().trim()+"%' or bayar_pemesanan_non_medis.keterangan like '%"+TCari.getText().trim()+"%' or ipsrssuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and petugas.nama like '%"+TCari.getText().trim()+"%') ")+
+                                "bayar_pemesanan_non_medis.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and ipsrssuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText().trim())+"%' "+
+                                (TCari.getText().trim().equals("")?"":" and (bayar_pemesanan_non_medis.no_faktur like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ipsrssuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bayar_pemesanan_non_medis.nama_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bayar_pemesanan_non_medis.no_bukti like '%"+Valid.SetCari(TCari.getText().trim())+"%' or bayar_pemesanan_non_medis.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ipsrssuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText().trim())+"%' and petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                                 " order by bayar_pemesanan_non_medis.tgl_bayar",param);
                         break;
                 }

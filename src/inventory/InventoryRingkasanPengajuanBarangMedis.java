@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1071,7 +1072,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("tanggal1",Valid.SetTgl(Tanggal1.getSelectedItem()+""));  
                         param.put("tanggal2",Valid.SetTgl(Tanggal2.getSelectedItem()+""));  
                         param.put("parameter","%"+TCari.getText().trim()+"%");   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         if(NoPermintaan.getText().trim().equals("")&&Status.getSelectedItem().toString().equals("Semua")&&NmPeg.getText().trim().equals("")&&
                                 kdjenis.getText().trim().equals("")&&nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptRingkasanPengajuanObat.jasper","report","::[ Laporan Ringkasan Pengajuan Obat/Alkes/BHP Medis ]::",
@@ -1095,11 +1096,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 " and pengajuan_barang_medis.nip=pegawai.nik "+
                                 " and databarang.kdjns=jenis.kdjns "+
                                 " where pengajuan_barang_medis.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' "+
-                                " and pengajuan_barang_medis.no_pengajuan like '%"+NoPermintaan.getText()+"%' and pengajuan_barang_medis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' "+
-                                " and pegawai.nama like '%"+NmPeg.getText()+"%'  and jenis.nama like '%"+kdjenis.getText()+"%' and databarang.nama_brng like '%"+nmbar.getText()+"%' and "+
-                                " (pengajuan_barang_medis.no_pengajuan like '%"+TCari.getText()+"%' or pengajuan_barang_medis.nip like '%"+TCari.getText()+"%' or pegawai.nama like '%"+TCari.getText()+"%' "+
-                                " or jenis.nama like '%"+TCari.getText()+"%' or detail_pengajuan_barang_medis.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' "+
-                                " or databarang.kode_sat like '%"+TCari.getText()+"%' or kodesatuan.satuan like '%"+TCari.getText()+"%') "+
+                                " and pengajuan_barang_medis.no_pengajuan like '%"+Valid.SetCari(NoPermintaan.getText())+"%' and pengajuan_barang_medis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' "+
+                                " and pegawai.nama like '%"+Valid.SetCari(NmPeg.getText())+"%'  and jenis.nama like '%"+Valid.SetCari(kdjenis.getText())+"%' and databarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and "+
+                                " (pengajuan_barang_medis.no_pengajuan like '%"+Valid.SetCari(TCari.getText())+"%' or pengajuan_barang_medis.nip like '%"+Valid.SetCari(TCari.getText())+"%' or pegawai.nama like '%"+Valid.SetCari(TCari.getText())+"%' "+
+                                " or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%' or detail_pengajuan_barang_medis.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' "+
+                                " or databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 " group by detail_pengajuan_barang_medis.kode_brng "+order,param); 
                         }
             

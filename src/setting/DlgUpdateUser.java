@@ -103,7 +103,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             sirkulasi_obat3=false,bridging_pcare_daftar=false,pcare_mapping_dokter=false,ranap_per_ruang=false,penyakit_ranap_cara_bayar=false,anggota_militer_dirawat=false,set_input_parsial=false,
             lama_pelayanan_radiologi=false,lama_pelayanan_lab=false,bpjs_cek_sep=false,catatan_perawatan=false,surat_keluar=false,kegiatan_farmasi=false,stok_opname_logistik=false,sirkulasi_non_medis=false,
             rekap_lab_pertahun=false,perujuk_lab_pertahun=false,rekap_radiologi_pertahun=false,perujuk_radiologi_pertahun=false,jumlah_porsi_diet=false,jumlah_macam_diet=false,payment_point2=false,
-            pembayaran_akun_bayar2=false,hapus_nota_salah=false,pengkajian_askep=false,hais_perbangsal=false,ppn_obat=false,saldo_akun_perbulan=false,display_apotek=false,sisrute_referensi_faskes=false,
+            pembayaran_akun_bayar2=false,hapus_nota_salah=false,hais_perbangsal=false,ppn_obat=false,saldo_akun_perbulan=false,display_apotek=false,sisrute_referensi_faskes=false,
             sisrute_referensi_alasanrujuk=false,sisrute_referensi_diagnosa=false,sisrute_rujukan_masuk=false,sisrute_rujukan_keluar=false,bpjs_cek_skdp=false,data_batch=false,kunjungan_permintaan_lab=false,
             kunjungan_permintaan_lab2=false,kunjungan_permintaan_radiologi=false,kunjungan_permintaan_radiologi2=false,pcare_pemberian_obat=false,pcare_pemberian_tindakan=false,pembayaran_akun_bayar3=false,
             password_asuransi=false,kemenkes_sitt=false,siranap_ketersediaan_kamar=false,grafik_tb_periodelaporan=false,grafik_tb_rujukan=false,grafik_tb_riwayat=false,grafik_tb_tipediagnosis=false,
@@ -242,7 +242,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             dapur_ringkasan_pembelian=false,penilaian_awal_fungsi_kognitif_moca_ina=false,satu_sehat_mapping_penjab=false,satu_sehat_coverage=false,penilaian_awal_keperawatan_intensif_dewasa=false,
             master_masalah_keperawatan_intensif=false,master_rencana_keperawatan_intensif=false,penilaian_awal_keperawatan_intensif_anak=false,master_masalah_keperawatan_intensif_anak=false,
             master_rencana_keperawatan_intensif_anak=false,penilaian_awal_keperawatan_intensif_neonatus=false,master_masalah_keperawatan_intensif_neonatus=false,master_rencana_keperawatan_intensif_neonatus=false,
-            rencana_kebutuhan_obat=false;
+            rencana_kebutuhan_obat=false,indikator_pengelolaan_obat=false,bridging_log_api=false,suhu_penyimpanan_obat=false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
 
@@ -787,7 +787,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         sirkulasi_obat3=false;bridging_pcare_daftar=false;pcare_mapping_dokter=false;ranap_per_ruang=false;penyakit_ranap_cara_bayar=false;anggota_militer_dirawat=false;set_input_parsial=false;
         lama_pelayanan_radiologi=false;lama_pelayanan_lab=false;bpjs_cek_sep=false;catatan_perawatan=false;surat_keluar=false;kegiatan_farmasi=false;stok_opname_logistik=false;sirkulasi_non_medis=false;
         rekap_lab_pertahun=false;perujuk_lab_pertahun=false;rekap_radiologi_pertahun=false;perujuk_radiologi_pertahun=false;jumlah_porsi_diet=false;jumlah_macam_diet=false;payment_point2=false;
-        pembayaran_akun_bayar2=false;hapus_nota_salah=false;pengkajian_askep=false;hais_perbangsal=false;ppn_obat=false;saldo_akun_perbulan=false;display_apotek=false;sisrute_referensi_faskes=false;
+        pembayaran_akun_bayar2=false;hapus_nota_salah=false;hais_perbangsal=false;ppn_obat=false;saldo_akun_perbulan=false;display_apotek=false;sisrute_referensi_faskes=false;
         sisrute_referensi_alasanrujuk=false;sisrute_referensi_diagnosa=false;sisrute_rujukan_masuk=false;sisrute_rujukan_keluar=false;bpjs_cek_skdp=false;data_batch=false;kunjungan_permintaan_lab=false;
         kunjungan_permintaan_lab2=false;kunjungan_permintaan_radiologi=false;kunjungan_permintaan_radiologi2=false;pcare_pemberian_obat=false;pcare_pemberian_tindakan=false;pembayaran_akun_bayar3=false;
         password_asuransi=false;kemenkes_sitt=false;siranap_ketersediaan_kamar=false;grafik_tb_periodelaporan=false;grafik_tb_rujukan=false;grafik_tb_riwayat=false;grafik_tb_tipediagnosis=false;
@@ -926,7 +926,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         dapur_ringkasan_pembelian=false;penilaian_awal_fungsi_kognitif_moca_ina=false;satu_sehat_mapping_penjab=false;satu_sehat_coverage=false;penilaian_awal_keperawatan_intensif_dewasa=false;
         master_masalah_keperawatan_intensif=false;master_rencana_keperawatan_intensif=false;penilaian_awal_keperawatan_intensif_anak=false;master_masalah_keperawatan_intensif_anak=false;master_rencana_keperawatan_intensif_anak=false;
         penilaian_awal_keperawatan_intensif_neonatus=false;master_masalah_keperawatan_intensif_neonatus=false;master_rencana_keperawatan_intensif_neonatus=false;
-        rencana_kebutuhan_obat=false;
+        rencana_kebutuhan_obat=false;indikator_pengelolaan_obat=false;bridging_log_api=false;suhu_penyimpanan_obat=false;
         try{    
             jml=0;
             for(i=0;i<tbUser.getRowCount();i++){
@@ -1031,7 +1031,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 "user.ranap_per_ruang,user.penyakit_ranap_cara_bayar,user.anggota_militer_dirawat,user.set_input_parsial,user.lama_pelayanan_radiologi,"+
                 "user.lama_pelayanan_lab,user.bpjs_cek_sep,user.catatan_perawatan,user.surat_keluar,user.kegiatan_farmasi,user.stok_opname_logistik,"+
                 "user.sirkulasi_non_medis,user.rekap_lab_pertahun,user.perujuk_lab_pertahun,user.rekap_radiologi_pertahun,user.perujuk_radiologi_pertahun,"+
-                "user.jumlah_porsi_diet,user.jumlah_macam_diet,user.payment_point2,user.pembayaran_akun_bayar2,user.hapus_nota_salah,user.pengkajian_askep,"+
+                "user.jumlah_porsi_diet,user.jumlah_macam_diet,user.payment_point2,user.pembayaran_akun_bayar2,user.hapus_nota_salah,"+
                 "user.hais_perbangsal,user.ppn_obat,user.saldo_akun_perbulan,user.display_apotek,user.sisrute_referensi_faskes,user.sisrute_referensi_alasanrujuk,"+
                 "user.sisrute_referensi_diagnosa,user.sisrute_rujukan_masuk,user.sisrute_rujukan_keluar,user.bpjs_cek_skdp,user.data_batch,user.kunjungan_permintaan_lab,"+
                 "user.kunjungan_permintaan_lab2,user.kunjungan_permintaan_radiologi,user.kunjungan_permintaan_radiologi2,user.pcare_pemberian_obat,"+
@@ -1209,7 +1209,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_mapping_diet,user.satu_sehat_mapping_obat,user.penilaian_awal_fungsi_kognitif_moca_ina,user.satu_sehat_mapping_penjab,"+
                 "user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,"+
                 "user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,"+
-                "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat from user where user.id_user=AES_ENCRYPT(?,'nur')");
+                "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.rencana_kebutuhan_obat,user.indikator_pengelolaan_obat,user.bridging_log_api,user.suhu_penyimpanan_obat from user where user.id_user=AES_ENCRYPT(?,'nur')");
             try {
                 ps.setString(1,user);
                 rs=ps.executeQuery();
@@ -1255,7 +1255,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                     pcare_cek_faskesalihrawat=rs.getBoolean("pcare_cek_faskesalihrawat");pcare_cek_faskesthalasemia=rs.getBoolean("pcare_cek_faskesthalasemia");pcare_mapping_obat=rs.getBoolean("pcare_mapping_obat");pcare_mapping_tindakan=rs.getBoolean("pcare_mapping_tindakan");pcare_club_prolanis=rs.getBoolean("pcare_club_prolanis");pcare_mapping_poli=rs.getBoolean("pcare_mapping_poli");pcare_kegiatan_kelompok=rs.getBoolean("pcare_kegiatan_kelompok");pcare_mapping_tindakan_ranap=rs.getBoolean("pcare_mapping_tindakan_ranap");
                     pcare_peserta_kegiatan_kelompok=rs.getBoolean("pcare_peserta_kegiatan_kelompok");sirkulasi_obat3=rs.getBoolean("sirkulasi_obat3");bridging_pcare_daftar=rs.getBoolean("bridging_pcare_daftar");pcare_mapping_dokter=rs.getBoolean("pcare_mapping_dokter");ranap_per_ruang=rs.getBoolean("ranap_per_ruang");penyakit_ranap_cara_bayar=rs.getBoolean("penyakit_ranap_cara_bayar");anggota_militer_dirawat=rs.getBoolean("anggota_militer_dirawat");set_input_parsial=rs.getBoolean("set_input_parsial");lama_pelayanan_radiologi=rs.getBoolean("lama_pelayanan_radiologi");
                     lama_pelayanan_lab=rs.getBoolean("lama_pelayanan_lab");bpjs_cek_sep=rs.getBoolean("bpjs_cek_sep");catatan_perawatan=rs.getBoolean("catatan_perawatan");surat_keluar=rs.getBoolean("surat_keluar");kegiatan_farmasi=rs.getBoolean("kegiatan_farmasi");stok_opname_logistik=rs.getBoolean("stok_opname_logistik");sirkulasi_non_medis=rs.getBoolean("sirkulasi_non_medis");rekap_lab_pertahun=rs.getBoolean("rekap_lab_pertahun");perujuk_lab_pertahun=rs.getBoolean("perujuk_lab_pertahun");rekap_radiologi_pertahun=rs.getBoolean("rekap_radiologi_pertahun");
-                    perujuk_radiologi_pertahun=rs.getBoolean("perujuk_radiologi_pertahun");jumlah_porsi_diet=rs.getBoolean("jumlah_porsi_diet");jumlah_macam_diet=rs.getBoolean("jumlah_macam_diet");payment_point2=rs.getBoolean("payment_point2");pembayaran_akun_bayar2=rs.getBoolean("pembayaran_akun_bayar2");hapus_nota_salah=rs.getBoolean("hapus_nota_salah");pengkajian_askep=rs.getBoolean("pengkajian_askep");hais_perbangsal=rs.getBoolean("hais_perbangsal");ppn_obat=rs.getBoolean("ppn_obat");saldo_akun_perbulan=rs.getBoolean("saldo_akun_perbulan");
+                    perujuk_radiologi_pertahun=rs.getBoolean("perujuk_radiologi_pertahun");jumlah_porsi_diet=rs.getBoolean("jumlah_porsi_diet");jumlah_macam_diet=rs.getBoolean("jumlah_macam_diet");payment_point2=rs.getBoolean("payment_point2");pembayaran_akun_bayar2=rs.getBoolean("pembayaran_akun_bayar2");hapus_nota_salah=rs.getBoolean("hapus_nota_salah");hais_perbangsal=rs.getBoolean("hais_perbangsal");ppn_obat=rs.getBoolean("ppn_obat");saldo_akun_perbulan=rs.getBoolean("saldo_akun_perbulan");
                     display_apotek=rs.getBoolean("display_apotek");sisrute_referensi_faskes=rs.getBoolean("sisrute_referensi_faskes");sisrute_referensi_alasanrujuk=rs.getBoolean("sisrute_referensi_alasanrujuk");sisrute_referensi_diagnosa=rs.getBoolean("sisrute_referensi_diagnosa");sisrute_rujukan_masuk=rs.getBoolean("sisrute_rujukan_masuk");sisrute_rujukan_keluar=rs.getBoolean("sisrute_rujukan_keluar");bpjs_cek_skdp=rs.getBoolean("bpjs_cek_skdp");data_batch=rs.getBoolean("data_batch");kunjungan_permintaan_lab=rs.getBoolean("kunjungan_permintaan_lab");
                     kunjungan_permintaan_lab2=rs.getBoolean("kunjungan_permintaan_lab2");kunjungan_permintaan_radiologi=rs.getBoolean("kunjungan_permintaan_radiologi");kunjungan_permintaan_radiologi2=rs.getBoolean("kunjungan_permintaan_radiologi2");pcare_pemberian_obat=rs.getBoolean("pcare_pemberian_obat");pcare_pemberian_tindakan=rs.getBoolean("pcare_pemberian_tindakan");pembayaran_akun_bayar3=rs.getBoolean("pembayaran_akun_bayar3");password_asuransi=rs.getBoolean("password_asuransi");kemenkes_sitt=rs.getBoolean("kemenkes_sitt");
                     siranap_ketersediaan_kamar=rs.getBoolean("siranap_ketersediaan_kamar");grafik_tb_periodelaporan=rs.getBoolean("grafik_tb_periodelaporan");grafik_tb_rujukan=rs.getBoolean("grafik_tb_rujukan");grafik_tb_riwayat=rs.getBoolean("grafik_tb_riwayat");grafik_tb_tipediagnosis=rs.getBoolean("grafik_tb_tipediagnosis");grafik_tb_statushiv=rs.getBoolean("grafik_tb_statushiv");grafik_tb_skoringanak=rs.getBoolean("grafik_tb_skoringanak");grafik_tb_konfirmasiskoring5=rs.getBoolean("grafik_tb_konfirmasiskoring5");
@@ -1358,7 +1358,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                     pcra_icra_rekap_kepatuhan_infeksi=rs.getBoolean("pcra_icra_rekap_kepatuhan_infeksi");rekap_kepatuhan_kebersihan_tangan=rs.getBoolean("rekap_kepatuhan_kebersihan_tangan");skp_rekap_kepatuhan_petugas=rs.getBoolean("skp_rekap_kepatuhan_petugas");rekap_kepatuhan_bundle_hais=rs.getBoolean("rekap_kepatuhan_bundle_hais");rekap_kepatuhan_audit_ppi=rs.getBoolean("rekap_kepatuhan_audit_ppi");rekap_pasien_isolasi=rs.getBoolean("rekap_pasien_isolasi");penilaian_awal_keperawatan_invasif_non_bedah=rs.getBoolean("penilaian_awal_keperawatan_invasif_non_bedah");satu_sehat_kirim_nutritionorder=rs.getBoolean("satu_sehat_kirim_nutritionorder");
                     satu_sehat_mapping_diet=rs.getBoolean("satu_sehat_mapping_diet");penilaian_awal_fungsi_kognitif_moca_ina=rs.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina");satu_sehat_mapping_penjab=rs.getBoolean("satu_sehat_mapping_penjab");satu_sehat_coverage=rs.getBoolean("satu_sehat_coverage");penilaian_awal_keperawatan_intensif_dewasa=rs.getBoolean("penilaian_awal_keperawatan_intensif_dewasa");master_masalah_keperawatan_intensif=rs.getBoolean("master_masalah_keperawatan_intensif");master_rencana_keperawatan_intensif=rs.getBoolean("master_rencana_keperawatan_intensif");
                     penilaian_awal_keperawatan_intensif_anak=rs.getBoolean("penilaian_awal_keperawatan_intensif_anak");master_masalah_keperawatan_intensif_anak=rs.getBoolean("master_masalah_keperawatan_intensif_anak");master_rencana_keperawatan_intensif_anak=rs.getBoolean("master_rencana_keperawatan_intensif_anak");penilaian_awal_keperawatan_intensif_neonatus=rs.getBoolean("penilaian_awal_keperawatan_intensif_neonatus");master_masalah_keperawatan_intensif_neonatus=rs.getBoolean("master_masalah_keperawatan_intensif_neonatus");master_rencana_keperawatan_intensif_neonatus=rs.getBoolean("master_rencana_keperawatan_intensif_neonatus");
-                    rencana_kebutuhan_obat=rs.getBoolean("rencana_kebutuhan_obat");
+                    rencana_kebutuhan_obat=rs.getBoolean("rencana_kebutuhan_obat");indikator_pengelolaan_obat=rs.getBoolean("indikator_pengelolaan_obat");bridging_log_api=rs.getBoolean("bridging_log_api");suhu_penyimpanan_obat=rs.getBoolean("suhu_penyimpanan_obat");
                     setTampil();setTampil2();
                 }       
                 LCount.setText(""+tabMode.getRowCount());
@@ -1493,10 +1493,6 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
         if("[A]Catatan Dokter".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[A]Catatan Dokter",catatan_perawatan});
-        }
-
-        if("[A]Asesmen Awal Rawat Inap".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[A]Asesmen Awal Rawat Inap",pengkajian_askep});
         }
 
         if("[A]Skrining Rawat Jalan".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -3737,24 +3733,12 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{false,"[L]Cek Nomor SEP",bpjs_cek_sep});
         }
 
-        if("[L]Referensi Faskes Sisrute".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[L]Referensi Faskes Sisrute",sisrute_referensi_faskes});
+        if("[L]Rujukan Berbasis Kompetensi".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Rujukan Berbasis Kompetensi",sisrute_rujukan_keluar});
         }
 
-        if("[L]Referensi Alasan Rujuk Sisrute".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[L]Referensi Alasan Rujuk Sisrute",sisrute_referensi_alasanrujuk});
-        }
-
-        if("[L]Referensi Diagnosa Sisrute".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[L]Referensi Diagnosa Sisrute",sisrute_referensi_diagnosa});
-        }
-
-        if("[L]Rujukan Masuk Sisrute".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[L]Rujukan Masuk Sisrute",sisrute_rujukan_masuk});
-        }
-
-        if("[L]Rujukan Keluar Sisrute".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[L]Rujukan Keluar Sisrute",sisrute_rujukan_keluar});
+        if("[L]Rujukan Masuk Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Rujukan Masuk Satu Sehat",sisrute_rujukan_masuk});
         }
 
         if("[L]Cek SKDP VClaim".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -3965,8 +3949,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{false,"[L]Kirim Procedure Satu Sehat",satu_sehat_kirim_procedure});
         }
         
-        if("[L]Kirim Vaksin Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[L]Kirim Vaksin Satu Sehat",satu_sehat_kirim_Immunization});
+        if("[L]Kirim Imunisasi Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Kirim Imunisasi Satu Sehat",satu_sehat_kirim_Immunization});
         }
         
         if("[L]Kirim Clinical Impression Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -4317,8 +4301,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{false,"[M]Cacat Fisik",cacat_fisik});
         }
 
-        if("[M]Data Triase".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[M]Data Triase",data_triase_igd});
+        if("[M]Data Triase IGD".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Data Triase IGD",data_triase_igd});
         }
 
         if("[M]Master Triase Skala 1".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -4601,8 +4585,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{false,"[M]Perencanaan Pemulangan",perencanaan_pemulangan});
         }
 
-        if("[M]Pengkajian Lanjutan Resiko Jatuh Dewasa".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[M]Pengkajian Lanjutan Resiko Jatuh Dewasa",penilaian_lanjutan_resiko_jatuh_dewasa});
+        if("[M]Pengkajian Lanjutan Risiko Jatuh Dewasa".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Pengkajian Lanjutan Risiko Jatuh Dewasa",penilaian_lanjutan_resiko_jatuh_dewasa});
         }
 
         if("[M]Pengkajian Lanjutan Risiko Jatuh Anak".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -5645,8 +5629,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{false,"[O]Pegawai Per Kelompok Jabatan",grafik_kelompok_jabatanpegawai});
         }
 
-        if("[O]Pegawai Per Resiko Kerja".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[O]Pegawai Per Resiko Kerja",grafik_resiko_kerjapegawai});
+        if("[O]Pegawai Per Risiko Kerja".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[O]Pegawai Per Risiko Kerja",grafik_resiko_kerjapegawai});
         }
 
         if("[O]Pegawai Per Emergency Index".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -6212,6 +6196,18 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         if("[D]Rencana Kebutuhan Obat".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[D]Rencana Kebutuhan Obat",rencana_kebutuhan_obat});
         }
+
+        if("[D]Indikator Pengelolaan Obat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[D]Indikator Pengelolaan Obat",indikator_pengelolaan_obat});
+        }
+
+        if("[L]Monitoring API BPJS & Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Monitoring API BPJS & Satu Sehat",bridging_log_api});
+        }
+
+        if("[D]Suhu Penyimpanan Obat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[D]Suhu Penyimpanan Obat",suhu_penyimpanan_obat});
+        }
                 
         if("[S]Suplier Toko".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[S]Suplier Toko",toko_suplier});
@@ -6602,10 +6598,6 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
             if("[A]Catatan Dokter".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","catatan_perawatan='"+tbUser.getValueAt(i,2).toString()+"'");
-            }
-
-            if("[A]Asesmen Awal Rawat Inap".equals(tbUser.getValueAt(i,1).toString())){
-                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","pengkajian_askep='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
             if("[A]Skrining Rawat Jalan".equals(tbUser.getValueAt(i,1).toString())){
@@ -8848,24 +8840,12 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","bpjs_cek_sep='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
-            if("[L]Referensi Faskes Sisrute".equals(tbUser.getValueAt(i,1).toString())){
-                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","sisrute_referensi_faskes='"+tbUser.getValueAt(i,2).toString()+"'");
-            }
-
-            if("[L]Referensi Alasan Rujuk Sisrute".equals(tbUser.getValueAt(i,1).toString())){
-                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","sisrute_referensi_alasanrujuk='"+tbUser.getValueAt(i,2).toString()+"'");
-            }
-
-            if("[L]Referensi Diagnosa Sisrute".equals(tbUser.getValueAt(i,1).toString())){
-                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","sisrute_referensi_diagnosa='"+tbUser.getValueAt(i,2).toString()+"'");
-            }
-
-            if("[L]Rujukan Masuk Sisrute".equals(tbUser.getValueAt(i,1).toString())){
-                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","sisrute_rujukan_masuk='"+tbUser.getValueAt(i,2).toString()+"'");
-            }
-
-            if("[L]Rujukan Keluar Sisrute".equals(tbUser.getValueAt(i,1).toString())){
+            if("[L]Rujukan Berbasis Kompetensi".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","sisrute_rujukan_keluar='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[L]Rujukan Masuk Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","sisrute_rujukan_masuk='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
             if("[L]Cek SKDP VClaim".equals(tbUser.getValueAt(i,1).toString())){
@@ -9076,7 +9056,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","satu_sehat_kirim_procedure='"+tbUser.getValueAt(i,2).toString()+"'");
             }
             
-            if("[L]Kirim Vaksin Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
+            if("[L]Kirim Imunisasi Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","satu_sehat_kirim_Immunization='"+tbUser.getValueAt(i,2).toString()+"'");
             }
             
@@ -9428,7 +9408,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","cacat_fisik='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
-            if("[M]Data Triase".equals(tbUser.getValueAt(i,1).toString())){
+            if("[M]Data Triase IGD".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","data_triase_igd='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
@@ -9712,7 +9692,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","perencanaan_pemulangan='"+tbUser.getValueAt(i,2).toString()+"'");
             }
             
-            if("[M]Pengkajian Lanjutan Resiko Jatuh Dewasa".equals(tbUser.getValueAt(i,1).toString())){
+            if("[M]Pengkajian Lanjutan Risiko Jatuh Dewasa".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","penilaian_lanjutan_resiko_jatuh_dewasa='"+tbUser.getValueAt(i,2).toString()+"'");
             }
             
@@ -10760,7 +10740,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","grafik_kelompok_jabatanpegawai='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
-            if("[O]Pegawai Per Resiko Kerja".equals(tbUser.getValueAt(i,1).toString())){
+            if("[O]Pegawai Per Risiko Kerja".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","grafik_resiko_kerjapegawai='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
@@ -11326,6 +11306,18 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
             if("[D]Rencana Kebutuhan Obat".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","rencana_kebutuhan_obat='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[D]Indikator Pengelolaan Obat".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","indikator_pengelolaan_obat='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[L]Monitoring API BPJS & Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","bridging_log_api='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[D]Suhu Penyimpanan Obat".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","suhu_penyimpanan_obat='"+tbUser.getValueAt(i,2).toString()+"'");
             }
                     
             if("[S]Suplier Toko".equals(tbUser.getValueAt(i,1).toString())){

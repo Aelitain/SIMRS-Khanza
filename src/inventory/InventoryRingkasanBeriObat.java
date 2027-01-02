@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -1119,7 +1120,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 param.put("tanggal1",Valid.SetTgl(Tgl1.getSelectedItem()+""));  
                                 param.put("tanggal2",Valid.SetTgl(Tgl2.getSelectedItem()+""));  
                                 param.put("parameter","%"+TCari.getText().trim()+"%");   
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                                param.put("logo",cachelogo.getLogo()); 
                                 tanggal=" detail_pemberian_obat.tgl_perawatan between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ";
                                 status="";carabayar="";depo="";jenis="";bar="";
 
@@ -1148,8 +1149,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                         " inner join jenis on databarang.kdjns=jenis.kdjns "+
                                         " inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
                                         " where "+tanggal+carabayar+depo+jenis+bar+status+" and "+
-                                        "(detail_pemberian_obat.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                        "kodesatuan.satuan like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                                        "(detail_pemberian_obat.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                        "kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                         " group by detail_pemberian_obat.kode_brng "+order,param); 
                             break; 
                     }                 
@@ -1366,8 +1367,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     "inner join jenis on databarang.kdjns=jenis.kdjns "+
                     "inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
                     "where "+tanggal+carabayar+depo+jenis+bar+status+(TCari.getText().trim().equals("")?"":" and "+
-                    "(detail_pemberian_obat.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                    "kodesatuan.satuan like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') ")+
+                    "(detail_pemberian_obat.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                     "group by detail_pemberian_obat.kode_brng "+order);
             try {
                 rs=ps.executeQuery();

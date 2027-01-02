@@ -6,6 +6,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
@@ -1022,7 +1023,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
                         param.put("nabati",(nabati/i)+"");
                         param.put("sayur",(sayur/i)+"");
                         param.put("buah",(buah/i)+"");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptSisaDiet.jasper","report","::[ Data Pemberian Diet ]::",
                             "select sisa_diet_pasien.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,concat(sisa_diet_pasien.kd_kamar,', ',bangsal.nm_bangsal) as namakamar,"+
                             "sisa_diet_pasien.tanggal,sisa_diet_pasien.waktu,jam_diet_pasien.jam,sisa_diet_pasien.kd_kamar,sisa_diet_pasien.karbohidrat,"+
@@ -1032,8 +1033,8 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
                             "inner join kamar on sisa_diet_pasien.kd_kamar=kamar.kd_kamar "+
                             "inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal "+
                             "inner join jam_diet_pasien on sisa_diet_pasien.waktu=jam_diet_pasien.waktu " +
-                            "where sisa_diet_pasien.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and sisa_diet_pasien.waktu like '%"+WaktuDiet2.getText().trim()+"%' and bangsal.nm_bangsal like '%"+NmBangsalCari.getText().trim()+"%' "+
-                            (TCari.getText().trim().equals("")?"":"and (sisa_diet_pasien.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%') ")+
+                            "where sisa_diet_pasien.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and sisa_diet_pasien.waktu like '%"+Valid.SetCari(WaktuDiet2.getText().trim())+"%' and bangsal.nm_bangsal like '%"+Valid.SetCari(NmBangsalCari.getText().trim())+"%' "+
+                            (TCari.getText().trim().equals("")?"":"and (sisa_diet_pasien.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                             "order by bangsal.nm_bangsal" ,param);
                         break;
                 }

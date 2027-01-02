@@ -41,7 +41,7 @@ import org.springframework.http.MediaType;
 public class frmUtama extends javax.swing.JFrame {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
-    private String json="",link="",idsatusehat="",idpraktisi="",idpasien="",sistole="0",diastole="0",signa1="1",signa2="1",idrequest="",idepisode="",kirimterakhir="",resetterakhir="",rawatinap="''",kadaluarsa="";
+    private String json="",link="",idsatusehat="",idpraktisi="",idpasien="",sistole="0",diastole="0",signa1="1",signa2="1",idrequest="",idepisode="",idrujukan="",kirimterakhir="",resetterakhir="",rawatinap="''",kadaluarsa="";
     private boolean modeupdate=false;
     private volatile boolean sibuk=false,mintaupdate=false;
     private final ExecutorService executor=Executors.newSingleThreadExecutor();
@@ -57,6 +57,7 @@ public class frmUtama extends javax.swing.JFrame {
     private SimpleDateFormat tanggalFormat = new SimpleDateFormat("yyyy-MM-dd");
     private Date date = new Date();  
     private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();  
+    private final ApiOrthanc orthanc=new ApiOrthanc();
 
     /**
      * Creates new form frmUtama
@@ -355,6 +356,7 @@ public class frmUtama extends javax.swing.JFrame {
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             episodeofcare(rs.getString("no_rawat"),rs.getString("nm_poli"),rs.getString("nm_pasien"),rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00");
+                            idrujukan=Sequel.cariIsi("select satu_sehat_rujukan_masuk.id_servicerequest from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.no_rawat=?",rs.getString("no_rawat"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -411,6 +413,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         "}" +
                                                     "}" +
                                                 "]," +
+                                                (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                                 "\"serviceProvider\": {" +
                                                     "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
@@ -473,6 +476,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         "}" +
                                                     "}" +
                                                 "]," +
+                                                (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                                 "\"serviceProvider\": {" +
                                                     "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
@@ -506,6 +510,7 @@ public class frmUtama extends javax.swing.JFrame {
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             episodeofcare(rs.getString("no_rawat"),rs.getString("nm_poli"),rs.getString("nm_pasien"),rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00");
+                            idrujukan=Sequel.cariIsi("select satu_sehat_rujukan_masuk.id_servicerequest from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.no_rawat=?",rs.getString("no_rawat"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -563,6 +568,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         "}" +
                                                     "}" +
                                                 "]," +
+                                                (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                                 "\"serviceProvider\": {" +
                                                     "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
@@ -626,6 +632,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         "}" +
                                                     "}" +
                                                 "]," +
+                                                (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                                 "\"serviceProvider\": {" +
                                                     "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}," +
@@ -1270,7 +1277,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"59408-5\"," +
-                                                        "\"display\": \"Oxygen saturation\"" +
+                                                        "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -1362,7 +1369,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"59408-5\"," +
-                                                        "\"display\": \"Oxygen saturation\"" +
+                                                        "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -2298,7 +2305,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"29463-7\"," +
-                                                        "\"display\": \"Body Weight\"" +
+                                                        "\"display\": \"Body weight\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -2390,7 +2397,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"29463-7\"," +
-                                                        "\"display\": \"Body Weight\"" +
+                                                        "\"display\": \"Body weight\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -7490,6 +7497,7 @@ public class frmUtama extends javax.swing.JFrame {
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             episodeofcare(rs.getString("no_rawat"),rs.getString("nm_poli"),rs.getString("nm_pasien"),rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00");
+                            idrujukan=Sequel.cariIsi("select satu_sehat_rujukan_masuk.id_servicerequest from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.no_rawat=?",rs.getString("no_rawat"));
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -7545,6 +7553,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "}" +
                                                 "}" +
                                             "]," +
+                                            (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                             "\"serviceProvider\": {" +
                                                 "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                             "}," +
@@ -8080,7 +8089,6 @@ public class frmUtama extends javax.swing.JFrame {
     }
     
     private void kirimdicomrouter() {
-        ApiOrthanc orthanc=new ApiOrthanc();
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rkm_medis from periksa_radiologi inner join reg_periksa on reg_periksa.no_rawat=periksa_radiologi.no_rawat where periksa_radiologi.tgl_periksa between ? and ? group by reg_periksa.no_rkm_medis"
@@ -8187,7 +8195,7 @@ public class frmUtama extends javax.swing.JFrame {
                             "]," +
                             "\"patient\": {" +
                                 "\"reference\": \"Patient/"+idpasien+"\"," +
-                                "\"display\": \""+namapasien+"\"" +
+                                "\"display\": \""+namapasien.replace("\\", "/").replace("\"", "'")+"\"" +
                             "}," +
                             "\"period\": {" +
                                 "\"start\": \""+mulai+"\"" +

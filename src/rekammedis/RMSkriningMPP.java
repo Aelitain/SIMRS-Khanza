@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -938,7 +939,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 40, 70, 23);
 
-        jLabel36.setText("Paramater Skrining :");
+        jLabel36.setText("Parameter Skrining :");
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(0, 70, 115, 23);
@@ -1850,7 +1851,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             if(TCari.getText().equals("")){
                                 Valid.MyReportqry("rptDataSkriningMPP.jasper","report","::[ Data Skrining Manajer Pelayanan Pasien ]::",
                                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
@@ -1881,8 +1882,8 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
                                     "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
                                     "inner join propinsi on pasien.kd_prop=propinsi.kd_prop where "+
                                     "mpp_skrining.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and "+
-                                    "(reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                    "mpp_skrining.nip like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%') order by mpp_skrining.tanggal",param);
+                                    "(reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                    "mpp_skrining.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by mpp_skrining.tanggal",param);
                             }
                         break;
                 }
@@ -2013,7 +2014,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
             param.put("alamat",AlamatLengkap.getText());   
-            param.put("logo",Sequel.cariGambar("select logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             finger=Sequel.cariIsi("select sha1(sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPetugas.getText());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPetugas.getText()+"\nID "+(finger.equals("")?KdPetugas.getText():finger)+"\n"+TglSkrining.getSelectedItem());
             Valid.MyReportqry("rptCetakSkriningMPP.jasper","report","::[ Laporan Skrining Manager Pelayanan Pasien ]::",
@@ -2055,7 +2056,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptCetakSkriningMPPTTE.jasper","report","::[ Laporan Skrining Manager Pelayanan Pasien ]::",
                             "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
@@ -2175,7 +2176,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptCetakSkriningMPPTTE.jasper","report","::[ Laporan Skrining Manager Pelayanan Pasien ]::",
                             "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+

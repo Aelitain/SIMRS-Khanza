@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1482,7 +1483,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
             
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptDataPermintaanPerlindunganDariKekerasan.jasper","report","::[ Data Permintaan Perlindungan Dari Kekerasan ]::",
@@ -1506,9 +1507,9 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join petugas on surat_perlindungan_dari_kekerasan.nip=petugas.nip where "+
                                 "surat_perlindungan_dari_kekerasan.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and "+
-                                "(reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                "surat_perlindungan_dari_kekerasan.alamatpj like '%"+TCari.getText().trim()+"%' or surat_perlindungan_dari_kekerasan.nama_pj like '%"+TCari.getText().trim()+"%' or "+
-                                "surat_perlindungan_dari_kekerasan.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                                "(reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "surat_perlindungan_dari_kekerasan.alamatpj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_perlindungan_dari_kekerasan.nama_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "surat_perlindungan_dari_kekerasan.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                 "order by surat_perlindungan_dari_kekerasan.tanggal",param);
                         }  
                         break;
@@ -1727,7 +1728,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/perlindungankekerasan/"+lokasifile);
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),17).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),16).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()));
@@ -1773,7 +1774,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/perlindungankekerasan/"+lokasifile);
                     param.put("finger","#1A");
                     if(Valid.MyReportqryPDF2("rptSuratPermintaanPerlindunganDariKekerasanTTE.jasper","report","::[ Surat Permintaan Perlindungan Dari Kekerasan ]::",
@@ -1891,7 +1892,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/perlindungankekerasan/"+lokasifile);
                     param.put("finger","#");
                     if(Valid.MyReportqryPDF2("rptSuratPermintaanPerlindunganDariKekerasanTTE.jasper","report","::[ Surat Permintaan Perlindungan Dari Kekerasan ]::",

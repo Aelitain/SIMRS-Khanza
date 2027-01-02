@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1119,14 +1120,14 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportqry("rptTarifLabKesLing.jasper","report","::[ Tarif & Parameter Pengujian Laboratorium Kesehatan Lingkungan ]::",
                                 "select labkesling_parameter_pengujian.kode_parameter,labkesling_parameter_pengujian.nama_parameter,labkesling_parameter_pengujian.metode_pengujian,labkesling_parameter_pengujian.satuan,"+
                                 "labkesling_parameter_pengujian.jasa_sarana,labkesling_parameter_pengujian.paket_bhp,labkesling_parameter_pengujian.jasa_pj_lab,labkesling_parameter_pengujian.jasa_pj_pengujian,"+
                                 "labkesling_parameter_pengujian.jasa_verifikator,labkesling_parameter_pengujian.jasa_petugas,labkesling_parameter_pengujian.kso,labkesling_parameter_pengujian.jasa_menejemen,"+
-                                "labkesling_parameter_pengujian.total from labkesling_parameter_pengujian "+(TCari.getText().trim().equals("")?"":"where labkesling_parameter_pengujian.kode_parameter like '%"+TCari.getText().trim()+"%' or "+
-                                "labkesling_parameter_pengujian.nama_parameter like '%"+TCari.getText().trim()+"%' or labkesling_parameter_pengujian.metode_pengujian like '%"+TCari.getText().trim()+"%' or "+
-                                "labkesling_parameter_pengujian.kategori like '%"+TCari.getText().trim()+"%' ")+"order by labkesling_parameter_pengujian.kode_parameter",param);   
+                                "labkesling_parameter_pengujian.total from labkesling_parameter_pengujian "+(TCari.getText().trim().equals("")?"":"where labkesling_parameter_pengujian.kode_parameter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "labkesling_parameter_pengujian.nama_parameter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or labkesling_parameter_pengujian.metode_pengujian like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "labkesling_parameter_pengujian.kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' ")+"order by labkesling_parameter_pengujian.kode_parameter",param);   
                         break;
                 }
             }catch(Exception e){

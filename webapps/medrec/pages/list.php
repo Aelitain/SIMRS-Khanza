@@ -11,7 +11,7 @@
                     echo "";
                     $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                     $keyword     = validTeks4((isset($_GET['keyword'])?$_GET['keyword']:NULL),25);
-                    echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
+                    echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 91%; overflow: auto;">
             <?php
@@ -47,17 +47,18 @@
                             }
                             mysqli_data_seek($hasil,0);
                             while($baris = mysqli_fetch_array($hasil)) {
+                                $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                                 echo "<tr class='isi' title='$baris[0] $baris[1]'>
                                         <td valign='top'>
                                             <center>
-                                                <a href=?act=Detail&action=TAMBAH&id=$baris[0]>[Detail]</a>
+                                                <a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">[Detail]</a>
                                             </center>
                                        </td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[0]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[1]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[2]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[3]</a></td>
-                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&id=$baris[0]>$baris[4]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[0]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[1]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[2]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[3]</a></td>
+                                        <td valign='top'><a href=?act=Detail&action=TAMBAH&iyem=".$iyemlink.">$baris[4]</a></td>
                                         <td  valign='top'>
                                            <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
                                                 $barisdetail = isset($dataretensi[$baris[0]])?$dataretensi[$baris[0]]:array();

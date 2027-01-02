@@ -13,6 +13,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import javax.swing.text.Document;
@@ -122,7 +123,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         WindowPhrase.setSize(320,100);
         
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","Kode Dokter","Dokter Penanggung Jawab","Kode Pengirim","Dokter Pegirim",
+            "No.Rawat","No.RM","Nama Pasien","Kode Dokter","Dokter Penanggung Jawab","Kode Pengirim","Dokter Pengirim",
             "Kode Kamar","Kamar/Ruang/Bangsal","Tgl.Masuk","Jam Masuk","Tgl.Keluar","Jam Keluar","Diagnosa Awal Masuk","Alasan Masuk Dirawat",
             "Keluhan Utama Riwayat Penyakit","Pemeriksaan Fisik","Jalannya Penyakit Selama Perawatan","Pemeriksaan Penunjang Rad Terpenting",
             "Pemeriksaan Penunjang Lab Terpenting","Tindakan/Operasi Selama Perawatan","Obat-obatan Selama Perawatan","Diagnosa Utama",
@@ -2102,7 +2103,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Pengirim</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Pegirim</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Pengirim</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kamar</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar/Ruang/Bangsal</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Masuk</b></td>").
@@ -2244,7 +2245,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Pengirim</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Pegirim</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Pengirim</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kamar</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar/Ruang/Bangsal</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Masuk</b></td>").
@@ -2386,7 +2387,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Pengirim</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Pegirim</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Pengirim</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Kamar</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar/Ruang/Bangsal</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Masuk</b></td>").
@@ -2514,7 +2515,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Kode Dokter\";\"Dokter Penanggung Jawab\";\"Kode Pengirim\";\"Dokter Pegirim\";\"Kode Kamar\";\"Kamar/Ruang/Bangsal\";\"Tgl.Masuk\";\"Jam Masuk\";\"Tgl.Keluar\";\"Jam Keluar\";\"Diagnosa Awal Masuk\";\"Alasan Masuk Dirawat\";\"Keluhan Utama Riwayat Penyakit\";\"Pemeriksaan Fisik\";\"Jalannya Penyakit Selama Perawatan\";\"Pemeriksaan Penunjang Rad Terpenting\";\"Pemeriksaan Penunjang Lab Terpenting\";\"Tindakan/Operasi Selama Perawatan\";\"Obat-obatan Selama Perawatan\";\"Diagnosa Utama\";\"ICD10 Utama\";\"Diagnosa Sekunder 1\";\"ICD10 Sek 1\";\"Diagnosa Sekunder 2\";\"ICD10 Sek 2\";\"Diagnosa Sekunder 3\";\"ICD10 Sek 3\";\"Diagnosa Sekunder 4\";\"ICD10 Sek 4\";\"Prosedur Utama\";\"ICD9 Utama\";\"Prosedur Sekunder 1\";\"ICD9 Sek1\";\"Prosedur Sekunder 2\";\"ICD9 Sek2\";\"Prosedur Sekunder 3\";\"ICD9 Sek3\";\"Alergi Obat\";\"Diet\";\"Hasil Lab Yang Belum Selesai (Pending)\";\"Instruksi/Anjuran Dan Edukasi (Follow Up)\";\"Keadaan Pulang\";\"Ket.Keadaan Pulang\";\"Cara Keluar\";\"Ket.Cara Keluar\";\"Dilanjutkan\";\"Ket.Dilanjutkan\";\"Kontrol Kembali\";\"Obat Pulang\";\"Kode Bayar\";\"Cara Bayar\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Kode Dokter\";\"Dokter Penanggung Jawab\";\"Kode Pengirim\";\"Dokter Pengirim\";\"Kode Kamar\";\"Kamar/Ruang/Bangsal\";\"Tgl.Masuk\";\"Jam Masuk\";\"Tgl.Keluar\";\"Jam Keluar\";\"Diagnosa Awal Masuk\";\"Alasan Masuk Dirawat\";\"Keluhan Utama Riwayat Penyakit\";\"Pemeriksaan Fisik\";\"Jalannya Penyakit Selama Perawatan\";\"Pemeriksaan Penunjang Rad Terpenting\";\"Pemeriksaan Penunjang Lab Terpenting\";\"Tindakan/Operasi Selama Perawatan\";\"Obat-obatan Selama Perawatan\";\"Diagnosa Utama\";\"ICD10 Utama\";\"Diagnosa Sekunder 1\";\"ICD10 Sek 1\";\"Diagnosa Sekunder 2\";\"ICD10 Sek 2\";\"Diagnosa Sekunder 3\";\"ICD10 Sek 3\";\"Diagnosa Sekunder 4\";\"ICD10 Sek 4\";\"Prosedur Utama\";\"ICD9 Utama\";\"Prosedur Sekunder 1\";\"ICD9 Sek1\";\"Prosedur Sekunder 2\";\"ICD9 Sek2\";\"Prosedur Sekunder 3\";\"ICD9 Sek3\";\"Alergi Obat\";\"Diet\";\"Hasil Lab Yang Belum Selesai (Pending)\";\"Instruksi/Anjuran Dan Edukasi (Follow Up)\";\"Keadaan Pulang\";\"Ket.Keadaan Pulang\";\"Cara Keluar\";\"Ket.Cara Keluar\";\"Dilanjutkan\";\"Ket.Dilanjutkan\";\"Kontrol Kembali\";\"Obat Pulang\";\"Kode Bayar\";\"Cara Bayar\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\";\"").append(tbObat.getValueAt(i,30).toString()).append("\";\"").append(tbObat.getValueAt(i,31).toString()).append("\";\"").append(tbObat.getValueAt(i,32).toString()).append("\";\"").append(tbObat.getValueAt(i,33).toString()).append("\";\"").append(tbObat.getValueAt(i,34).toString()).append("\";\"").append(tbObat.getValueAt(i,35).toString()).append("\";\"").append(tbObat.getValueAt(i,36).toString()).append("\";\"").append(tbObat.getValueAt(i,37).toString()).append("\";\"").append(tbObat.getValueAt(i,38).toString()).append("\";\"").append(tbObat.getValueAt(i,39).toString()).append("\";\"").append(tbObat.getValueAt(i,40).toString()).append("\";\"").append(tbObat.getValueAt(i,41).toString()).append("\";\"").append(tbObat.getValueAt(i,42).toString()).append("\";\"").append(tbObat.getValueAt(i,43).toString()).append("\";\"").append(tbObat.getValueAt(i,44).toString()).append("\";\"").append(tbObat.getValueAt(i,45).toString()).append("\";\"").append(tbObat.getValueAt(i,46).toString()).append("\";\"").append(tbObat.getValueAt(i,47).toString()).append("\";\"").append(tbObat.getValueAt(i,48).toString()).append("\";\"").append(tbObat.getValueAt(i,49).toString()).append("\";\"").append(tbObat.getValueAt(i,50).toString()).append("\";\"").append(tbObat.getValueAt(i,51).toString()).append("\";\"").append(tbObat.getValueAt(i,52).toString()).append("\";\"").append(tbObat.getValueAt(i,53).toString()).append("\"\n");
@@ -2534,7 +2535,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptDataResumePasienRanap.jasper","report","::[ Data Resume Pasien ]::",
                                 "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,resume_pasien_ranap.kd_dokter,dokter.nm_dokter,reg_periksa.kd_dokter as kodepengirim,pengirim.nm_dokter as pengirim,"+
                                 "reg_periksa.tgl_registrasi,reg_periksa.jam_reg,resume_pasien_ranap.diagnosa_awal,resume_pasien_ranap.alasan,resume_pasien_ranap.keluhan_utama,resume_pasien_ranap.pemeriksaan_fisik,"+
@@ -2548,11 +2549,11 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                                 "from resume_pasien_ranap inner join reg_periksa on resume_pasien_ranap.no_rawat=reg_periksa.no_rawat inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join dokter on resume_pasien_ranap.kd_dokter=dokter.kd_dokter inner join dokter as pengirim on reg_periksa.kd_dokter=pengirim.kd_dokter "+
                                 "where reg_periksa.tgl_registrasi between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":"and (reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                "resume_pasien_ranap.kd_dokter like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or resume_pasien_ranap.keadaan like '%"+TCari.getText().trim()+"%' or "+
-                                "resume_pasien_ranap.kd_diagnosa_utama like '%"+TCari.getText().trim()+"%' or resume_pasien_ranap.diagnosa_utama like '%"+TCari.getText().trim()+"%' or "+
-                                "resume_pasien_ranap.prosedur_utama like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                "resume_pasien_ranap.kd_prosedur_utama like '%"+TCari.getText().trim()+"%')")+"order by reg_periksa.tgl_registrasi,reg_periksa.status_lanjut",param);
+                                (TCari.getText().trim().equals("")?"":"and (reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "resume_pasien_ranap.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resume_pasien_ranap.keadaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "resume_pasien_ranap.kd_diagnosa_utama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or resume_pasien_ranap.diagnosa_utama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "resume_pasien_ranap.prosedur_utama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "resume_pasien_ranap.kd_prosedur_utama like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+"order by reg_periksa.tgl_registrasi,reg_periksa.status_lanjut",param);
                         break;
                 }
             }catch(Exception e){
@@ -2769,7 +2770,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             param.put("norawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),4).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),3).toString():finger)+"\n"+Valid.SetTgl3(Keluar.getText())); 
@@ -3343,7 +3344,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("norawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                 param.put("finger","#1A");
                 try {
@@ -3489,7 +3490,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
                 param.put("norawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                 param.put("finger","#"); 
                 try {

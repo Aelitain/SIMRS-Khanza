@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -962,7 +963,7 @@ public final class DlgAuditBundleIADP extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
             
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditBundleIADP.jasper","report","::[ Data Audit Bundle IADP (Plebitis) ]::",
@@ -976,7 +977,7 @@ public final class DlgAuditBundleIADP extends javax.swing.JDialog {
                                 "audit_bundle_iadp.apd,audit_bundle_iadp.skin_antiseptik,audit_bundle_iadp.lokasi_iv,audit_bundle_iadp.perawatan_rutin "+
                                 "from audit_bundle_iadp inner join pegawai on audit_bundle_iadp.nik=pegawai.nik where audit_bundle_iadp.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_bundle_iadp.nik like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%') order by audit_bundle_iadp.tanggal",param);
+                                "and (audit_bundle_iadp.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_bundle_iadp.tanggal",param);
                         }  
                         break;
                 }

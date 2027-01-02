@@ -18,6 +18,7 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.feeperujukranap;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -30,6 +31,9 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileReader;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -59,6 +63,13 @@ public final class DlgDokterAsalPasienRanap extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
+    private String kode="";
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -523,7 +534,7 @@ public final class DlgDokterAsalPasienRanap extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());
                             param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                             param.put("tanggal",Tgl2.getDate());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             StringBuilder iyemcetak = new StringBuilder();
                             for(int r=0;r<tabMode.getRowCount();r++){
                                 iyemcetak.append("{").
@@ -733,6 +744,44 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     public void tampil(){        
         Valid.tabelKosong(tabMode);
         try{
+            file=new File("./cache/dokterasalpasienranap.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement(
+                    "select reg_periksa.kd_dokter,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between ? and ? "+
+                    (kdpenjab.getText().trim().equals("")?"":"and reg_periksa.kd_pj=? ")+"group by reg_periksa.kd_dokter");
+            try {
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                if(!kdpenjab.getText().trim().equals("")){
+                    ps.setString(3,kdpenjab.getText());
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"KodeDokter\":\"").append(rs.getString("kd_dokter")).append("\",\"Jumlah\":\"").append(rs.getString("jumlah")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"dokterasalpasienranap\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+            myObj = new FileReader("./cache/dokterasalpasienranap.iyem");
+            root = mapper.readTree(myObj);
+            response = root.path("dokterasalpasienranap");
+            myObj.close();
             ps=koneksi.prepareStatement(
                     "select dokter.kd_dokter,dokter.nm_dokter from dokter where dokter.status='1' "+
                     (TCari.getText().trim().equals("")?"":"and (dokter.kd_dokter like ? or dokter.nm_dokter like ?) ")+
@@ -746,10 +795,13 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 int jumlahpasien,totaljumlahpasien=0;
                 double jasadokter;
                 while(rs.next()){
-                    if(kdpenjab.getText().trim().equals("")){
-                        jumlahpasien=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_dokter='"+rs.getString("kd_dokter")+"'");
-                    }else{
-                        jumlahpasien=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_dokter='"+rs.getString("kd_dokter")+"' and reg_periksa.kd_pj='"+kdpenjab.getText()+"'");
+                    jumlahpasien=0;
+                    kode=rs.getString("kd_dokter");
+                    for(JsonNode list:response){
+                        if(list.path("KodeDokter").asText().equals(kode)){
+                            jumlahpasien=list.path("Jumlah").asInt();
+                            break;
+                        }
                     }
                     totaljumlahpasien=totaljumlahpasien+jumlahpasien;
                     jasadokter=feeperujukranap.getFeePerujukRanap()*jumlahpasien;
@@ -772,6 +824,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }   
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
     

@@ -20,6 +20,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import javax.swing.text.Document;
@@ -1198,7 +1199,7 @@ public class DlgDeposit extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptDeposit.jasper","report","::[ Data Deposit/Titipan Pasien ]::",
                             "select deposit.no_deposit,deposit.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien, " +
                             "deposit.tgl_deposit,deposit.nama_bayar,deposit.besar_deposit,akun_bayar.ppn,deposit.besarppn,"+
@@ -1208,9 +1209,9 @@ public class DlgDeposit extends javax.swing.JDialog {
                             "inner join petugas on deposit.nip=petugas.nip "+
                             "inner join akun_bayar on deposit.nama_bayar=akun_bayar.nama_bayar "+
                             "where deposit.tgl_deposit between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00"+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59"+"' "+(TCari.getText().equals("")?"":
-                            "and (deposit.no_deposit like '%"+TCari.getText().trim()+"%' or deposit.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                            "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or deposit.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%' or deposit.nama_bayar like '%"+TCari.getText().trim()+"%' or "+
-                            "deposit.keterangan like '%"+TCari.getText().trim()+"%')")+" order by deposit.tgl_deposit desc",param);
+                            "and (deposit.no_deposit like '%"+Valid.SetCari(TCari.getText().trim())+"%' or deposit.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or deposit.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or deposit.nama_bayar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            "deposit.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by deposit.tgl_deposit desc",param);
                         break;
                 }
             }catch(Exception e){

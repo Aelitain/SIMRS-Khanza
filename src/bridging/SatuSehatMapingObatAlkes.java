@@ -10,6 +10,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import inventory.DlgBarang;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
@@ -774,9 +775,9 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
         }else if(FormDisplay.getText().trim().equals("")){
             Valid.textKosong(FormDisplay,"Form Display");
         }else if(NumoratorCode.getText().trim().equals("")){
-            Valid.textKosong(NumoratorCode,"Numorator Code");
+            Valid.textKosong(NumoratorCode,"Numerator Code");
         }else if(NemeratorSystem.getText().trim().equals("")){
-            Valid.textKosong(NemeratorSystem,"Nemerator System");
+            Valid.textKosong(NemeratorSystem,"Numerator System");
         }else if(DenominatorCode.getText().trim().equals("")){
             Valid.textKosong(DenominatorCode,"Denominator Code");
         }else if(DenominatorSystem.getText().trim().equals("")){
@@ -852,9 +853,9 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
         }else if(FormDisplay.getText().trim().equals("")){
             Valid.textKosong(FormDisplay,"Form Display");
         }else if(NumoratorCode.getText().trim().equals("")){
-            Valid.textKosong(NumoratorCode,"Numorator Code");
+            Valid.textKosong(NumoratorCode,"Numerator Code");
         }else if(NemeratorSystem.getText().trim().equals("")){
-            Valid.textKosong(NemeratorSystem,"Nemerator System");
+            Valid.textKosong(NemeratorSystem,"Numerator System");
         }else if(DenominatorCode.getText().trim().equals("")){
             Valid.textKosong(DenominatorCode,"Denominator Code");
         }else if(DenominatorSystem.getText().trim().equals("")){
@@ -1160,7 +1161,7 @@ public final class SatuSehatMapingObatAlkes extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             param.put("parameter","%"+TCari.getText().trim()+"%");
                             Valid.MyReport("rptMapingKFASatuSehat.jasper","report","::[ Mapping Obat/Alkes/BHP Satu Sehat Kemenkes ]::",param);
                         break;

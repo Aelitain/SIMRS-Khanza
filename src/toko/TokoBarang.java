@@ -16,6 +16,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import inventory.DlgCariSatuan;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
@@ -1040,7 +1041,7 @@ public final class TokoBarang extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                             if(TCari.getText().trim().equals("")){
                                 Valid.MyReportqry("rptBarangToko.jasper","report","::[ Data Barang Toko / Minimarket / Koperasi ]::",
                                    "select tokobarang.kode_brng,tokobarang.nama_brng,kodesatuan.satuan,tokojenisbarang.nm_jenis, "+
@@ -1054,10 +1055,10 @@ public final class TokoBarang extends javax.swing.JDialog {
                                     "tokobarang.stok,tokobarang.dasar,tokobarang.h_beli,tokobarang.distributor,tokobarang.grosir,tokobarang.retail "+
                                     "from tokobarang inner join kodesatuan on tokobarang.kode_sat=kodesatuan.kode_sat "+
                                     "inner join tokojenisbarang on tokobarang.jenis=tokojenisbarang.kd_jenis "+
-                                    "where tokobarang.status='1' and tokobarang.kode_brng like '%"+TCari.getText().trim()+"%' "+
-                                    "or tokobarang.status='1' and tokobarang.nama_brng like '%"+TCari.getText().trim()+"%' "+
-                                    "or tokobarang.status='1' and kodesatuan.satuan like '%"+TCari.getText().trim()+"%' "+
-                                    "or tokobarang.status='1' and tokojenisbarang.nm_jenis like '%"+TCari.getText().trim()+"%' order by tokobarang.kode_brng",param);
+                                    "where tokobarang.status='1' and tokobarang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or tokobarang.status='1' and tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or tokobarang.status='1' and kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or tokobarang.status='1' and tokojenisbarang.nm_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by tokobarang.kode_brng",param);
                             }
                     
                         break;
@@ -1482,8 +1483,9 @@ private void btnSatuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             distributor.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),7).toString());
             grosir.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),8).toString());
             retail.setText(tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),9).toString());
-            kode_sat.setText(Sequel.cariIsi("select kode_sat from tokobarang where kode_brng=?",kode_brng.getText()));
-            kdjenis.setText(Sequel.cariIsi("select jenis from tokobarang where kode_brng=?",kode_brng.getText()));
+            String[] datatokobarang=Sequel.cariIsiArray("select kode_sat,jenis from tokobarang where kode_brng=?",2,kode_brng.getText());
+            kode_sat.setText(datatokobarang[0]);
+            kdjenis.setText(datatokobarang[1]);
         }
     }
 

@@ -4,18 +4,20 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
     
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);
-   $tahun         = $baris[0];
-   $bln_leng=strlen($baris[1]);
-   $bulan="0";
-   $bulanindex=$baris[1];
+   $tahun         = empty($baris[0])?date("Y"):$baris[0];
+   $bulanindex    = empty($baris[1])?date("m"):$baris[1];
+   $bln_leng      = strlen($bulanindex);
+   $bulan         = "0";
    if ($bln_leng==1){
-    	$bulan="0".$baris[1];
+       $bulan="0".$bulanindex;
    }else{
-	$bulan=$baris[1];
+       $bulan=$bulanindex;
    }
    $action      =validTeks(isset($_GET['action'])?$_GET['action']:"");
 
@@ -33,8 +35,8 @@
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $keyword     =validTeks(isset($_GET['keyword'])?$_GET['keyword']:"");
-                echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
+                $keyword     =validTeks(isset($iyem['keyword'])?$iyem['keyword']:"");
+                echo "<input type=hidden name=action value=$action>";
         ?>
             <table width="100%" align="center">
                 <tr class="head">

@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -556,7 +557,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         if(nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptRiwayatBarangDapur.jasper","report","::[ Riwayat Barang Dapur Kering & Basah ]::",
                                 "select dapur_riwayat_barang.kode_brng,dapurbarang.nama_brng,"+
@@ -576,9 +577,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "dapur_riwayat_barang.jam,dapur_riwayat_barang.petugas,"+
                                 "dapur_riwayat_barang.status from dapur_riwayat_barang "+
                                 "inner join dapurbarang on dapur_riwayat_barang.kode_brng=dapurbarang.kode_brng where "+
-                                "dapur_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and "+
-                                "(dapur_riwayat_barang.kode_brng like '%"+TCari.getText().trim()+"%' or dapurbarang.nama_brng like '%"+TCari.getText().trim()+"%' or dapur_riwayat_barang.petugas like '%"+TCari.getText().trim()+"%' or "+
-                                "dapur_riwayat_barang.status like '%"+TCari.getText().trim()+"%') order by dapur_riwayat_barang.tanggal,dapur_riwayat_barang.jam ",param);
+                                "dapur_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and dapurbarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and "+
+                                "(dapur_riwayat_barang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapurbarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapur_riwayat_barang.petugas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "dapur_riwayat_barang.status like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by dapur_riwayat_barang.tanggal,dapur_riwayat_barang.jam ",param);
                         }
                 
                         this.setCursor(Cursor.getDefaultCursor());

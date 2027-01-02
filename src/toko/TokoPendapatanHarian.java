@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -388,7 +389,7 @@ public final class TokoPendapatanHarian extends javax.swing.JDialog {
         param.put("propinsirs",akses.getpropinsirs());
         param.put("kontakrs",akses.getkontakrs());
         param.put("emailrs",akses.getemailrs());
-        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+        param.put("logo",cachelogo.getLogo());
         param.put("periode",Tgl1.getSelectedItem()+" S.D. "+Tgl2.getSelectedItem());
         if(TabRawat.getSelectedIndex()==0){
             if(tabMode.getRowCount()==0){
@@ -576,7 +577,7 @@ public final class TokoPendapatanHarian extends javax.swing.JDialog {
                             Valid.MyReportqry("rptPendapatanHarian1Toko.jasper","report","::[ Penjualan Harian Toko ]::",
                                 "select tokopenjualan.tgl_jual,tokopenjualan.nip,petugas.nama,sum(tokopenjualan.ongkir) as ongkir,sum(tokopenjualan.total) as total,sum(tokopenjualan.ppn) as ppn "+
                                 "from tokopenjualan inner join petugas on tokopenjualan.nip=petugas.nip where tokopenjualan.tgl_jual between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":"and (tokopenjualan.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%') ")+
+                                (TCari.getText().trim().equals("")?"":"and (tokopenjualan.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                                 "group by tokopenjualan.tgl_jual,tokopenjualan.nip order by tokopenjualan.tgl_jual,tokopenjualan.nip",param);
                             break;
                     }
@@ -779,7 +780,7 @@ public final class TokoPendapatanHarian extends javax.swing.JDialog {
                                 "sum(tokopiutang.uangmuka) as uangmuka,sum(tokopiutang.sisapiutang) as sisapiutang "+
                                 "from tokopiutang inner join petugas on tokopiutang.nip=petugas.nip "+
                                 "where tokopiutang.tgl_piutang between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":"and (tokopiutang.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%') ")+
+                                (TCari.getText().trim().equals("")?"":"and (tokopiutang.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                                 "group by tokopiutang.tgl_piutang,tokopiutang.nip order by tokopiutang.tgl_piutang,tokopiutang.nip",param);
                             break;
                     }

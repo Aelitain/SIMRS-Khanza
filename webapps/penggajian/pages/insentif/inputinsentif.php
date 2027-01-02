@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
     
     $_sql         = "SELECT * FROM set_tahun";
     $hasil        = bukaquery($_sql);
@@ -20,7 +22,7 @@
             <?php
                 echo "";
                 $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $pendapatan  = validangka(isset($_GET['pendapatan'])?str_replace("_"," ",$_GET['pendapatan']):NULL);
+                $pendapatan  = validangka(isset($iyem['pendapatan'])?$iyem['pendapatan']:NULL);
                 if($action != "UBAH"){
                     $persen          = "";
 		    $total_insentif  = "";
@@ -31,7 +33,7 @@
                     $pendapatan      = isset($baris[0])?$baris[0]:"";
                     $persen          = isset($baris[1])?$baris[1]:"";
                 }
-                echo"<input type=hidden name=pendapatan value=$pendapatan><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

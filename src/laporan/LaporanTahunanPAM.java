@@ -685,35 +685,35 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik order by poliklinik.kd_poli");
+            ps=koneksi.prepareStatement("select poliklinik.kd_poli,poliklinik.nm_poli,ifnull(jml.c1,0),ifnull(jml.c2,0),ifnull(jml.c3,0),ifnull(jml.c4,0),ifnull(jml.c5,0),ifnull(jml.c6,0),ifnull(jml.c7,0),ifnull(jml.c8,0),ifnull(jml.c9,0),ifnull(jml.c10,0),ifnull(jml.c11,0),ifnull(jml.c12,0) from poliklinik left join (select reg_periksa.kd_poli as kode,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null) as c1,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null) as c2,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null) as c3,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null) as c4,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null) as c5,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null) as c6,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null) as c7,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null) as c8,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null) as c9,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null) as c10,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null) as c11,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) as c12 from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' group by reg_periksa.kd_poli) jml on jml.kode=poliklinik.kd_poli order by poliklinik.kd_poli");
             try {
                 rs=ps.executeQuery();
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    jan=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    nov=rs.getInt(13);
                     des=0;
-                    des=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    des=rs.getInt(14);
                     
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;
@@ -753,29 +753,30 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 }
                 
                 jan=0;
-                jan=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01'");
+                double[] datajumlah2=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59'",12);
+                jan=(int)datajumlah2[0];
                 feb=0;
-                feb=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02'");
+                feb=(int)datajumlah2[1];
                 mar=0;
-                mar=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03'");
+                mar=(int)datajumlah2[2];
                 apr=0;
-                apr=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04'");
+                apr=(int)datajumlah2[3];
                 mei=0;
-                mei=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05'");
+                mei=(int)datajumlah2[4];
                 jun=0;
-                jun=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06'");
+                jun=(int)datajumlah2[5];
                 jul=0;
-                jul=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07'");
+                jul=(int)datajumlah2[6];
                 agu=0;
-                agu=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08'");
+                agu=(int)datajumlah2[7];
                 sep=0;
-                sep=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09'");
+                sep=(int)datajumlah2[8];
                 okt=0;
-                okt=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10'");
+                okt=(int)datajumlah2[9];
                 nov=0;
-                nov=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11'");
+                nov=(int)datajumlah2[10];
                 des=0;
-                des=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12'");
+                des=(int)datajumlah2[11];
 
                 ttljan=ttljan+jan;
                 ttlfeb=ttlfeb+feb;
@@ -887,36 +888,36 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select surat_penolakan_anjuran_medis.nik,pegawai.nama from surat_penolakan_anjuran_medis inner join pegawai on surat_penolakan_anjuran_medis.nik=pegawai.nik where year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.nik order by surat_penolakan_anjuran_medis.nik");
+            ps=koneksi.prepareStatement("select surat_penolakan_anjuran_medis.nik,pegawai.nama,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from surat_penolakan_anjuran_medis inner join pegawai on surat_penolakan_anjuran_medis.nik=pegawai.nik where year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.nik order by surat_penolakan_anjuran_medis.nik");
             try {
                 ps.setString(1,ThnCari.getSelectedItem().toString());
                 rs=ps.executeQuery();
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    jan=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    nov=rs.getInt(13);
                     des=0;
-                    des=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'");
+                    des=rs.getInt(14);
                     
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;
@@ -1029,36 +1030,36 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan from surat_penolakan_anjuran_medis inner join master_menolak_anjuran_medis on surat_penolakan_anjuran_medis.kode_penolakan=master_menolak_anjuran_medis.kode_penolakan where year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.kode_penolakan order by surat_penolakan_anjuran_medis.kode_penolakan");
+            ps=koneksi.prepareStatement("select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from surat_penolakan_anjuran_medis inner join master_menolak_anjuran_medis on surat_penolakan_anjuran_medis.kode_penolakan=master_menolak_anjuran_medis.kode_penolakan where year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.kode_penolakan order by surat_penolakan_anjuran_medis.kode_penolakan");
             try {
                 ps.setString(1,ThnCari.getSelectedItem().toString());
                 rs=ps.executeQuery();
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    jan=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    nov=rs.getInt(13);
                     des=0;
-                    des=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from surat_penolakan_anjuran_medis where DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'");
+                    des=rs.getInt(14);
                     
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;
@@ -1171,35 +1172,35 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                         append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik order by poliklinik.kd_poli");
+            ps=koneksi.prepareStatement("select poliklinik.kd_poli,poliklinik.nm_poli,ifnull(jml.c1,0),ifnull(jml.c2,0),ifnull(jml.c3,0),ifnull(jml.c4,0),ifnull(jml.c5,0),ifnull(jml.c6,0),ifnull(jml.c7,0),ifnull(jml.c8,0),ifnull(jml.c9,0),ifnull(jml.c10,0),ifnull(jml.c11,0),ifnull(jml.c12,0) from poliklinik left join (select reg_periksa.kd_poli as kode,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null) as c1,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null) as c2,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null) as c3,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null) as c4,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null) as c5,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null) as c6,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null) as c7,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null) as c8,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null) as c9,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null) as c10,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null) as c11,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) as c12 from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' group by reg_periksa.kd_poli) jml on jml.kode=poliklinik.kd_poli order by poliklinik.kd_poli");
             try {
                 rs=ps.executeQuery();
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    jan=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    nov=rs.getInt(13);
                     des=0;
-                    des=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
+                    des=rs.getInt(14);
                     
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;
@@ -1236,7 +1237,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                                     append("<td valign='middle' align='center'>").append((jan+feb+mar+apr+mei+jun+jul+agu+sep+okt+nov+des)).append("</td>").
                                 append("</tr>");
                     ps2=koneksi.prepareStatement(
-                            "select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan "+
+                            "select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) "+
                             "from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat "+
                             "inner join master_menolak_anjuran_medis on surat_penolakan_anjuran_medis.kode_penolakan=master_menolak_anjuran_medis.kode_penolakan "+
                             "where reg_periksa.status_lanjut='Ralan' and reg_periksa.kd_poli=? and year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.kode_penolakan "+
@@ -1247,29 +1248,29 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
                             jan=0;
-                            jan=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            jan=rs2.getInt(3);
                             feb=0;
-                            feb=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            feb=rs2.getInt(4);
                             mar=0;
-                            mar=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            mar=rs2.getInt(5);
                             apr=0;
-                            apr=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            apr=rs2.getInt(6);
                             mei=0;
-                            mei=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            mei=rs2.getInt(7);
                             jun=0;
-                            jun=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            jun=rs2.getInt(8);
                             jul=0;
-                            jul=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            jul=rs2.getInt(9);
                             agu=0;
-                            agu=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            agu=rs2.getInt(10);
                             sep=0;
-                            sep=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            sep=rs2.getInt(11);
                             okt=0;
-                            okt=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            okt=rs2.getInt(12);
                             nov=0;
-                            nov=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            nov=rs2.getInt(13);
                             des=0;
-                            des=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                            des=rs2.getInt(14);
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='middle' align='center'></td>").
                                             append("<td valign='middle' align='left'>").append(rs2.getString("nama_penolakan")).append("</td>").
@@ -1307,29 +1308,30 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                 }
                 
                 jan=0;
-                jan=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01'");
+                double[] datajumlah7=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59'",12);
+                jan=(int)datajumlah7[0];
                 feb=0;
-                feb=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02'");
+                feb=(int)datajumlah7[1];
                 mar=0;
-                mar=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03'");
+                mar=(int)datajumlah7[2];
                 apr=0;
-                apr=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04'");
+                apr=(int)datajumlah7[3];
                 mei=0;
-                mei=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05'");
+                mei=(int)datajumlah7[4];
                 jun=0;
-                jun=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06'");
+                jun=(int)datajumlah7[5];
                 jul=0;
-                jul=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07'");
+                jul=(int)datajumlah7[6];
                 agu=0;
-                agu=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08'");
+                agu=(int)datajumlah7[7];
                 sep=0;
-                sep=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09'");
+                sep=(int)datajumlah7[8];
                 okt=0;
-                okt=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10'");
+                okt=(int)datajumlah7[9];
                 nov=0;
-                nov=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11'");
+                nov=(int)datajumlah7[10];
                 des=0;
-                des=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12'");
+                des=(int)datajumlah7[11];
 
                 ttljan=ttljan+jan;
                 ttlfeb=ttlfeb+feb;
@@ -1367,7 +1369,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                             append("</tr>");
                 
                 ps2=koneksi.prepareStatement(
-                        "select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan "+
+                        "select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) "+
                         "from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat "+
                         "inner join master_menolak_anjuran_medis on surat_penolakan_anjuran_medis.kode_penolakan=master_menolak_anjuran_medis.kode_penolakan "+
                         "where reg_periksa.status_lanjut='Ranap' and year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.kode_penolakan "+
@@ -1377,29 +1379,29 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                     rs2=ps2.executeQuery();
                     while(rs2.next()){
                         jan=0;
-                        jan=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        jan=rs2.getInt(3);
                         feb=0;
-                        feb=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        feb=rs2.getInt(4);
                         mar=0;
-                        mar=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        mar=rs2.getInt(5);
                         apr=0;
-                        apr=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        apr=rs2.getInt(6);
                         mei=0;
-                        mei=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        mei=rs2.getInt(7);
                         jun=0;
-                        jun=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        jun=rs2.getInt(8);
                         jul=0;
-                        jul=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        jul=rs2.getInt(9);
                         agu=0;
-                        agu=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        agu=rs2.getInt(10);
                         sep=0;
-                        sep=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        sep=rs2.getInt(11);
                         okt=0;
-                        okt=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        okt=rs2.getInt(12);
                         nov=0;
-                        nov=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        nov=rs2.getInt(13);
                         des=0;
-                        des=Sequel.cariInteger("select count(surat_penolakan_anjuran_medis.no_rawat) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'");
+                        des=rs2.getInt(14);
                         htmlContent.append("<tr class='isi'>").
                                         append("<td valign='middle' align='center'></td>").
                                         append("<td valign='middle' align='left'>").append(rs2.getString("nama_penolakan")).append("</td>").

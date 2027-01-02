@@ -6,6 +6,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
@@ -1320,7 +1321,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(R2.isSelected()==true){
                             status=" booking_registrasi.tanggal_booking between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
                         }else if(R3.isSelected()==true){
@@ -1342,10 +1343,10 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                                 "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
                                 "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                                 "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                                "where "+status+" and booking_registrasi.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                status+" and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                status+" and poliklinik.nm_poli like '%"+TCari.getText().trim()+"%' or "+
-                                status+" and dokter.nm_dokter like '%"+TCari.getText().trim()+"%' order by booking_registrasi.tanggal_booking,dokter.nm_dokter",param);
+                                "where "+status+" and booking_registrasi.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                status+" and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                status+" and poliklinik.nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                status+" and dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by booking_registrasi.tanggal_booking,dokter.nm_dokter",param);
                         break;
                 }
             }catch(Exception e){
@@ -2138,7 +2139,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         TCari.setText(norm);
         ChkInput.setSelected(true);
         isForm();
-        runBackground(() ->tampil());
     }
     
     public void setNoRm(String norm,String nama,String kodepoli,String namapoli,String kodedokter,String namadokter) {
@@ -2151,7 +2151,6 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         TCari.setText(norm);
         ChkInput.setSelected(true);
         isForm();
-        runBackground(() ->tampil());
     }
     
     private void isForm(){

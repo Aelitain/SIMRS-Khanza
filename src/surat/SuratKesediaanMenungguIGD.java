@@ -12,6 +12,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1485,7 +1486,7 @@ public final class SuratKesediaanMenungguIGD extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
             
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptDataSuratKesediaanMenungguIGD.jasper","report","::[ Data Surat Pernyataan Bersedia Menunggu di IGD ]::",
@@ -1511,9 +1512,9 @@ public final class SuratKesediaanMenungguIGD extends javax.swing.JDialog {
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join petugas on surat_kesediaan_menunggu_igd.nip=petugas.nip "+
                                 "where surat_kesediaan_menunggu_igd.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and "+
-                                "(reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                "surat_kesediaan_menunggu_igd.alamatpj like '%"+TCari.getText().trim()+"%' or surat_kesediaan_menunggu_igd.nama_pj like '%"+TCari.getText().trim()+"%' or "+
-                                "surat_kesediaan_menunggu_igd.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                                "(reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "surat_kesediaan_menunggu_igd.alamatpj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or surat_kesediaan_menunggu_igd.nama_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "surat_kesediaan_menunggu_igd.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                 "order by surat_kesediaan_menunggu_igd.tanggal",param
                             );
                         }  
@@ -1737,7 +1738,7 @@ public final class SuratKesediaanMenungguIGD extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/pernyataanbersediamenungguigd/"+lokasifile);
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),17).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),16).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()));
@@ -1784,7 +1785,7 @@ public final class SuratKesediaanMenungguIGD extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/pernyataanbersediamenungguigd/"+lokasifile);
                     param.put("finger","#1A");
                     if(Valid.MyReportqryPDF2("rptSuratKesediaanMenungguIGDTTE.jasper","report","::[ Surat Pernyataan Bersedia Menunggu di IGD ]::",
@@ -1903,7 +1904,7 @@ public final class SuratKesediaanMenungguIGD extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/pernyataanbersediamenungguigd/"+lokasifile);
                     param.put("finger","#");
                     if(Valid.MyReportqryPDF2("rptSuratKesediaanMenungguIGDTTE.jasper","report","::[ Surat Pernyataan Bersedia Menunggu di IGD ]::",

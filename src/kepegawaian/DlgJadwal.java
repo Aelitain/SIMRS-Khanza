@@ -16,6 +16,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -952,17 +953,17 @@ public class DlgJadwal extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportqry("rptJadwal.jasper","report","::[ Jadwal Praktek Dokter ]::",
                                     "select jadwal.kd_dokter,dokter.nm_dokter,jadwal.hari_kerja, "+
                                     "jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.nm_poli,jadwal.kuota "+
                                     "from jadwal inner join poliklinik inner join dokter "+
                                     "on jadwal.kd_dokter=dokter.kd_dokter "+
                                     "and jadwal.kd_poli=poliklinik.kd_poli "+
-                                    "where jadwal.kd_dokter like '%"+TCari.getText()+"%' or "+
-                                    "dokter.nm_dokter like '%"+TCari.getText()+"%' or "+
-                                    "jadwal.hari_kerja like '%"+TCari.getText()+"%' or "+
-                                    "poliklinik.nm_poli like '%"+TCari.getText()+"%' "+
+                                    "where jadwal.kd_dokter like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "jadwal.hari_kerja like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "poliklinik.nm_poli like '%"+Valid.SetCari(TCari.getText())+"%' "+
                                     "order by jadwal.kd_dokter",param);
             
                         break;

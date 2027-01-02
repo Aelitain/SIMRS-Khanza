@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -844,10 +845,10 @@ public final class DlgPoli extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());   
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));        
+                                param.put("logo",cachelogo.getLogo());        
                         Valid.MyReportqry("rptPoli.jasper","report","::[ Data Unit ]::","select kd_poli, nm_poli, registrasi, registrasilama "+
-                            " from poliklinik where status='1' and kd_poli like '%"+TCari.getText().trim()+"%' or "+
-                            " status='1' and nm_poli like '%"+TCari.getText().trim()+"%' order by kd_poli",param);
+                            " from poliklinik where status='1' and kd_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " status='1' and nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kd_poli",param);
                         break;
                 }
             }catch(Exception e){
@@ -1040,8 +1041,8 @@ private void NmKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NmKeyP
                     "from poliklinik where poliklinik.status='1' "+order;
             }else if(!TCari.getText().equals("")){
                 sql="select poliklinik.kd_poli,poliklinik.nm_poli,poliklinik.registrasi,poliklinik.registrasilama "+
-                    "from poliklinik where poliklinik.status='1' and poliklinik.kd_poli like '%"+TCari.getText().trim()+"%' or "+
-                    "poliklinik.status='1' and poliklinik.nm_poli like '%"+TCari.getText().trim()+"%' "+order;
+                    "from poliklinik where poliklinik.status='1' and poliklinik.kd_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    "poliklinik.status='1' and poliklinik.nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+order;
             } 
             stat=koneksi.prepareStatement(sql);
             try{

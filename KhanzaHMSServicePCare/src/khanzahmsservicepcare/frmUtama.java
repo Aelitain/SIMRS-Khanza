@@ -458,7 +458,7 @@ public class frmUtama extends javax.swing.JFrame {
                                     headers.add("X-cons-id",considapi);
                                     utc=String.valueOf(api.GetUTCdatetimeAsString());
                                     headers.add("X-timestamp",utc);            
-                                    headers.add("X-signature",api.getHmac());
+                                    headers.add("X-signature",api.getHmac(utc));
                                     headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                     headers.add("user_key",userkeyapi);
                                     requestJson ="{" +
@@ -566,7 +566,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                         headerscari.add("X-cons-id",considapi);
                                                         utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                         headerscari.add("X-timestamp",utc);
-                                                        headerscari.add("X-signature",api.getHmac());
+                                                        headerscari.add("X-signature",api.getHmac(utc));
                                                         headerscari.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                         headerscari.add("user_key",userkeyapi);
                                                         if(ChkRujukLanjut.isSelected()==false){
@@ -730,7 +730,7 @@ public class frmUtama extends javax.swing.JFrame {
                                     headerscari.add("X-cons-id",considapi);
                                     utc=String.valueOf(api.GetUTCdatetimeAsString());
                                     headerscari.add("X-timestamp",utc);
-                                    headerscari.add("X-signature",api.getHmac());
+                                    headerscari.add("X-signature",api.getHmac(utc));
                                     headerscari.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                     headerscari.add("user_key",userkeyapi);
                                     requestJson ="{" +
@@ -858,7 +858,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -938,14 +938,14 @@ public class frmUtama extends javax.swing.JFrame {
                                     pscari.setString(1,rs.getString("no_rawat"));
                                     rscari=pscari.executeQuery();
                                     while(rscari.next()){
-                                        if(Sequel.cariInteger("select count(kd_jenis_prw) from pcare_tindakan_ralan_diberikan where tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
+                                        if(Sequel.cariInteger("select count(kd_jenis_prw) from pcare_tindakan_ralan_diberikan where tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam_rawat")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1015,14 +1015,14 @@ public class frmUtama extends javax.swing.JFrame {
                                     pscari.setString(1,rs.getString("no_rawat"));
                                     rscari=pscari.executeQuery();
                                     while(rscari.next()){
-                                        if(Sequel.cariInteger("select count(kd_jenis_prw) from pcare_tindakan_ralan_diberikan where tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
+                                        if(Sequel.cariInteger("select count(kd_jenis_prw) from pcare_tindakan_ralan_diberikan where tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam_rawat")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1092,14 +1092,14 @@ public class frmUtama extends javax.swing.JFrame {
                                     pscari.setString(1,rs.getString("no_rawat"));
                                     rscari=pscari.executeQuery();
                                     while(rscari.next()){
-                                        if(Sequel.cariInteger("select count(kd_jenis_prw) from pcare_tindakan_ralan_diberikan where tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
+                                        if(Sequel.cariInteger("select count(kd_jenis_prw) from pcare_tindakan_ralan_diberikan where tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam_rawat")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1169,14 +1169,14 @@ public class frmUtama extends javax.swing.JFrame {
                                     pscari.setString(1,rs.getString("no_rawat"));
                                     rscari=pscari.executeQuery();
                                     while(rscari.next()){
-                                        if(Sequel.cariInteger("select count(pcare_tindakan_ranap_diberikan.kd_jenis_prw) from pcare_tindakan_ranap_diberikan where pcare_tindakan_ranap_diberikan.tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
+                                        if(Sequel.cariInteger("select count(pcare_tindakan_ranap_diberikan.kd_jenis_prw) from pcare_tindakan_ranap_diberikan where pcare_tindakan_ranap_diberikan.tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam_rawat")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1246,14 +1246,14 @@ public class frmUtama extends javax.swing.JFrame {
                                     pscari.setString(1,rs.getString("no_rawat"));
                                     rscari=pscari.executeQuery();
                                     while(rscari.next()){
-                                        if(Sequel.cariInteger("select count(pcare_tindakan_ranap_diberikan.kd_jenis_prw) from pcare_tindakan_ranap_diberikan where pcare_tindakan_ranap_diberikan.tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
+                                        if(Sequel.cariInteger("select count(pcare_tindakan_ranap_diberikan.kd_jenis_prw) from pcare_tindakan_ranap_diberikan where pcare_tindakan_ranap_diberikan.tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam_rawat")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1323,14 +1323,14 @@ public class frmUtama extends javax.swing.JFrame {
                                     pscari.setString(1,rs.getString("no_rawat"));
                                     rscari=pscari.executeQuery();
                                     while(rscari.next()){
-                                        if(Sequel.cariInteger("select count(pcare_tindakan_ranap_diberikan.kd_jenis_prw) from pcare_tindakan_ranap_diberikan where pcare_tindakan_ranap_diberikan.tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
+                                        if(Sequel.cariInteger("select count(pcare_tindakan_ranap_diberikan.kd_jenis_prw) from pcare_tindakan_ranap_diberikan where pcare_tindakan_ranap_diberikan.tgl_perawatan='"+rscari.getString("tgl_perawatan")+"' and jam='"+rscari.getString("jam_rawat")+"' and no_rawat='"+rs.getString("no_rawat")+"' and kd_jenis_prw='"+rscari.getString("kd_jenis_prw")+"'")==0){
                                             try {
                                                 headers = new HttpHeaders();
                                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                                 headers.add("X-cons-id",considapi);
                                                 utc=String.valueOf(api.GetUTCdatetimeAsString());
                                                 headers.add("X-timestamp",utc);            
-                                                headers.add("X-signature",api.getHmac());
+                                                headers.add("X-signature",api.getHmac(utc));
                                                 headers.add("X-authorization","Basic "+Base64.encodeBase64String(otorisasi.getBytes()));
                                                 headers.add("user_key",userkeyapi);
                                                 requestJson ="{" +
@@ -1734,7 +1734,7 @@ public class frmUtama extends javax.swing.JFrame {
                     rscari=pscari.executeQuery();
                     if(rscari.next()){
                         TanggalPulang.setDate(rscari.getDate("tgl_keluar"));
-                        if(rscari.getString("stts_pulang").equals("Sehat")||rscari.getString("stts_pulang").equals("Sembuh")||rscari.getString("stts_pulang").equals("Membaik")||rscari.getString("stts_pulang").equals("Atas Perscarietujuan Dokter")){
+                        if(rscari.getString("stts_pulang").equals("Sehat")||rscari.getString("stts_pulang").equals("Sembuh")||rscari.getString("stts_pulang").equals("Membaik")||rscari.getString("stts_pulang").equals("Atas Persetujuan Dokter")){
                             KdStatusPulang.setText("0");
                             NmStatusPulang.setText("Sembuh");
                         }else if(rscari.getString("stts_pulang").equals("Rujuk")){

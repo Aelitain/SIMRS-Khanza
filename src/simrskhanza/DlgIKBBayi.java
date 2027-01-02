@@ -15,6 +15,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -331,11 +332,12 @@ public class DlgIKBBayi extends javax.swing.JDialog {
         Mikonium.setDocument(new batasInput((int)100).getKata(Mikonium));
         
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        String[] dataseturutnorkmmedis=Sequel.cariIsiArray("select set_urut_no_rkm_medis.urutan,set_urut_no_rkm_medis.tahun,set_urut_no_rkm_medis.bulan,set_urut_no_rkm_medis.posisi_tahun_bulan from set_urut_no_rkm_medis",4);
         
-        pengurutan=Sequel.cariIsi("select set_urut_no_rkm_medis.urutan from set_urut_no_rkm_medis");
-        tahun=Sequel.cariIsi("select set_urut_no_rkm_medis.tahun from set_urut_no_rkm_medis");
-        bulan=Sequel.cariIsi("select set_urut_no_rkm_medis.bulan from set_urut_no_rkm_medis");
-        posisitahun=Sequel.cariIsi("select set_urut_no_rkm_medis.posisi_tahun_bulan from set_urut_no_rkm_medis");
+        pengurutan=dataseturutnorkmmedis[0];
+        tahun=dataseturutnorkmmedis[1];
+        bulan=dataseturutnorkmmedis[2];
+        posisitahun=dataseturutnorkmmedis[3];
     }
     private String jkelcari="",tglcari="";
     /*
@@ -3237,7 +3239,7 @@ public class DlgIKBBayi extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
 
                         String sql="select pasien.no_rkm_medis, pasien.nm_pasien, pasien.jk, "+
                                "pasien.tgl_lahir,pasien_bayi.jam_lahir, pasien.umur, "+
@@ -3252,17 +3254,17 @@ public class DlgIKBBayi extends javax.swing.JDialog {
                                "inner join kelurahan inner join kecamatan inner join kabupaten "+
                                "on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai.nik "+
                                "and pasien.kd_kel=kelurahan.kd_kel and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab "+
-                               "where "+jkelcari+tglcari+" pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.namakeluarga like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pegawai.nama like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien_bayi.diagnosa like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien.nm_ibu like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien_bayi.proses_lahir like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien_bayi.penyulit_kehamilan like '%"+TCari.getText().trim()+"%' "+
-                               "or "+jkelcari+tglcari+" pasien_bayi.ketuban like '%"+TCari.getText().trim()+"%'  order by pasien.no_rkm_medis desc";               
+                               "where "+jkelcari+tglcari+" pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.tgl_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.namakeluarga like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien_bayi.diagnosa like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien.nm_ibu like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien_bayi.proses_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien_bayi.penyulit_kehamilan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                               "or "+jkelcari+tglcari+" pasien_bayi.ketuban like '%"+Valid.SetCari(TCari.getText().trim())+"%'  order by pasien.no_rkm_medis desc";               
                             Valid.MyReportqry("rptPasienbayi.jasper","report","::[ Data Bayi ]::",sql,param);            
                         break;
                 }
@@ -3868,7 +3870,7 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
                 Valid.MyReportqry("rptInformasiBayi.jasper","report","::[ Data Informasi Bayi ]::",
                        "select pasien.no_rkm_medis, pasien.nm_pasien, pasien.jk, "+
                        "pasien.tgl_lahir,pasien_bayi.jam_lahir, pasien.umur, "+
@@ -3898,8 +3900,8 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                param.put("logo2",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
+                param.put("logo2",cachelogo.getLogo()); 
                 String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPenolong.getText());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPenolong.getText()+"\nID "+(finger.equals("")?KdPenolong.getText():finger)+"\n"+Lahir.getSelectedItem().toString());
                 Valid.MyReportqry("rptSKL.jasper","report","::[ Surat Kelahiran Bayi ]::",
@@ -3956,8 +3958,8 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
+                param.put("logo2",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptSKLTTE.jasper","report","::[ Surat Kelahiran Bayi ]::",
                        "select pasien.no_rkm_medis, pasien.nm_pasien, pasien.jk, "+
@@ -4570,8 +4572,8 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
+            param.put("logo2",cachelogo.getLogo());
             String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPenolong.getText());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPenolong.getText()+"\nID "+(finger.equals("")?KdPenolong.getText():finger)+"\n"+Lahir.getSelectedItem().toString());
             Valid.MyReportqry("rptSKL2.jasper","report","::[ Surat Kelahiran Bayi ]::",
@@ -4628,8 +4630,8 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
+                param.put("logo2",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptSKL2TTE.jasper","report","::[ Surat Kelahiran Bayi ]::",
                     "select pasien.no_rkm_medis, pasien.nm_pasien, pasien.jk, "+
@@ -4713,8 +4715,8 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
+            param.put("logo2",cachelogo.getLogo());
             String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPenolong.getText());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPenolong.getText()+"\nID "+(finger.equals("")?KdPenolong.getText():finger)+"\n"+Lahir.getSelectedItem().toString());
             Valid.MyReportqry("rptSKL3.jasper","report","::[ Surat Kelahiran Bayi ]::",
@@ -4771,8 +4773,8 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
+                param.put("logo2",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptSKL3TTE.jasper","report","::[ Surat Kelahiran Bayi ]::",
                     "select pasien.no_rkm_medis, pasien.nm_pasien, pasien.jk, "+
@@ -4907,8 +4909,8 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
+                        param.put("logo2",cachelogo.getLogo());
                         param.put("finger","#");
                         if(Valid.MyReportqryPDF2("rptSKLTTE.jasper","report","::[ Surat Kelahiran Bayi ]::",
                                "select pasien.no_rkm_medis, pasien.nm_pasien, pasien.jk, "+
@@ -5000,8 +5002,8 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
+                        param.put("logo2",cachelogo.getLogo());
                         param.put("finger","#");
                         if(Valid.MyReportqryPDF2("rptSKL2TTE.jasper","report","::[ Surat Kelahiran Bayi ]::",
                             "select pasien.no_rkm_medis, pasien.nm_pasien, pasien.jk, "+
@@ -5093,8 +5095,8 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
+                        param.put("logo2",cachelogo.getLogo());
                         param.put("finger","#");
                         if(Valid.MyReportqryPDF2("rptSKL3TTE.jasper","report","::[ Surat Kelahiran Bayi ]::",
                             "select pasien.no_rkm_medis, pasien.nm_pasien, pasien.jk, "+
@@ -5516,12 +5518,12 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                    "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
                    "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                    "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
-                   "where "+jkelcari+tglcari+" (pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' "+
-                   "or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or pasien.tgl_lahir like '%"+TCari.getText().trim()+"%' "+
-                   "or pasien.namakeluarga like '%"+TCari.getText().trim()+"%' or pasien.alamat like '%"+TCari.getText().trim()+"%' "+
-                   "or pegawai.nama like '%"+TCari.getText().trim()+"%' or pasien_bayi.diagnosa like '%"+TCari.getText().trim()+"%' "+
-                   "or pasien.nm_ibu like '%"+TCari.getText().trim()+"%' or pasien_bayi.proses_lahir like '%"+TCari.getText().trim()+"%' "+
-                   "or pasien_bayi.penyulit_kehamilan like '%"+TCari.getText().trim()+"%' or pasien_bayi.ketuban like '%"+TCari.getText().trim()+"%') "+
+                   "where "+jkelcari+tglcari+" (pasien.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.tgl_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pasien.namakeluarga like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien_bayi.diagnosa like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pasien.nm_ibu like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien_bayi.proses_lahir like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                   "or pasien_bayi.penyulit_kehamilan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien_bayi.ketuban like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                    "order by pasien.no_rkm_medis desc");
             try {
                 rs=ps.executeQuery();

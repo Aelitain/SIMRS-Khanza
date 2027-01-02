@@ -16,6 +16,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -706,7 +707,7 @@ public final class DlgBarcode extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptBarcode.jasper","report","::[ Kartu Barcode ]::","select pegawai.id, "+
                                         "pegawai.nik,"+
                                         "pegawai.nama,"+
@@ -718,7 +719,7 @@ public final class DlgBarcode extends javax.swing.JDialog {
                                         "barcode.barcode "+
                                         "from pegawai inner join jnj_jabatan on pegawai.jnj_jabatan=jnj_jabatan.kode "+
                                         "inner join barcode on pegawai.id=barcode.id where pegawai.stts_aktif<>'KELUAR' and "+
-                                        "(pegawai.nik like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%' or barcode.barcode like '%"+TCari.getText().trim()+"%') "+
+                                        "(pegawai.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or barcode.barcode like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                         "order by pegawai.nik",param);
                         break;
                 }

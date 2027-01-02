@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -562,7 +563,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
                             param.put("periode",ThnCari.getSelectedItem().toString());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             StringBuilder iyemcetak = new StringBuilder();
                             for(int r=0;r<tabMode.getRowCount();r++){
                                 if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
@@ -671,7 +672,10 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         try { 
             Valid.tabelKosong(tabMode);  
             ps=koneksi.prepareStatement(
-                "select paket_operasi.nm_perawatan,count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket "+
+                "select paket_operasi.nm_perawatan,count(paket_operasi.nm_perawatan),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-01'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-02'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-03'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-04'),"+
+                "sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-05'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-06'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-07'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-08'),"+
+                "sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-09'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-10'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-11'),sum(left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-12') "+
+                "from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket "+
                 "where left(operasi.tgl_operasi,4)=? "+(TCari.getText().trim().equals("")?"":"and paket_operasi.nm_perawatan like ? ")+
                 "group by paket_operasi.nm_perawatan order by paket_operasi.nm_perawatan");
             try {
@@ -684,18 +688,18 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
                         i+"",rs.getString(1),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-01' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-02' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-03' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-04' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-05' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-06' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-07' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-08' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-09' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-10' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-11' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
-                        Sequel.cariIsi("select count(paket_operasi.nm_perawatan) from operasi inner join paket_operasi on paket_operasi.kode_paket=operasi.kode_paket where left(operasi.tgl_operasi,7)='"+ThnCari.getSelectedItem()+"-12' and paket_operasi.nm_perawatan=? ",rs.getString(1)),
+                        rs.getString(3),
+                        rs.getString(4),
+                        rs.getString(5),
+                        rs.getString(6),
+                        rs.getString(7),
+                        rs.getString(8),
+                        rs.getString(9),
+                        rs.getString(10),
+                        rs.getString(11),
+                        rs.getString(12),
+                        rs.getString(13),
+                        rs.getString(14),
                         rs.getString(2)
                     });
                     i++;

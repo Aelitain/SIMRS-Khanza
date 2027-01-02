@@ -20,6 +20,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -1027,12 +1028,13 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 Map<String, Object> param = new HashMap<>();
                 param.put("noperiksa",TNoPermintaan.getText());
                 param.put("norm",TNoRM.getText());
-                param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                String[] datapasien=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                param.put("pekerjaan",datapasien[0]);
+                param.put("noktp",datapasien[1]);
                 param.put("namapasien",TPasien.getText());
                 param.put("jkel",Jk.getText());
                 param.put("umur",Umur.getText());
-                param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                param.put("lahir",datapasien[2]);
                 param.put("pengirim",NmPerujuk.getText());
                 param.put("tanggal",Tanggal.getSelectedItem());
                 param.put("alamat",Alamat.getText());
@@ -1047,7 +1049,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodePerujuk.getText());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPerujuk.getText()+"\nID "+(finger.equals("")?KodePerujuk.getText():finger)+"\n"+Tanggal.getSelectedItem());
 
@@ -1131,7 +1133,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("finger","#1A");
 
                     if(Valid.MyReportjsonPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param)){
@@ -1283,7 +1285,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("finger","#");
 
                     if(Valid.MyReportjsonPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param)){
@@ -1820,12 +1822,6 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         this.status=posisi;        
         isRawat();
         isPsien();
-        try {
-            if(Valid.daysOld("./cache/permintaanradiologi.iyem")<3){
-                runBackground(() -> tampil2());
-            }
-        } catch (Exception e) {
-        }
     }
     
     public void setNoRm(String norwt,String posisi,String kddokter,String nmdokter) {
@@ -1833,12 +1829,6 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         this.status=posisi;
         isRawat();
         isPsien();
-        try {
-            if(Valid.daysOld("./cache/permintaanradiologi.iyem")<3){
-                runBackground(() -> tampil2());
-            }
-        } catch (Exception e) {
-        }
         KodePerujuk.setText(kddokter);
         NmPerujuk.setText(nmdokter);
     }

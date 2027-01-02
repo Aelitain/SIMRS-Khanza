@@ -4,14 +4,16 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="entry">        
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-            $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-            $jabatan            = validTeks(isset($_GET['jabatan'])?$_GET['jabatan']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
+            $jabatan            = validTeks(isset($iyem['jabatan'])?$iyem['jabatan']:NULL);
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
@@ -33,9 +35,9 @@
                 $next = $prev;
             }
             echo "<div align='center' class='link'>
-                    <a href=?act=InputRiwayatPangkat&action=TAMBAH&id=$prev><<--</a>
+                    <a href=?act=InputRiwayatPangkat&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                     <a href=?act=ListRiwayatPangkat&action=LIHAT>| List Riwayat Pangkat |</a>
-                    <a href=?act=InputRiwayatPangkat&action=TAMBAH&id=$next>-->></a>
+                    <a href=?act=InputRiwayatPangkat&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                   </div>";
         ?>            
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
@@ -146,7 +148,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $jabatan            = validTeks(trim(isset($_POST['jabatan'])?$_POST['jabatan']:""));
                 $tmt_pangkat        = validTeks(trim(isset($_POST['ThnJabatan'])?$_POST['ThnJabatan']:"")."-".trim(isset($_POST['BlnJabatan'])?$_POST['BlnJabatan']:"")."-".trim(isset($_POST['TglJabatan'])?$_POST['TglJabatan']:""));
                 $tmt_pangkat_yad    = validTeks(trim(isset($_POST['ThnJabatanYad'])?$_POST['ThnJabatanYad']:"")."-".trim(isset($_POST['BlnJabatanYad'])?$_POST['BlnJabatanYad']:"")."-".trim(isset($_POST['TglJabatanYad'])?$_POST['TglJabatanYad']:""));
@@ -162,7 +163,7 @@
                         case "TAMBAH":
                             if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
+                                    if(in_array(@mime_content_type($_FILES['dokumen']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_jabatan "," '$id','$jabatan','$tmt_pangkat','$tmt_pangkat_yad','$pejabat_penetap','$nomor_sk','$tgl_sk','$dasar_peraturan','$masa_kerja','$bln_kerja','$dokumen' "," Riwayat Jabatan ")){
                                                 if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
@@ -170,7 +171,7 @@
                                                     echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatPangkat&action=TAMBAH&id=$id'>";
+                                            echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatPangkat&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                         } catch(mysqli_sql_exception $e) {
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data riwayat jabatan sudah ada..!!!</b>";
@@ -220,7 +221,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>"; ?>
-                                <a href="?act=InputRiwayatPangkat&action=HAPUS&jabatan=<?php print urlencode($baris[0]) ?>&id=<?php echo $id ?>" >[hapus]</a>
+                                <a href="?act=InputRiwayatPangkat&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("jabatan"=>$baris[0],"id"=>$id)),"e"); ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>
@@ -260,9 +261,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and jabatan ='".validTeks(isset($_GET['jabatan'])?$_GET['jabatan']:"")."'";
+                $kondisihapus = "id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and jabatan ='".validTeks(isset($iyem['jabatan'])?$iyem['jabatan']:"")."'";
                 $filehapus    = getOne("select riwayat_jabatan.berkas from riwayat_jabatan where $kondisihapus");
-                Hapus(" riwayat_jabatan ",$kondisihapus,"?act=InputRiwayatPangkat&action=TAMBAH&id=$id");
+                Hapus(" riwayat_jabatan ",$kondisihapus,"?act=InputRiwayatPangkat&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

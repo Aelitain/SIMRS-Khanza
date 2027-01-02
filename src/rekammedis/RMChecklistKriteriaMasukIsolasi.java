@@ -12,6 +12,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -1032,7 +1033,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         jSeparator2.setBounds(0, 70, 810, 1);
 
         jLabel53.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel53.setText("I. AIRBONE DISEASE");
+        jLabel53.setText("I. AIRBORNE DISEASE");
         jLabel53.setName("jLabel53"); // NOI18N
         FormInput.add(jLabel53);
         jLabel53.setBounds(10, 70, 180, 23);
@@ -1096,7 +1097,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         FormInput.add(jLabel65);
         jLabel65.setBounds(40, 90, 120, 23);
 
-        jLabel66.setText("Airbone Lainnya :");
+        jLabel66.setText("Airborne Lainnya :");
         jLabel66.setName("jLabel66"); // NOI18N
         FormInput.add(jLabel66);
         jLabel66.setBounds(241, 120, 110, 23);
@@ -1610,7 +1611,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         RisikoPasienImunokompromis.setBounds(310, 390, 90, 23);
 
         jLabel95.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel95.setText("Intruksi Rawat Isolasi Dari DPJP");
+        jLabel95.setText("Instruksi Rawat Isolasi Dari DPJP");
         jLabel95.setName("jLabel95"); // NOI18N
         FormInput.add(jLabel95);
         jLabel95.setBounds(40, 440, 180, 23);
@@ -2398,7 +2399,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),40).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),41).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),40).toString():finger)+"\n"+Tanggal.getSelectedItem()); 
             Valid.MyReportqry("rptFormulirChecklistKriteriaMasukIsolasi.jasper","report","::[ Formulir Check List Kriteria Masuk Isolasi ]::",
@@ -2444,7 +2445,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptFormulirChecklistKriteriaMasukIsolasiTTE.jasper","report","::[ Formulir Check List Kriteria Masuk Isolasi ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,checklist_kriteria_masuk_isolasi.tanggal,"+
@@ -2572,7 +2573,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptFormulirChecklistKriteriaMasukIsolasiTTE.jasper","report","::[ Formulir Check List Kriteria Masuk Isolasi ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,checklist_kriteria_masuk_isolasi.tanggal,"+

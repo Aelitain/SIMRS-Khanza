@@ -15,6 +15,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1047,7 +1048,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                         tgl=" mpp_evaluasi_catatan.tgl_implementasi between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' ";
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptDataMPPCatatan.jasper","report","::[ Data Evaluasi Catatan MPP ]::",
@@ -1078,9 +1079,9 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
                                  "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                                  "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
                                  "inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
-                                 "where "+tgl+" and (mpp_evaluasi_catatan.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                 "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or  petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                                 "where "+tgl+" and (mpp_evaluasi_catatan.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or  petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                  "order by mpp_evaluasi_catatan.no_rawat",param);
                         }
 
@@ -1349,8 +1350,8 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
                      "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                      "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
                      "inner join propinsi on pasien.kd_prop=propinsi.kd_prop where "+tgl+
-                     "and (mpp_evaluasi_catatan.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                     "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                     "and (mpp_evaluasi_catatan.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                      "order by mpp_evaluasi_catatan.no_rawat");
             }
                 

@@ -18,7 +18,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action            = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $pendapatan_tuslah = validangka(isset($_GET['pendapatan_tuslah'])?str_replace("_"," ",$_GET['pendapatan_tuslah']):NULL);
+                $pendapatan_tuslah = 0;
                 if($action != "UBAH"){
                     $persen_rs         = "";
 		    $bagian_rs         = "";
@@ -37,7 +37,7 @@
                     $persen_kry        = $baris[3];
 		    $bagian_kry        = $baris[4];
                 }
-                echo"<input type=hidden name=pendapatan_tuslah value=$pendapatan_tuslah><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">

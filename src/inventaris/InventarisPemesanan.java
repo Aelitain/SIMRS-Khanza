@@ -1290,12 +1290,12 @@ private void kdptgKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdp
                                     "inner join inventaris_merk on inventaris_barang.id_merk=inventaris_merk.id_merk "+
                                     "inner join akun_aset_inventaris on akun_aset_inventaris.id_jenis=inventaris_jenis.id_jenis "+
                                     "where akun_aset_inventaris.kd_rek='"+list.path("KodeRek").asText()+"' "+
-                                    (TCari.getText().trim().equals("")?"":" and (inventaris_barang.kode_barang like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_barang.nama_barang like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_produsen.nama_produsen like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_merk.nama_merk like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_kategori.nama_kategori like '%"+TCari.getText().trim()+"%' "+
-                                    "or inventaris_jenis.nama_jenis like '%"+TCari.getText().trim()+"%') ")+
+                                    (TCari.getText().trim().equals("")?"":" and (inventaris_barang.kode_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_barang.nama_barang like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_produsen.nama_produsen like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_merk.nama_merk like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_kategori.nama_kategori like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                    "or inventaris_jenis.nama_jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                                     "order by inventaris_barang.kode_barang");
                             try{   
                                 rs=ps.executeQuery();
@@ -1412,8 +1412,9 @@ private void kdptgKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdp
         NoOrder.setText(noorder);
         kdsup.setText(Sequel.cariIsi("select kode_suplier from surat_pemesanan_non_medis where no_pemesanan=?",noorder));
         nmsup.setText(Sequel.cariIsi("select ipsrssuplier.nama_suplier from ipsrssuplier where ipsrssuplier.kode_suplier=?",kdsup.getText()));
-        meterai=Sequel.cariIsiAngka("select meterai from surat_pemesanan_non_medis where no_pemesanan=?",noorder);
-        ppn=Sequel.cariIsiAngka("select ppn from surat_pemesanan_non_medis where no_pemesanan=?",noorder);
+        double[] datasuratpemesanannonmedis=Sequel.cariIsiAngkaArray("select meterai,ppn from surat_pemesanan_non_medis where no_pemesanan=?",2,noorder);
+        meterai=datasuratpemesanannonmedis[0];
+        ppn=datasuratpemesanannonmedis[1];
         Meterai.setText(Valid.SetAngka2(meterai));
         try{
             Valid.tabelKosong(tabMode);

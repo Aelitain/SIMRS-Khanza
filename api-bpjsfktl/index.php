@@ -1222,7 +1222,7 @@
                                 }else if(!(($decode['jeniskelamin']=="L")||($decode['jeniskelamin']=="P"))){ 
                                     $response = array(
                                         'metadata' => array(
-                                            'message' => 'Jenis Kelmain tidak ditemukan',
+                                            'message' => 'Jenis Kelamin tidak ditemukan',
                                             'code' => 201
                                         )
                                     );
@@ -1693,11 +1693,12 @@
                                                 );
                                                 http_response_code(201);
                                             }else{
+                                                $antrean = fetch_array(bukaquery2("select count(resep_obat.no_resep) as total,sum(resep_obat.tgl_perawatan='0000-00-00') as sisa from resep_obat where resep_obat.tgl_peresepan='".$resep['tgl_peresepan']."'"));
                                                 $response = array(
                                                     'response' => array(
                                                         'jenisresep' => (getOne("select count(resep_dokter_racikan.no_resep) from resep_dokter_racikan where resep_dokter_racikan.no_resep='".$resep['no_resep']."'")>0?"Racikan":"Non Racikan"),
-                                                        'totalantrean' => intval(getOne("select count(resep_obat.no_resep) from resep_obat where resep_obat.tgl_peresepan='".$resep['tgl_peresepan']."'")),
-                                                        'sisaantrean' => intval(getOne("select count(resep_obat.no_resep) from resep_obat where resep_obat.tgl_perawatan='0000-00-00' and resep_obat.tgl_peresepan='".$resep['tgl_peresepan']."'")),
+                                                        'totalantrean' => intval($antrean['total']),
+                                                        'sisaantrean' => intval($antrean['sisa']),
                                                         'antreanpanggil' => intval(getOne("select ifnull(CONVERT(RIGHT(antriapotek2.no_resep,4),signed),0) from antriapotek2 where left(antriapotek2.no_resep,8)='".$resep['marking']."'")),
                                                         'keterangan' => ""
                                                     ),
@@ -1761,7 +1762,7 @@
         echo '         "code": 200'."\n";
         echo '      }'."\n";
         echo '   }'."\n\n";
-        echo "2. Menampilkan status atrean poli, methode POST\n";
+        echo "2. Menampilkan status antrean poli, methode POST\n";
         echo "   gunakan URL http://ipserverws:port/api-bpjsfktl/statusantrean \n";
         echo "   Header gunakan x-token:token yang diambil sebelumnya, x-username:user yang diberikan RS";
         echo "   Body berisi : \n";
@@ -1790,7 +1791,7 @@
         echo '          "code": 200'."\n";
         echo '      }'."\n";
         echo '   }'."\n\n";
-        echo "3. Mengambil atrean poli, methode POST\n";
+        echo "3. Mengambil antrean poli, methode POST\n";
         echo "   gunakan URL http://ipserverws:port/api-bpjsfktl/ambilantrean \n";
         echo "   Header gunakan x-token:token yang diambil sebelumnya, x-username:user yang diberikan RS";
         echo "   Body berisi : \n";

@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -14,7 +16,7 @@
             <?php
                 echo "";
                 $action         = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $kode_kelompok  = validTeks(str_replace("_"," ",isset($_GET['kode_kelompok'])?$_GET['kode_kelompok']:""));
+                $kode_kelompok  = validTeks(isset($iyem['kode_kelompok'])?$iyem['kode_kelompok']:"");
                 if($action != "UBAH"){
                     $nama_kelompok  = "";
                     $indek          = "";
@@ -29,7 +31,7 @@
                     $nama_kelompok  = $baris[1];
                     $indek          = $baris[2];
                 }
-                echo"<input type=hidden name=kode_kelompok value=$kode_kelompok><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -58,7 +60,7 @@
                     $kode_kelompok    = validTeks(trim(isset($_POST['kode_kelompok'])?$_POST['kode_kelompok']:""));
                     $nama_kelompok    = validTeks(trim(isset($_POST['nama_kelompok'])?$_POST['nama_kelompok']:""));
                     $indek            = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
-                    if ((isset($kode_kelompok))&&(isset($nama_kelompok))&&(isset($indek))) {
+                    if (($kode_kelompok!=="")&&($nama_kelompok!=="")&&($indek!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

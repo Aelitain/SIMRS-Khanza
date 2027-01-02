@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1000,7 +1001,7 @@ public final class DlgAuditFasilitasAPD extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
             
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditFasilitasAPD.jasper","report","::[ Data Audit Fasilitas APD ]::",
@@ -1018,7 +1019,7 @@ public final class DlgAuditFasilitasAPD extends javax.swing.JDialog {
                                 "audit_fasilitas_apd.audit6 from audit_fasilitas_apd "+
                                 "inner join ruang_audit_kepatuhan on audit_fasilitas_apd.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_fasilitas_apd.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_fasilitas_apd.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_fasilitas_apd.tanggal",param);
+                                "and (audit_fasilitas_apd.id_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_fasilitas_apd.tanggal",param);
                         }  
                         break;
                 }

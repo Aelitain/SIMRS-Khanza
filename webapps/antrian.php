@@ -7,9 +7,9 @@
  }
  session_start();
  require_once('conf/conf.php');
+ amankanHalaman();
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
  header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT"); 
- header("Cache-Control: no-store, no-cache, must-revalidate"); 
  header("Cache-Control: post-check=0, pre-check=0", false);
  header("Pragma: no-cache"); // HTTP/1.0
  $tanggal= time();
@@ -17,6 +17,7 @@
  $jam=date("H:i");
 ?>
 <head>
+    <link rel="icon" href="favicon.ico" type="image/x-icon"/>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link href="css/default.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="conf/validator.js"></script>
@@ -77,7 +78,7 @@
            <td width='100%'><div align='center'></div></td>
          </tr>
     </table>
-    <table border='0' witdh='100%' cellpadding='0' cellspacing='0'>
+    <table border='0' width='100%' cellpadding='0' cellspacing='0'>
         <tr class='head2' border='0'>
             <td width='35%' align='center'><font size='6' color='#DD0000'><b>Panggilan Poli</b></font></td><td><font size='6' color='#DD0000'><b>:</b></font></td>
             <td width='64%' align='center'>
@@ -87,7 +88,7 @@
                 while ($data = mysqli_fetch_array ($hasil)){
                     echo "<font size='6' color='#DD0000'><b>".$data['pasien']."</b></font>";
                     if($data['status']=="1"){
-                        echo "<audio autoplay='true' src='bell.wav'>";
+                        echo "<audio autoplay='true' src='bell.wav'></audio>";
                         bukaquery2("update antripoli set antripoli.status='0' where antripoli.kd_poli='".$kd_poli."' and antripoli.kd_dokter='".$kd_dokter."'");
                     }   
                 }
@@ -125,5 +126,5 @@
      <img src="ft-2.jpg" alt="bar-pic" width="100%" height="83">
 </body>
 <?php 
-  echo "<meta http-equiv='refresh' content='10;URL=?iyem=".encrypt_decrypt("{\"kd_poli\":\"".$kd_poli."\",\"kd_dokter\":\"".$kd_dokter."\"}","e")."'>";
+  echo "<meta http-equiv='refresh' content='10;URL=?iyem=".encrypt_decrypt(json_encode(array("kd_poli"=>$kd_poli,"kd_dokter"=>$kd_dokter)),"e")."'>";
 ?>

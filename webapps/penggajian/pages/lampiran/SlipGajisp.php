@@ -6,6 +6,9 @@ header("Expires: 0");
 print isset($header)?$header:NULL;*/
 
  include '../../../conf/conf.php';
+ amankanHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
  ini_set("session.cookie_httponly","1");
  ini_set("session.cookie_samesite","Lax");
  ini_set("session.use_strict_mode","1");
@@ -40,6 +43,7 @@ print isset($header)?$header:NULL;*/
 ?>
 <html>
     <head>
+        <link rel="icon" href="../../../favicon.ico" type="image/x-icon"/>
         <link href="../../css/default.css" rel="stylesheet" type="text/css" />
     </head>
     <body>
@@ -56,7 +60,7 @@ print isset($header)?$header:NULL;*/
              <tr>
              <td>
             ";
-        $id=validTeks((isset($_GET['id'])?$_GET['id']:""));
+        $id=validTeks(isset($iyem['id'])?$iyem['id']:"");
         
         $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
                 kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
@@ -70,27 +74,27 @@ print isset($header)?$header:NULL;*/
                 and pegawai.kode_kelompok=kelompok_jabatan.kode_kelompok and pegawai.kode_resiko=resiko_kerja.kode_resiko and pegawai.kode_emergency=emergency_index.kode_emergency
                 where pegawai.stts_aktif='AKTIF' and pegawai.id ='".$id."'  ";
         $hasil=bukaquery($_sql);
-        $jumlah=mysqli_num_rows($hasil);
         $hasilcari=$hasil;
               //untuk mencari nilai referensinya
 		//hapusinput("delete from  indekref");
 		while($baris = mysqli_fetch_array($hasilcari)) {
 			$masa_kerja=0;
-                        if(validangka($baris["masker"])<1){
+			$masker    =validangka($baris["masker"]);
+                        if($masker<1){
                             $masa_kerja=0;
-                        }else if((validangka($baris["masker"])>=1)&&(validangka($baris["masker"])<2)){
+                        }else if(($masker>=1)&&($masker<2)){
                             $masa_kerja=2;
-                        }else if((validangka($baris["masker"])>=2)&&(validangka($baris["masker"])<3)){
+                        }else if(($masker>=2)&&($masker<3)){
                             $masa_kerja=4;
-                        }else if((validangka($baris["masker"])>=3)&&(validangka($baris["masker"])<4)){
+                        }else if(($masker>=3)&&($masker<4)){
                             $masa_kerja=6;
-                        }else if((validangka($baris["masker"])>=4)&&(validangka($baris["masker"])<5)){
+                        }else if(($masker>=4)&&($masker<5)){
                             $masa_kerja=8;
-                        }else if((validangka($baris["masker"])>=5)&&(validangka($baris["masker"])<6)){
+                        }else if(($masker>=5)&&($masker<6)){
                             $masa_kerja=10;
-                        }else if((validangka($baris["masker"])>=6)&&(validangka($baris["masker"])<7)){
+                        }else if(($masker>=6)&&($masker<7)){
                             $masa_kerja=12;
-                        }else if(validangka($baris["masker"])>=7){
+                        }else if($masker>=7){
                             $masa_kerja=14;
                         }
                           
@@ -154,21 +158,22 @@ print isset($header)?$header:NULL;*/
                           }
 
                           $masa_kerja=0;
-                            if(validangka($baris["masker"])<1){
+                          $masker    =validangka($baris["masker"]);
+                            if($masker<1){
                                 $masa_kerja=0;
-                            }else if((validangka($baris["masker"])>=1)&&(validangka($baris["masker"])<2)){
+                            }else if(($masker>=1)&&($masker<2)){
                                 $masa_kerja=2;
-                            }else if((validangka($baris["masker"])>=2)&&(validangka($baris["masker"])<3)){
+                            }else if(($masker>=2)&&($masker<3)){
                                 $masa_kerja=4;
-                            }else if((validangka($baris["masker"])>=3)&&(validangka($baris["masker"])<4)){
+                            }else if(($masker>=3)&&($masker<4)){
                                 $masa_kerja=6;
-                            }else if((validangka($baris["masker"])>=4)&&(validangka($baris["masker"])<5)){
+                            }else if(($masker>=4)&&($masker<5)){
                                 $masa_kerja=8;
-                            }else if((validangka($baris["masker"])>=5)&&(validangka($baris["masker"])<6)){
+                            }else if(($masker>=5)&&($masker<6)){
                                 $masa_kerja=10;
-                            }else if((validangka($baris["masker"])>=6)&&(validangka($baris["masker"])<7)){
+                            }else if(($masker>=6)&&($masker<7)){
                                 $masa_kerja=12;
-                            }else if(validangka($baris["masker"])>=7){
+                            }else if($masker>=7){
                                 $masa_kerja=14;
                             }
                           
@@ -201,8 +206,7 @@ print isset($header)?$header:NULL;*/
                           $ttltotal=$ttltotal+$total;
 
                          $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
-			 $hasil2        = bukaquery($_sql2);
-			 $baris2        = mysqli_fetch_row($hasil2);
+			 $baris2        = getBarisCache($_sql2);
 			 $jmlmsk         = isset($baris2[0])?$baris2[0]:0;
                              if($baris["wajibmasuk"]==-1){
                                  $jmlmsk=0;
@@ -318,8 +322,7 @@ print isset($header)?$header:NULL;*/
                             $ttltnjjbtn=$ttltnjjbtn+$tnjjbtn;
 
                             $_sql17  ="SELECT tnj from set_jgmlm ";
-			    $hasil17 =bukaquery($_sql17);
-			    $baris17 = mysqli_fetch_array($hasil17);
+			    $baris17 = getBarisCache($_sql17);
 			    $tmbhjgmlm = $sisamlm*$baris17[0];
                             $ttltmbhjgmlm=$ttltmbhjgmlm+$tmbhjgmlm;
 
@@ -333,8 +336,7 @@ print isset($header)?$header:NULL;*/
                             $ttltmbahanjg=$ttltmbahanjg+$tmbahanjg;
 
 			    $_sql19  ="SELECT tnj from set_hadir ";
-			    $hasil19 =bukaquery($_sql19);
-			    $baris19 = mysqli_fetch_array($hasil19);
+			    $baris19 = getBarisCache($_sql19);
 			    $tnjhadir =0;
 			    if(($ttln>=$jmlmsk)&&($jmlmsk!=0)){
                     $tnjhadir=(isset($baris19[0])?$baris19[0]:0);
@@ -348,14 +350,12 @@ print isset($header)?$header:NULL;*/
                             }
 
                             $_sql20  ="SELECT tnj from set_lemburhb";
-			    $hasil20 =bukaquery($_sql20);
-			    $baris20 = mysqli_fetch_array($hasil20);
+			    $baris20 = getBarisCache($_sql20);
                 $lemburhb=$hb*(isset($baris20[0])?$baris20[0]:0);
                             $ttllemburhb=$ttllemburhb+$lemburhb;
 
                             $_sql21  ="SELECT tnj from set_lemburhr";
-			    $hasil21 =bukaquery($_sql21);
-			    $baris21 = mysqli_fetch_array($hasil21);
+			    $baris21 = getBarisCache($_sql21);
                 $lemburhr=$hr*(isset($baris21[0])?$baris21[0]:0);
                             $ttllemburhr=$ttllemburhr+$lemburhr;
 
@@ -373,8 +373,7 @@ print isset($header)?$header:NULL;*/
 
 			    $_sqlpassum  ="select sum(jumpasien.jml) from jumpasien  
                                  where thn='".$tahun."' and bln='".$bulanindex."'";
-                            $hasilpassum =bukaquery($_sqlpassum);
-                            $barispassum = mysqli_fetch_array($hasilpassum);
+                            $barispassum = getBarisCache($_sqlpassum);
                             $indexpassum=$barispassum[0];
                             $indexpas=0;
                             if(!empty ($indexpassum)){

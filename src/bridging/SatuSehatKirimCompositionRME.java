@@ -27,6 +27,7 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -9154,10 +9155,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "ID Observation Respirasi","Gastrointestinal Mulut","Gastrointestinal Mulut Keterangan","Gastrointestinal Gigi","Gastrointestinal Gigi Keterangan","Gastrointestinal Lidah","Gastrointestinal Lidah Keterangan","Gastrointestinal Tenggorokan",
                 "Gastrointestinal Tenggorokan Keterangan","ID Observation Mulut Tenggorokan","Gastrointestinal Abdomen","Gastrointestinal Abdomen Keterangan","Gastrointestinal Peistatik Usus","Gastrointestinal Anus","ID Observation Abdomen","Neurologi Pengelihatan",
                 "Neurologi Pengelihatan Keterangan","Neurologi Alat Bantu Penglihatan","ID Observation Penglihatan","Neurologi Pendengaran","ID Observation Pendengaran","Neurologi Bicara","Neurologi Bicara Keterangan","Neurologi Sensorik","Neurologi Motorik",
-                "Neurologi Kekuatan Otot","ID Observation Neurologi","Integument Warnakulit","Integument Turgor","Integument Kulit","Integument Dekubitas","ID Observation Integumen","Muskuloskletal Pergerakan Sendi","Muskuloskletal Kekauatan Otot",
-                "Muskuloskletal Nyeri Sendi","Muskuloskletal Nyeri Sendi Keterangan","Muskuloskletal Oedema","Muskuloskletal Oedema Keterangan","Muskuloskletal Fraktur","Muskuloskletal Fraktur Keterangan","ID Observation Muskuloskeletal","Eliminasi Bab Frekuensi Jumlah",
+                "Neurologi Kekuatan Otot","ID Observation Neurologi","Integument Warnakulit","Integument Turgor","Integument Kulit","Integument Dekubitas","ID Observation Integumen","Muskuloskeletal Pergerakan Sendi","Muskuloskeletal Kekuatan Otot",
+                "Muskuloskeletal Nyeri Sendi","Muskuloskeletal Nyeri Sendi Keterangan","Muskuloskeletal Oedema","Muskuloskeletal Oedema Keterangan","Muskuloskeletal Fraktur","Muskuloskeletal Fraktur Keterangan","ID Observation Muskuloskeletal","Eliminasi Bab Frekuensi Jumlah",
                 "Eliminasi Bab Frekuensi Durasi","Eliminasi Bab Konsistensi","Eliminasi Bab Warna","Eliminasi Bak Frekuensi Jumlah","Eliminasi Bak Frekuensi Durasi","Eliminasi Bak Warna","Eliminasi Bak Lainlain","ID Observation Eliminasi","Pola Aktifitas Makanminum",
-                "Pola Aktifitas Mandi","Pola Aktifitas Eliminasi","Pola Aktifitas Berpakaian","Pola Aktifitas Berpindah","ID Observation Adl","Pola Nutrisi Frekuesi Makan","Pola Nutrisi Jenis Makanan","Pola Nutrisi Porsi Makan","ID Observation Pola Nutrisi",
+                "Pola Aktifitas Mandi","Pola Aktifitas Eliminasi","Pola Aktifitas Berpakaian","Pola Aktifitas Berpindah","ID Observation Adl","Pola Nutrisi Frekuensi Makan","Pola Nutrisi Jenis Makanan","Pola Nutrisi Porsi Makan","ID Observation Pola Nutrisi",
                 "Pola Tidur Lama Tidur","Pola Tidur Gangguan","ID Observation Pola Tidur","Pengkajian Fungsi Kemampuan Sehari","Pengkajian Fungsi Aktifitas","Pengkajian Fungsi Berjalan","Pengkajian Fungsi Berjalan Keterangan","Pengkajian Fungsi Ambulasi",
                 "Pengkajian Fungsi Kesimpulan","ID Observation Fungsi","Pengkajian Fungsi Ekstrimitas Atas","Pengkajian Fungsi Ekstrimitas Atas Keterangan","Pengkajian Fungsi Ekstrimitas Bawah","Pengkajian Fungsi Ekstrimitas Bawah Keterangan","ID Observation Ekstrimitas",
                 "Pengkajian Fungsi Menggenggam","Pengkajian Fungsi Menggenggam Keterangan","Pengkajian Fungsi Koordinasi","Pengkajian Fungsi Koordinasi Keterangan","ID Observation Koordinasi","Riwayat Psiko Kondisi Psiko","ID Observation Kondisi Psiko",
@@ -22296,7 +22297,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     private void siapkanTabelHasilPemeriksaanEKG() {
         tabModeHasilPemeriksaanEKG=new DefaultTableModel(null,new String[]{
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Diagnosa Klinis","ID Condition Diagnosa Klinis","Kiriman Dari","ID Observation Kiriman","Irama","ID Observation Irama","Laju Jantung",
-                "ID Observation Laju jantung","Gelombangp","ID Observation Gelombang p","Intervalpr","ID Observation Interval pr","Axis","ID Observation Axis","Kompleksqrs","ID Observation Kompleks qrs","Segmenst","ID Observation Segmen st","Gelombangt",
+                "ID Observation Laju jantung","Gelombang P","ID Observation Gelombang p","Intervalpr","ID Observation Interval pr","Axis","ID Observation Axis","Kompleksqrs","ID Observation Kompleks qrs","Segmenst","ID Observation Segmen st","Gelombang T",
                 "ID Observation Gelombang t","Kesimpulan","ID Observation Kesimpulan","Kd Dokter","ID Observation Dokter","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -24331,7 +24332,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
     private void siapkanTabelPenilaianKorbanKekerasan() {
         tabModePenilaianKorbanKekerasan=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","Hubungan Dengan Pasien","ID Observation Hubungan","Jumlah Saudara","ID Observation Saudara","Kondisi Keluaga",
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","Hubungan Dengan Pasien","ID Observation Hubungan","Jumlah Saudara","ID Observation Saudara","Kondisi Keluarga",
                 "ID Observation Kondisi keluarga","Hubungan Orang Terdekat","ID Observation Hub terdekat","Kekerasan Yang Dialami","ID Observation Kekerasan","Tempat Kejadian","ID Observation Tempat","Lama Kekerasan","Periode Kekerasan","ID Observation Lama",
                 "Seberapa Sering Mengalami","ID Observation Sering","Pemicu Kekerasan","ID Observation Pemicu","Yang Melakukan Kekerasan","ID Observation Pelaku","Dampak Kekerasan","ID Observation Dampak","Tanda Tanda Didapatkan","ID Observation Tanda",
                 "Memerlukan Pendampingan","ID Observation Pendampingan","Riwayat Kelainan","ID Observation Riwayat kelainan","Pemeriksaan Kepala","ID Observation Kepala","Pemeriksaan Thoraks","ID Observation Thoraks","Pemeriksaan Leher","ID Observation Leher",
@@ -26370,7 +26371,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Menggambarkan Hubungan","Skor Menggambarkan Hubungan","ID Observation Menggambarkan Hubungan","Berdebat Dengan Pasangan","Skor Berdebat Dengan Pasangan",
                 "ID Observation Berdebat Dengan Pasangan","Pertengkaran Membuat Sedih","Skor Pertengkaran Membuat Sedih","ID Observation Pertengkaran Membuat Sedih","Pertengkaran Menghasilkan Pukulan","Skor Pertengkaran Menghasilkan Pukulan",
                 "ID Observation Pertengkaran Menghasilkan Pukulan","Pernah Merasa Takut Dengan Pasangan","Skor Pernah Merasa Takut Dengan Pasangan","ID Observation Merasa Takut Dengan Pasangan","Pasangan Melecehkan Secara Fisik","Skor Pasangan Melecehkan Secara Fisik",
-                "ID Observation Pasangan Melecehkan Secara Fisik","Pasangan Melecehkan Secara Imosional","Skor Pasangan Melecehkan Secara Imosional","ID Observation Pasangan Melecehkan Secara Emosional","Pasangan Melecehkan Secara Seksual",
+                "ID Observation Pasangan Melecehkan Secara Fisik","Pasangan Melecehkan Secara Emosional","Skor Pasangan Melecehkan Secara Emosional","ID Observation Pasangan Melecehkan Secara Emosional","Pasangan Melecehkan Secara Seksual",
                 "Skor Pasangan Melecehkan Secara Seksual","ID Observation Pasangan Melecehkan Secara Seksual","Totalskor","ID Observation Total Skor","Hasil Skrining","ID Observation Hasil Skrining","Nip","ID Observation Petugas","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -26492,7 +26493,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tabModeSkriningObesitas=new DefaultTableModel(null,new String[]{
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Kebiasaan Makan Manis","ID Observation Kebiasaan Makan Manis","Aktifitas Fisik Setiap Hari","ID Observation Aktivitas Fisik Setiap Hari",
                 "Istirahat Cukup","ID Observation Istirahat Cukup","Risiko Merokok","ID Observation Risiko Merokok","Riwayat Minum Alkohol Merokok Keluarga","ID Observation Riwayat Minum Alkohol/Merokok Keluarga","Riwayat Penggunaan Obat Steroid",
-                "ID Observation Riwayat Penggunaan Obat Steroid","Lingkar Pinggang","ID Observation Lingkar Pinggang (cm)","Kasifikasi Imt","ID Observation Klasifikasi IMT","Risiko Lingkar Pinggang","ID Observation Risiko Berdasarkan Lingkar Pinggang","Status Obesitas",
+                "ID Observation Riwayat Penggunaan Obat Steroid","Lingkar Pinggang","ID Observation Lingkar Pinggang (cm)","Klasifikasi Imt","ID Observation Klasifikasi IMT","Risiko Lingkar Pinggang","ID Observation Risiko Berdasarkan Lingkar Pinggang","Status Obesitas",
                 "ID Observation Status Obesitas","Keterangan","ID Observation Keterangan","Nip","ID Observation Petugas","Berat Badan","ID Observation BB","Tinggi Badan","ID Observation TB","Imt","ID Observation IMT","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -26615,7 +26616,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Anamnesis1","ID Observation Sering Lapar","Anamnesis2","ID Observation Sering Haus","Anamnesis3","ID Observation Sering BAK/Mengompol","Anamnesis4",
                 "ID Observation Penurunan Berat Badan 2-6 Minggu Terakhir","Anamnesis5","ID Observation Riwayat Pribadi Diabetes Melitus","Anamnesis6","ID Observation Riwayat Keluarga Diabetes Melitus","Anamnesis7","ID Observation Riwayat Merokok","Anamnesis8",
                 "ID Observation Riwayat Minum Alkohol/Merokok Di Keluarga","Anamnesis9","ID Observation Kebiasaan Makan Manis","Anamnesis10","ID Observation Aktivitas Fisik Setiap Hari","Anamnesis11","ID Observation Istirahat Cukup","Anamnesis12",
-                "ID Observation Kurang Makan Buah Dan Sayur","Kasifikasi Imt","ID Observation Klasifikasi IMT","Hasil Gds","Keterangan Gds","ID Observation Hasil Pemeriksaan GDS (mg/dL)","Hasil Gdp","Keterangan Gdp","ID Observation Hasil Pemeriksaan GDP (mg/dL)",
+                "ID Observation Kurang Makan Buah Dan Sayur","Klasifikasi Imt","ID Observation Klasifikasi IMT","Hasil Gds","Keterangan Gds","ID Observation Hasil Pemeriksaan GDS (mg/dL)","Hasil Gdp","Keterangan Gdp","ID Observation Hasil Pemeriksaan GDP (mg/dL)",
                 "Hasil Skrining","Keterangan Skrining","ID Observation Hasil Skrining","Nip","ID Observation Petugas","Berat Badan","ID Observation BB","Tinggi Badan","ID Observation TB","Imt","ID Observation IMT","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -28241,7 +28242,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
     private void siapkanTabelSkriningTBC() {
         tabModeSkriningTBC=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Kasifikasi Imt","ID Observation Klasifikasi IMT","Risiko Lingkar Pinggang","ID Observation Risiko Berdasarkan Lingkar Pinggang","Riwayat Kontak Tbc",
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Klasifikasi Imt","ID Observation Klasifikasi IMT","Risiko Lingkar Pinggang","ID Observation Risiko Berdasarkan Lingkar Pinggang","Riwayat Kontak Tbc",
                 "Jenis Kontak Tbc","ID Observation Riwayat Kontak TBC","Faktor Resiko Pernah Terdiagnosa Tbc","Keterangan Pernah Terdiagnosa","ID Observation Pernah Terdiagnosa TBC","Faktor Resiko Pernah Berobat Tbc","ID Observation Pernah Berobat TBC Tapi Tidak Tuntas",
                 "Faktor Resiko Malnutrisi","ID Observation Malnutrisi","Faktor Resiko Merokok","ID Observation Merokok Atau Perokok Pasif","Faktor Resiko Riwayat Dm","ID Observation Riwayat Diabetes Melitus","Faktor Resiko Odhiv","ID Observation ODHIV","Faktor Resiko Lansia",
                 "ID Observation Lansia Di Atas 65 Tahun","Faktor Resiko Ibu Hamil","ID Observation Ibu Hamil","Faktor Resiko Wbp","ID Observation Warga Binaan Pemasyarakatan","Faktor Resiko Tinggal Diwilayah Padat Kumuh","ID Observation Tinggal Di Wilayah Padat Kumuh Miskin",
@@ -35441,7 +35442,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         internalAwalKeperawatanPsikiatri.add(PanelAccorAwalKeperawatanPsikiatri, java.awt.BorderLayout.EAST);
 
-        TabRawat.addTab("Awal Keperawatan Ralan Pesikiatri", internalAwalKeperawatanPsikiatri);
+        TabRawat.addTab("Awal Keperawatan Ralan Psikiatri", internalAwalKeperawatanPsikiatri);
 
         internalAwalKeperawatanGeriatri.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         internalAwalKeperawatanGeriatri.setName("internalAwalKeperawatanGeriatri"); // NOI18N
@@ -46322,7 +46323,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 }
             }
         }catch(Exception e){
-            System.out.println("Notifikasi Awal Keperawatan Ralan Pesikiatri : "+e);
+            System.out.println("Notifikasi Awal Keperawatan Ralan Psikiatri : "+e);
         }
         LCount.setText(""+tabModeAwalKeperawatanPsikiatri.getRowCount());
     }
@@ -59206,7 +59207,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                         rs.getString("kondisi_medis_lain"),rs.getString("faktor_industri"),rs.getString("lain_lain"),rs.getString("ket_lain_lain"),rs.getString("id_observation_penyakit_lain"),
                         rs.getString("masalah_mutu"),rs.getString("id_observation_masalah_mutu"),rs.getString("kesudahan_eso"),rs.getString("tgl_kesudahan_eso"),
                         rs.getString("id_observation_kesudahan_eso"),rs.getString("riwayat_eso"),rs.getString("id_observation_riwayat_eso"),rs.getString("keterangan_tambahan"),
-                        rs.getString("id_observation_keterangan_tambahan"),rs.getString("data_laboratorium"),rs.getString("tgl_pemeriksaan_lab"),rs.getString("id_observation_laboratorium"),
+                        rs.getString("id_observation_keterangan_tambahan"),rs.getString("data_laboratorium"),Objects.toString(rs.getString("tgl_pemeriksaan_lab"),"-"),rs.getString("id_observation_laboratorium"),
                         rs.getString("naranjo_1"),rs.getString("skor_naranjo_1"),rs.getString("id_observation_naranjo1"),rs.getString("naranjo_2"),rs.getString("skor_naranjo_2"),
                         rs.getString("id_observation_naranjo2"),rs.getString("naranjo_3"),rs.getString("skor_naranjo_3"),rs.getString("id_observation_naranjo3"),rs.getString("naranjo_4"),
                         rs.getString("skor_naranjo_4"),rs.getString("id_observation_naranjo4"),rs.getString("naranjo_5"),rs.getString("skor_naranjo_5"),rs.getString("id_observation_naranjo5"),
@@ -60533,7 +60534,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Tekanan Darah
-                    if(tbIGDPrimer.getValueAt(i,19).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,19).toString().equals("")&&SatuSehatNilai.tensi(tbIGDPrimer.getValueAt(i,18).toString())){
                         arrSplit = tbIGDPrimer.getValueAt(i,18).toString().split("/");
                         sistole="0";
                         try {
@@ -60649,7 +60650,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(tbIGDPrimer.getValueAt(i,21).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,21).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 20).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -60718,7 +60719,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(tbIGDPrimer.getValueAt(i,23).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,23).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 22).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -60787,7 +60788,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu Tubuh
-                    if(tbIGDPrimer.getValueAt(i,25).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,25).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 24).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -60856,7 +60857,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(tbIGDPrimer.getValueAt(i,27).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,27).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 26).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -62022,7 +62023,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Tekanan Darah
-                    if(tbIGDSekunder.getValueAt(i,19).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,19).toString().equals("")&&SatuSehatNilai.tensi(tbIGDSekunder.getValueAt(i,18).toString())){
                         arrSplit = tbIGDSekunder.getValueAt(i,18).toString().split("/");
                         sistole="0";
                         try {
@@ -62138,7 +62139,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(tbIGDSekunder.getValueAt(i,21).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,21).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 20).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -62207,7 +62208,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(tbIGDSekunder.getValueAt(i,23).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,23).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 22).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -62276,7 +62277,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu Tubuh
-                    if(tbIGDSekunder.getValueAt(i,25).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,25).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 24).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -62345,7 +62346,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(tbIGDSekunder.getValueAt(i,27).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,27).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 26).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -66110,7 +66111,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(!tbIGDPrimer.getValueAt(i,21).toString().equals("")){
+                    if(!tbIGDPrimer.getValueAt(i,21).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 20).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -66171,7 +66172,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(!tbIGDPrimer.getValueAt(i,23).toString().equals("")){
+                    if(!tbIGDPrimer.getValueAt(i,23).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 22).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -66232,7 +66233,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu Tubuh
-                    if(!tbIGDPrimer.getValueAt(i,25).toString().equals("")){
+                    if(!tbIGDPrimer.getValueAt(i,25).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 24).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -66293,7 +66294,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(!tbIGDPrimer.getValueAt(i,27).toString().equals("")){
+                    if(!tbIGDPrimer.getValueAt(i,27).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 26).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -67455,7 +67456,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(!tbIGDSekunder.getValueAt(i,21).toString().equals("")){
+                    if(!tbIGDSekunder.getValueAt(i,21).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 20).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -67516,7 +67517,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(!tbIGDSekunder.getValueAt(i,23).toString().equals("")){
+                    if(!tbIGDSekunder.getValueAt(i,23).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 22).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -67577,7 +67578,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu Tubuh
-                    if(!tbIGDSekunder.getValueAt(i,25).toString().equals("")){
+                    if(!tbIGDSekunder.getValueAt(i,25).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 24).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -67638,7 +67639,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(!tbIGDSekunder.getValueAt(i,27).toString().equals("")){
+                    if(!tbIGDSekunder.getValueAt(i,27).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 26).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -192891,7 +192892,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Muskuloskletal Pergerakan Sendi : "+tbAwalKeperawatanRanap.getValueAt(i,121).toString()+", "+"Muskuloskletal Kekauatan Otot : "+tbAwalKeperawatanRanap.getValueAt(i,122).toString()+", "+"Muskuloskletal Nyeri Sendi : "+tbAwalKeperawatanRanap.getValueAt(i,123).toString()+(tbAwalKeperawatanRanap.getValueAt(i,124).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,124).toString())+", "+"Muskuloskletal Oedema : "+tbAwalKeperawatanRanap.getValueAt(i,125).toString()+(tbAwalKeperawatanRanap.getValueAt(i,126).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,126).toString())+", "+"Muskuloskletal Fraktur : "+tbAwalKeperawatanRanap.getValueAt(i,127).toString()+(tbAwalKeperawatanRanap.getValueAt(i,128).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,128).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Muskuloskeletal Pergerakan Sendi : "+tbAwalKeperawatanRanap.getValueAt(i,121).toString()+", "+"Muskuloskeletal Kekuatan Otot : "+tbAwalKeperawatanRanap.getValueAt(i,122).toString()+", "+"Muskuloskeletal Nyeri Sendi : "+tbAwalKeperawatanRanap.getValueAt(i,123).toString()+(tbAwalKeperawatanRanap.getValueAt(i,124).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,124).toString())+", "+"Muskuloskeletal Oedema : "+tbAwalKeperawatanRanap.getValueAt(i,125).toString()+(tbAwalKeperawatanRanap.getValueAt(i,126).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,126).toString())+", "+"Muskuloskeletal Fraktur : "+tbAwalKeperawatanRanap.getValueAt(i,127).toString()+(tbAwalKeperawatanRanap.getValueAt(i,128).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,128).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -193083,7 +193084,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Nutrisi Frekuesi Makan : "+tbAwalKeperawatanRanap.getValueAt(i,145).toString()+", "+"Nutrisi Jenis Makanan : "+tbAwalKeperawatanRanap.getValueAt(i,146).toString()+", "+"Nutrisi Porsi Makan : "+tbAwalKeperawatanRanap.getValueAt(i,147).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Nutrisi Frekuensi Makan : "+tbAwalKeperawatanRanap.getValueAt(i,145).toString()+", "+"Nutrisi Jenis Makanan : "+tbAwalKeperawatanRanap.getValueAt(i,146).toString()+", "+"Nutrisi Porsi Makan : "+tbAwalKeperawatanRanap.getValueAt(i,147).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -196629,7 +196630,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Muskuloskletal Pergerakan Sendi : "+tbAwalKeperawatanRanap.getValueAt(i,121).toString()+", "+"Muskuloskletal Kekauatan Otot : "+tbAwalKeperawatanRanap.getValueAt(i,122).toString()+", "+"Muskuloskletal Nyeri Sendi : "+tbAwalKeperawatanRanap.getValueAt(i,123).toString()+(tbAwalKeperawatanRanap.getValueAt(i,124).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,124).toString())+", "+"Muskuloskletal Oedema : "+tbAwalKeperawatanRanap.getValueAt(i,125).toString()+(tbAwalKeperawatanRanap.getValueAt(i,126).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,126).toString())+", "+"Muskuloskletal Fraktur : "+tbAwalKeperawatanRanap.getValueAt(i,127).toString()+(tbAwalKeperawatanRanap.getValueAt(i,128).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,128).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Muskuloskeletal Pergerakan Sendi : "+tbAwalKeperawatanRanap.getValueAt(i,121).toString()+", "+"Muskuloskeletal Kekuatan Otot : "+tbAwalKeperawatanRanap.getValueAt(i,122).toString()+", "+"Muskuloskeletal Nyeri Sendi : "+tbAwalKeperawatanRanap.getValueAt(i,123).toString()+(tbAwalKeperawatanRanap.getValueAt(i,124).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,124).toString())+", "+"Muskuloskeletal Oedema : "+tbAwalKeperawatanRanap.getValueAt(i,125).toString()+(tbAwalKeperawatanRanap.getValueAt(i,126).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,126).toString())+", "+"Muskuloskeletal Fraktur : "+tbAwalKeperawatanRanap.getValueAt(i,127).toString()+(tbAwalKeperawatanRanap.getValueAt(i,128).toString().equals("")?"":", "+tbAwalKeperawatanRanap.getValueAt(i,128).toString())).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanRanap.getValueAt(i,129).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -196797,7 +196798,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRanap.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+("Nutrisi Frekuesi Makan : "+tbAwalKeperawatanRanap.getValueAt(i,145).toString()+", "+"Nutrisi Jenis Makanan : "+tbAwalKeperawatanRanap.getValueAt(i,146).toString()+", "+"Nutrisi Porsi Makan : "+tbAwalKeperawatanRanap.getValueAt(i,147).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
+                                        "\"valueString\": \""+("Nutrisi Frekuensi Makan : "+tbAwalKeperawatanRanap.getValueAt(i,145).toString()+", "+"Nutrisi Jenis Makanan : "+tbAwalKeperawatanRanap.getValueAt(i,146).toString()+", "+"Nutrisi Porsi Makan : "+tbAwalKeperawatanRanap.getValueAt(i,147).toString()).replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanRanap.getValueAt(i,148).toString()+"");
                             System.out.println("Request JSON : "+json);

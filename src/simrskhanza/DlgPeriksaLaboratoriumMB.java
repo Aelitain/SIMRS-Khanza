@@ -21,6 +21,7 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
 import fungsi.akuntindakanlaborat;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -1129,12 +1130,13 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                 Map<String, Object> param = new HashMap<>();
                 param.put("noperiksa",TNoRw.getText());
                 param.put("norm",TNoRM.getText());
-                param.put("pekerjaan",Sequel.cariIsi("select pasien.pekerjaan from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
-                param.put("noktp",Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText()));
+                String[] datapasien=Sequel.cariIsiArray("select pasien.pekerjaan,pasien.no_ktp,DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=?",3,TNoRM.getText());
+                param.put("pekerjaan",datapasien[0]);
+                param.put("noktp",datapasien[1]);
                 param.put("namapasien",TPasien.getText());
                 param.put("jkel",Jk.getText());
                 param.put("umur",Umur.getText());
-                param.put("lahir",Sequel.cariIsi("select DATE_FORMAT(pasien.tgl_lahir,'%d-%m-%Y') from pasien where pasien.no_rkm_medis=? ",TNoRM.getText()));
+                param.put("lahir",datapasien[2]);
                 param.put("pengirim",NmPerujuk.getText());
                 param.put("tanggal",Tanggal.getSelectedItem());
                 param.put("penjab",NmDokterPj.getText());
@@ -1150,7 +1152,7 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodePj.getText());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmDokterPj.getText()+"\nID "+(finger.equals("")?KodePj.getText():finger)+"\n"+Tanggal.getSelectedItem());
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPtg.getText());
@@ -1168,8 +1170,9 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     }
                 }else{
                     param.put("nopermintaan",noorder);
-                    param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y') from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
-                    param.put("jampermintaan",Sequel.cariIsi("select permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
+                    String[] datapermintaanlabmb=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y'),permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",2,noorder);
+                    param.put("tanggalpermintaan",datapermintaanlabmb[0]);
+                    param.put("jampermintaan",datapermintaanlabmb[1]);
                     pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2"},"Model 1");
                     switch (pilihan) {
                         case "Model 1":
@@ -1295,7 +1298,7 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("finger","#1A");
                     finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPtg.getText());
                     param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPtg.getText()+"\nID "+(finger.equals("")?KdPtg.getText():finger)+"\n"+Tanggal.getSelectedItem());
@@ -1353,8 +1356,9 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                         }
                     }else{
                         param.put("nopermintaan",noorder);
-                        param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y') from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
-                        param.put("jampermintaan",Sequel.cariIsi("select permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
+                        String[] datapermintaanlabmb2=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y'),permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",2,noorder);
+                        param.put("tanggalpermintaan",datapermintaanlabmb2[0]);
+                        param.put("jampermintaan",datapermintaanlabmb2[1]);
                         pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2"},"Model 1");
                         switch (pilihan) {
                             case "Model 1":
@@ -1444,7 +1448,7 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodePj.getText());
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmDokterPj.getText()+"\nID "+(finger.equals("")?KodePj.getText():finger)+"\n"+Tanggal.getSelectedItem());
                     param.put("finger2","#1A");
@@ -1502,8 +1506,9 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                         }
                     }else{
                         param.put("nopermintaan",noorder);
-                        param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y') from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
-                        param.put("jampermintaan",Sequel.cariIsi("select permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
+                        String[] datapermintaanlabmb3=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y'),permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",2,noorder);
+                        param.put("tanggalpermintaan",datapermintaanlabmb3[0]);
+                        param.put("jampermintaan",datapermintaanlabmb3[1]);
                         pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2"},"Model 1");
                         switch (pilihan) {
                             case "Model 1":
@@ -1683,7 +1688,7 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     param.put("finger","#");
                     finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPtg.getText());
                     param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPtg.getText()+"\nID "+(finger.equals("")?KdPtg.getText():finger)+"\n"+Tanggal.getSelectedItem());
@@ -1756,8 +1761,9 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                         }
                     }else{
                         param.put("nopermintaan",noorder);
-                        param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y') from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
-                        param.put("jampermintaan",Sequel.cariIsi("select permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
+                        String[] datapermintaanlabmb4=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y'),permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",2,noorder);
+                        param.put("tanggalpermintaan",datapermintaanlabmb4[0]);
+                        param.put("jampermintaan",datapermintaanlabmb4[1]);
                         pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2"},"Model 1");
                         switch (pilihan) {
                             case "Model 1":
@@ -1862,7 +1868,7 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodePj.getText());
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmDokterPj.getText()+"\nID "+(finger.equals("")?KodePj.getText():finger)+"\n"+Tanggal.getSelectedItem());
                     param.put("finger2","#");
@@ -1935,8 +1941,9 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
                         }
                     }else{
                         param.put("nopermintaan",noorder);
-                        param.put("tanggalpermintaan",Sequel.cariIsi("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y') from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
-                        param.put("jampermintaan",Sequel.cariIsi("select permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",noorder));
+                        String[] datapermintaanlabmb5=Sequel.cariIsiArray("select DATE_FORMAT(permintaan_labmb.tgl_permintaan,'%d-%m-%Y'),permintaan_labmb.jam_permintaan from permintaan_labmb where permintaan_labmb.noorder=?",2,noorder);
+                        param.put("tanggalpermintaan",datapermintaanlabmb5[0]);
+                        param.put("jampermintaan",datapermintaanlabmb5[1]);
                         pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih hasil pemeriksaan..!","Hasil Pemeriksaan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Model 1","Model 2"},"Model 1");
                         switch (pilihan) {
                             case "Model 1":
@@ -2207,14 +2214,14 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             Pemeriksaan.requestFocus();
         }else {
-            Sequel.queryu("delete from temporary_lab");
+            Sequel.queryu("delete from temporary_lab where temp37='"+akses.getalamatip()+"'");
             ttl=0;
             i2=0;
             for(i=0;i<tbTarif.getRowCount();i++){
                 if(tbTarif.getValueAt(i,0).toString().equals("true")){                                       
                     item=Double.parseDouble(tbTarif.getValueAt(i,3).toString());
                     ttl=ttl+item;  
-                    Sequel.menyimpan("temporary_lab","'"+i2+"','"+tbTarif.getValueAt(i,1).toString()+"','"+tbTarif.getValueAt(i,2).toString()+"','"+tbTarif.getValueAt(i,3).toString()+"','Pemeriksaan','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Transaksi Biaya Lab");
+                    Sequel.menyimpan("temporary_lab","'"+i2+"','"+tbTarif.getValueAt(i,1).toString()+"','"+tbTarif.getValueAt(i,2).toString()+"','"+tbTarif.getValueAt(i,3).toString()+"','Pemeriksaan','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Biaya Lab");
                     i2++;
                 }                
             }
@@ -2226,12 +2233,12 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         item=0;
                     }                    
                     ttl=ttl+item;  
-                    Sequel.menyimpan("temporary_lab","'"+i2+"','"+tbPemeriksaan.getValueAt(i,16).toString()+"','"+tbPemeriksaan.getValueAt(i,1).toString()+"','"+item+"','Detail Pemeriksaan','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Transaksi Biaya Lab");
+                    Sequel.menyimpan("temporary_lab","'"+i2+"','"+tbPemeriksaan.getValueAt(i,16).toString()+"','"+tbPemeriksaan.getValueAt(i,1).toString()+"','"+item+"','Detail Pemeriksaan','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Biaya Lab");
                     i2++;
                 }                
             }
-            Sequel.menyimpan("temporary_lab","'"+i2+"','','Total Biaya Pemeriksaan Lab','"+ttl+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Transaksi Biaya Lab");
-            Valid.panggilUrl("billing/LaporanBiayaLab.php?norm="+TNoRM.getText()+"&pasien="+TPasien.getText().replaceAll(" ","_")+"&tanggal="+Tanggal.getSelectedItem()+"&jam="+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"&pjlab="+NmDokterPj.getText().replaceAll(" ","_")+"&petugas="+NmPtg.getText().replaceAll(" ","_")+"&kasir="+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",akses.getkode())+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());
+            Sequel.menyimpan("temporary_lab","'"+i2+"','','Total Biaya Pemeriksaan Lab','"+ttl+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Biaya Lab");
+            Valid.panggilUrl("billing/LaporanBiayaLab.php?norm="+TNoRM.getText()+"&pasien="+TPasien.getText().replaceAll(" ","_")+"&tanggal="+Tanggal.getSelectedItem()+"&jam="+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"&pjlab="+NmDokterPj.getText().replaceAll(" ","_")+"&petugas="+NmPtg.getText().replaceAll(" ","_")+"&kasir="+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",akses.getkode())+"&alamatip="+akses.getalamatip()+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());
         }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnNotaActionPerformed

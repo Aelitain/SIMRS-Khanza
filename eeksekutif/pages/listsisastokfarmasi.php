@@ -39,8 +39,8 @@
                         <tbody>
                         <?php
                             $sqlkolomstok = "";
-                            foreach($bangsalList as $kodebangsal) {
-                                $sqlkolomstok .= ",sum(case when g.kd_bangsal='".$kodebangsal."' then g.total_stok else 0 end) as stok_".$kodebangsal;
+                            foreach($bangsalList as $urutbangsal => $kodebangsal) {
+                                $sqlkolomstok .= ",sum(case when g.kd_bangsal='".$kodebangsal."' then g.total_stok else 0 end) as stok_".$urutbangsal;
                             }
                             $no        = 1;
                             $totalAset    = 0;
@@ -49,9 +49,9 @@
                             $golonganAset = [];
                             $depoAset     = [];
                             $queryStok = bukaquery(
-                                "select databarang.kode_brng,databarang.nama_brng,databarang.kode_sat,databarang.dasar,jenis.nama as nama_jenis,kategori_barang.nama as nama_kategori,golongan_barang.nama as nama_golongan".$sqlkolomstok." from databarang ".
+                                "select databarang.kode_brng,databarang.nama_brng,databarang.kode_sat,databarang.".(HPPFARMASI=="h_beli"?"h_beli":"dasar")." as dasar,jenis.nama as nama_jenis,kategori_barang.nama as nama_kategori,golongan_barang.nama as nama_golongan".$sqlkolomstok." from databarang ".
                                 "inner join jenis on databarang.kdjns=jenis.kdjns inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode ".
-                                "left join (select gudangbarang.kode_brng,gudangbarang.kd_bangsal,sum(gudangbarang.stok) as total_stok from gudangbarang where gudangbarang.no_batch='' and gudangbarang.no_faktur='' group by gudangbarang.kode_brng,gudangbarang.kd_bangsal) g on g.kode_brng=databarang.kode_brng ".
+                                "left join (select gudangbarang.kode_brng,gudangbarang.kd_bangsal,sum(gudangbarang.stok) as total_stok from gudangbarang where ".(AKTIFKANBATCHOBAT=="yes"?"gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>''":"gudangbarang.no_batch='' and gudangbarang.no_faktur=''")." group by gudangbarang.kode_brng,gudangbarang.kd_bangsal) g on g.kode_brng=databarang.kode_brng ".
                                 "where databarang.status='1' group by databarang.kode_brng,jenis.nama,kategori_barang.nama,golongan_barang.nama order by databarang.kode_brng asc"
                             );
                             while($rsqueryStok = mysqli_fetch_array($queryStok)) {
@@ -65,14 +65,14 @@
                                         <td align='left' style='white-space:nowrap;'>".$rsqueryStok["nama_golongan"]."</td>
                                         <td align='left' style='white-space:nowrap;'>".$rsqueryStok["kode_sat"]."</td>
                                         <td align='right' style='white-space:nowrap;'>".number_format($rsqueryStok["dasar"],0,',','.')."</td>";
-                                foreach($bangsalList as $kodebangsal) {
-                                    $stokbangsal  = (int)$rsqueryStok["stok_".$kodebangsal];
+                                foreach($bangsalList as $urutbangsal => $kodebangsal) {
+                                    $stokbangsal  = (float)$rsqueryStok["stok_".$urutbangsal];
                                     $totalBarang += $stokbangsal;
                                     if(!isset($depoAset[$kodebangsal])) {
                                         $depoAset[$kodebangsal] = 0;
                                     }
                                     $depoAset[$kodebangsal] += $rsqueryStok["dasar"] * $stokbangsal;
-                                    echo "<td align='right' style='white-space:nowrap;'>".number_format($stokbangsal,0,',','.')."</td>";
+                                    echo "<td align='right' style='white-space:nowrap;'>".number_format($stokbangsal,(round($stokbangsal,2)==round($stokbangsal)?0:2),',','.')."</td>";
                                 }
                                 $nilaiAsetBarang  = $rsqueryStok["dasar"] * $totalBarang;
                                 $totalAset       += $nilaiAsetBarang;
@@ -88,7 +88,7 @@
                                     $golonganAset[$rsqueryStok["nama_golongan"]] = 0;
                                 }
                                 $golonganAset[$rsqueryStok["nama_golongan"]] += $nilaiAsetBarang;
-                                echo "<td align='right' style='white-space:nowrap;'>".number_format($totalBarang,0,',','.')."</td>
+                                echo "<td align='right' style='white-space:nowrap;'>".number_format($totalBarang,(round($totalBarang,2)==round($totalBarang)?0:2),',','.')."</td>
                                         <td align='right' style='white-space:nowrap;'>".number_format($nilaiAsetBarang,0,',','.')."</td>
                                       </tr>";
                             }

@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -594,7 +595,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                 Valid.MyReportjson("rptJMRanapDokter.jasper","report","[ Detail J.M. Dokter  ]",iyemcetak,param);
                 iyemcetak=null;
             }
@@ -987,7 +988,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     param.put("emailrs",akses.getemailrs());   
                     param.put("dokter",nmdokter.getText());   
                     param.put("bulan",Tgl1.getSelectedItem().toString().substring(3,10));   
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                    param.put("logo",cachelogo.getLogo()); 
                     Valid.MyReportjson("rptSlipJMDokter.jasper","report","[ Slip J.M. Dokter  ]",iyemcetak,param);
                     iyemcetak=null;
                 }
@@ -1266,7 +1267,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     param.put("emailrs",akses.getemailrs());   
                     param.put("dokter",nmdokter.getText());   
                     param.put("bulan",Tgl1.getSelectedItem().toString().substring(3,10));   
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                    param.put("logo",cachelogo.getLogo()); 
                     Valid.MyReportjson("rptSlipJMDokter.jasper","report","[ Slip J.M. Dokter  ]",iyemcetak,param);
                     iyemcetak=null;
                 }
@@ -1717,7 +1718,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 }
                             }
                         } catch (Exception e) {
-                            System.out.println("Notifikasi tidakan ralan drpr : "+e);
+                            System.out.println("Notifikasi tindakan ralan drpr : "+e);
                         } finally{
                             if(rspasien!=null){
                                 rspasien.close();
@@ -1732,7 +1733,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                    if(chkRadiologi.isSelected()==true){
                         pspasienradiologi=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,periksa_radiologi.tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.kd_dokter=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");
@@ -1801,7 +1802,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         //jmradiologiperujuk
                         pspasienradiologi2=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,periksa_radiologi.tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.dokter_perujuk=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");
@@ -3391,7 +3392,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 }
                             }
                         } catch (Exception e) {
-                            System.out.println("Notifikasi tidakan ralan drpr : "+e);
+                            System.out.println("Notifikasi tindakan ralan drpr : "+e);
                         } finally{
                             if(rspasien!=null){
                                 rspasien.close();
@@ -3406,7 +3407,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     if(chkRadiologi.isSelected()==true){
                         pspasienradiologi=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y')as tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.kd_dokter=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");
@@ -3507,7 +3508,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         //jmradiologiperujuk
                         pspasienradiologi2=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y')as tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.dokter_perujuk=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");
@@ -5645,7 +5646,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 }
                             }
                         } catch (Exception e) {
-                            System.out.println("Notifikasi tidakan ralan drpr : "+e);
+                            System.out.println("Notifikasi tindakan ralan drpr : "+e);
                         } finally{
                             if(rspasien!=null){
                                 rspasien.close();
@@ -5660,7 +5661,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     if(chkRadiologi.isSelected()==true){
                         pspasienradiologi=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y')as tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.kd_dokter=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");
@@ -5761,7 +5762,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         //jmradiologiperujuk
                         pspasienradiologi2=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y')as tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.dokter_perujuk=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");
@@ -7893,7 +7894,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 }
                             }
                         } catch (Exception e) {
-                            System.out.println("Notifikasi tidakan ralan drpr : "+e);
+                            System.out.println("Notifikasi tindakan ralan drpr : "+e);
                         } finally{
                             if(rspasien!=null){
                                 rspasien.close();
@@ -7908,7 +7909,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     if(chkRadiologi.isSelected()==true){
                         pspasienradiologi=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y')as tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.kd_dokter=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");
@@ -8001,7 +8002,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         //jmradiologiperujuk
                         pspasienradiologi2=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y')as tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.dokter_perujuk=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");
@@ -10022,7 +10023,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                                 }
                             }
                         } catch (Exception e) {
-                            System.out.println("Notifikasi tidakan ralan drpr : "+e);
+                            System.out.println("Notifikasi tindakan ralan drpr : "+e);
                         } finally{
                             if(rspasien!=null){
                                 rspasien.close();
@@ -10037,7 +10038,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     if(chkRadiologi.isSelected()==true){
                         pspasienradiologi=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y')as tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.kd_dokter=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");
@@ -10130,7 +10131,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         //jmradiologiperujuk
                         pspasienradiologi2=koneksi.prepareStatement(
                             "select periksa_radiologi.no_rawat,reg_periksa.no_rkm_medis,date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y')as tgl_periksa,"+
-                            "pasien.nm_pasien,penjab.png_jawab,'Radiolgi' as nm_poli "+
+                            "pasien.nm_pasien,penjab.png_jawab,'Radiologi' as nm_poli "+
                             "from periksa_radiologi inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat "+
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
                             "where periksa_radiologi.dokter_perujuk=? and periksa_radiologi.tgl_periksa between ? and ? and reg_periksa.kd_pj like ? group by periksa_radiologi.no_rawat");

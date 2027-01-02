@@ -8,6 +8,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -664,7 +665,7 @@ public final class KeuanganValidasiPersetujuanPengajuanBiaya extends javax.swing
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptValidasiPersetujuanPengajuanBiaya.jasper","report","::[ Data Pengajuan Biaya Yang Disetujui ]::",
                                "select pengajuan_biaya.no_pengajuan,pengajuan_biaya.tanggal,pengajuan_biaya.nik,peg1.nama as namapengaju,"+
                                "peg1.bidang,peg1.departemen,pengajuan_biaya.urgensi,pengajuan_biaya.uraian_latar_belakang,pengajuan_biaya.tujuan_pengajuan,"+
@@ -673,11 +674,11 @@ public final class KeuanganValidasiPersetujuanPengajuanBiaya extends javax.swing
                                "from pengajuan_biaya inner join pegawai as peg1 on pengajuan_biaya.nik=peg1.nik "+
                                "inner join pegawai as peg2 on pengajuan_biaya.nik_pj=peg2.nik "+
                                "inner join pengajuan_biaya_disetujui on pengajuan_biaya_disetujui.no_pengajuan=pengajuan_biaya.no_pengajuan "+
-                               "where pengajuan_biaya.status='Disetujui' and pengajuan_biaya.nik_pj like '%"+kdpegawai.getText().trim()+"%' "+
-                               (TCari.getText().trim().equals("")?"":"and (pengajuan_biaya.no_pengajuan like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.nik like '%"+TCari.getText().trim()+"%' or peg1.nama like '%"+TCari.getText().trim()+"%' or "+
-                               "peg1.bidang like '%"+TCari.getText().trim()+"%' or peg1.departemen like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.urgensi like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.uraian_latar_belakang like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_biaya.tujuan_pengajuan like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.lokasi_kegiatan like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.keterangan like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_biaya.nik_pj like '%"+TCari.getText().trim()+"%' or peg2.nama like '%"+TCari.getText().trim()+"%')")+" order by pengajuan_biaya.tanggal",param);
+                               "where pengajuan_biaya.status='Disetujui' and pengajuan_biaya.nik_pj like '%"+Valid.SetCari(kdpegawai.getText().trim())+"%' "+
+                               (TCari.getText().trim().equals("")?"":"and (pengajuan_biaya.no_pengajuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or peg1.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "peg1.bidang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or peg1.departemen like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.urgensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.uraian_latar_belakang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_biaya.tujuan_pengajuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.lokasi_kegiatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_biaya.nik_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or peg2.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by pengajuan_biaya.tanggal",param);
                         break;
                 }
             }catch(Exception e){

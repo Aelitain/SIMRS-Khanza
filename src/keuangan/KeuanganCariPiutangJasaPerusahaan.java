@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1070,7 +1071,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptPiutangJasaPerusahaan.jasper","report","::[ Transaksi Piutang Jasa Perusahaan ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;
@@ -1180,7 +1181,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("persenpph",rs.getString("persen_pph")+"");  
                             param.put("totaltagihan",Valid.SetAngka(rs.getDouble("totalpiutang"))); 
                             param.put("terbilang",Valid.terbilang(rs.getDouble("totalpiutang"))); 
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                             String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
                             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+Valid.SetTgl3(rs.getString("tgl_piutang")));
                             Valid.MyReportjson("rptSuratPiutangJasaPerusahaan.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param);
@@ -1339,7 +1340,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 param.put("persenpph",rs.getString("persen_pph")+"");
                                 param.put("totaltagihan",Valid.SetAngka(rs.getDouble("totalpiutang")));
                                 param.put("terbilang",Valid.terbilang(rs.getDouble("totalpiutang")));
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 param.put("finger","#1A");
                                 if(Valid.MyReportjsonPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param)){
                                     File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");
@@ -1540,7 +1541,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     param.put("persenpph",rs.getString("persen_pph")+"");
                                     param.put("totaltagihan",Valid.SetAngka(rs.getDouble("totalpiutang")));
                                     param.put("terbilang",Valid.terbilang(rs.getDouble("totalpiutang")));
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     param.put("finger","#");
                                     if(Valid.MyReportjsonPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param)){
                                         File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");
@@ -1838,9 +1839,9 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 "piutang_jasa_perusahaan.ppn,piutang_jasa_perusahaan.persen_pph,piutang_jasa_perusahaan.pph,piutang_jasa_perusahaan.totalpiutang,piutang_jasa_perusahaan.sisapiutang,"+
                 "piutang_jasa_perusahaan.status from piutang_jasa_perusahaan inner join petugas on piutang_jasa_perusahaan.nip=petugas.nip "+
                 "inner join perusahaan_pasien on piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan where "+
-                tanggal+nopiutang+instansi+petugas+status+(TCari.getText().trim().equals("")?"":" and (piutang_jasa_perusahaan.no_piutang like '%"+TCari.getText().trim()+"%' or "+
-                "perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%' or "+
-                "piutang_jasa_perusahaan.keterangan like '%"+TCari.getText().trim()+"%')")+" order by piutang_jasa_perusahaan.tgl_piutang"
+                tanggal+nopiutang+instansi+petugas+status+(TCari.getText().trim().equals("")?"":" and (piutang_jasa_perusahaan.no_piutang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                "perusahaan_pasien.nama_perusahaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                "piutang_jasa_perusahaan.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by piutang_jasa_perusahaan.tgl_piutang"
             );
             try {
                 rs=ps.executeQuery();

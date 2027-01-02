@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -13,7 +15,7 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $stts     = validTeks(isset($_GET['stts'])?str_replace("_"," ",$_GET['stts']):NULL);
+                $stts     = validTeks(isset($iyem['stts'])?$iyem['stts']:NULL);
                 if($action != "UBAH"){
                     $ktg          = "";
                     $indek        = "";
@@ -30,7 +32,7 @@
                     $indek        = $baris[2];
                     $hakcuti      = $baris[3];
                 }
-                echo"<input type=hidden name=stts value=$stts><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
             ?>
             <table width="100%" align="center">
                 <tr class="head">
@@ -70,7 +72,7 @@
                     $ktg     = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
                     $indek   = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
                     $hakcuti = validangka(trim(isset($_POST['hakcuti'])?$_POST['hakcuti']:""));
-                    if ((isset($stts))&&(isset($ktg))&&(isset($indek))&&(isset($hakcuti))) {
+                    if (($stts!=="")&&($ktg!=="")&&($indek!=="")&&($hakcuti!=="")) {
                         switch($action) {
                             case "TAMBAH":
                                 try {

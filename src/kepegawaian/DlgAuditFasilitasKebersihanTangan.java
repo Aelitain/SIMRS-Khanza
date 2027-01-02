@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1072,7 +1073,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
             
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditFasilitasKebersihanTangan.jasper","report","::[ Data Audit Fasilitas Kebersihan Tangan ]::",
@@ -1092,7 +1093,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
                                 "audit_fasilitas_kebersihan_tangan.audit8,audit_fasilitas_kebersihan_tangan.audit9 from audit_fasilitas_kebersihan_tangan "+
                                 "inner join ruang_audit_kepatuhan on audit_fasilitas_kebersihan_tangan.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_fasilitas_kebersihan_tangan.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
-                                "and (audit_fasilitas_kebersihan_tangan.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_fasilitas_kebersihan_tangan.tanggal",param);
+                                "and (audit_fasilitas_kebersihan_tangan.id_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by audit_fasilitas_kebersihan_tangan.tanggal",param);
                         }  
                         break;
                 }

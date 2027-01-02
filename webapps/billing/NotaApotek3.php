@@ -1,8 +1,10 @@
 <?php
  include '../conf/conf.php';
+ amankanHalaman();
 ?>
 <html>
     <head>
+        <link rel="icon" href="../favicon.ico" type="image/x-icon"/>
         <link href="css/default.css" rel="stylesheet" type="text/css" />
     </head>
     <body>
@@ -29,9 +31,7 @@
                 $_sql = "SELECT tamppiutang.kode_brng, tamppiutang.nama_brng, tamppiutang.satuan, tamppiutang.h_jual,tamppiutang.jumlah, tamppiutang.subtotal, tamppiutang.dis, tamppiutang.bsr_dis, tamppiutang.total from tamppiutang";            
                 $hasil=bukaquery($_sql);
 
-                $_sqluser = "select petugas.nama from petugas where  nip='$kdptg'";            
-                $hasiluser=bukaquery($_sqluser);
-                $barisuser = mysqli_fetch_array($hasiluser);
+                $petugas   = getOne("select petugas.nama from petugas where petugas.nip='$kdptg'");
 
                 $_sqlins = "select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting";            
                 $hasilins=bukaquery($_sqlins);
@@ -73,7 +73,7 @@
                             <td width='20%'>
                                <font color='000000' size='2' face='Tahoma'>Sales</font>
                             </td>
-                            <td width='40%'>: $barisuser[0]</td>
+                            <td width='40%'>: $petugas</td>
                             <td width='40%'>Nama Pasien : $nm_member</td>
                          </tr> 
                          <tr class='isi14'>

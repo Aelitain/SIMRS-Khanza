@@ -4,16 +4,18 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="entry">       
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
             echo "";
             $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-            $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
-            $nama_seminar       = validTeks(isset($_GET['nama_seminar'])?$_GET['nama_seminar']:NULL);
-            $mulai              = validTeks(isset($_GET['mulai'])?$_GET['mulai']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
+            $nama_seminar       = validTeks(isset($iyem['nama_seminar'])?$iyem['nama_seminar']:NULL);
+            $mulai              = validTeks(isset($iyem['mulai'])?$iyem['mulai']:NULL);
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);   
@@ -36,9 +38,9 @@
             }
 
             echo "<div align='center' class='link'>
-                    <a href=?act=InputRiwayatSeminar&action=TAMBAH&id=$prev><<--</a>
+                    <a href=?act=InputRiwayatSeminar&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                     <a href=?act=ListRiwayatSeminar&action=LIHAT>| List Riwayat Kegiatan Ilmiah & Pelatihan |</a>
-                    <a href=?act=InputRiwayatSeminar&action=TAMBAH&id=$next>-->></a>
+                    <a href=?act=InputRiwayatSeminar&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                   </div>";
         ?>
         <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" class="tbl_form">
@@ -148,7 +150,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $tingkat            = validTeks(trim(isset($_POST['tingkat'])?$_POST['tingkat']:""));
                 $jenis              = validTeks(trim(isset($_POST['jenis'])?$_POST['jenis']:""));
                 $nama_seminar       = validTeks(trim(isset($_POST['nama_seminar'])?$_POST['nama_seminar']:""));
@@ -163,7 +164,7 @@
                         case "TAMBAH":
                             if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
+                                    if(in_array(@mime_content_type($_FILES['dokumen']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_seminar "," '$id','$tingkat','$jenis','$nama_seminar','$peranan','$mulai','$selesai','$penyelengara','$tempat','$dokumen' "," Riwayat Kegiatan Ilmiah ")){
                                                 if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
@@ -171,7 +172,7 @@
                                                     echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                                 }
                                             }
-                                            echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatSeminar&action=TAMBAH&id=$id'>";
+                                            echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatSeminar&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'>";
                                         } catch(mysqli_sql_exception $e) {
                                             if($e->getCode()==1062){
                                                 echo "<b style='color:red'>Data riwayat seminar sudah ada..!!!</b>";
@@ -221,7 +222,7 @@
                     echo "<tr class='isi'>
                             <td width='70'>
                                 <center>
-                                    <a href=?act=InputRiwayatSeminar&action=HAPUS&nama_seminar=".urlencode($baris[2])."&mulai=".urlencode($baris[4])."&id=".$id.">[hapus]</a>
+                                    <a href=?act=InputRiwayatSeminar&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("nama_seminar"=>$baris[2],"mulai"=>$baris[4],"id"=>$id)),"e").">[hapus]</a>
                                 </center>
                             </td>
                             <td>$baris[0]</td>
@@ -260,9 +261,9 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                $kondisihapus = "id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and mulai ='".validTeks(isset($_GET['mulai'])?$_GET['mulai']:"")."' and nama_seminar ='".validTeks(isset($_GET['nama_seminar'])?$_GET['nama_seminar']:"")."'";
+                $kondisihapus = "id ='".validTeks(isset($iyem['id'])?$iyem['id']:"")."' and mulai ='".validTeks(isset($iyem['mulai'])?$iyem['mulai']:"")."' and nama_seminar ='".validTeks(isset($iyem['nama_seminar'])?$iyem['nama_seminar']:"")."'";
                 $filehapus    = getOne("select riwayat_seminar.berkas from riwayat_seminar where $kondisihapus");
-                Hapus(" riwayat_seminar ",$kondisihapus,"?act=InputRiwayatSeminar&action=TAMBAH&id=$id");
+                Hapus(" riwayat_seminar ",$kondisihapus,"?act=InputRiwayatSeminar&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e"));
                 if((!empty($filehapus))&&is_file($filehapus)){
                     unlink($filehapus);
                 }

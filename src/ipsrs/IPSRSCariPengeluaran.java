@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1015,7 +1016,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());   
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                                    param.put("logo",cachelogo.getLogo()); 
                                 Valid.MyReportjson("rptPengeluaranIpsrs.jasper","report","::[ Transaksi Pengeluaran Barang ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 break;
@@ -1247,7 +1248,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());   
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                                    param.put("logo",cachelogo.getLogo()); 
                                 Valid.MyReportqry("rptPengeluaranIpsrs2.jasper","report","::[ Transaksi Pengeluaran Barang ]::",
                                     "select ipsrspengeluaran.no_keluar,ipsrspengeluaran.tanggal,ipsrspengeluaran.nip,"+
                                     "ipsrspengeluaran.keterangan,petugas.nama,ipsrsdetailpengeluaran.kode_brng,"+
@@ -1257,9 +1258,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     "inner join petugas on ipsrspengeluaran.nip=petugas.nip "+
                                     "inner join ipsrsbarang on ipsrsdetailpengeluaran.kode_brng=ipsrsbarang.kode_brng "+
                                     "inner join kodesatuan on ipsrsdetailpengeluaran.kode_sat=kodesatuan.kode_sat "+
-                                    "where ipsrspengeluaran.tanggal between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' and ipsrspengeluaran.no_keluar like '%"+NoKeluar.getText()+"%' and petugas.nama like '%"+nmptg.getText()+"%'  and ipsrsbarang.jenis like '%"+kdjenis.getText()+"%' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and "+
-                                    "(ipsrspengeluaran.no_keluar like '%"+TCari.getText()+"%' or ipsrspengeluaran.keterangan like '%"+TCari.getText()+"%' or ipsrspengeluaran.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or ipsrsbarang.jenis like '%"+TCari.getText()+"%' or ipsrsdetailpengeluaran.kode_brng like '%"+TCari.getText()+"%' or "+
-                                    "ipsrsbarang.nama_brng like '%"+TCari.getText()+"%' or ipsrsdetailpengeluaran.kode_sat like '%"+TCari.getText()+"%' or kodesatuan.satuan like '%"+TCari.getText()+"%') order by ipsrspengeluaran.tanggal,ipsrspengeluaran.no_keluar ",param);
+                                    "where ipsrspengeluaran.tanggal between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' and ipsrspengeluaran.no_keluar like '%"+Valid.SetCari(NoKeluar.getText())+"%' and petugas.nama like '%"+Valid.SetCari(nmptg.getText())+"%'  and ipsrsbarang.jenis like '%"+Valid.SetCari(kdjenis.getText())+"%' and ipsrsbarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and "+
+                                    "(ipsrspengeluaran.no_keluar like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrspengeluaran.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrspengeluaran.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrsbarang.jenis like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrsdetailpengeluaran.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "ipsrsbarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or ipsrsdetailpengeluaran.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%') order by ipsrspengeluaran.tanggal,ipsrspengeluaran.no_keluar ",param);
                                 break;
                         }
                     }catch(Exception e){

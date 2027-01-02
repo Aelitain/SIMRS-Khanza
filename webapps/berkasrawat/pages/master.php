@@ -19,7 +19,7 @@
 
                 $urlDetail = "?act=MasterBerkas&action=TAMBAH";
                 
-                echo "<input type=hidden name=kode  value=$kode><input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
                 echo "<div align='center' class='link'>
                           <a href=?act=List>| List Berkas |</a>
                       </div>";
@@ -84,7 +84,7 @@
                       echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>
-                                    <a href=?act=MasterBerkas&action=HAPUS&iyem=".encrypt_decrypt("{\"kode\":\"".$baris[0]."\"}","e").">[hapus]</a>
+                                    <a href=?act=MasterBerkas&action=HAPUS&iyem=".encrypt_decrypt(json_encode(array("kode"=>$baris[0])),"e").">[hapus]</a>
                                     </center>
                                 </td>
                                 <td>$baris[0]</td>

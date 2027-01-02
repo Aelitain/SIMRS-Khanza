@@ -18,6 +18,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1914,7 +1915,7 @@ public class DlgBarang extends javax.swing.JDialog {
                         param.put("propinsirs", akses.getpropinsirs());
                         param.put("kontakrs", akses.getkontakrs());
                         param.put("emailrs", akses.getemailrs());
-                        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo", cachelogo.getLogo());
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptBarang.jasper", "report", "::[ Data Barang ]::", 
                                     "select databarang.kode_brng, databarang.nama_brng,databarang.kode_satbesar,satuanbesar.satuan as satuanbesar, "
@@ -1946,19 +1947,19 @@ public class DlgBarang extends javax.swing.JDialog {
                                     + " inner join industrifarmasi on databarang.kode_industri=industrifarmasi.kode_industri "
                                     + " inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode "
                                     + " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "
-                                    + " where databarang.status='1' and databarang.kode_brng like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.nama_brng like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.kode_sat like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and kodesatuan.satuan like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.kode_satbesar like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and satuanbesar.satuan like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.letak_barang like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.kdjns like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and jenis.nama like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and databarang.kode_industri like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and kategori_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and golongan_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                                    + " databarang.status='1' and industrifarmasi.nama_industri like '%" + TCari.getText().trim() + "%' order by databarang.nama_brng", param);
+                                    + " where databarang.status='1' and databarang.kode_brng like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.nama_brng like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.kode_sat like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and kodesatuan.satuan like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.kode_satbesar like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and satuanbesar.satuan like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.letak_barang like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.kdjns like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and jenis.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and databarang.kode_industri like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and kategori_barang.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and golongan_barang.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                                    + " databarang.status='1' and industrifarmasi.nama_industri like '%" + Valid.SetCari(TCari.getText().trim())+"%' order by databarang.nama_brng", param);
                         }
                         break;
                 }
@@ -2271,7 +2272,7 @@ private void stok_minimalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
             param.put("propinsirs", akses.getpropinsirs());
             param.put("kontakrs", akses.getkontakrs());
             param.put("emailrs", akses.getemailrs());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             Valid.MyReportqry("rptBarcodeBarang.jasper", "report", "::[ Data Barang ]::", 
                    "select databarang.kode_brng, databarang.nama_brng, "
                     + " databarang.kode_sat,kodesatuan.satuan,databarang.letak_barang, databarang.h_beli,"
@@ -2284,17 +2285,17 @@ private void stok_minimalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
                     + " on databarang.kode_sat=kodesatuan.kode_sat and databarang.kdjns=jenis.kdjns "
                     + " and databarang.kode_golongan=golongan_barang.kode and databarang.kode_kategori=kategori_barang.kode "
                     + " and databarang.kode_industri=industrifarmasi.kode_industri "
-                    + " where databarang.status='1' and databarang.kode_brng like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.nama_brng like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.kode_sat like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and kodesatuan.satuan like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.letak_barang like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.kdjns like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and jenis.nama like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and databarang.kode_industri like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and kategori_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and golongan_barang.nama like '%" + TCari.getText().trim() + "%' or "
-                    + " databarang.status='1' and industrifarmasi.nama_industri like '%" + TCari.getText().trim() + "%' order by databarang.nama_brng",param);
+                    + " where databarang.status='1' and databarang.kode_brng like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.nama_brng like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.kode_sat like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and kodesatuan.satuan like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.letak_barang like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.kdjns like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and jenis.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and databarang.kode_industri like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and kategori_barang.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and golongan_barang.nama like '%" + Valid.SetCari(TCari.getText().trim())+"%' or "
+                    + " databarang.status='1' and industrifarmasi.nama_industri like '%" + Valid.SetCari(TCari.getText().trim())+"%' order by databarang.nama_brng",param);
         }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_ppBarcodeBtnPrintActionPerformed
@@ -2332,7 +2333,7 @@ private void stok_minimalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
                 param.put("propinsirs", akses.getpropinsirs());
                 param.put("kontakrs", akses.getkontakrs());
                 param.put("emailrs", akses.getemailrs());
-                param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo", cachelogo.getLogo());
                 Valid.MyReportjson("rptBarcodeItem.jasper","report","::[ Barcode Perbarang ]::",iyemcetak,param);
                 iyemcetak=null;
                 this.setCursor(Cursor.getDefaultCursor());
@@ -2983,7 +2984,7 @@ private void KapasitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                             rs.getDouble("stokminimal"),
                             rs.getString("kdjns"),
                             rs.getString("nama"),
-                            rs.getString("expire"),
+                            Objects.toString(rs.getString("expire"),""),
                             rs.getString("kode_industri"),
                             rs.getString("nama_industri"),
                             rs.getString("kode_kategori"),
@@ -3193,7 +3194,7 @@ private void KapasitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         rs.getDouble("stokminimal"),
                         rs.getString("kdjns"),
                         rs.getString("nama"),
-                        rs.getString("expire"),
+                        Objects.toString(rs.getString("expire"),""),
                         rs.getString("kode_industri"),
                         rs.getString("nama_industri"),
                         rs.getString("kode_kategori"),
@@ -3349,7 +3350,7 @@ private void KapasitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         rs.getDouble("stokminimal"),
                         rs.getString("kdjns"),
                         rs.getString("nama"),
-                        rs.getString("expire"),
+                        Objects.toString(rs.getString("expire"),""),
                         rs.getString("kode_industri"),
                         rs.getString("nama_industri"),
                         rs.getString("kode_kategori"),
@@ -3451,7 +3452,7 @@ private void KapasitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 rs.getDouble("stokminimal"),
                                 rs.getString("kdjns"),
                                 rs.getString("nama"),
-                                rs.getString("expire"),
+                                Objects.toString(rs.getString("expire"),""),
                                 rs.getString("kode_industri"),
                                 rs.getString("nama_industri"),
                                 rs.getString("kode_kategori"),
@@ -3527,7 +3528,7 @@ private void KapasitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 rs.getDouble("stokminimal"),
                                 rs.getString("kdjns"),
                                 rs.getString("nama"),
-                                rs.getString("expire"),
+                                Objects.toString(rs.getString("expire"),""),
                                 rs.getString("kode_industri"),
                                 rs.getString("nama_industri"),
                                 rs.getString("kode_kategori"),

@@ -16,6 +16,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -942,16 +943,16 @@ public final class InventarisPemeliharaanGedung extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportqry("rptPemeliharaanGedung.jasper","report","::[ Data Pemeliharaan Gedung ]::",
                                 "select pemeliharaan_gedung.no_pemeliharaan,pemeliharaan_gedung.nip,petugas.nama,pemeliharaan_gedung.uraian_kegiatan,"+
                                 "pemeliharaan_gedung.tanggal,pemeliharaan_gedung.pelaksana,pemeliharaan_gedung.biaya, "+
                                 "pemeliharaan_gedung.jenis_pemeliharaan,pemeliharaan_gedung.tindak_lanjut "+
                                 "from pemeliharaan_gedung inner join petugas on pemeliharaan_gedung.nip=petugas.nip where "+
                                 "pemeliharaan_gedung.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+(TCari.getText().trim().equals("")?"":" and "+
-                                "(pemeliharaan_gedung.no_pemeliharaan like '%"+TCari.getText().trim()+"%' or pemeliharaan_gedung.uraian_kegiatan like '%"+TCari.getText().trim()+"%' "+
-                                "or pemeliharaan_gedung.pelaksana like '%"+TCari.getText().trim()+"%' or pemeliharaan_gedung.jenis_pemeliharaan like '%"+TCari.getText().trim()+"%' "+
-                                "or petugas.nama like '%"+TCari.getText().trim()+"%')")+
+                                "(pemeliharaan_gedung.no_pemeliharaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemeliharaan_gedung.uraian_kegiatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or pemeliharaan_gedung.pelaksana like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemeliharaan_gedung.jenis_pemeliharaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
+                                "or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+
                                 "order by pemeliharaan_gedung.no_pemeliharaan",param);
                         break;
                 }

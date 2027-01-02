@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1070,16 +1071,16 @@ public final class PerpustakaanAnggota extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptAnggotaPerpustakaan.jasper","report","::[ Data Anggota Perpustakaan ]::",
                                 "select no_anggota, nama_anggota, tmp_lahir, tgl_lahir, j_kel, alamat, no_telp, email,"+
                                 "tgl_gabung, masa_berlaku, jenis_anggota, nomer_id from perpustakaan_anggota where "+
-                                gabung+habis+" no_anggota like '%"+TCari.getText().trim()+"%' or "+
-                                gabung+habis+" nama_anggota like '%"+TCari.getText().trim()+"%' or "+
-                                gabung+habis+" alamat like '%"+TCari.getText().trim()+"%' or "+
-                                gabung+habis+" no_telp like '%"+TCari.getText().trim()+"%' or "+
-                                gabung+habis+" jenis_anggota like '%"+TCari.getText().trim()+"%' or "+
-                                gabung+habis+" nomer_id like '%"+TCari.getText().trim()+"%' "+
+                                gabung+habis+" no_anggota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                gabung+habis+" nama_anggota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                gabung+habis+" alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                gabung+habis+" no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                gabung+habis+" jenis_anggota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                gabung+habis+" nomer_id like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by no_anggota",param);
                         break;
                 }
@@ -1263,7 +1264,7 @@ private void EmailKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Ema
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());   
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                param.put("logo",cachelogo.getLogo()); 
                 Valid.MyReportqry("rptKartuAnggota.jasper","report","::[ Kartu Anggota Perpustakaan ]::",
                         "select no_anggota, nama_anggota, tmp_lahir, tgl_lahir, j_kel, alamat, no_telp, email,"+
                         "tgl_gabung, masa_berlaku, jenis_anggota, nomer_id from perpustakaan_anggota where no_anggota='"+NoAnggota.getText()+"'",param);

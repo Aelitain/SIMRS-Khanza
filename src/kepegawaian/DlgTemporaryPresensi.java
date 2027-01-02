@@ -16,6 +16,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -744,18 +745,18 @@ public final class DlgTemporaryPresensi extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportqry("rptTemporaryPresensi.jasper","report","::[ Temporary Presensi ]::",
                                 "SELECT pegawai.id, pegawai.nik, pegawai.nama, temporary_presensi.shift, " +
                                 "temporary_presensi.jam_datang, now() as jam_pulang, temporary_presensi.status,  " +
                                 "temporary_presensi.keterlambatan, ((unix_timestamp(now()) - unix_timestamp(jam_datang))/3600) as durasi,temporary_presensi.photo  from pegawai  " +
                                 "inner join temporary_presensi on pegawai.id=temporary_presensi.id " +
-                                "where  pegawai.nik like '%"+TCari.getText().trim()+"%' or " +
-                                "pegawai.nama like '%"+TCari.getText().trim()+"%' or " +
-                                "temporary_presensi.shift like '%"+TCari.getText().trim()+"%' or " +
-                                "temporary_presensi.jam_datang like '%"+TCari.getText().trim()+"%' or " +
-                                "temporary_presensi.status like '%"+TCari.getText().trim()+"%' or " +
-                                "temporary_presensi.keterlambatan like '%"+TCari.getText().trim()+"%' ",param);
+                                "where  pegawai.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or " +
+                                "pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or " +
+                                "temporary_presensi.shift like '%"+Valid.SetCari(TCari.getText().trim())+"%' or " +
+                                "temporary_presensi.jam_datang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or " +
+                                "temporary_presensi.status like '%"+Valid.SetCari(TCari.getText().trim())+"%' or " +
+                                "temporary_presensi.keterlambatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' ",param);
                         break;
                 }
             }catch(Exception e){

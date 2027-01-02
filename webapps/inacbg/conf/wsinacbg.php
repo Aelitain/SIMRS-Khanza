@@ -3,6 +3,7 @@
         exit(header("Location:../index.php"));
     }
     require_once('../conf/conf.php');
+    amankanHalaman();
 
     function getKey() {
        $keyRS = "b90e2ce71f832a7254c378ddb415b14bd46c5dbf4ff0463f9deae30d3fe911e0";   
@@ -193,17 +194,38 @@
                             $upgrade_class_los,$add_payment_pct,$birth_weight,$discharge_status,$diagnosa,$procedure,$diagnosainacbg,$procedureinacbg,
                             $tarif_poli_eks,$nama_dokter,$kode_tarif,$payor_id,$payor_cd,$cob_cd,$coder_nik,$norawat,$sistole,$diastole,$asalrujukan){	
         
-        $prosedur_non_bedah=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ralan Dokter Paramedis' and nm_perawatan not like '%terapi%'")+
-                            getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ranap Dokter Paramedis' and nm_perawatan not like '%terapi%'");
+        $billing=mysqli_fetch_row(bukaquery("select sum(if(billing.status='Ralan Dokter Paramedis' and billing.nm_perawatan not like '%terapi%',billing.totalbiaya,null)),
+            sum(if(billing.status='Ranap Dokter Paramedis' and billing.nm_perawatan not like '%terapi%',billing.totalbiaya,null)),
+            sum(if(billing.status='Operasi',billing.totalbiaya,null)),
+            sum(if(billing.status='Ranap Dokter',billing.totalbiaya,null)),
+            sum(if(billing.status='Ralan Dokter',billing.totalbiaya,null)),
+            sum(if(billing.status='Ranap Paramedis',billing.totalbiaya,null)),
+            sum(if(billing.status='Ralan Paramedis',billing.totalbiaya,null)),
+            sum(if(billing.status='Radiologi',billing.totalbiaya,null)),
+            sum(if(billing.status='Laborat',billing.totalbiaya,null)),
+            sum(if(billing.status='Kamar',billing.totalbiaya,null)),
+            sum(if(billing.nm_perawatan like '%kronis%' and billing.status='Obat',billing.totalbiaya,null)),
+            sum(if(billing.nm_perawatan like '%kemo%' and billing.status='Obat',billing.totalbiaya,null)),
+            sum(if(billing.status='Obat',billing.totalbiaya,null)),
+            sum(if(billing.status='Retur Obat',billing.totalbiaya,null)),
+            sum(if(billing.status='Resep Pulang',billing.totalbiaya,null)),
+            sum(if(billing.status='Tambahan',billing.totalbiaya,null)),
+            sum(if(billing.status='Harian',billing.totalbiaya,null)),
+            sum(if(billing.status='Service',billing.totalbiaya,null)),
+            sum(if(billing.status='Ralan Dokter Paramedis' and billing.nm_perawatan like '%terapi%',billing.totalbiaya,null)),
+            sum(if(billing.status='Ranap Dokter Paramedis' and billing.nm_perawatan like '%terapi%',billing.totalbiaya,null))
+            from billing where billing.no_rawat='".$norawat."'"));
+        $prosedur_non_bedah=$billing[0]+
+                            $billing[1];
         if($prosedur_non_bedah==""){
             $prosedur_non_bedah="0";
         }
-        $prosedur_bedah=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Operasi'");
+        $prosedur_bedah=$billing[2];
         if($prosedur_bedah==""){
             $prosedur_bedah="0";
         }
-        $konsultasi=(getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ranap Dokter'")+
-                     getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ralan Dokter'"));
+        $konsultasi=($billing[3]+
+                     $billing[4]);
         if($konsultasi==""){
             $konsultasi="0";
         }
@@ -211,28 +233,28 @@
         if($tenaga_ahli==""){
             $tenaga_ahli="0";
         }
-        $keperawatan=(getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ranap Paramedis'")+
-                      getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ralan Paramedis'"));
+        $keperawatan=($billing[5]+
+                      $billing[6]);
         if($keperawatan==""){
             $keperawatan="0";
         }
-        $radiologi=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Radiologi'");
+        $radiologi=$billing[7];
         if($radiologi==""){
             $radiologi="0";
         }
-        $laboratorium=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Laborat'");
+        $laboratorium=$billing[8];
         if($laboratorium==""){
             $laboratorium="0";
         }
-        $kamar=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Kamar'");
+        $kamar=$billing[9];
         if($kamar==""){
             $kamar="0";
         }
-        $obat_kronis=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where nm_perawatan like '%kronis%' and no_rawat='".$norawat."' and status='Obat'");
-        $obat_kemoterapi=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where nm_perawatan like '%kemo%' and no_rawat='".$norawat."' and status='Obat'");
-        $obat=(getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Obat'")+
-               getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Retur Obat'")+
-               getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Resep Pulang'")-$obat_kronis-$obat_kemoterapi);
+        $obat_kronis=$billing[10];
+        $obat_kemoterapi=$billing[11];
+        $obat=($billing[12]+
+               $billing[13]+
+               $billing[14]-$obat_kronis-$obat_kemoterapi);
         if($obat==""){
             $obat="0";
         }        
@@ -242,17 +264,17 @@
         if($obat_kronis==""){
             $obat_kronis="0";
         }        
-        $bmhp=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Tambahan'");
+        $bmhp=$billing[15];
         if($bmhp==""){
             $bmhp="0";
         }
-        $sewa_alat=(getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Harian'")+
-                    getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Service'"));
+        $sewa_alat=($billing[16]+
+                    $billing[17]);
         if($sewa_alat==""){
             $sewa_alat="0";
         }
-        $rehabilitasi=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ralan Dokter Paramedis' and nm_perawatan like '%terapi%'")+
-                            getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ranap Dokter Paramedis' and nm_perawatan like '%terapi%'");
+        $rehabilitasi=$billing[18]+
+                            $billing[19];
         if($rehabilitasi==""){
             $rehabilitasi="0";
         }
@@ -422,17 +444,38 @@
                             $upgrade_class_los,$add_payment_pct,$birth_weight,$discharge_status,$diagnosa,$procedure,$diagnosainacbg,$procedureinacbg,
                             $tarif_poli_eks,$nama_dokter,$kode_tarif,$payor_id,$payor_cd,$cob_cd,$coder_nik,$norawat,$sistole,$diastole,$asalrujukan){	
         
-        $prosedur_non_bedah=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ralan Dokter Paramedis' and nm_perawatan not like '%terapi%'")+
-                            getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ranap Dokter Paramedis' and nm_perawatan not like '%terapi%'");
+        $billing=mysqli_fetch_row(bukaquery("select sum(if(billing.status='Ralan Dokter Paramedis' and billing.nm_perawatan not like '%terapi%',billing.totalbiaya,null)),
+            sum(if(billing.status='Ranap Dokter Paramedis' and billing.nm_perawatan not like '%terapi%',billing.totalbiaya,null)),
+            sum(if(billing.status='Operasi',billing.totalbiaya,null)),
+            sum(if(billing.status='Ranap Dokter',billing.totalbiaya,null)),
+            sum(if(billing.status='Ralan Dokter',billing.totalbiaya,null)),
+            sum(if(billing.status='Ranap Paramedis',billing.totalbiaya,null)),
+            sum(if(billing.status='Ralan Paramedis',billing.totalbiaya,null)),
+            sum(if(billing.status='Radiologi',billing.totalbiaya,null)),
+            sum(if(billing.status='Laborat',billing.totalbiaya,null)),
+            sum(if(billing.status='Kamar',billing.totalbiaya,null)),
+            sum(if(billing.nm_perawatan like '%kronis%' and billing.status='Obat',billing.totalbiaya,null)),
+            sum(if(billing.nm_perawatan like '%kemo%' and billing.status='Obat',billing.totalbiaya,null)),
+            sum(if(billing.status='Obat',billing.totalbiaya,null)),
+            sum(if(billing.status='Retur Obat',billing.totalbiaya,null)),
+            sum(if(billing.status='Resep Pulang',billing.totalbiaya,null)),
+            sum(if(billing.status='Tambahan',billing.totalbiaya,null)),
+            sum(if(billing.status='Harian',billing.totalbiaya,null)),
+            sum(if(billing.status='Service',billing.totalbiaya,null)),
+            sum(if(billing.status='Ralan Dokter Paramedis' and billing.nm_perawatan like '%terapi%',billing.totalbiaya,null)),
+            sum(if(billing.status='Ranap Dokter Paramedis' and billing.nm_perawatan like '%terapi%',billing.totalbiaya,null))
+            from billing where billing.no_rawat='".$norawat."'"));
+        $prosedur_non_bedah=$billing[0]+
+                            $billing[1];
         if($prosedur_non_bedah==""){
             $prosedur_non_bedah="0";
         }
-        $prosedur_bedah=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Operasi'");
+        $prosedur_bedah=$billing[2];
         if($prosedur_bedah==""){
             $prosedur_bedah="0";
         }
-        $konsultasi=(getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ranap Dokter'")+
-                     getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ralan Dokter'"));
+        $konsultasi=($billing[3]+
+                     $billing[4]);
         if($konsultasi==""){
             $konsultasi="0";
         }
@@ -440,28 +483,28 @@
         if($tenaga_ahli==""){
             $tenaga_ahli="0";
         }
-        $keperawatan=(getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ranap Paramedis'")+
-                      getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ralan Paramedis'"));
+        $keperawatan=($billing[5]+
+                      $billing[6]);
         if($keperawatan==""){
             $keperawatan="0";
         }
-        $radiologi=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Radiologi'");
+        $radiologi=$billing[7];
         if($radiologi==""){
             $radiologi="0";
         }
-        $laboratorium=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Laborat'");
+        $laboratorium=$billing[8];
         if($laboratorium==""){
             $laboratorium="0";
         }
-        $kamar=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Kamar'");
+        $kamar=$billing[9];
         if($kamar==""){
             $kamar="0";
         }
-        $obat_kronis=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where nm_perawatan like '%kronis%' and no_rawat='".$norawat."' and status='Obat'");
-        $obat_kemoterapi=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where nm_perawatan like '%kemo%' and no_rawat='".$norawat."' and status='Obat'");
-        $obat=(getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Obat'")+
-               getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Retur Obat'")+
-               getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Resep Pulang'")-$obat_kronis-$obat_kemoterapi);
+        $obat_kronis=$billing[10];
+        $obat_kemoterapi=$billing[11];
+        $obat=($billing[12]+
+               $billing[13]+
+               $billing[14]-$obat_kronis-$obat_kemoterapi);
         if($obat==""){
             $obat="0";
         }        
@@ -471,17 +514,17 @@
         if($obat_kronis==""){
             $obat_kronis="0";
         }        
-        $bmhp=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Tambahan'");
+        $bmhp=$billing[15];
         if($bmhp==""){
             $bmhp="0";
         }
-        $sewa_alat=(getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Harian'")+
-                    getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Service'"));
+        $sewa_alat=($billing[16]+
+                    $billing[17]);
         if($sewa_alat==""){
             $sewa_alat="0";
         }
-        $rehabilitasi=getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ralan Dokter Paramedis' and nm_perawatan like '%terapi%'")+
-                            getOne("select if(sum(totalbiaya)='','0',sum(totalbiaya)) from billing where no_rawat='".$norawat."' and status='Ranap Dokter Paramedis' and nm_perawatan like '%terapi%'");
+        $rehabilitasi=$billing[18]+
+                            $billing[19];
         if($rehabilitasi==""){
             $rehabilitasi="0";
         }
@@ -913,7 +956,7 @@
                         }
                    }';
         $msg= Request($request);
-        echo "\n<br>Respon Hapus Diangnosa : ".$msg['metadata']['message'];
+        echo "\n<br>Respon Hapus Diagnosa : ".$msg['metadata']['message'];
     }
     
     function GroupingDRG($nomor_sep){	

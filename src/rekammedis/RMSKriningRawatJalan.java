@@ -13,6 +13,7 @@ import fungsi.validasi;
 import fungsi.akses;
 import fungsi.catatanpasien;
 import fungsi.closingkasir;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -917,7 +918,7 @@ public class RMSKriningRawatJalan extends javax.swing.JDialog {
         FormInput.add(DTPReg);
         DTPReg.setBounds(320, 40, 90, 23);
 
-        jLabel9.setText("Jam Sekrining :");
+        jLabel9.setText("Jam Skrining :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(416, 40, 90, 23);
@@ -1510,7 +1511,7 @@ public class RMSKriningRawatJalan extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptSkriningRalan.jasper","report","::[ Data Skrining Rawat Jalan ]::",
                                 "select skrining_rawat_jalan.tanggal,skrining_rawat_jalan.jam,skrining_rawat_jalan.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,"+
                                 "pasien.nm_ibu,pasien.jk,skrining_rawat_jalan.geriatri,skrining_rawat_jalan.kesadaran,skrining_rawat_jalan.pernapasan,"+
@@ -1518,12 +1519,12 @@ public class RMSKriningRawatJalan extends javax.swing.JDialog {
                                 "skrining_rawat_jalan.keputusan,skrining_rawat_jalan.nip,petugas.nama from skrining_rawat_jalan inner join pasien "+
                                 "on skrining_rawat_jalan.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_rawat_jalan.nip=petugas.nip "+
                                 "where skrining_rawat_jalan.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                                (TCari.getText().trim().equals("")?"":" and (skrining_rawat_jalan.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or pasien.nm_ibu like '%"+TCari.getText().trim()+"%' or "+
-                                "skrining_rawat_jalan.kesadaran like '%"+TCari.getText().trim()+"%' or skrining_rawat_jalan.pernapasan like '%"+TCari.getText().trim()+"%' or "+
-                                "skrining_rawat_jalan.nyeri_dada like '%"+TCari.getText().trim()+"%' or skrining_rawat_jalan.keputusan like '%"+TCari.getText().trim()+"%' or "+
-                                "skrining_rawat_jalan.nip like '%"+TCari.getText().trim()+"%' or skrining_rawat_jalan.batuk like '%"+TCari.getText().trim()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText().trim()+"%')")+" order by skrining_rawat_jalan.tanggal desc",param);
+                                (TCari.getText().trim().equals("")?"":" and (skrining_rawat_jalan.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_ibu like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "skrining_rawat_jalan.kesadaran like '%"+Valid.SetCari(TCari.getText().trim())+"%' or skrining_rawat_jalan.pernapasan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "skrining_rawat_jalan.nyeri_dada like '%"+Valid.SetCari(TCari.getText().trim())+"%' or skrining_rawat_jalan.keputusan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "skrining_rawat_jalan.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or skrining_rawat_jalan.batuk like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by skrining_rawat_jalan.tanggal desc",param);
                         break;
                 }
             }catch(Exception e){
@@ -1835,7 +1836,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),16).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),15).toString():finger)+"\n"+DTPReg.getSelectedItem());
             Valid.MyReportqry("rptLembarSkriningRalan.jasper","report","::[ Lembar Skrining Rawat Jalan ]::",
@@ -1873,7 +1874,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptLembarSkriningRalanTTE.jasper","report","::[ Lembar Skrining Rawat Jalan ]::",
                         "select skrining_rawat_jalan.tanggal,skrining_rawat_jalan.jam,skrining_rawat_jalan.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,"+
@@ -1987,7 +1988,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptLembarSkriningRalanTTE.jasper","report","::[ Lembar Skrining Rawat Jalan ]::",
                         "select skrining_rawat_jalan.tanggal,skrining_rawat_jalan.jam,skrining_rawat_jalan.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,"+
@@ -2068,7 +2069,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),16).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),15).toString():finger)+"\n"+DTPReg.getSelectedItem());
             Valid.MyReportqrypdf("rptLembarSkriningRalan.jasper","report","::[ Lembar Skrining Rawat Jalan ]::",

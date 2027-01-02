@@ -12,6 +12,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -101,7 +102,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Kode Petugas","Nama Petugas","Tanggal",
             "Kebiasaan Makan Manis","Aktifitas Fisik","Istirahat Cukup","Risiko Merokok","Riwayat Alkohol/Merokok Keluarga",
-            "Riwayat Penggunaan Steroid","BB(Kg)","TB(Cm)","IMT","Kasifikasi IMT","LP(Cm)","Risiko L.P.",
+            "Riwayat Penggunaan Steroid","BB(Kg)","TB(Cm)","IMT","Klasifikasi IMT","LP(Cm)","Risiko L.P.",
             "Status Obesitas","Keterangan"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
@@ -1536,7 +1537,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING OBESITAS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING OBESITAS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1557,7 +1558,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasifikasi IMT</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Klasifikasi IMT</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LP(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Risiko L.P.</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Obesitas</b></td>").
@@ -1614,7 +1615,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING OBESITAS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING OBESITAS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1635,7 +1636,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasifikasi IMT</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Klasifikasi IMT</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LP(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Risiko L.P.</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Obesitas</b></td>").
@@ -1692,7 +1693,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING OBESITAS<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING OBESITAS<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1713,7 +1714,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasifikasi IMT</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Klasifikasi IMT</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LP(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Risiko L.P.</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Obesitas</b></td>").
@@ -1766,7 +1767,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Petugas\";\"Nama Petugas\";\"Tanggal\";\"Kebiasaan Makan Manis\";\"Aktifitas Fisik\";\"Istirahat Cukup\";\"Risiko Merokok\";\"Riwayat Alkohol/Merokok Keluarga\";\"Riwayat Penggunaan Steroid\";\"BB(Kg)\";\"TB(Cm)\";\"IMT\";\"Kasifikasi IMT\";\"LP(Cm)\";\"Risiko L.P.\";\"Status Obesitas\";\"Keterangan\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Petugas\";\"Nama Petugas\";\"Tanggal\";\"Kebiasaan Makan Manis\";\"Aktifitas Fisik\";\"Istirahat Cukup\";\"Risiko Merokok\";\"Riwayat Alkohol/Merokok Keluarga\";\"Riwayat Penggunaan Steroid\";\"BB(Kg)\";\"TB(Cm)\";\"IMT\";\"Klasifikasi IMT\";\"LP(Cm)\";\"Risiko L.P.\";\"Status Obesitas\";\"Keterangan\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\"\n");
@@ -1929,7 +1930,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Tanggal.getSelectedItem()); 
             Valid.MyReportqry("rptFormulirSkriningObesitas.jasper","report","::[ Formulir Skrining Obesitas ]::",
@@ -1965,7 +1966,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptFormulirSkriningObesitasTTE.jasper","report","::[ Formulir Skrining Obesitas ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_obesitas.nip,petugas.nama,skrining_obesitas.tanggal,"+
@@ -2079,7 +2080,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptFormulirSkriningObesitasTTE.jasper","report","::[ Formulir Skrining Obesitas ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_obesitas.nip,petugas.nama,skrining_obesitas.tanggal,"+
@@ -2361,7 +2362,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
             /*
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Kode Petugas","Nama Petugas","Tanggal",
             "Kebiasaan Makan Manis","Aktifitas Fisik","Istirahat Cukup","Risiko Merokok","Riwayat Alkohol/Merokok Keluarga",
-            "Riwayat Penggunaan Steroid","BB(Kg)","TB(Cm)","IMT","Kasifikasi IMT","LP","Risiko L.P.",
+            "Riwayat Penggunaan Steroid","BB(Kg)","TB(Cm)","IMT","Klasifikasi IMT","LP","Risiko L.P.",
             "Status Obesitas","Keterangan"
             */
             if(TCari.getText().trim().equals("")){

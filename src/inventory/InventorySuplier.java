@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -853,17 +854,17 @@ public class InventorySuplier extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptSuplier.jasper","report","::[ Data Suplier ]::",
                                 " select datasuplier.kode_suplier, datasuplier.nama_suplier, "+
                                 " datasuplier.alamat,datasuplier.kota, datasuplier.no_telp,"+
                                 " datasuplier.nama_bank,datasuplier.rekening from datasuplier "+
-                                " where datasuplier.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.alamat like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.kota like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.nama_bank like '%"+TCari.getText().trim()+"%' or "+
-                                " datasuplier.no_telp like '%"+TCari.getText().trim()+"%' order by datasuplier.kode_suplier",param);            
+                                " where datasuplier.kode_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.alamat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.kota like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.nama_bank like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                " datasuplier.no_telp like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by datasuplier.kode_suplier",param);            
                         break;
                 }
             }catch(Exception e){

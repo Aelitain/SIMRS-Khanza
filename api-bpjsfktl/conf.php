@@ -11,28 +11,37 @@
     @define('CARABAYAR', $akunbpjs['kd_pj']);
 
     function bukakoneksi() {
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            return $konektorkhanza;
+        }
+
         $response = array(
             'metadata' => array(
-                'titile' => 'Configurasi Not Found !',
-                'message' => 'Anda Belum Melakukan Configurasi !',
+                'title' => 'Konfigurasi Not Found !',
+                'message' => 'Anda Belum Melakukan Konfigurasi !',
                 'code' => 404
             )
         );
+
         try{
             $konektor = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
         }catch(mysqli_sql_exception $e){
             $konektor = false;
         }
+
         if(!$konektor){
             die("" . json_encode($response, true) . "");
         }
+
+        $konektorkhanza=$konektor;
         return $konektor;
     }
     
     function cleankar($dirty){
         $konektor=bukakoneksi();
 	$clean = mysqli_real_escape_string($konektor,$dirty);	
-	mysqli_close($konektor);
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
 
@@ -52,8 +61,13 @@
     }
 
     function tutupkoneksi(){
-        global $konektor;
-        mysqli_close($konektor);
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            mysqli_close($konektorkhanza);
+        }
+
+        $konektorkhanza=null;
     }
 
     function bukaquery2($sql){
@@ -63,7 +77,6 @@
         }catch(mysqli_sql_exception $e){
             $result=false;
         }
-        mysqli_close($konektor);
         return $result;
     }
     
@@ -73,7 +86,6 @@
             mysqli_query($konektor,$sql);
         }catch(mysqli_sql_exception $e){
         }
-        mysqli_close($konektor);
     }
 
     function getOne2($sql) {
@@ -99,7 +111,6 @@
         if(!$result){
             die(/*mysqli_error($konektor)."".*/json_encode($response)."");
         }
-        mysqli_close($konektor);
         return $result;
     }
     
@@ -113,7 +124,6 @@
         if(!$result){
             die("Gagal menjalankan query !");
         }
-        mysqli_close($konektor);
         return $result;
     }
     
@@ -126,7 +136,6 @@
     function escape($string){
         $konektor = bukakoneksi();
         $result = mysqli_real_escape_string($konektor, $string);
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -372,223 +381,45 @@
     }
     
     function validTeks($data){
-        $save=str_replace("'","",$data);
-        $save=str_replace("\\","",$save);
-        $save=str_replace(";","",$save);
-        $save=str_replace("`","",$save);
-        $save=str_replace("--","",$save);
-        $save=str_replace("/*","",$save);
-        $save=str_replace("*/","",$save);
-        $save=str_replace("text/html","",$save);
-        $save=str_replace("<script>","",$save);
-        $save=str_replace("</script>","",$save);
-        $save=str_replace("<noscript>","",$save);
-        $save=str_replace("</noscript>","",$save);
-        $save=str_replace("<img","",$save);
-        $save=str_replace("document","",$save);
-        $save=str_replace(" from ","",$save);
-        $save=str_replace("concat","",$save);
-        $save=str_replace("union","",$save);
-        $save=str_replace("base64","",$save);
-        $save=str_replace("//","",$save);
-        $save=str_replace("*","",$save);
-        $save=str_replace("}","",$save);
-        $save=str_replace("$","",$save);
-        $save=str_replace("{","",$save);
-        $save=str_replace("@","",$save);
-        $save=str_replace("[","",$save);
-        $save=str_replace("]","",$save);
-        $save=str_replace("(","",$save);
-        $save=str_replace(")","",$save);
-        $save=str_replace("|","",$save);
-        $save=str_replace(",","",$save);
-        $save=str_replace("<","",$save);
-        $save=str_replace(">","",$save);
-        $save=str_replace(":","",$save);
-        $save=str_replace("+","",$save);
-        $save=str_replace("^","",$save);
-        $save=str_replace("#","",$save);
-        $save=str_replace("!","",$save);
-        $save=str_replace("='","",$save);
-        $save=str_replace("=/","",$save);
-        $save=str_replace("=","",$save);
-        $save=str_replace("password","",$save);
-        $save=str_replace("submit","",$save);
-        $save=str_replace("input","",$save);
-        $save=str_replace("meta","",$save);
-        $save=str_replace("md5","",$save);
-        $save=str_replace("pass","",$save);
-        $save=str_replace("SESSION","",$save);
-        $save=str_replace("login_shell","",$save);
-        $save=str_replace("value","",$save);
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">",":","+","^","#","!",
+                            "='","=/","=","password","submit","input","meta","md5","pass","SESSION","login_shell","value");
+        $save=str_replace($buang,"",$data);
         return $save;
     }
     
     function validTeks2($data){
-        $save=str_replace("'","",$data);
-        $save=str_replace("\\","",$save);
-        $save=str_replace(";","",$save);
-        $save=str_replace("`","",$save);
-        $save=str_replace("--","",$save);
-        $save=str_replace("/*","",$save);
-        $save=str_replace("*/","",$save);
-        $save=str_replace("text/html","",$save);
-        $save=str_replace("<script>","",$save);
-        $save=str_replace("</script>","",$save);
-        $save=str_replace("<noscript>","",$save);
-        $save=str_replace("</noscript>","",$save);
-        $save=str_replace("<img","",$save);
-        $save=str_replace("document","",$save);
-        $save=str_replace(" from ","",$save);
-        $save=str_replace("concat","",$save);
-        $save=str_replace("union","",$save);
-        $save=str_replace("base64","",$save);
-        $save=str_replace("//","",$save);
-        $save=str_replace("*","",$save);
-        $save=str_replace("}","",$save);
-        $save=str_replace("$","",$save);
-        $save=str_replace("{","",$save);
-        $save=str_replace("@","",$save);
-        $save=str_replace("[","",$save);
-        $save=str_replace("]","",$save);
-        $save=str_replace("(","",$save);
-        $save=str_replace(")","",$save);
-        $save=str_replace("|","",$save);
-        $save=str_replace(",","",$save);
-        $save=str_replace("<","",$save);
-        $save=str_replace(">","",$save);
-        $save=str_replace("+","",$save);
-        $save=str_replace("^","",$save);
-        $save=str_replace("#","",$save);
-        $save=str_replace("!","",$save);
-        $save=str_replace("='","",$save);
-        $save=str_replace("=/","",$save);
-        $save=str_replace("=","",$save);
-        $save=str_replace("password","",$save);
-        $save=str_replace("submit","",$save);
-        $save=str_replace("input","",$save);
-        $save=str_replace("meta","",$save);
-        $save=str_replace("md5","",$save);
-        $save=str_replace("pass","",$save);
-        $save=str_replace("SESSION","",$save);
-        $save=str_replace("login_shell","",$save);
-        $save=str_replace("value","",$save);
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">","+","^","#","!",
+                            "='","=/","=","password","submit","input","meta","md5","pass","SESSION","login_shell","value");
+        $save=str_replace($buang,"",$data);
         return $save;
     }
     
     function validTeks3($data,$panjang){
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">",":","+","^","#","!",
+                            "='","=/","=","password","submit","input","meta","md5","pass","SESSION","login_shell","value");
         $save="";
         if(strlen($data)>$panjang){
             http_response_code(201);
             exit(json_encode(array('metadata'=>array('message'=>'Panjang data melebihi batas..!','code'=>201))));
         }else{
-            $save=str_replace("'","",$data);
-            $save=str_replace("\\","",$save);
-            $save=str_replace(";","",$save);
-            $save=str_replace("`","",$save);
-            $save=str_replace("--","",$save);
-            $save=str_replace("/*","",$save);
-            $save=str_replace("*/","",$save);
-            $save=str_replace("text/html","",$save);
-            $save=str_replace("<script>","",$save);
-            $save=str_replace("</script>","",$save);
-            $save=str_replace("<noscript>","",$save);
-            $save=str_replace("</noscript>","",$save);
-            $save=str_replace("<img","",$save);
-            $save=str_replace("document","",$save);
-            $save=str_replace(" from ","",$save);
-            $save=str_replace("concat","",$save);
-            $save=str_replace("union","",$save);
-            $save=str_replace("base64","",$save);
-            $save=str_replace("//","",$save);
-            $save=str_replace("*","",$save);
-            $save=str_replace("}","",$save);
-            $save=str_replace("$","",$save);
-            $save=str_replace("{","",$save);
-            $save=str_replace("@","",$save);
-            $save=str_replace("[","",$save);
-            $save=str_replace("]","",$save);
-            $save=str_replace("(","",$save);
-            $save=str_replace(")","",$save);
-            $save=str_replace("|","",$save);
-            $save=str_replace(",","",$save);
-            $save=str_replace("<","",$save);
-            $save=str_replace(">","",$save);
-            $save=str_replace(":","",$save);
-            $save=str_replace("+","",$save);
-            $save=str_replace("^","",$save);
-            $save=str_replace("#","",$save);
-            $save=str_replace("!","",$save);
-            $save=str_replace("='","",$save);
-            $save=str_replace("=/","",$save);
-            $save=str_replace("=","",$save);
-            $save=str_replace("password","",$save);
-            $save=str_replace("submit","",$save);
-            $save=str_replace("input","",$save);
-            $save=str_replace("meta","",$save);
-            $save=str_replace("md5","",$save);
-            $save=str_replace("pass","",$save);
-            $save=str_replace("SESSION","",$save);
-            $save=str_replace("login_shell","",$save);
-            $save=str_replace("value","",$save);
+            $save=str_replace($buang,"",$data);
         }
         return $save;
     }
     
     function validTeks4($data,$panjang){
+        static $buang=array("'","\\",";","`","--","/*","*/","text/html","<script>","</script>","<noscript>","</noscript>","<img","document",
+                            " from ","concat","union","base64","//","*","}","$","{","@","[","]","(",")","|",",","<",">","+","^","#","!",
+                            "='","=/","=","password","submit","input","meta","md5","pass","SESSION","login_shell","value");
         $save="";
         if(strlen($data)>$panjang){
             http_response_code(201);
             exit(json_encode(array('metadata'=>array('message'=>'Panjang data melebihi batas..!','code'=>201))));
         }else{
-            $save=str_replace("'","",$data);
-            $save=str_replace("\\","",$save);
-            $save=str_replace(";","",$save);
-            $save=str_replace("`","",$save);
-            $save=str_replace("--","",$save);
-            $save=str_replace("/*","",$save);
-            $save=str_replace("*/","",$save);
-            $save=str_replace("text/html","",$save);
-            $save=str_replace("<script>","",$save);
-            $save=str_replace("</script>","",$save);
-            $save=str_replace("<noscript>","",$save);
-            $save=str_replace("</noscript>","",$save);
-            $save=str_replace("<img","",$save);
-            $save=str_replace("document","",$save);
-            $save=str_replace(" from ","",$save);
-            $save=str_replace("concat","",$save);
-            $save=str_replace("union","",$save);
-            $save=str_replace("base64","",$save);
-            $save=str_replace("//","",$save);
-            $save=str_replace("*","",$save);
-            $save=str_replace("}","",$save);
-            $save=str_replace("$","",$save);
-            $save=str_replace("{","",$save);
-            $save=str_replace("@","",$save);
-            $save=str_replace("[","",$save);
-            $save=str_replace("]","",$save);
-            $save=str_replace("(","",$save);
-            $save=str_replace(")","",$save);
-            $save=str_replace("|","",$save);
-            $save=str_replace(",","",$save);
-            $save=str_replace("<","",$save);
-            $save=str_replace(">","",$save);
-            $save=str_replace("+","",$save);
-            $save=str_replace("^","",$save);
-            $save=str_replace("#","",$save);
-            $save=str_replace("!","",$save);
-            $save=str_replace("='","",$save);
-            $save=str_replace("=/","",$save);
-            $save=str_replace("=","",$save);
-            $save=str_replace("password","",$save);
-            $save=str_replace("submit","",$save);
-            $save=str_replace("input","",$save);
-            $save=str_replace("meta","",$save);
-            $save=str_replace("md5","",$save);
-            $save=str_replace("pass","",$save);
-            $save=str_replace("SESSION","",$save);
-            $save=str_replace("login_shell","",$save);
-            $save=str_replace("value","",$save);
+            $save=str_replace($buang,"",$data);
         }
         return $save;
     }

@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -556,7 +557,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         if(nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptRiwayatBarangToko.jasper","report","::[ Riwayat Barang Toko / Minimarket / Koperasi ]::",
                                 "select toko_riwayat_barang.kode_brng,tokobarang.nama_brng,"+
@@ -576,10 +577,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 "toko_riwayat_barang.jam,toko_riwayat_barang.petugas,"+
                                 "toko_riwayat_barang.status from toko_riwayat_barang "+
                                 "inner join tokobarang on toko_riwayat_barang.kode_brng=tokobarang.kode_brng where "+
-                                "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+nmbar.getText()+"%' and toko_riwayat_barang.kode_brng like '%"+TCari.getText().trim()+"%' or "+
-                                "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+nmbar.getText()+"%' and tokobarang.nama_brng like '%"+TCari.getText().trim()+"%' or "+
-                                "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+nmbar.getText()+"%' and toko_riwayat_barang.petugas like '%"+TCari.getText().trim()+"%' or "+
-                                "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+nmbar.getText()+"%' and toko_riwayat_barang.status like '%"+TCari.getText().trim()+"%' "+
+                                "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and toko_riwayat_barang.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and tokobarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and toko_riwayat_barang.petugas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and toko_riwayat_barang.status like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by toko_riwayat_barang.tanggal,toko_riwayat_barang.jam ",param);
                         }
                 

@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -93,7 +94,7 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Kode Dokter","Nama Dokter","Tanggal","Anamnesis","Hubungan","Keluhan Utama",
             "Riwayat Penyakit Sekarang","Riwayat Penyakit Dahulu","Riwayat Penggunaan Obat","Alergi","TD","Nadi","RR","Suhu","BB","TB",
-            "Nyeri","Status Nutrisi","Kondisi Umum","Keterangan Lokalis","Laboratorium","Radiolgi","Tes Pendengaran","Penunjang Lainnya",
+            "Nyeri","Status Nutrisi","Kondisi Umum","Keterangan Lokalis","Laboratorium","Radiologi","Tes Pendengaran","Penunjang Lainnya",
             "Diagnosis Kerja","Diagnosis Banding","Permasalahan","Terapi/Pengobatan","Tindakan/Rencana Pengobatan","Tatalaksana Lainnya",
             "Edukasi"
         }){
@@ -1855,7 +1856,7 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Kondisi Umum</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Keterangan Lokalis</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Laboratorium</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Radiolgi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Radiologi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Tes Pendengaran</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Penunjang Lainnya</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Diagnosis Kerja</b></td>").
@@ -1961,7 +1962,7 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Kondisi Umum</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Keterangan Lokalis</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Laboratorium</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Radiolgi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Radiologi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Tes Pendengaran</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Penunjang Lainnya</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Diagnosis Kerja</b></td>").
@@ -2067,7 +2068,7 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Kondisi Umum</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='200px'><b>Keterangan Lokalis</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Laboratorium</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Radiolgi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Radiologi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Tes Pendengaran</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='170px'><b>Penunjang Lainnya</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='150px'><b>Diagnosis Kerja</b></td>").
@@ -2139,7 +2140,7 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Dokter\";\"Nama Dokter\";\"Tanggal\";\"Anamnesis\";\"Hubungan\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu\";\"Riwayat Penggunaan Obat\";\"Alergi\";\"TD\";\"Nadi\";\"RR\";\"Suhu\";\"BB\";\"TB\";\"Nyeri\";\"Status Nutrisi\";\"Kondisi Umum\";\"Keterangan Lokalis\";\"Laboratorium\";\"Radiolgi\";\"Tes Pendengaran\";\"Penunjang Lainnya\";\"Diagnosis Kerja\";\"Diagnosis Banding\";\"Permasalahan\";\"Terapi/Pengobatan\";\"Tindakan/Rencana Pengobatan\";\"Tatalaksana Lainnya\";\"Edukasi\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Dokter\";\"Nama Dokter\";\"Tanggal\";\"Anamnesis\";\"Hubungan\";\"Keluhan Utama\";\"Riwayat Penyakit Sekarang\";\"Riwayat Penyakit Dahulu\";\"Riwayat Penggunaan Obat\";\"Alergi\";\"TD\";\"Nadi\";\"RR\";\"Suhu\";\"BB\";\"TB\";\"Nyeri\";\"Status Nutrisi\";\"Kondisi Umum\";\"Keterangan Lokalis\";\"Laboratorium\";\"Radiologi\";\"Tes Pendengaran\";\"Penunjang Lainnya\";\"Diagnosis Kerja\";\"Diagnosis Banding\";\"Permasalahan\";\"Terapi/Pengobatan\";\"Tindakan/Rencana Pengobatan\";\"Tatalaksana Lainnya\";\"Edukasi\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\";\"").append(tbObat.getValueAt(i,30).toString()).append("\";\"").append(tbObat.getValueAt(i,31).toString()).append("\";\"").append(tbObat.getValueAt(i,32).toString()).append("\";\"").append(tbObat.getValueAt(i,33).toString()).append("\";\"").append(tbObat.getValueAt(i,34).toString()).append("\";\"").append(tbObat.getValueAt(i,35).toString()).append("\"\n");
@@ -2367,7 +2368,7 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());          
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             try {
                 param.put("lokalis",getClass().getResource("/picture/medis awal THT.png").openStream());
             } catch (Exception e) {
@@ -2411,7 +2412,7 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 try {
                     param.put("lokalis",getClass().getResource("/picture/medis awal THT.png").openStream());
                 } catch (Exception e) {
@@ -2533,7 +2534,7 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 try {
                     param.put("lokalis",getClass().getResource("/picture/medis awal THT.png").openStream());
                 } catch (Exception e) {

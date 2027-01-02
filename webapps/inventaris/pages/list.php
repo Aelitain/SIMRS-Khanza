@@ -4,15 +4,16 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">        
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $no_inventaris      = validTeks4(str_replace("_"," ",isset($_GET['no_inventaris'])?$_GET['no_inventaris']:""),30);
-                echo "<input type=hidden name=no_inventaris value=$no_inventaris>
-                      <input type=hidden name=action value=$action>";
+                $no_inventaris      = validTeks4((isset($iyem['no_inventaris'])?$iyem['no_inventaris']:""),30);
+                echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 10%; overflow: auto;">
                 <table width="100%" align="center">
@@ -33,11 +34,10 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_inventaris = validTeks4(trim(isset($_POST['no_inventaris'])?$_POST['no_inventaris']:""),30);
                     $gambar        = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
-                            if(((@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
+                            if(in_array(@mime_content_type($_FILES['gambar']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['gambar']['tmp_name'])){
                                 if ((!empty($no_inventaris))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" inventaris_gambar "," '$no_inventaris','$gambar' "," Gambar Inventaris ")){
@@ -46,7 +46,7 @@
                                                 echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
                                             }
                                         }
-                                        echo"<meta http-equiv='refresh' content='1;URL=?act=List&no_inventaris=$no_inventaris'>";
+                                        echo"<meta http-equiv='refresh' content='1;URL=?act=List&iyem=".encrypt_decrypt(json_encode(array("no_inventaris"=>$no_inventaris)),"e")."'>";
                                     } catch(mysqli_sql_exception $e) {
                                         if($e->getCode()==1062){
                                             echo "<b style='color:red'>Data gambar sudah ada..!!!</b>";
@@ -83,7 +83,7 @@
                       echo "<tr class='isi'>
                                 <td valign='Top' align='center'>
                                     <center>"; ?>
-                                    <a href="?act=List&action=HAPUS&no_inventaris=<?php print $baris["no_inventaris"] ?>" >[hapus]</a>
+                                    <a href="?act=List&action=HAPUS&iyem=<?php echo encrypt_decrypt(json_encode(array("no_inventaris"=>$baris["no_inventaris"])),"e"); ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -99,9 +99,9 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $kondisihapus = "no_inventaris ='".validTeks4((isset($_GET['no_inventaris'])?$_GET['no_inventaris']:""),30)."'";
+                    $kondisihapus = "no_inventaris ='".validTeks4((isset($iyem['no_inventaris'])?$iyem['no_inventaris']:""),30)."'";
                     $filehapus    = getOne("select inventaris_gambar.photo from inventaris_gambar where $kondisihapus");
-                    Hapus(" inventaris_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_inventaris=$no_inventaris");
+                    Hapus(" inventaris_gambar ",$kondisihapus,"?act=List&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("no_inventaris"=>$no_inventaris)),"e"));
                     if((!empty($filehapus))&&is_file($filehapus)){
                         unlink($filehapus);
                     }

@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -987,7 +988,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());   
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                                    param.put("logo",cachelogo.getLogo()); 
                                 Valid.MyReportjson("rptPengeluaranDapur.jasper","report","::[ Transaksi Pengeluaran Barang ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 break;
@@ -1223,7 +1224,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());   
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                                    param.put("logo",cachelogo.getLogo()); 
                                 Valid.MyReportqry("rptPengeluaranDapur2.jasper","report","::[ Transaksi Pengeluaran Barang ]::",
                                     "select dapurpengeluaran.no_keluar,dapurpengeluaran.tanggal,dapurpengeluaran.nip,"+
                                     "dapurpengeluaran.keterangan,petugas.nama,dapurdetailpengeluaran.kode_brng,"+
@@ -1233,9 +1234,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     "inner join petugas on dapurpengeluaran.nip=petugas.nip "+
                                     "inner join dapurbarang on dapurdetailpengeluaran.kode_brng=dapurbarang.kode_brng "+
                                     "inner join kodesatuan on dapurdetailpengeluaran.kode_sat=kodesatuan.kode_sat "+
-                                    "where dapurpengeluaran.tanggal between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+NoKeluar.getText()+"%' and petugas.nama like '%"+nmptg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and "+
-                                    "(dapurpengeluaran.no_keluar like '%"+TCari.getText()+"%' or dapurpengeluaran.keterangan like '%"+TCari.getText()+"%' or dapurpengeluaran.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or dapurbarang.jenis like '%"+TCari.getText()+"%' or dapurdetailpengeluaran.kode_brng like '%"+TCari.getText()+"%' or dapurbarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                    "dapurdetailpengeluaran.kode_sat like '%"+TCari.getText()+"%' or kodesatuan.satuan like '%"+TCari.getText()+"%') order by dapurpengeluaran.tanggal,dapurpengeluaran.no_keluar ",param);
+                                    "where dapurpengeluaran.tanggal between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+Valid.SetCari(NoKeluar.getText())+"%' and petugas.nama like '%"+Valid.SetCari(nmptg.getText())+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' and "+
+                                    "(dapurpengeluaran.no_keluar like '%"+Valid.SetCari(TCari.getText())+"%' or dapurpengeluaran.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or dapurpengeluaran.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or dapurbarang.jenis like '%"+Valid.SetCari(TCari.getText())+"%' or dapurdetailpengeluaran.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or dapurbarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    "dapurdetailpengeluaran.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%') order by dapurpengeluaran.tanggal,dapurpengeluaran.no_keluar ",param);
                                 break;
                         }
                     }catch(Exception e){

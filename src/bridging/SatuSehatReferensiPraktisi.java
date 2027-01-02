@@ -17,6 +17,7 @@ import javax.swing.table.TableColumn;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -445,7 +446,7 @@ public final class SatuSehatReferensiPraktisi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptCariSatuSehatPraktisi.jasper","report","[ Pencarian Referensi Praktisi Satu Sehat ]",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
@@ -472,7 +473,7 @@ public final class SatuSehatReferensiPraktisi extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         if(TCari.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan NIK/ID parktisi");
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan NIK/ID praktisi");
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             tampil(TCari.getText());

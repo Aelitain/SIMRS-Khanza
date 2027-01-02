@@ -12,6 +12,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.cachelogo;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
@@ -100,9 +101,9 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
 
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Kode Petugas","Nama Petugas","Tanggal",
-            "BB(Kg)","TB(Cm)","IMT","Kasifikasi IMT","LP(Cm)","Risiko L.P.","Riwayat Kontak TBC","Jenis Kontak TBC",
+            "BB(Kg)","TB(Cm)","IMT","Klasifikasi IMT","LP(Cm)","Risiko L.P.","Riwayat Kontak TBC","Jenis Kontak TBC",
             "Pernah Terdiagnosa TBC","Jika Ya Kapan ?","Pernah Berobat TBC","Malnutrisi","Merokok","Riwayat DM","ODHIV",
-            "Lansia > 65 Tahun","Ibu Hamil","Warga Binaan Permasyarakatan (WBP)","Tinggal Di Wilayah Padat Kumuh Miskin",
+            "Lansia > 65 Tahun","Ibu Hamil","Warga Binaan Pemasyarakatan (WBP)","Tinggal Di Wilayah Padat Kumuh Miskin",
             "Abnormalitas TBC","Gejala Batuk","Gejala BB Turun","Gejala Demam","Gejala Berkeringat Malam Hari",
             "Gejala Penyakit Lain","Kesimpulan Skrining","Keterangan"
         }){
@@ -1481,7 +1482,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         jLabel103.setBounds(440, 310, 20, 23);
 
         jLabel104.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel104.setText("Warga Binaan Permasyarakatan (WBP) ?");
+        jLabel104.setText("Warga Binaan Pemasyarakatan (WBP) ?");
         jLabel104.setName("jLabel104"); // NOI18N
         FormInput.add(jLabel104);
         jLabel104.setBounds(456, 310, 240, 23);
@@ -1685,7 +1686,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         jSeparator6.setBounds(0, 560, 807, 1);
 
         jLabel119.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel119.setText("Gejala Penyakit Pernafasan Lainnya, Sebutkan ( Seperti pilek/flu, sakit tengorokan dll )");
+        jLabel119.setText("Gejala Penyakit Pernafasan Lainnya, Sebutkan ( Seperti pilek/flu, sakit tenggorokan dll )");
         jLabel119.setName("jLabel119"); // NOI18N
         FormInput.add(jLabel119);
         jLabel119.setBounds(44, 530, 430, 23);
@@ -1947,7 +1948,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING TBC<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING TBC<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -1962,7 +1963,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasifikasi IMT</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Klasifikasi IMT</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LP(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Risiko L.P.</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Kontak TBC</b></td>").
@@ -1976,7 +1977,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ODHIV</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lansia > 65 Tahun</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ibu Hamil</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>WBP (Warga Binaan Permasyarakatan )</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>WBP (Warga Binaan Pemasyarakatan )</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tinggal di wilayah padat kumuh miskin</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Abnormalitas TBC</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gejala Batuk</b></td>").
@@ -2051,7 +2052,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING TBC<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING TBC<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -2066,7 +2067,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasifikasi IMT</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Klasifikasi IMT</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LP(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Risiko L.P.</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Kontak TBC</b></td>").
@@ -2080,7 +2081,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ODHIV</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lansia > 65 Tahun</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ibu Hamil</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>WBP (Warga Binaan Permasyarakatan )</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>WBP (Warga Binaan Pemasyarakatan )</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tinggal di wilayah padat kumuh miskin</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Abnormalitas TBC</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gejala Batuk</b></td>").
@@ -2155,7 +2156,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                                             append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                             append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                             append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                            append("<font size='2' face='Tahoma'>DATA SEKRINING TBC<br><br></font>").
+                                            append("<font size='2' face='Tahoma'>DATA SKRINING TBC<br><br></font>").
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
@@ -2170,7 +2171,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>BB(Kg)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>TB(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IMT</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasifikasi IMT</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Klasifikasi IMT</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>LP(Cm)</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Risiko L.P.</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Kontak TBC</b></td>").
@@ -2184,7 +2185,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ODHIV</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lansia > 65 Tahun</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ibu Hamil</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>WBP (Warga Binaan Permasyarakatan )</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>WBP (Warga Binaan Pemasyarakatan )</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tinggal di wilayah padat kumuh miskin</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Abnormalitas TBC</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Gejala Batuk</b></td>").
@@ -2255,7 +2256,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Petugas\";\"Nama Petugas\";\"Tanggal\";\"BB(Kg)\";\"TB(Cm)\";\"IMT\";\"Kasifikasi IMT\";\"LP(Cm)\";\"Risiko L.P.\";\"Riwayat Kontak TBC\";\"Jenis Kontak TBC\";\"Pernah Terdiagnosa TBC\";\"Jika Ya Kapan ?\";\"Pernah Berobat TBC\";\"Malnutrisi\";\"Merokok\";\"Riwayat DM\";\"ODHIV\";\"Lansia > 65 Tahun\";\"Ibu Hamil\";\"WBP (Warga Binaan Permasyarakatan )\";\"Tinggal di wilayah padat kumuh miskin\";\"Abnormalitas TBC\";\"Gejala Batuk\";\"Gejala BB Turun\";\"Gejala Demam\";\"Gejala Berkeringat Malam Hari\";\"Gejala Penyakit Lain\";\"Kesimpulan Skrining\";\"Keterangan\"\n"
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Kode Petugas\";\"Nama Petugas\";\"Tanggal\";\"BB(Kg)\";\"TB(Cm)\";\"IMT\";\"Klasifikasi IMT\";\"LP(Cm)\";\"Risiko L.P.\";\"Riwayat Kontak TBC\";\"Jenis Kontak TBC\";\"Pernah Terdiagnosa TBC\";\"Jika Ya Kapan ?\";\"Pernah Berobat TBC\";\"Malnutrisi\";\"Merokok\";\"Riwayat DM\";\"ODHIV\";\"Lansia > 65 Tahun\";\"Ibu Hamil\";\"WBP (Warga Binaan Pemasyarakatan )\";\"Tinggal di wilayah padat kumuh miskin\";\"Abnormalitas TBC\";\"Gejala Batuk\";\"Gejala BB Turun\";\"Gejala Demam\";\"Gejala Berkeringat Malam Hari\";\"Gejala Penyakit Lain\";\"Kesimpulan Skrining\";\"Keterangan\"\n"
                         );
                         for (i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("\"").append(tbObat.getValueAt(i,0).toString()).append("\";\"").append(tbObat.getValueAt(i,1).toString()).append("\";\"").append(tbObat.getValueAt(i,2).toString()).append("\";\"").append(tbObat.getValueAt(i,3).toString()).append("\";\"").append(tbObat.getValueAt(i,4).toString()).append("\";\"").append(tbObat.getValueAt(i,5).toString()).append("\";\"").append(tbObat.getValueAt(i,6).toString()).append("\";\"").append(tbObat.getValueAt(i,7).toString()).append("\";\"").append(tbObat.getValueAt(i,8).toString()).append("\";\"").append(tbObat.getValueAt(i,9).toString()).append("\";\"").append(tbObat.getValueAt(i,10).toString()).append("\";\"").append(tbObat.getValueAt(i,11).toString()).append("\";\"").append(tbObat.getValueAt(i,12).toString()).append("\";\"").append(tbObat.getValueAt(i,13).toString()).append("\";\"").append(tbObat.getValueAt(i,14).toString()).append("\";\"").append(tbObat.getValueAt(i,15).toString()).append("\";\"").append(tbObat.getValueAt(i,16).toString()).append("\";\"").append(tbObat.getValueAt(i,17).toString()).append("\";\"").append(tbObat.getValueAt(i,18).toString()).append("\";\"").append(tbObat.getValueAt(i,19).toString()).append("\";\"").append(tbObat.getValueAt(i,20).toString()).append("\";\"").append(tbObat.getValueAt(i,21).toString()).append("\";\"").append(tbObat.getValueAt(i,22).toString()).append("\";\"").append(tbObat.getValueAt(i,23).toString()).append("\";\"").append(tbObat.getValueAt(i,24).toString()).append("\";\"").append(tbObat.getValueAt(i,25).toString()).append("\";\"").append(tbObat.getValueAt(i,26).toString()).append("\";\"").append(tbObat.getValueAt(i,27).toString()).append("\";\"").append(tbObat.getValueAt(i,28).toString()).append("\";\"").append(tbObat.getValueAt(i,29).toString()).append("\";\"").append(tbObat.getValueAt(i,30).toString()).append("\";\"").append(tbObat.getValueAt(i,31).toString()).append("\";\"").append(tbObat.getValueAt(i,32).toString()).append("\";\"").append(tbObat.getValueAt(i,33).toString()).append("\";\"").append(tbObat.getValueAt(i,34).toString()).append("\"\n");
@@ -2406,7 +2407,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("logo",cachelogo.getLogo()); 
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Tanggal.getSelectedItem()); 
             Valid.MyReportqry("rptFormulirSkriningTBC.jasper","report","::[ Formulir Skrining TBC ]::",
@@ -2445,7 +2446,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptFormulirSkriningTBCTTE.jasper","report","::[ Formulir Skrining TBC ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_tbc.nip,petugas.nama,skrining_tbc.tanggal,"+
@@ -2562,7 +2563,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptFormulirSkriningTBCTTE.jasper","report","::[ Formulir Skrining TBC ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_tbc.nip,petugas.nama,skrining_tbc.tanggal,"+

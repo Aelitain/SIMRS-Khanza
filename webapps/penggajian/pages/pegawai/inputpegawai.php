@@ -4,18 +4,19 @@
             exit(header("Location:../index.php"));
         }
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">
         <form name="frm_unit" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 $action      =isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $id          =validTeks4((isset($_GET['id'])?$_GET['id']:NULL),11);
-                $nik2        =validTeks4((isset($_GET['nik'])?$_GET['nik']:NULL),20);
+                $id          =validTeks4((isset($iyem['id'])?$iyem['id']:NULL),11);
 
                 if($action == "TAMBAH"){
                     $nik        ='';
-                    $goto       =validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+                    $goto       =validTeks(isset($iyem['id'])?$iyem['id']:NULL);
                 }else if($action == "UBAH"){
                     $_sql           = "SELECT `id`, `nik`, `nama`, `jk`, `jbtn`, `jnj_jabatan`, `departemen`, `bidang`, `stts_wp`, `stts_kerja`, `npwp`, `pendidikan`, `gapok`, `tmp_lahir`, `tgl_lahir`, `alamat`, `kota`, `mulai_kerja`, `ms_kerja`, `indexins`, `bpd`, `rekening`, `stts_aktif`, `wajibmasuk`, `pengurang`, `indek`, `mulai_kontrak`, `cuti_diambil`,`photo`,no_ktp,`kode_kelompok`, `kode_resiko`, `kode_emergency` FROM pegawai WHERE id='$id'";
                     $hasil          = bukaquery($_sql);
@@ -26,7 +27,6 @@
 
                     $id             = $baris[0];
                     $nik            = $baris[1];
-                    $nik2           = $baris[1];
                     $nama           = $baris[2];
                     $jk             = $baris[3];
                     $jbtn           = $baris[4];
@@ -74,7 +74,7 @@
                     $kode_emergency = $baris[32];
                 }
 
-                echo"<input type=hidden name=id value=$id><input type=hidden name=nik2 value=$nik2><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
 
                     $_sqlnext         	= "SELECT id FROM pegawai WHERE id>'$id' order by id asc limit 1";
                     $hasilnext        	= bukaquery($_sqlnext);
@@ -101,12 +101,12 @@
                     }
 
                     echo "<div align='center' class='link'>
-                          <a href=?act=InputPegawai&action=UBAH&id=$prev><<--</a>
+                          <a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$prev)),"e")."><<--</a>
                           <a href=?act=InputPegawai&action=TAMBAH>| Input Data |</a>
                           <a href=?act=ListCariPegawai>| List Data |</a>
                           <a href=?act=ListIndexPegawai>| Index Pegawai |</a>
                           <a href=?act=HomeAdmin>| Menu Utama |</a>
-                          <a href=?act=InputPegawai&action=UBAH&id=$next>-->></a>
+                          <a href=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$next)),"e").">-->></a>
                           </div>";
             ?>
             <div style="width: 100%; height: 88%; overflow: auto;">
@@ -573,9 +573,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id             = validTeks4(str_replace("'","`",trim(isset($_POST['id'])?$_POST['id']:"")),11);
                     $nik            = validTeks4(str_replace("'","`",trim(isset($_POST['nik'])?$_POST['nik']:"")),20);
-                    $nik2           = validTeks4(str_replace("'","`",trim(isset($_POST['nik2'])?$_POST['nik2']:"")),20);
                     $nama           = validTeks6(str_replace("'","`",trim(isset($_POST['nama'])?$_POST['nama']:"")),50);
                     $jk             = validTeks4(str_replace("'","`",trim(isset($_POST['jk'])?$_POST['jk']:"")),10);
                     $jbtn           = validTeks4(str_replace("'","`",trim(isset($_POST['jbtn'])?$_POST['jbtn']:"")),25);
@@ -606,7 +604,7 @@
                     $tanpaphoto     = ($action=="UBAH")&&($photo=="pages/pegawai/photo/");
                     if($tanpaphoto||(strtolower(substr($photo,-4))==".jpg")||(strtolower(substr($photo,-5))==".jpeg")){
                         if($tanpaphoto||($_FILES['photo']['type'] == 'image/jpeg')||($_FILES['photo']['type'] == 'image/jpg')){
-                            if($tanpaphoto||(((@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['photo']['tmp_name']))){
+                            if($tanpaphoto||(in_array(@mime_content_type($_FILES['photo']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['photo']['tmp_name']))){
                                 if ((!empty($nik))&&(!empty($jnj_jabatan))&&(!empty($departemen))&&(!empty($bidang))&&(!empty($stts_wp))&&(!empty($stts_kerja))&&
                                     (!empty($pendidikan))&&(!empty($tgl_lahir))&&(!empty($mulai_kerja))&&(!empty($indexins))&&(!empty($bpd))&&(!empty($kode_kelompok))&&
                                      (!empty($kode_resiko))&&(!empty($kode_emergency))) {
@@ -665,7 +663,7 @@
                                                     }
                                                 }
                                                 if(empty($gagalphoto)){
-                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=UBAH&id=$id'></head><body></body></html>";
+                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=UBAH&iyem=".encrypt_decrypt(json_encode(array("id"=>$id)),"e")."'></head><body></body></html>";
                                                 }
                                             } catch(mysqli_sql_exception $e) {
                                                 echo "<b style='color:red'>Gagal mengubah</b>";

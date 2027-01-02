@@ -19,6 +19,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import javax.swing.text.Document;
@@ -1039,15 +1040,15 @@ public final class KeuanganBayarPiutangJasaPerusahaan extends javax.swing.JDialo
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptBayarPiutangJasaPerusahaan.jasper","report","::[ Bayar Piutang Jasa Perusahaan ]::",
                             "select bayar_piutang_jasa_perusahaan.tgl_bayar, bayar_piutang_jasa_perusahaan.kode_perusahaan,perusahaan_pasien.nama_perusahaan, bayar_piutang_jasa_perusahaan.besar_cicilan,"+
                             "bayar_piutang_jasa_perusahaan.keterangan, bayar_piutang_jasa_perusahaan.no_piutang,bayar_piutang_jasa_perusahaan.nama_bayar from bayar_piutang_jasa_perusahaan "+
                             "inner join perusahaan_pasien on bayar_piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan where "+
-                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.no_piutang like '%"+TCari.getText()+"%' or "+
-                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.kode_perusahaan like '%"+TCari.getText()+"%' or "+
-                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText()+"%' or "+
-                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.tgl_bayar like '%"+TCari.getText()+"%' "+
+                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.no_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.kode_perusahaan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and perusahaan_pasien.nama_perusahaan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.tgl_bayar like '%"+Valid.SetCari(TCari.getText())+"%' "+
                             "order by bayar_piutang_jasa_perusahaan.tgl_bayar,bayar_piutang_jasa_perusahaan.kode_perusahaan,bayar_piutang_jasa_perusahaan.no_piutang ",param);
                         break;
                 }
@@ -1236,13 +1237,31 @@ private void BtnPerusahaanActionPerformed(java.awt.event.ActionEvent evt) {//GEN
         if(NoPiutang.getText().trim().equals("")){
             Valid.textKosong(NoPiutang,"No.Nota");
         }else{
-            if(Sequel.cariInteger("select count(piutang_jasa_perusahaan.no_piutang) from piutang_jasa_perusahaan where piutang_jasa_perusahaan.no_piutang=?",NoPiutang.getText())>0){
-                KdPerusahaan.setText(Sequel.cariIsi("select piutang_jasa_perusahaan.kode_perusahaan from piutang_jasa_perusahaan where piutang_jasa_perusahaan.no_piutang=?",NoPiutang.getText()));
-                NmPerusahaan.setText(Sequel.cariIsi("select perusahaan_pasien.nama_perusahaan from perusahaan_pasien where perusahaan_pasien.kode_perusahaan=?",KdPerusahaan.getText()));
-                sisapiutang=Sequel.cariIsiAngka("SELECT piutang_jasa_perusahaan.sisapiutang FROM piutang_jasa_perusahaan where piutang_jasa_perusahaan.no_piutang=?",NoPiutang.getText());
-                Sisa.setText(Valid.SetAngka(Valid.roundUp(sisapiutang,100)));
-            }else{
-                JOptionPane.showMessageDialog(null,"No.Piutang tidak ditemukan......!!!");
+            try {
+                ps=koneksi.prepareStatement("select piutang_jasa_perusahaan.kode_perusahaan,perusahaan_pasien.nama_perusahaan,piutang_jasa_perusahaan.sisapiutang from piutang_jasa_perusahaan inner join perusahaan_pasien on piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan where piutang_jasa_perusahaan.no_piutang=?");
+                try {
+                    ps.setString(1,NoPiutang.getText());
+                    rs=ps.executeQuery();
+                    if(rs.next()){
+                        KdPerusahaan.setText(rs.getString("kode_perusahaan"));
+                        NmPerusahaan.setText(rs.getString("nama_perusahaan"));
+                        sisapiutang=rs.getDouble("sisapiutang");
+                        Sisa.setText(Valid.SetAngka(Valid.roundUp(sisapiutang,100)));
+                    }else{
+                        JOptionPane.showMessageDialog(null,"No.Piutang tidak ditemukan......!!!");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs!=null){
+                        rs.close();
+                    }
+                    if(ps!=null){
+                        ps.close();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
             }
         }
     }//GEN-LAST:event_BtnCari1ActionPerformed

@@ -16,6 +16,7 @@ import fungsi.akses;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -689,7 +690,7 @@ public class GrafikPegawaiPerStatusKerja extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         StringBuilder iyemcetak = new StringBuilder();
                         for(int r=0;r<tabMode.getRowCount();r++){
                             iyemcetak.append("{").
@@ -747,7 +748,7 @@ public class GrafikPegawaiPerStatusKerja extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
-               "select stts_kerja.stts,count(stts_kerja.stts) as jumlah,stts_kerja.ktg from pegawai inner join stts_kerja "+
+               "select stts_kerja.stts,count(stts_kerja.stts) as jumlah,stts_kerja.ktg,sum(pegawai.jk='Pria') as pria,sum(pegawai.jk='Wanita') as wanita from pegawai inner join stts_kerja "+
                "on stts_kerja.stts=pegawai.stts_kerja where pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI' group by stts_kerja.stts");
             try {
                 rs=ps.executeQuery();
@@ -756,8 +757,8 @@ public class GrafikPegawaiPerStatusKerja extends javax.swing.JDialog {
                 totalp=0;
                 while(rs.next()){
                     total=total+rs.getDouble(2);
-                    jmll=Sequel.cariInteger("select count(pegawai.stts_kerja) from pegawai where pegawai.jk='Pria' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and pegawai.stts_kerja=?",rs.getString(1));
-                    jmlp=Sequel.cariInteger("select count(pegawai.stts_kerja) from pegawai where pegawai.jk='Wanita' and (pegawai.stts_aktif='AKTIF' or pegawai.stts_aktif='CUTI') and pegawai.stts_kerja=?",rs.getString(1));
+                    jmll=rs.getInt("pria");
+                    jmlp=rs.getInt("wanita");
                     totall=totall+jmll;
                     totalp=totalp+jmlp;
                     tabMode.addRow(new Object[]{rs.getString(3)+" ("+rs.getString(1)+")",rs.getString(2),"",jmll+"","",jmlp+"",""});

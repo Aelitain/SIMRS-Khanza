@@ -8,6 +8,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import inventaris.InventarisCariSuplier;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
@@ -575,7 +576,7 @@ public final class KeuanganValidasiTagihanAset extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptValidasiTagihanAset.jasper","report","::[ Data Pegajuan Titip Faktur/Tagihan Aset/Inventaris ]::",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
@@ -804,7 +805,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
             
             if(!TCari.getText().trim().equals("")){
-                cari=" and (inventaris_titip_faktur.no_tagihan like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or inventaris_titip_faktur.keterangan like '%"+TCari.getText()+"%' or inventaris_detail_titip_faktur.no_faktur like '%"+TCari.getText()+"%' or inventaris_suplier.nama_suplier like '%"+TCari.getText()+"%' ) ";
+                cari=" and (inventaris_titip_faktur.no_tagihan like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or inventaris_titip_faktur.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or inventaris_detail_titip_faktur.no_faktur like '%"+Valid.SetCari(TCari.getText())+"%' or inventaris_suplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' ) ";
             }
             
             ps=koneksi.prepareStatement(

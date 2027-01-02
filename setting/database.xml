@@ -43,6 +43,10 @@
     <entry key="SECRETKEYAPIBPJS">XD0giY5NVFg/Ppz/baWTlw==</entry>
     <entry key="CONSIDAPIBPJS">IR9F7I2RjzjBmxqXZIl4Yw==</entry>
     <entry key="USERKEYAPIBPJS">z7leRaUkQktkGxjo2ZN6qGZslurq2CeJEHMywIZ+9Lfq9hSzv3ipzZKwoVudl9g6</entry>
+    <entry key="URLAPIBPJSRUJUKANSISRUTE">https://apijkn-dev.bpjs-kesehatan.go.id/vclaim-sisrute-rest/api/v1.0</entry>
+    <entry key="SECRETKEYAPIBPJSRUJUKANSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
+    <entry key="CONSIDAPIBPJSRUJUKANSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
+    <entry key="USERKEYAPIBPJSRUJUKANSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     
     <entry key="DIAGNOSARUJUKANMASUKAPIBPJS">no</entry>
     <entry key="JADIKANBOOKINGSURATKONTROL">no</entry>
@@ -78,6 +82,7 @@
     <entry key="USERKEYAPISMARTCLAIM">pgD1V823bM7uTOhteLRAdTVxaT616TbA7SbCLLviJQMOYoILP2zUt1w+7Ls1ibiW</entry>
     
     <entry key="URLAPIPCARE">https://apijkn-dev.bpjs-kesehatan.go.id/pcare-rest-dev</entry>
+    <entry key="URLAPIPCARERUJUKANSISRUTE">https://apijkn-dev.bpjs-kesehatan.go.id/pcare-sisrute-rest/api/v1.0</entry>
     <entry key="SECRETKEYAPIPCARE">XD0giY5NVFg/Ppz/baWTlw==</entry>
     <entry key="CONSIDAPIPCARE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="USERKEYAPIPCARE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
@@ -93,15 +98,9 @@
     <entry key="ADDANTRIANAPIMOBILEJKNFKTP">yes</entry>
     <entry key="DIVREGPCARE">REGIONAL V-JAWA TENGAH</entry>
     <entry key="KACABPCARE">SURAKARTA</entry>
-
-    <entry key="URLAPISISRUTE">https://api.sisrute.kemkes.go.id</entry>
-    <entry key="IDSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
-    <entry key="PASSSISRUTE">l4nh5eVYrLAER/I2A4b3Tw==</entry>
-
     <entry key="URLAPISIRS">https://sirs.kemkes.go.id/fo/index.php/Fasyankes</entry>
     <entry key="IDSIRS">MYHaytiIhudGwtELnC6siZ8S8A1xxKpdz4lYqk73igw=</entry>
     <entry key="PASSSIRS">VRHmBh2EfCKP1nshpiv0Gw==</entry>
-
     <entry key="URLAPISITT">http://sirs.yankes.kemkes.go.id/sirsservice/sitbtraining/sitb/senddata</entry>
     <entry key="IDSITT">Fm2U09DVwzqY2V8sl5jUCA==</entry>
     <entry key="PASSSITT">ri7lfclUM11skv5F+NuUUg==</entry>

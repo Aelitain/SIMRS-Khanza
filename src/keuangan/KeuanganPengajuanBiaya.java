@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -1255,7 +1256,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPengajuanBiaya.jasper","report","::[ Data Pengajuan Biaya ]::",
                                "select pengajuan_biaya.no_pengajuan,pengajuan_biaya.tanggal,pengajuan_biaya.nik,peg1.nama as namapengaju,"+
                                "peg1.bidang,peg1.departemen,pengajuan_biaya.urgensi,pengajuan_biaya.uraian_latar_belakang,pengajuan_biaya.tujuan_pengajuan,"+
@@ -1263,10 +1264,10 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
                                "pengajuan_biaya.total,pengajuan_biaya.keterangan,pengajuan_biaya.nik_pj,peg2.nama as namapj,pengajuan_biaya.status "+
                                "from pengajuan_biaya inner join pegawai as peg1 inner join pegawai as peg2 on pengajuan_biaya.nik=peg1.nik "+
                                "and pengajuan_biaya.nik_pj=peg2.nik where pengajuan_biaya.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
-                               (TCari.getText().trim().equals("")?"":"and (pengajuan_biaya.no_pengajuan like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.nik like '%"+TCari.getText().trim()+"%' or peg1.nama like '%"+TCari.getText().trim()+"%' or "+
-                               "peg1.bidang like '%"+TCari.getText().trim()+"%' or peg1.departemen like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.urgensi like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.uraian_latar_belakang like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_biaya.tujuan_pengajuan like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.lokasi_kegiatan like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.keterangan like '%"+TCari.getText().trim()+"%' or "+
-                               "pengajuan_biaya.nik_pj like '%"+TCari.getText().trim()+"%' or peg2.nama like '%"+TCari.getText().trim()+"%' or pengajuan_biaya.status like '%"+TCari.getText().trim()+"%')")+" order by pengajuan_biaya.tanggal",param);
+                               (TCari.getText().trim().equals("")?"":"and (pengajuan_biaya.no_pengajuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.nik like '%"+Valid.SetCari(TCari.getText().trim())+"%' or peg1.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "peg1.bidang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or peg1.departemen like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.urgensi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.uraian_latar_belakang like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_biaya.tujuan_pengajuan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.lokasi_kegiatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.keterangan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "pengajuan_biaya.nik_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or peg2.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pengajuan_biaya.status like '%"+Valid.SetCari(TCari.getText().trim())+"%')")+" order by pengajuan_biaya.tanggal",param);
                         break;
                 }
             }catch(Exception e){

@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -817,7 +818,7 @@ public final class DlgDosisRadiologi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptDosisRadiologi.jasper","report","::[ Laporan Dosis Radiologi ]::",
                                 "select reg_periksa.no_rawat,periksa_radiologi.tgl_periksa,periksa_radiologi.jam,periksa_radiologi.dokter_perujuk,dokter.nm_dokter,"+
                                 "reg_periksa.no_rkm_medis,pasien.nm_pasien,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab)as almt_pj,"+
@@ -834,8 +835,8 @@ public final class DlgDosisRadiologi extends javax.swing.JDialog {
                                 "inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw "+
                                 "where periksa_radiologi.tgl_periksa between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and "+
                                 "periksa_radiologi.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua Status","").replaceAll("Pemeriksaan Radiologi Rawat Jalan","Ralan").replaceAll("Pemeriksaan Radiologi Rawat Inap","Ranap")+"%' and "+
-                                "dokter.nm_dokter like '%"+nmdokter.getText().trim()+"%' and penjab.png_jawab like '%"+nmpenjab.getText().trim()+"%' and kabupaten.nm_kab like '%"+nmkabupaten.getText().trim()+"%' and kecamatan.nm_kec like '%"+nmkecamatan.getText().trim()+"%' and kelurahan.nm_kel like '%"+nmkelurahan.getText().trim()+"%' "+
-                                "and (jns_perawatan_radiologi.nm_perawatan like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%') "+
+                                "dokter.nm_dokter like '%"+Valid.SetCari(nmdokter.getText().trim())+"%' and penjab.png_jawab like '%"+Valid.SetCari(nmpenjab.getText().trim())+"%' and kabupaten.nm_kab like '%"+Valid.SetCari(nmkabupaten.getText().trim())+"%' and kecamatan.nm_kec like '%"+Valid.SetCari(nmkecamatan.getText().trim())+"%' and kelurahan.nm_kel like '%"+Valid.SetCari(nmkelurahan.getText().trim())+"%' "+
+                                "and (jns_perawatan_radiologi.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                 "order by periksa_radiologi.tgl_periksa,reg_periksa.jam_reg",param);
                         break;
                 }

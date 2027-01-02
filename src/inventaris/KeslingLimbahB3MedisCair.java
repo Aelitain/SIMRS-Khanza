@@ -17,6 +17,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -926,13 +927,13 @@ public final class KeslingLimbahB3MedisCair extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());   
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                        param.put("logo",cachelogo.getLogo()); 
                         Valid.MyReportqry("rptLimbahB3MedisCair.jasper","report","::[ Data Limbah Cair B3 Medis Keluar TPS ]::",
                                "select kesling_limbah_b3medis_cair.nip,petugas.nama,kesling_limbah_b3medis_cair.tanggal,"+
                                "kesling_limbah_b3medis_cair.jmllimbah,kesling_limbah_b3medis_cair.tujuan_penyerahan,kesling_limbah_b3medis_cair.bukti_dokumen, "+
                                "kesling_limbah_b3medis_cair.sisa_di_tps,kesling_limbah_b3medis_cair.keterangan from kesling_limbah_b3medis_cair inner join petugas on kesling_limbah_b3medis_cair.nip=petugas.nip where "+
                                "kesling_limbah_b3medis_cair.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and "+
-                               "(kesling_limbah_b3medis_cair.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%' or kesling_limbah_b3medis_cair.bukti_dokumen like '%"+TCari.getText().trim()+"%') "+
+                               "(kesling_limbah_b3medis_cair.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kesling_limbah_b3medis_cair.bukti_dokumen like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+
                                "order by kesling_limbah_b3medis_cair.tanggal",param);
                         break;
                 }

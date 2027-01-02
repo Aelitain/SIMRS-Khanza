@@ -4,9 +4,11 @@
     header("Pragma: no-cache");
     header("Expires: 0");
     include '../../../conf/conf.php';
+    amankanHalaman();
 ?>
 <html>
     <head>
+        <link rel="icon" href="../../../favicon.ico" type="image/x-icon"/>
         <link href="../../css/default.css" rel="stylesheet" type="text/css" />
     </head>
     <body>

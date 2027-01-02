@@ -5,6 +5,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import fungsi.cachelogo;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -850,7 +851,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("logo",cachelogo.getLogo()); 
                             Valid.MyReportjson("rptReturBeliDapur.jasper","report","::[ Transaksi Retur Ke Suplier Barang Dapur Kering & Basah ]::",iyemcetak,param);
                             iyemcetak=null;
                         }else{
@@ -1153,16 +1154,16 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         try{   
             carifaktur="";carisuplier="";caripetugas="";carijenis="";caribarang="";
             if(!NoFaktur.getText().equals("")){
-                carifaktur=" and dapurreturbeli.no_retur_beli like '%"+NoFaktur.getText()+"%' ";
+                carifaktur=" and dapurreturbeli.no_retur_beli like '%"+Valid.SetCari(NoFaktur.getText())+"%' ";
             }
             if(!nmsup.getText().equals("")){
-                carisuplier=" and dapursuplier.nama_suplier like '%"+nmsup.getText()+"%' ";
+                carisuplier=" and dapursuplier.nama_suplier like '%"+Valid.SetCari(nmsup.getText())+"%' ";
             }
             if(!nmptg.getText().equals("")){
-                caripetugas=" and petugas.nama like '%"+nmptg.getText()+"%' ";
+                caripetugas=" and petugas.nama like '%"+Valid.SetCari(nmptg.getText())+"%' ";
             }
             if(!nmbar.getText().equals("")){
-                caribarang= " and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' ";
+                caribarang= " and dapurbarang.nama_brng like '%"+Valid.SetCari(nmbar.getText())+"%' ";
             }
             if(!Jenis.getSelectedItem().toString().equals("Semua")){
                 caribarang= " and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString()+"%' ";
@@ -1177,9 +1178,9 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     "inner join dapurbarang on dapur_detail_returbeli.kode_brng=dapurbarang.kode_brng "+
                     "inner join kodesatuan on dapur_detail_returbeli.kode_sat=kodesatuan.kode_sat where "+
                     "dapurreturbeli.tgl_retur between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' "+carifaktur+carisuplier+caripetugas+carijenis+caribarang+
-                    (TCari.getText().trim().equals("")?"":" and (dapurreturbeli.no_retur_beli like '%"+TCari.getText()+"%' or dapurreturbeli.kode_suplier like '%"+TCari.getText()+"%' or dapursuplier.nama_suplier like '%"+TCari.getText()+"%' or "+
-                    " dapurreturbeli.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or dapur_detail_returbeli.kode_brng like '%"+TCari.getText()+"%' or "+
-                    " dapurbarang.nama_brng like '%"+TCari.getText()+"%' or dapur_detail_returbeli.kode_sat like '%"+TCari.getText()+"%' or dapurbarang.jenis like '%"+TCari.getText()+"%') ")+
+                    (TCari.getText().trim().equals("")?"":" and (dapurreturbeli.no_retur_beli like '%"+Valid.SetCari(TCari.getText())+"%' or dapurreturbeli.kode_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or dapursuplier.nama_suplier like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    " dapurreturbeli.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or dapur_detail_returbeli.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    " dapurbarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or dapur_detail_returbeli.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or dapurbarang.jenis like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                     " group by dapurreturbeli.no_retur_beli order by dapurreturbeli.tgl_retur,dapurreturbeli.no_retur_beli ");
             try {
                 rs=ps.executeQuery();
@@ -1195,9 +1196,9 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         "from dapur_detail_returbeli inner join dapurbarang on dapur_detail_returbeli.kode_brng=dapurbarang.kode_brng "+
                         "inner join kodesatuan on dapur_detail_returbeli.kode_sat=kodesatuan.kode_sat where "+
                         "dapur_detail_returbeli.no_retur_beli='"+rs.getString("no_retur_beli")+"'"+carijenis+caribarang+
-                        (TCari.getText().trim().equals("")?"":" and (dapur_detail_returbeli.kode_brng like '%"+TCari.getText().trim()+"%' or "+
-                        "dapurbarang.nama_brng like '%"+TCari.getText().trim()+"%' or dapur_detail_returbeli.kode_sat like '%"+TCari.getText().trim()+"%' or "+
-                        "dapurbarang.jenis like '%"+TCari.getText().trim()+"%' or dapur_detail_returbeli.no_faktur like '%"+TCari.getText().trim()+"%') ")+
+                        (TCari.getText().trim().equals("")?"":" and (dapur_detail_returbeli.kode_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                        "dapurbarang.nama_brng like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapur_detail_returbeli.kode_sat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                        "dapurbarang.jenis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dapur_detail_returbeli.no_faktur like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+
                         "order by dapur_detail_returbeli.kode_brng  ");
                     try {
                         rs2=ps2.executeQuery();
